@@ -1,7 +1,8 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PageHeader } from './SiteHeader.jsx'
 import { useDebouncedSearchParam } from './lib.jsx'
+import { NiaMapCanvas, formatMapPoint } from './NiaCoordinateMap.jsx'
 import './styles.css'
 
 // Historical DPWH multi-purpose buildings (FY 2015–2027, from BetterGov's
@@ -56,6 +57,83 @@ function topValue(items, key) {
   return best
 }
 
+function toMapPoints(mpbs) {
+  return mpbs
+    .filter((m) => m.lat != null && m.lng != null)
+    .map((m) => ({ latitude: m.lat, longitude: m.lng, mpb: m }))
+}
+
+function MpbMapModal({ target, onClose }) {
+  const dialog = useRef(null)
+  const [selected, setSelected] = useState(null)
+  const points = target.points
+  const useDotLayer = points.length > 40
+
+  useEffect(() => {
+    const element = dialog.current
+    element.showModal()
+    return () => element.close()
+  }, [])
+
+  useEffect(() => {
+    setSelected(null)
+  }, [target])
+
+  return (
+    <dialog ref={dialog} className="nia-coordinate-dialog" aria-labelledby="mpb-hist-map-title" onClose={onClose}>
+      <div className="nia-map-heading">
+        <div>
+          <h2 id="mpb-hist-map-title">{target.title}</h2>
+          <p>
+            {target.subtitle}
+            {target.osmUrl && (
+              <>
+                {' · '}
+                <a href={target.osmUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>
+                  OSM outline ↗
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+        <form method="dialog"><button type="submit" autoFocus>Close</button></form>
+      </div>
+      <NiaMapCanvas points={points} onSelectProject={useDotLayer ? setSelected : undefined} />
+      {useDotLayer ? (
+        <div className="nia-map-points" style={{ paddingLeft: 0 }}>
+          {selected ? (
+            <div>
+              <strong>FY {selected.mpb.year} · {selected.mpb.id}</strong>
+              {' · '}
+              <span>{selected.mpb.title}</span>
+              <div className="sflow">
+                {formatMapPoint(selected)} · {selected.mpb.office} · {selected.mpb.region}
+                {' · '}{pesoFmt.format(selected.mpb.amount_php)}
+              </div>
+            </div>
+          ) : (
+            <div className="sflow">
+              Showing {numFmt.format(points.length)} GPS-placed MPBs. Click any dot on the map to inspect its record.
+            </div>
+          )}
+        </div>
+      ) : (
+        <ol className="nia-map-points" aria-label="Printed MPB coordinates in latitude, longitude order">
+          {points.map((point, index) => (
+            <li key={`${point.mpb.year}:${point.mpb.id}:${index}`}>
+              <strong>FY {point.mpb.year} · {point.mpb.id}</strong>
+              <span>{formatMapPoint(point)}</span>
+              <small>
+                {point.mpb.title} · {pesoFmt.format(point.mpb.amount_php)}
+              </small>
+            </li>
+          ))}
+        </ol>
+      )}
+    </dialog>
+  )
+}
+
 function Dashboard({ bundle }) {
   const initParams = useMemo(() => new URLSearchParams(window.location.search), [])
   const [view, setView] = useState(() => (initParams.get('view') === 'mpbs' ? 'mpbs' : 'outlines'))
@@ -73,6 +151,7 @@ function Dashboard({ bundle }) {
   const [sort, setSort] = useState(() => initParams.get('sort') || 'count')
   const [q, debouncedQ, setQ] = useDebouncedSearchParam('q', 220)
   const [openKey, setOpenKey] = useState(null)
+  const [mapTarget, setMapTarget] = useState(null)
 
   useEffect(() => {
     const u = new URL(window.location.href)
@@ -205,6 +284,47 @@ function Dashboard({ bundle }) {
     : mpbRows.reduce((a, m) => a + m.amount_php, 0)
   const shownCount = view === 'outlines' ? outlineRows.length : mpbRows.length
 
+  const shownMapPoints = useMemo(() => {
+    if (view === 'mpbs') return toMapPoints(mpbRows)
+    const seen = new Set()
+    const list = []
+    for (const r of outlineRows) {
+      for (const m of r.members) {
+        const k = `${m.year}:${m.id}`
+        if (!seen.has(k)) { seen.add(k); list.push(m) }
+      }
+    }
+    return toMapPoints(list)
+  }, [view, outlineRows, mpbRows])
+
+  const openFilteredMap = () => {
+    if (!shownMapPoints.length) return
+    setMapTarget({
+      title: view === 'outlines'
+        ? `Historical MPBs inside ${numFmt.format(outlineRows.length)} shown outlines`
+        : `${numFmt.format(shownMapPoints.length)} shown historical MPBs`,
+      subtitle: `${year ? `FY ${year}` : 'FY 2015–2027'}${region ? ` · ${region}` : ''} · ${compactPeso(shownPhp)}`,
+      points: shownMapPoints,
+    })
+  }
+
+  const openOutlineMap = (r) => {
+    setMapTarget({
+      title: r.name,
+      subtitle: `${KIND_LABEL[r.kind]} · ${r.years.join(', ')} · ${numFmt.format(r.count)} MPBs · ${compactPeso(r.php)}`,
+      osmUrl: r.osmUrl,
+      points: toMapPoints(r.members),
+    })
+  }
+
+  const openMpbMap = (m) => {
+    setMapTarget({
+      title: `FY ${m.year} · ${m.id}`,
+      subtitle: `${m.title} · ${pesoFmt.format(m.amount_php)}`,
+      points: toMapPoints([m]),
+    })
+  }
+
   const exportCsv = () => {
     const header = ['outline_osm_id', 'outline_name', 'outline_kind', 'outline_tag_evidence', 'outline_url',
       'fiscal_year', 'mpb_id', 'region', 'office', 'place', 'district', 'mpb_title', 'amount_php', 'gaa_php', 'house_php', 'nep_php',
@@ -327,6 +447,9 @@ function Dashboard({ bundle }) {
             <option value="years">{view === 'outlines' ? 'Most fiscal years first' : 'Newest year first'}</option>
             <option value="amount">Largest ₱ first</option>
           </select>
+          <button type="button" className="chip" onClick={openFilteredMap} disabled={!shownMapPoints.length}>
+            View on map ({numFmt.format(shownMapPoints.length)})
+          </button>
           <button type="button" className="chip" onClick={exportCsv} disabled={!shownCount}>Export CSV</button>
         </div>
         <div className="sflow" style={{ marginBottom: 8 }}>
@@ -353,6 +476,15 @@ function Dashboard({ bundle }) {
                       <tr onClick={() => setOpenKey(isOpen ? null : r.key)} style={{ cursor: 'pointer', background: isOpen ? 'rgba(110,168,254,0.08)' : undefined }}>
                         <td>
                           <strong>{isOpen ? '▾ ' : '▸ '}{r.name}</strong>
+                          {' '}
+                          <button
+                            type="button"
+                            className="chip"
+                            style={{ padding: '1px 7px', fontSize: 11.5, marginLeft: 4 }}
+                            onClick={(e) => { e.stopPropagation(); openOutlineMap(r) }}
+                          >
+                            View on map
+                          </button>
                           <div className="sflow">
                             {KIND_LABEL[r.kind]} · {r.place || 'place unknown'} · {r.region}
                             {r.gatedTier !== 'unknown' && ` · ${GATED_LABEL[r.gatedTier]}${r.gatedEvidence ? ` (${r.gatedEvidence})` : ''}`}
@@ -365,9 +497,12 @@ function Dashboard({ bundle }) {
                       {isOpen && (
                         <tr>
                           <td colSpan={4} style={{ padding: '10px 16px', background: 'var(--panel2)' }}>
-                            <div className="sflow" style={{ marginBottom: 8 }}>
+                            <div className="sflow" style={{ marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                              <button type="button" className="chip" onClick={() => openOutlineMap(r)}>
+                                View on map ({numFmt.format(r.count)})
+                              </button>
                               <a href={r.osmUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>OSM outline ↗</a>
-                              {' · '}{r.tagEvidence}
+                              <span>· {r.tagEvidence}</span>
                             </div>
                             <table style={{ width: '100%', fontSize: 12.5 }}>
                               <thead>
@@ -418,7 +553,19 @@ function Dashboard({ bundle }) {
                   <tr key={`${m.year}:${m.id}`}>
                     <td style={{ whiteSpace: 'nowrap' }}>{m.year}</td>
                     <td>
-                      <div className="sflow">{m.id}</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <span className="sflow">{m.id}</span>
+                        {m.lat != null && (
+                          <button
+                            type="button"
+                            className="chip"
+                            style={{ padding: '1px 7px', fontSize: 11.5 }}
+                            onClick={() => openMpbMap(m)}
+                          >
+                            View on map
+                          </button>
+                        )}
+                      </div>
                       <div>{m.title}</div>
                       <div className="sflow">{m.office} · {m.region}{m.district ? ` · ${m.district}` : ''}</div>
                     </td>
@@ -444,6 +591,7 @@ function Dashboard({ bundle }) {
           )}
         </div>
       </section>
+      {mapTarget && <MpbMapModal target={mapTarget} onClose={() => setMapTarget(null)} />}
     </main>
   )
 }

@@ -455,7 +455,7 @@ function Dashboard({ bundle }) {
             <option value="amount">Largest {stage === 'senate' ? 'Senate' : 'House'} ₱ first</option>
           </select>
           <button type="button" className="chip" onClick={openFilteredMap} disabled={!shownMapPoints.length}>
-            Map ({numFmt.format(shownMapPoints.length)})
+            View on map ({numFmt.format(shownMapPoints.length)})
           </button>
           <button type="button" className="chip" onClick={exportCsv} disabled={!shownCount}>Export CSV</button>
         </div>
@@ -490,7 +490,7 @@ function Dashboard({ bundle }) {
                             style={{ padding: '1px 7px', fontSize: 11.5, marginLeft: 4 }}
                             onClick={(e) => { e.stopPropagation(); openOutlineMap(r) }}
                           >
-                            Map
+                            View on map
                           </button>
                           <div className="sflow">
                             {KIND_LABEL[r.kind]} · {r.municipality || 'municipality unknown'} · {r.region}
@@ -506,7 +506,7 @@ function Dashboard({ bundle }) {
                           <td colSpan={4} style={{ padding: '10px 16px', background: 'var(--panel2)' }}>
                             <div className="sflow" style={{ marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                               <button type="button" className="chip" onClick={() => openOutlineMap(r)}>
-                                Map ({numFmt.format(r.count)})
+                                View on map ({numFmt.format(r.count)})
                               </button>
                               <a href={r.osmUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>OSM outline ↗</a>
                               <span>· {r.tagEvidence}</span>
@@ -588,7 +588,7 @@ function Dashboard({ bundle }) {
                             style={{ padding: '1px 7px', fontSize: 11.5 }}
                             onClick={() => openMpbMap(m)}
                           >
-                            Map
+                            View on map
                           </button>
                         )}
                       </div>
