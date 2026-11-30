@@ -79,6 +79,10 @@ export const dpwhPages = [
     index: '03', accent: 'var(--nep)',
     description: 'Identify Senate-surviving DPWH projects with repeated normalized titles or co-located GPS coordinates, grouped by cluster or office.',
     features: ['Repeated-title clusters across barangays', 'Co-located GPS coordinate grids (~11m to ~1.1km)', 'Office rollups and CSV export'] },
+  { key: 'subdivisions', href: './dpwh-mpb-subdivisions.html', label: 'MPBs in subdivisions',
+    index: '04', accent: 'var(--reinstated)',
+    description: 'Place Senate-kept multi-purpose buildings with printed coordinates against OpenStreetMap residential outlines to find buildings inside subdivisions.',
+    features: ['Printed coordinates tested against OSM outlines', 'Outline-level and per-MPB views with distances', 'Caveated placement, not an ownership finding'] },
 ]
 
 const programMeta = {

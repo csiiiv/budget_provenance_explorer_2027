@@ -30,6 +30,7 @@ npm --prefix web run dev
 | NIA coordinate coverage | http://localhost:5180/nia-coordinates.html | Senate funding vs. coordinate evidence, exceptions, regional breakdown and CSV |
 | NIA map | http://localhost:5180/nia_map.html | Workbook site coordinates on an interactive map |
 | DPWH | http://localhost:5180/dpwh.html | [Explorer notes](docs/dpwh_provenance_explorer.md) |
+| DPWH MPBs in subdivisions | http://localhost:5180/dpwh-mpb-subdivisions.html | [Explorer notes](docs/dpwh_provenance_explorer.md#mpbs-in-residential-subdivisions) · Senate-kept MPBs with printed coordinates placed against OSM residential outlines |
 
 Read the methodology and download the original guides at
 http://localhost:5180/about.html.
@@ -58,6 +59,15 @@ python3 data_formalization/scripts/export_fmr_docs.py
 python3 data_formalization/scripts/export_nia_web.py
 python3 data_formalization/scripts/export_dpwh_web.py
 npm --prefix web run build
+```
+
+The DPWH MPB subdivision page needs an OSM extract. Download
+`philippines-latest.osm.pbf` from Geofabrik (not committed), then run the
+candidate extractor (pyosmium and shapely) and the MPB join:
+
+```sh
+python3 analysis/builders/osm_subdivision_candidates.py --pbf path/to/philippines-latest.osm.pbf
+python3 analysis/builders/dpwh_mpb_subdivisions.py
 ```
 
 FMR and NIA also export downloadable CSVs, full JSON and SHA-256 checksums

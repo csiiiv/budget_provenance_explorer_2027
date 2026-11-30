@@ -87,3 +87,43 @@ shared model. The rules below describe the DPWH implementation.
   (trailing right-aligned region subtotals and office blocks printed
   before their region heading). The snapshot records each exception
   with printed and summed amounts for review.
+
+## MPBs in residential subdivisions
+
+`dpwh-mpb-subdivisions.html` asks whether Senate-kept DPWH multi-purpose
+buildings sit inside private residential subdivisions. It is a lead-generating
+screen, not an ownership or legality finding.
+
+- **Universe.** The 4,007 lines in the `Senate 2027 MPB (Kept)` sheet of
+  `bettergov-2027-senate-mpb.xlsx`. Only 2,423 (60.5%) print a Philippine
+  coordinate pair in the Senate title, or the House title as a fallback.
+  The other 1,584 are not geocoded.
+- **Outlines.** [OpenStreetMap residential outlines]
+  (../analysis/data/osm_ph_subdivision_candidates.geojson), extracted from the
+  Geofabrik Philippines PBF (replication 2026-11-29) by
+  `analysis/builders/osm_subdivision_candidates.py`. Tiers, in match order:
+  `place:PH=subdivision` (197 areas), `place=subdivision` (48),
+  gated or subdivision/estate `landuse=residential` (371),
+  `place=neighbourhood|suburb|quarter` (3,425, broad),
+  named residential with a subdivision-style name (3,459), and other named
+  residential (9,809, broadest, includes condos and mixed-use sites).
+- **Join.** `analysis/builders/dpwh_mpb_subdivisions.py` writes
+  `web/public/data/dpwh-mpb-subdivisions.json`. A point must lie inside an
+  outline to count as inside. Nearest-outline distances are approximate, using
+  a cos(12.5°) longitude scale.
+- **Default view.** Strict tiers only: `place:PH=subdivision`,
+  `place=subdivision`, gated residential and subdivision-style names. Under
+  these rules 34 MPBs (₱704.6M) fall inside 32 outlines. Widen the outline
+  filter to see all tiers (101 MPBs, ₱1.98B).
+
+### Limits
+
+- The DHSUD License to Sell and HOA registries are the authoritative
+  subdivision lists. Their pages returned HTTP 403 and are not yet used.
+- OSM coverage of subdivisions is partial and uneven. Absence from the
+  outlines is not evidence that an MPB stands on public land.
+- Subdivision-style names include barangay-style "Village" areas and
+  government housing. Each match should be checked against the source
+  documents before it is reported.
+- Only printed coordinates are used. The 1,584 ungeocoded lines are excluded
+  from every count.
