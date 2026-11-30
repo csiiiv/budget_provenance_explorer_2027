@@ -97,8 +97,24 @@ function Dashboard({ bundle, psgc }) {
     if (next !== curr) window.history.replaceState(window.history.state, '', next)
   }, [mode, precision, region, pap, sort])
 
-  const regions = useMemo(() => [...new Set(projects.map((p) => p.region))].sort(), [projects])
-  const paps = useMemo(() => [...new Set(projects.map((p) => p.pap))].sort(), [projects])
+  const regionCounts = useMemo(() => {
+    const m = new Map()
+    for (const p of projects) {
+      if (pap && p.pap !== pap) continue
+      m.set(p.region, (m.get(p.region) || 0) + 1)
+    }
+    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+  }, [projects, pap])
+  const papCounts = useMemo(() => {
+    const m = new Map()
+    for (const p of projects) {
+      if (region && p.region !== region) continue
+      m.set(p.pap, (m.get(p.pap) || 0) + 1)
+    }
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  }, [projects, region])
+  const regionTotal = useMemo(() => regionCounts.reduce((a, [, c]) => a + c, 0), [regionCounts])
+  const papTotal = useMemo(() => papCounts.reduce((a, [, c]) => a + c, 0), [papCounts])
 
   const scoped = useMemo(() => projects.filter((p) =>
     (!region || p.region === region) && (!pap || p.pap === pap)
@@ -338,12 +354,12 @@ function Dashboard({ bundle, psgc }) {
             </select>
           )}
           <select aria-label="Region" value={region} onChange={(e) => setRegion(e.target.value)}>
-            <option value="">All regions</option>
-            {regions.map((r) => <option key={r} value={r}>{r}</option>)}
+            <option value="">All regions ({numFmt.format(regionTotal)})</option>
+            {regionCounts.map(([r, c]) => <option key={r} value={r}>{r} ({numFmt.format(c)})</option>)}
           </select>
-          <select aria-label="PAP" value={pap} onChange={(e) => setPap(e.target.value)} style={{ maxWidth: 280 }}>
-            <option value="">All PAPs</option>
-            {paps.map((p) => <option key={p} value={p}>{p}</option>)}
+          <select aria-label="PAP" value={pap} onChange={(e) => setPap(e.target.value)} style={{ maxWidth: 320 }}>
+            <option value="">All PAPs ({numFmt.format(papTotal)})</option>
+            {papCounts.map(([p, c]) => <option key={p} value={p}>{p} ({numFmt.format(c)})</option>)}
           </select>
           <select aria-label="Sort clusters" value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="count">Most projects first</option>
