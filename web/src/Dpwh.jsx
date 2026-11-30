@@ -63,7 +63,7 @@ function adapt(row) {
     nep_house: row.nep && row.house
       ? (row.nep.amount_php === row.house.amount_php ? 'Same amount' : 'Amount changed')
       : row.house ? 'House without NEP link' : row.nep ? 'NEP without House link' : null,
-    house_senate: senateAction(row.senate) ?? (row.house ? 'No Senate record' : null),
+    house_senate: senateAction(row.senate) ?? (row.house ? 'Unchanged from House (not in A-4)' : null),
   }
   const notes = {
     house_senate: [
@@ -125,7 +125,7 @@ function railAction(row, key) {
     if (row.review.red_flags === 0) return 'No red flags'
     return `${row.review.red_flags} red flags`
   }
-  return row.actions.house_senate ?? (row.house ? 'No Senate record' : null)
+  return row.actions.house_senate === 'No Senate record' ? 'Unchanged from House (not in A-4)' : (row.actions.house_senate ?? (row.house ? 'Unchanged from House (not in A-4)' : null))
 }
 
 function Rail({ project, onSelect, selected }) {

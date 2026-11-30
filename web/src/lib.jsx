@@ -94,7 +94,7 @@ export const senateInsertedDescription = 'The Senate committee added funding for
 const senateOutcomeAliases = {
   'Cut to zero': 'cut', Increase: 'raised', Decrease: 'reduced',
   'Revised description': 'renamed', Insertion: 'inserted',
-  'No amount change': 'unchanged', 'No Senate record': 'no_senate_record',
+  'No amount change': 'unchanged', 'No Senate record': 'no_senate_record', 'Unchanged from House (not in A-4)': 'unchanged',
 }
 
 export function senateOutcome(project) {
@@ -140,7 +140,7 @@ export const actionColor = {
   'House without NEP link': 'var(--inserted)', 'NEP without House link': 'var(--dim)',
   Reconciled: 'var(--raised)', 'Cut to zero': 'var(--cut)', Insertion: 'var(--inserted)',
   Increase: 'var(--raised)', Decrease: 'var(--reduced)', 'Revised description': 'var(--renamed)',
-  'No amount change': 'var(--dim)', 'No Senate record': 'var(--dim)',
+  'No amount change': 'var(--dim)', 'No Senate record': 'var(--dim)', 'Unchanged from House (not in A-4)': 'var(--dim)',
   'NEP restored': 'var(--reinstated)',
   carried: '#4f8ff7', dropped: '#6b7380', house_insertion: '#c48a1a',
   reinstated: '#35c9c0',
