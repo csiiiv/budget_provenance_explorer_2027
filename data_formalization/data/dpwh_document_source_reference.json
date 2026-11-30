@@ -1,0 +1,17 @@
+{
+  "source": "User-provided document-coverage screenshot, 27 November 2026",
+  "unchecked": 296,
+  "columns": [
+    ["house_copies", "House bill (Senate copies)"],
+    ["nep_transparency", "NEP (DPWH Transparency)"],
+    ["either", "Either source"]
+  ],
+  "bands": [
+    {"documents": 5, "house_copies": 1807, "nep_transparency": 2642, "either": 4427},
+    {"documents": 4, "house_copies": 1986, "nep_transparency": 5836, "either": 7756},
+    {"documents": 3, "house_copies": 435, "nep_transparency": 1055, "either": 1455},
+    {"documents": 2, "house_copies": 119, "nep_transparency": 4, "either": 119},
+    {"documents": 1, "house_copies": 116, "nep_transparency": 40, "either": 103},
+    {"documents": 0, "house_copies": 11516, "nep_transparency": 6402, "either": 2119}
+  ]
+}

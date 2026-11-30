@@ -1,0 +1,742 @@
+{
+  "dpwh": {
+    "totals": {
+      "nep": {
+        "amount": 572924074000,
+        "funded": 11420
+      },
+      "house": {
+        "amount": 587075661000,
+        "funded": 16272
+      },
+      "senate": {
+        "amount": 520876384250,
+        "funded": 12793
+      }
+    },
+    "changes": [
+      {
+        "net": 14151587000,
+        "newlyFunded": 6193,
+        "noLongerFunded": 1341,
+        "increased": 203,
+        "decreased": 206
+      },
+      {
+        "net": -66199276750,
+        "newlyFunded": 0,
+        "noLongerFunded": 3479,
+        "increased": 13,
+        "decreased": 1
+      }
+    ],
+    "source": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf",
+    "flags": {
+      "nep": {
+        "red": {
+          "count": 1982,
+          "amount": 89978997000
+        },
+        "orange": {
+          "count": 6815,
+          "amount": 264000665000
+        },
+        "yellow": {
+          "count": 2574,
+          "amount": 91348401000
+        },
+        "green": {
+          "count": 0,
+          "amount": 0
+        },
+        "unresolved": {
+          "count": 49,
+          "amount": 127596011000
+        }
+      },
+      "house": {
+        "red": {
+          "count": 2118,
+          "amount": 63516799000
+        },
+        "orange": {
+          "count": 9432,
+          "amount": 330012439000
+        },
+        "yellow": {
+          "count": 4426,
+          "amount": 147269212000
+        },
+        "green": {
+          "count": 0,
+          "amount": 0
+        },
+        "unresolved": {
+          "count": 296,
+          "amount": 46277211000
+        }
+      },
+      "senate": {
+        "red": {
+          "count": 1093,
+          "amount": 38480896000
+        },
+        "orange": {
+          "count": 7807,
+          "amount": 282997371250
+        },
+        "yellow": {
+          "count": 3597,
+          "amount": 120023644000
+        },
+        "green": {
+          "count": 0,
+          "amount": 0
+        },
+        "unresolved": {
+          "count": 296,
+          "amount": 79374473000
+        }
+      }
+    },
+    "documentCoverage": {
+      "columns": [
+        [
+          "senate_copy",
+          "House bill (Senate copies)"
+        ],
+        [
+          "dpwh_transparency",
+          "NEP (DPWH Transparency)"
+        ],
+        [
+          "either",
+          "Either source"
+        ]
+      ],
+      "bands": [
+        {
+          "documents": 5,
+          "senate_copy": {
+            "count": 1798,
+            "amount": 55256687000
+          },
+          "dpwh_transparency": {
+            "count": 2574,
+            "amount": 89371911000
+          },
+          "either": {
+            "count": 4427,
+            "amount": 147269212000
+          }
+        },
+        {
+          "documents": 4,
+          "senate_copy": {
+            "count": 1987,
+            "amount": 57236593000
+          },
+          "dpwh_transparency": {
+            "count": 5753,
+            "amount": 220826390000
+          },
+          "either": {
+            "count": 7756,
+            "amount": 274798525000
+          }
+        },
+        {
+          "documents": 3,
+          "senate_copy": {
+            "count": 431,
+            "amount": 10698560000
+          },
+          "dpwh_transparency": {
+            "count": 1018,
+            "amount": 36654518000
+          },
+          "either": {
+            "count": 1455,
+            "amount": 48191942000
+          }
+        },
+        {
+          "documents": 2,
+          "senate_copy": {
+            "count": 97,
+            "amount": 2825602000
+          },
+          "dpwh_transparency": {
+            "count": 4,
+            "amount": 214800000
+          },
+          "either": {
+            "count": 119,
+            "amount": 3316402000
+          }
+        },
+        {
+          "documents": 1,
+          "senate_copy": {
+            "count": 30,
+            "amount": 569500000
+          },
+          "dpwh_transparency": {
+            "count": 40,
+            "amount": 2583900000
+          },
+          "either": {
+            "count": 103,
+            "amount": 3705570000
+          }
+        },
+        {
+          "documents": 0,
+          "senate_copy": {
+            "count": 11636,
+            "amount": 414211508000
+          },
+          "dpwh_transparency": {
+            "count": 6590,
+            "amount": 191146931000
+          },
+          "either": {
+            "count": 2119,
+            "amount": 63516799000
+          }
+        }
+      ],
+      "projects": 15979,
+      "amount": 540798450000,
+      "fileInventoryDifferences": 240,
+      "fileInventoryDifferenceAmount": 7424603000,
+      "fileInventoryDifferenceBands": [
+        {
+          "compiled": 5,
+          "files": 4,
+          "count": 13,
+          "amount": 592000000
+        },
+        {
+          "compiled": 5,
+          "files": 3,
+          "count": 1,
+          "amount": 15000000
+        },
+        {
+          "compiled": 5,
+          "files": 0,
+          "count": 55,
+          "amount": 2186466000
+        },
+        {
+          "compiled": 4,
+          "files": 3,
+          "count": 7,
+          "amount": 61434000
+        },
+        {
+          "compiled": 4,
+          "files": 0,
+          "count": 78,
+          "amount": 2398850000
+        },
+        {
+          "compiled": 3,
+          "files": 2,
+          "count": 1,
+          "amount": 50000000
+        },
+        {
+          "compiled": 3,
+          "files": 0,
+          "count": 33,
+          "amount": 1242683000
+        },
+        {
+          "compiled": 2,
+          "files": 0,
+          "count": 19,
+          "amount": 326000000
+        },
+        {
+          "compiled": 1,
+          "files": 0,
+          "count": 33,
+          "amount": 552170000
+        }
+      ]
+    }
+  },
+  "fmr": {
+    "totals": {
+      "nep": {
+        "amount": 16000000000,
+        "funded": 704
+      },
+      "house": {
+        "amount": 19628100000,
+        "funded": 964
+      },
+      "senate": {
+        "amount": 16000000000,
+        "funded": 778
+      }
+    },
+    "changes": [
+      {
+        "net": 3628100000,
+        "newlyFunded": 355,
+        "noLongerFunded": 95,
+        "increased": 1,
+        "decreased": 3
+      },
+      {
+        "net": -3628100000,
+        "newlyFunded": 213,
+        "noLongerFunded": 399,
+        "increased": 17,
+        "decreased": 9
+      }
+    ],
+    "source": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a1.pdf",
+    "flags": {
+      "nep": {
+        "unresolved": {
+          "count": 150,
+          "amount": 3562580000
+        },
+        "yellow": {
+          "count": 495,
+          "amount": 9973171000
+        },
+        "red": {
+          "count": 62,
+          "amount": 2559250000
+        }
+      },
+      "house": {
+        "unresolved": {
+          "count": 264,
+          "amount": 5182330000
+        },
+        "yellow": {
+          "count": 445,
+          "amount": 8958946000
+        },
+        "red": {
+          "count": 255,
+          "amount": 5486825000
+        }
+      },
+      "senate": {
+        "unresolved": {
+          "count": 106,
+          "amount": 2326755000
+        },
+        "yellow": {
+          "count": 618,
+          "amount": 12502245000
+        },
+        "red": {
+          "count": 54,
+          "amount": 1171000000
+        }
+      }
+    },
+    "flagTotals": {
+      "nep": {
+        "funded": 707,
+        "amount": 16095001000
+      },
+      "house": {
+        "funded": 964,
+        "amount": 19628101000
+      },
+      "senate": {
+        "funded": 778,
+        "amount": 16000000000
+      }
+    },
+    "coverage": {
+      "chains": 1297,
+      "stages": {
+        "nep": {
+          "total": 707,
+          "supported": 495,
+          "strong": 478,
+          "weak": 17,
+          "review": 150,
+          "unmatched": 62,
+          "unmatched_amount": 2559250000,
+          "memberships": {
+            "nep": 707,
+            "house": 609,
+            "senate": 612
+          }
+        },
+        "house": {
+          "total": 964,
+          "supported": 445,
+          "strong": 431,
+          "weak": 14,
+          "review": 264,
+          "unmatched": 255,
+          "unmatched_amount": 5486825000,
+          "memberships": {
+            "nep": 609,
+            "house": 964,
+            "senate": 542
+          }
+        },
+        "senate": {
+          "total": 778,
+          "supported": 618,
+          "strong": 595,
+          "weak": 23,
+          "review": 106,
+          "unmatched": 54,
+          "unmatched_amount": 1171000000,
+          "memberships": {
+            "nep": 612,
+            "house": 542,
+            "senate": 778
+          }
+        }
+      }
+    },
+    "flagColumns": [
+      [
+        "nep",
+        "Original NEP chains"
+      ],
+      [
+        "house",
+        "House bill chains"
+      ],
+      [
+        "senate",
+        "Senate committee chains"
+      ]
+    ]
+  },
+  "nia": {
+    "totals": {
+      "nep": {
+        "amount": 17598181000,
+        "funded": 791
+      },
+      "house": {
+        "amount": 17999305000,
+        "funded": 828
+      },
+      "senate": {
+        "amount": 17748181000,
+        "funded": 792
+      }
+    },
+    "changes": [
+      {
+        "net": 401124000,
+        "newlyFunded": 222,
+        "noLongerFunded": 185,
+        "increased": 0,
+        "decreased": 4
+      },
+      {
+        "net": -251124000,
+        "newlyFunded": 112,
+        "noLongerFunded": 148,
+        "increased": 7,
+        "decreased": 1
+      }
+    ],
+    "source": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a3.pdf",
+    "flags": {
+      "workbook": {
+        "yellow": {
+          "count": 237,
+          "amount": 4665600000
+        },
+        "orange": {
+          "count": 266,
+          "amount": 5096555000
+        },
+        "red": {
+          "count": 434,
+          "amount": 12548526000
+        }
+      },
+      "senate": {
+        "unresolved": {
+          "count": 7,
+          "amount": 182700000
+        },
+        "orange": {
+          "count": 250,
+          "amount": 4882555000
+        },
+        "yellow": {
+          "count": 229,
+          "amount": 4871600000
+        },
+        "red": {
+          "count": 306,
+          "amount": 7811326000
+        }
+      }
+    },
+    "flagTotals": {
+      "workbook": {
+        "funded": 937,
+        "amount": 22310681000
+      },
+      "senate": {
+        "funded": 792,
+        "amount": 17748181000
+      }
+    },
+    "flagColumns": [
+      [
+        "workbook",
+        "Senate hearing workbook"
+      ],
+      [
+        "senate",
+        "Senate committee roster"
+      ]
+    ],
+    "coverage": [
+      {
+        "label": "Initial PBC upload",
+        "total": 937,
+        "matched": 61,
+        "pow": 61,
+        "pictures": 34
+      },
+      {
+        "label": "POW for review",
+        "total": 937,
+        "matched": 503,
+        "pow": 491,
+        "pictures": 249
+      }
+    ]
+  },
+  "hfep": {
+    "totals": {
+      "nep": {
+        "amount": 14472519000,
+        "funded": 545
+      },
+      "house": {
+        "amount": 10021659000,
+        "funded": 564
+      },
+      "senate": {
+        "amount": 15513059000,
+        "funded": 727
+      }
+    },
+    "changes": [
+      {
+        "net": -4450860000,
+        "newlyFunded": 201,
+        "noLongerFunded": 182,
+        "increased": 37,
+        "decreased": 45
+      },
+      {
+        "net": 5491400000,
+        "newlyFunded": 164,
+        "noLongerFunded": 1,
+        "increased": 23,
+        "decreased": 1
+      }
+    ],
+    "source": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a2.pdf",
+    "fundingTypes": [
+      {
+        "label": "Infrastructure",
+        "stages": {
+          "nep": {
+            "count": 250,
+            "amount": 7386456000
+          },
+          "house": {
+            "count": 239,
+            "amount": 5990046000
+          },
+          "senate": {
+            "count": 311,
+            "amount": 8845046000
+          }
+        }
+      },
+      {
+        "label": "Medical equipment",
+        "stages": {
+          "nep": {
+            "count": 294,
+            "amount": 6834063000
+          },
+          "house": {
+            "count": 324,
+            "amount": 3900913000
+          },
+          "senate": {
+            "count": 413,
+            "amount": 6532313000
+          }
+        }
+      },
+      {
+        "label": "Motor vehicle",
+        "stages": {
+          "nep": {
+            "count": 1,
+            "amount": 252000000
+          },
+          "house": {
+            "count": 1,
+            "amount": 130700000
+          },
+          "senate": {
+            "count": 3,
+            "amount": 135700000
+          }
+        }
+      }
+    ],
+    "flags": {
+      "nep": {
+        "orange": {
+          "count": 206,
+          "amount": 2726526000
+        },
+        "red": {
+          "count": 250,
+          "amount": 11623293000
+        },
+        "unresolved": {
+          "count": 8,
+          "amount": 122700000
+        }
+      },
+      "senate": {
+        "red": {
+          "count": 137,
+          "amount": 4633960000
+        },
+        "orange": {
+          "count": 35,
+          "amount": 957440000
+        },
+        "unresolved": {
+          "count": 2,
+          "amount": 100000000
+        }
+      },
+      "combined": {
+        "orange": {
+          "count": 226,
+          "amount": 3683966000
+        },
+        "red": {
+          "count": 370,
+          "amount": 16257253000
+        },
+        "unresolved": {
+          "count": 9,
+          "amount": 222700000
+        }
+      }
+    },
+    "flagTotals": {
+      "nep": {
+        "funded": 464,
+        "amount": 14472519000
+      },
+      "senate": {
+        "funded": 174,
+        "amount": 5691400000
+      },
+      "combined": {
+        "funded": 605,
+        "amount": 20163919000
+      }
+    },
+    "flagColumns": [
+      [
+        "nep",
+        "NEP"
+      ],
+      [
+        "senate",
+        "Senate"
+      ],
+      [
+        "combined",
+        "NEP + Senate List"
+      ]
+    ],
+    "coverage": {
+      "snapshot": "2026-11-26T22:53:02.754217+00:00",
+      "facilities": 757,
+      "downloaded": 263,
+      "public": 276,
+      "stages": {
+        "nep": {
+          "matched": {
+            "count": 477,
+            "amount": 13047349000
+          },
+          "public": {
+            "count": 211,
+            "amount": 2672286000
+          },
+          "files": {
+            "count": 182,
+            "amount": 2421466000
+          }
+        },
+        "house": {
+          "matched": {
+            "count": 508,
+            "amount": 8987654000
+          },
+          "public": {
+            "count": 250,
+            "amount": 3771861000
+          },
+          "files": {
+            "count": 223,
+            "amount": 3628406000
+          }
+        },
+        "senate": {
+          "matched": {
+            "count": 664,
+            "amount": 14211554000
+          },
+          "public": {
+            "count": 279,
+            "amount": 4849301000
+          },
+          "files": {
+            "count": 251,
+            "amount": 4605846000
+          }
+        }
+      },
+      "combined": {
+        "nep": 464,
+        "senate": 174,
+        "overlap": 33,
+        "total": 605,
+        "downloaded": 226,
+        "pending": 379
+      }
+    }
+  }
+}

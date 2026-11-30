@@ -1,0 +1,58 @@
+{
+  "snapshot": "2026-11-26T22:53:02.754217+00:00",
+  "facilities": 757,
+  "downloaded": 263,
+  "public": 276,
+  "stages": {
+    "nep": {
+      "matched": {
+        "count": 477,
+        "amount": 13047349000
+      },
+      "public": {
+        "count": 211,
+        "amount": 2672286000
+      },
+      "files": {
+        "count": 182,
+        "amount": 2421466000
+      }
+    },
+    "house": {
+      "matched": {
+        "count": 508,
+        "amount": 8987654000
+      },
+      "public": {
+        "count": 250,
+        "amount": 3771861000
+      },
+      "files": {
+        "count": 223,
+        "amount": 3628406000
+      }
+    },
+    "senate": {
+      "matched": {
+        "count": 664,
+        "amount": 14211554000
+      },
+      "public": {
+        "count": 279,
+        "amount": 4849301000
+      },
+      "files": {
+        "count": 251,
+        "amount": 4605846000
+      }
+    }
+  },
+  "combined": {
+    "nep": 464,
+    "senate": 174,
+    "overlap": 33,
+    "total": 605,
+    "downloaded": 226,
+    "pending": 379
+  }
+}
