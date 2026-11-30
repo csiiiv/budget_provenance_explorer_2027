@@ -39,8 +39,30 @@ main { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 16px 24px 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .filters:has(.chip-groups) { align-items: flex-start; }
 .filters:has(.chip-groups) > .sflow { margin-top: 6px; }
-.filters input[type=search] { background: var(--panel2); border: 1px solid var(--line);
-  color: var(--text); border-radius: 6px; padding: 6px 10px; min-width: 260px; font-size: 13px; }
+.filters input[type=search],
+input[type=search] {
+  background: var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238da2bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center;
+  border: 1.5px solid #3c5475;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 12px 9px 36px;
+  min-width: min(320px, 100%);
+  flex: 1 1 320px;
+  max-width: 540px;
+  font-size: 14px;
+  line-height: 1.3;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.filters input[type=search]:hover,
+input[type=search]:hover { border-color: #5b83b6; }
+.filters input[type=search]:focus,
+input[type=search]:focus {
+  outline: none;
+  border-color: #6ea8fe;
+  box-shadow: 0 0 0 3px rgba(110, 168, 254, 0.22);
+}
+.filters input[type=search]::placeholder,
+input[type=search]::placeholder { color: #9ab0cc; }
 select { background: var(--panel2); border: 1px solid var(--line); color: var(--text);
          border-radius: 6px; padding: 6px 8px; font-size: 13px; }
 .chip-groups { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }

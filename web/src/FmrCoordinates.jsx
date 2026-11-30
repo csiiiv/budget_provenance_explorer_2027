@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { PageHeader } from './SiteHeader.jsx'
 import { classes, funding, classify, summarize } from './fmrCoordinateCoverage.mjs'
 import { csv } from './niaCoverageModel.mjs'
-import { useLedger } from './lib.jsx'
+import { useLedger, useDebouncedSearchParam } from './lib.jsx'
 import './styles.css'
 import './niaCoverage.css'
 import './niaCoordinateCoverage.css'
@@ -34,15 +34,7 @@ function Dashboard({ projects }) {
   const [region, setRegion] = useState('')
   const [fund, setFund] = useState('')
   const [status, setStatus] = useState('')
-  const [q, setQ] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
-  useEffect(() => {
-    const u = new URL(window.location.href)
-    if (q) u.searchParams.set('q', q)
-    else u.searchParams.delete('q')
-    const next = `${u.pathname}${u.search}${u.hash}`
-    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
-    if (next !== curr) window.history.replaceState(window.history.state, '', next)
-  }, [q])
+  const [q, debouncedQ, setQ] = useDebouncedSearchParam('q', 220)
   const [page, setPage] = useState(1)
   const change = setter => v => { setter(v); setPage(1) }
   const scope = all.filter(r => (!region || r.region === region))
@@ -50,7 +42,7 @@ function Dashboard({ projects }) {
   const overall = summarize(all)
   const gaps = scope.filter(r => r.fund === 'positive' && r.status === 'none').sort((a, b) => b.amount - a.amount)
   const filtered = scope.filter(r => (!fund || r.fund === fund) && (!status || r.status === status) &&
-    [r.title, r.id, r.senateId, r.region].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+    [r.title, r.id, r.senateId, r.region].join(' ').toLowerCase().includes(debouncedQ.trim().toLowerCase()))
     .sort((a, b) => (b.amount ?? -1) - (a.amount ?? -1) || a.id.localeCompare(b.id))
   const maxPage = Math.max(1, Math.ceil(filtered.length / 50)), current = Math.min(page, maxPage)
   const pick = (f, k) => { setFund(f); setStatus(k); setPage(1); document.getElementById('coordinate-records')?.scrollIntoView({ behavior: 'smooth' }) }

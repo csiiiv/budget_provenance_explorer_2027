@@ -1,5 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+export function useDebouncedSearchParam(param = 'q', delay = 220) {
+  const [value, setValue] = useState(() => new URLSearchParams(window.location.search).get(param) || '')
+  const [debounced, setDebounced] = useState(value)
+  useEffect(() => {
+    if (!value) {
+      setDebounced('')
+      return
+    }
+    const id = setTimeout(() => setDebounced(value), delay)
+    return () => clearTimeout(id)
+  }, [value, delay])
+  useEffect(() => {
+    const u = new URL(window.location.href)
+    if (debounced) u.searchParams.set(param, debounced)
+    else u.searchParams.delete(param)
+    const next = `${u.pathname}${u.search}${u.hash}`
+    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== curr) window.history.replaceState(window.history.state, '', next)
+  }, [param, debounced])
+  return [value, debounced, setValue]
+}
+
 // ---- shared helpers / labels ------------------------------------------------
 
 export function fmtBudget(value, currency = '') {

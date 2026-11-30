@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {PageHeader} from './SiteHeader.jsx'
 import {classes,funding,classify,summarize} from './niaCoordinateCoverage.mjs'
 import {csv} from './niaCoverageModel.mjs'
+import {useDebouncedSearchParam} from './lib.jsx'
 import './styles.css'
 import './niaCoverage.css'
 import './niaCoordinateCoverage.css'
@@ -27,8 +28,7 @@ function Dashboard({bundle}){
   const [category,setCategory]=useState('')
   const [fund,setFund]=useState('')
   const [status,setStatus]=useState('')
-  const [q,setQ]=useState(()=>new URLSearchParams(window.location.search).get('q')||'')
-  useEffect(()=>{const u=new URL(window.location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');const n=`${u.pathname}${u.search}${u.hash}`,c=`${window.location.pathname}${window.location.search}${window.location.hash}`;if(n!==c)window.history.replaceState(window.history.state,'',n)},[q])
+  const [q,debouncedQ,setQ]=useDebouncedSearchParam('q',220)
   const [page,setPage]=useState(1)
   const change=setter=>v=>{setter(v);setPage(1)}
   const scope=all.filter(r=>(!region||r.region===region)&&(!category||r.category===category))
@@ -36,7 +36,7 @@ function Dashboard({bundle}){
   const overall=summarize(all)
   const gaps=scope.filter(r=>r.fund==='positive'&&r.status==='none').sort((a,b)=>b.amount-a.amount)
   const siteGaps=gaps.filter(r=>!r.aggregate)
-  const filtered=scope.filter(r=>(!fund||r.fund===fund)&&(!status||r.status===status)&&[r.title,r.id,r.senateId,r.region,r.category,...r.workbookIds].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>(b.amount??-1)-(a.amount??-1)||a.id.localeCompare(b.id))
+  const filtered=scope.filter(r=>(!fund||r.fund===fund)&&(!status||r.status===status)&&[r.title,r.id,r.senateId,r.region,r.category,...r.workbookIds].join(' ').toLowerCase().includes(debouncedQ.trim().toLowerCase())).sort((a,b)=>(b.amount??-1)-(a.amount??-1)||a.id.localeCompare(b.id))
   const maxPage=Math.max(1,Math.ceil(filtered.length/50)), current=Math.min(page,maxPage)
   const pick=(f,k)=>{setFund(f);setStatus(k);setPage(1);document.getElementById('coordinate-records')?.scrollIntoView({behavior:'smooth'})}
   const options=field=>[...new Set(all.map(r=>r[field]))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(v=>[v,v])

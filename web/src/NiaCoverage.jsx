@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { bucket, buckets, csv, groupName, groupRows, pct, summarize } from './niaCoverageModel.mjs'
 import { PageHeader } from './SiteHeader.jsx'
+import { useDebouncedSearchParam } from './lib.jsx'
 import './styles.css'
 import './niaCoverage.css'
 
@@ -40,35 +41,25 @@ function Dashboard({ data }) {
   const [drop, setDrop] = useState('review')
   const [region, setRegion] = useState('')
   const [category, setCategory] = useState('')
-  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
+  const [query, debouncedQuery, setQuery] = useDebouncedSearchParam('q', 220)
   const [status, setStatus] = useState('')
   const [sort, setSort] = useState('gap')
   const [view, setView] = useState('projects')
   const [strength, setStrength] = useState('')
   const [folder, setFolder] = useState('')
-  const [pkgQuery, setPkgQuery] = useState(() => new URLSearchParams(window.location.search).get('pkgQ') || '')
-  useEffect(() => {
-    const u = new URL(window.location.href)
-    if (query) u.searchParams.set('q', query)
-    else u.searchParams.delete('q')
-    if (pkgQuery) u.searchParams.set('pkgQ', pkgQuery)
-    else u.searchParams.delete('pkgQ')
-    const next = `${u.pathname}${u.search}${u.hash}`
-    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
-    if (next !== curr) window.history.replaceState(window.history.state, '', next)
-  }, [query, pkgQuery])
+  const [pkgQuery, debouncedPkgQuery, setPkgQuery] = useDebouncedSearchParam('pkgQ', 220)
   const [page, setPage] = useState(1)
   const active = data[drop]
   const rows = active.coverage
   const scope = useMemo(() => rows.filter(r => (!region || groupName(r.region)===region) && (!category || groupName(r.category)===category)), [rows,region,category])
   const summary = summarize(scope)
   const projects = useMemo(() => scope.filter(r => (!status || bucket(r) === status) &&
-    [r.senate_id,r.title,r.region,r.category,...r.packages.map(p=>p.package_name)].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+    [r.senate_id,r.title,r.region,r.category,...r.packages.map(p=>p.package_name)].join(' ').toLowerCase().includes(debouncedQuery.trim().toLowerCase()))
     .sort((a,b) => sort==='gap' ? Number(a.supported)-Number(b.supported) || (b.amount??-1)-(a.amount??-1)
-      : sort==='amount' ? (b.amount??-1)-(a.amount??-1) : sort==='files' ? b.doc_count-a.doc_count : (a.title||'').localeCompare(b.title||'')), [scope,status,query,sort])
+      : sort==='amount' ? (b.amount??-1)-(a.amount??-1) : sort==='files' ? b.doc_count-a.doc_count : (a.title||'').localeCompare(b.title||'')), [scope,status,debouncedQuery,sort])
   const packages = useMemo(() => active.packages.filter(p => (!strength || p.match_strength===strength) &&
-    (!folder || groupName(p.region_folder)===folder) && [p.name,p.path,p.best_match?.title,p.best_match?.senate_id].join(' ').toLowerCase().includes(pkgQuery.trim().toLowerCase()))
-    .sort((a,b)=>a.match_strength.localeCompare(b.match_strength) || (a.name||'').localeCompare(b.name||'')), [active,strength,folder,pkgQuery])
+    (!folder || groupName(p.region_folder)===folder) && [p.name,p.path,p.best_match?.title,p.best_match?.senate_id].join(' ').toLowerCase().includes(debouncedPkgQuery.trim().toLowerCase()))
+    .sort((a,b)=>a.match_strength.localeCompare(b.match_strength) || (a.name||'').localeCompare(b.name||'')), [active,strength,folder,debouncedPkgQuery])
   const items = view==='projects' ? projects : packages
   const maxPage = Math.max(1,Math.ceil(items.length/50))
   const current = Math.min(page,maxPage)

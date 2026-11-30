@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { fmtBudget, statusLabel, statusOrder, typeShort,
-         actionStages, actionLabel, actionColor } from './lib.jsx'
+         actionStages, actionLabel, actionColor, useDebouncedSearchParam } from './lib.jsx'
 import Detail from './Detail.jsx'
 import StageRail from './StageRail.jsx'
 
@@ -144,15 +144,7 @@ export default function Explorer({ projects, regions, localities, locality, setL
     ['house', 'House project'], ['nep_only', 'NEP without House link'],
     ['senate_insertion', 'Senate insertion'], ['da_only', 'DA without NEP/House link'],
   ]
-  const [q, setQ] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
-  useEffect(() => {
-    const url = new URL(window.location.href)
-    if (q) url.searchParams.set('q', q)
-    else url.searchParams.delete('q')
-    const next = `${url.pathname}${url.search}${url.hash}`
-    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
-    if (next !== curr) window.history.replaceState(window.history.state, '', next)
-  }, [q])
+  const [q, debouncedQ, setQ] = useDebouncedSearchParam('q', 220)
   const [region, setRegion] = useState('')
   const [status, setStatus] = useState('')
   const [type, setType] = useState('')
@@ -240,7 +232,7 @@ export default function Explorer({ projects, regions, localities, locality, setL
     }]
   })), [explorerProjects, config])
 
-  const needle = q.trim().toLowerCase()
+  const needle = debouncedQ.trim().toLowerCase()
   const searchMatches = useMemo(() => explorerProjects.filter((r) => {
     const id = r.id.toLowerCase()
     if (needle !== id && pairedInsertions.has(r.id)) return false
@@ -298,7 +290,7 @@ export default function Explorer({ projects, regions, localities, locality, setL
   useEffect(() => {
     setPage(0)
     setVisible(PAGE)
-  }, [q, region, locality, type, status, review, flagType, fix, comparison, coverage, titleDiff, acts])
+  }, [debouncedQ, region, locality, type, status, review, flagType, fix, comparison, coverage, titleDiff, acts])
 
   useEffect(() => {
     if (!infiniteScroll || !sentinel.current || !scrollRoot.current) return
