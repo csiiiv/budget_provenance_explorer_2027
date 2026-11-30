@@ -33,7 +33,7 @@ function csvCell(v) {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
-function buildProjects(chains) {
+function buildProjects(chains, psgcMap) {
   const out = []
   for (const c of chains) {
     const h = c.house
@@ -44,6 +44,8 @@ function buildProjects(chains) {
     const senateTitle = s?.senate_title || ''
     const displayTitle = senateTitle || h.title || ''
     const coord = extractCoord(senateTitle) || extractCoord(h.title)
+    const loc = psgcMap?.[c.id] || null
+    const [brgyCode, brgyName, muniCode, muniName, provName] = loc || ['', '', '', '', '']
     out.push({
       id: c.id,
       hbTitle: h.title || '',
@@ -51,6 +53,10 @@ function buildProjects(chains) {
       displayTitle,
       norm: normTitle(displayTitle),
       coord,
+      brgyCode,
+      brgyLabel: brgyCode ? `Brgy. ${brgyName}, ${muniName}${provName ? `, ${provName}` : ''}` : '',
+      muniCode,
+      muniLabel: muniCode ? `${muniName}${provName ? `, ${provName}` : ''}` : '',
       hbPhp: h.amount_php ?? 0,
       senatePhp,
       region: h.region || s?.region || 'Unspecified',
@@ -65,12 +71,12 @@ function buildProjects(chains) {
   return out
 }
 
-function Dashboard({ bundle }) {
-  const projects = useMemo(() => buildProjects(bundle.chains || []), [bundle])
+function Dashboard({ bundle, psgc }) {
+  const projects = useMemo(() => buildProjects(bundle.chains || [], psgc?.locations), [bundle, psgc])
   const initParams = useMemo(() => new URLSearchParams(window.location.search), [])
   const [mode, setMode] = useState(() => {
     const m = initParams.get('mode')
-    return ['title', 'coords', 'office'].includes(m) ? m : 'title'
+    return ['title', 'coords', 'barangay', 'municipality', 'office'].includes(m) ? m : 'title'
   })
   const [precision, setPrecision] = useState(() => Number(initParams.get('prec')) || 3)
   const [region, setRegion] = useState(() => initParams.get('region') || '')
@@ -98,9 +104,11 @@ function Dashboard({ bundle }) {
     (!region || p.region === region) && (!pap || p.pap === pap)
   ), [projects, region, pap])
 
-  const { titleClusters, coordClusters, officeGroups } = useMemo(() => {
+  const { titleClusters, coordClusters, barangayClusters, municipalityClusters, officeGroups } = useMemo(() => {
     const byTitle = new Map()
     const byCoord = new Map()
+    const byBrgy = new Map()
+    const byMuni = new Map()
     for (const p of scoped) {
       if (p.norm) {
         let arr = byTitle.get(p.norm)
@@ -111,6 +119,16 @@ function Dashboard({ bundle }) {
         const key = `${p.coord[0].toFixed(precision)}, ${p.coord[1].toFixed(precision)}`
         let arr = byCoord.get(key)
         if (!arr) { arr = []; byCoord.set(key, arr) }
+        arr.push(p)
+      }
+      if (p.brgyCode) {
+        let arr = byBrgy.get(p.brgyCode)
+        if (!arr) { arr = []; byBrgy.set(p.brgyCode, arr) }
+        arr.push(p)
+      }
+      if (p.muniCode) {
+        let arr = byMuni.get(p.muniCode)
+        if (!arr) { arr = []; byMuni.set(p.muniCode, arr) }
         arr.push(p)
       }
     }
@@ -178,10 +196,44 @@ function Dashboard({ bundle }) {
         items,
       }
     })
-    return { titleClusters: tClusters, coordClusters: cClusters, officeGroups: oGroups }
+    const bClusters = []
+    for (const [code, items] of byBrgy) {
+      if (items.length < 2) continue
+      bClusters.push({
+        key: `b:${code}`,
+        label: items[0].brgyLabel,
+        sub: `PSGC ${code} · ${items[0].office} · ${items[0].region}`,
+        region: items[0].region,
+        office: items[0].office,
+        count: items.length,
+        senatePhp: items.reduce((a, x) => a + x.senatePhp, 0),
+        hbPhp: items.reduce((a, x) => a + x.hbPhp, 0),
+        items,
+      })
+    }
+    const mClusters = []
+    for (const [code, items] of byMuni) {
+      if (items.length < 2) continue
+      mClusters.push({
+        key: `m:${code}`,
+        label: items[0].muniLabel,
+        sub: `PSGC ${code} · ${items[0].office} · ${items[0].region}`,
+        region: items[0].region,
+        office: items[0].office,
+        count: items.length,
+        senatePhp: items.reduce((a, x) => a + x.senatePhp, 0),
+        hbPhp: items.reduce((a, x) => a + x.hbPhp, 0),
+        items,
+      })
+    }
+    return { titleClusters: tClusters, coordClusters: cClusters, barangayClusters: bClusters, municipalityClusters: mClusters, officeGroups: oGroups }
   }, [scoped, precision])
 
-  const activeList = mode === 'title' ? titleClusters : mode === 'coords' ? coordClusters : officeGroups
+  const activeList = mode === 'title' ? titleClusters
+    : mode === 'coords' ? coordClusters
+    : mode === 'barangay' ? barangayClusters
+    : mode === 'municipality' ? municipalityClusters
+    : officeGroups
 
   const filtered = useMemo(() => {
     const needle = debouncedQ.trim().toLowerCase()
@@ -259,6 +311,12 @@ function Dashboard({ bundle }) {
           <button type="button" className="chip" aria-pressed={mode === 'coords'} onClick={() => { setMode('coords'); setOpenKey(null) }}>
             Co-located GPS coordinates ({numFmt.format(coordClusters.length)})
           </button>
+          <button type="button" className="chip" aria-pressed={mode === 'barangay'} onClick={() => { setMode('barangay'); setOpenKey(null) }}>
+            PSGC barangay ({numFmt.format(barangayClusters.length)})
+          </button>
+          <button type="button" className="chip" aria-pressed={mode === 'municipality'} onClick={() => { setMode('municipality'); setOpenKey(null) }}>
+            PSGC municipality / city ({numFmt.format(municipalityClusters.length)})
+          </button>
           <button type="button" className="chip" aria-pressed={mode === 'office'} onClick={() => { setMode('office'); setOpenKey(null) }}>
             By implementing office ({numFmt.format(officeGroups.length)})
           </button>
@@ -300,7 +358,7 @@ function Dashboard({ bundle }) {
           <table>
             <thead>
               <tr>
-                <th scope="col">{mode === 'title' ? 'Normalized project title' : mode === 'coords' ? 'Coordinate cluster' : 'Implementing office / DEO'}</th>
+                <th scope="col">{mode === 'title' ? 'Normalized project title' : mode === 'coords' ? 'Coordinate cluster' : mode === 'barangay' ? 'PSGC barangay' : mode === 'municipality' ? 'PSGC municipality / city' : 'Implementing office / DEO'}</th>
                 <th scope="col" style={{ textAlign: 'right' }}>Projects</th>
                 <th scope="col" style={{ textAlign: 'right' }}>House total</th>
                 <th scope="col" style={{ textAlign: 'right' }}>Senate total</th>
@@ -374,11 +432,14 @@ function Dashboard({ bundle }) {
 
 function App() {
   const [bundle, setBundle] = useState(null)
+  const [psgc, setPsgc] = useState(null)
   const [error, setError] = useState('')
   useEffect(() => {
-    fetch(new URL('data/dpwh.json', window.location.href))
-      .then((r) => { if (!r.ok) throw Error(`HTTP ${r.status}`); return r.json() })
-      .then(setBundle)
+    Promise.all([
+      fetch(new URL('data/dpwh.json', window.location.href)).then((r) => { if (!r.ok) throw Error(`HTTP ${r.status}`); return r.json() }),
+      fetch(new URL('data/dpwh-psgc-locations.json', window.location.href)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ])
+      .then(([b, p]) => { setBundle(b); setPsgc(p) })
       .catch((e) => setError(e.message))
   }, [])
   return <>
@@ -386,10 +447,10 @@ function App() {
       program="dpwh"
       section="clusters"
       title="DPWH — Senate clustering & grouping analysis"
-      sub="FY2027 Senate-surviving DPWH projects grouped by normalized title, printed GPS coordinates, and implementing office"
+      sub="FY2027 Senate-surviving DPWH projects grouped by normalized title, printed GPS coordinates, canonical PSGC barangay/municipality, and implementing office"
     />
     {error ? <main role="alert" style={{ padding: 24 }}>Unable to load DPWH data: {error}</main>
-      : bundle ? <Dashboard bundle={bundle} />
+      : bundle ? <Dashboard bundle={bundle} psgc={psgc} />
       : <main role="status" style={{ padding: 24 }}>Loading DPWH chains…</main>}
   </>
 }
