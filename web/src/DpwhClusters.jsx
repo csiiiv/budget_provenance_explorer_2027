@@ -97,24 +97,63 @@ function Dashboard({ bundle, psgc }) {
     if (next !== curr) window.history.replaceState(window.history.state, '', next)
   }, [mode, precision, region, pap, sort])
 
-  const regionCounts = useMemo(() => {
+  const countClusters = (subset) => {
+    if (mode === 'office') {
+      const tMap = new Map(), cMap = new Map(), offices = new Set()
+      for (const p of subset) {
+        if (p.norm) { const n = (tMap.get(p.norm) || 0) + 1; tMap.set(p.norm, n) }
+        if (p.coord) { const k = `${p.coord[0].toFixed(precision)},${p.coord[1].toFixed(precision)}`; cMap.set(k, (cMap.get(k) || 0) + 1) }
+      }
+      for (const p of subset) {
+        const inT = p.norm && tMap.get(p.norm) >= 2
+        const inC = p.coord && cMap.get(`${p.coord[0].toFixed(precision)},${p.coord[1].toFixed(precision)}`) >= 2
+        if (inT || inC) offices.add(p.office)
+      }
+      return offices.size
+    }
     const m = new Map()
+    for (const p of subset) {
+      const k = mode === 'title' ? p.norm
+        : mode === 'coords' ? (p.coord ? `${p.coord[0].toFixed(precision)},${p.coord[1].toFixed(precision)}` : '')
+        : mode === 'barangay' ? p.brgyCode
+        : p.muniCode
+      if (k) m.set(k, (m.get(k) || 0) + 1)
+    }
+    let n = 0
+    for (const c of m.values()) if (c >= 2) n++
+    return n
+  }
+
+  const regionCounts = useMemo(() => {
+    const byR = new Map()
     for (const p of projects) {
       if (pap && p.pap !== pap) continue
-      m.set(p.region, (m.get(p.region) || 0) + 1)
+      let arr = byR.get(p.region)
+      if (!arr) { arr = []; byR.set(p.region, arr) }
+      arr.push(p)
     }
-    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-  }, [projects, pap])
+    return [...byR.entries()]
+      .map(([r, arr]) => [r, countClusters(arr)])
+      .filter(([r, c]) => c > 0 || r === region)
+      .sort((a, b) => a[0].localeCompare(b[0]))
+  }, [projects, pap, mode, precision, region])
+
   const papCounts = useMemo(() => {
-    const m = new Map()
+    const byP = new Map()
     for (const p of projects) {
       if (region && p.region !== region) continue
-      m.set(p.pap, (m.get(p.pap) || 0) + 1)
+      let arr = byP.get(p.pap)
+      if (!arr) { arr = []; byP.set(p.pap, arr) }
+      arr.push(p)
     }
-    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  }, [projects, region])
-  const regionTotal = useMemo(() => regionCounts.reduce((a, [, c]) => a + c, 0), [regionCounts])
-  const papTotal = useMemo(() => papCounts.reduce((a, [, c]) => a + c, 0), [papCounts])
+    return [...byP.entries()]
+      .map(([p, arr]) => [p, countClusters(arr)])
+      .filter(([p, c]) => c > 0 || p === pap)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  }, [projects, region, mode, precision, pap])
+
+  const regionTotal = useMemo(() => countClusters(pap ? projects.filter((p) => p.pap === pap) : projects), [projects, pap, mode, precision])
+  const papTotal = useMemo(() => countClusters(region ? projects.filter((p) => p.region === region) : projects), [projects, region, mode, precision])
 
   const scoped = useMemo(() => projects.filter((p) =>
     (!region || p.region === region) && (!pap || p.pap === pap)
