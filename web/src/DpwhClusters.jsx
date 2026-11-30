@@ -63,6 +63,8 @@ function buildProjects(chains, psgcMap) {
       office: h.office || s?.office || 'Unspecified',
       pap: h.pap || s?.program || 'Unspecified',
       senatePage: s?.pdf_page ?? null,
+      projectPage: c.review?.project_page || '',
+      reviewerPage: c.review?.reviewer_page || '',
       action: c.actions?.house_senate === 'No Senate record' || !c.actions?.house_senate
         ? 'Unchanged from House (not in A-4)'
         : c.actions.house_senate,
@@ -313,13 +315,14 @@ function Dashboard({ bundle, psgc }) {
   const totalClusteredPhp = filtered.reduce((a, c) => a + c.senatePhp, 0)
 
   const exportCsv = () => {
-    const header = ['cluster_key', 'cluster_label', 'cluster_size', 'project_id', 'region', 'office', 'pap', 'hb_title', 'senate_title', 'hb_php', 'senate_php', 'senate_page', 'house_senate_action']
+    const header = ['cluster_key', 'cluster_label', 'cluster_size', 'project_id', 'region', 'office', 'pap', 'hb_title', 'senate_title', 'hb_php', 'senate_php', 'senate_page', 'house_senate_action', 'project_page', 'reviewer_page']
     const lines = [header.join(',')]
     for (const cl of filtered) {
       for (const it of cl.items) {
         lines.push([
           cl.key, cl.label, cl.count, it.id, it.region, it.office, it.pap,
           it.hbTitle, it.senateTitle, it.hbPhp, it.senatePhp, it.senatePage ?? '', it.action,
+          it.projectPage, it.reviewerPage,
         ].map(csvCell).join(','))
       }
     }
@@ -452,7 +455,13 @@ function Dashboard({ bundle, psgc }) {
                               {cl.items.map((it) => (
                                 <tr key={it.id}>
                                   <td style={{ whiteSpace: 'nowrap' }}>
-                                    <a href={`./dpwh-provenance.html?q=${encodeURIComponent(it.id)}`} style={{ color: '#7cb3ff' }}>{it.id} ↗</a>
+                                    <div><a href={`./dpwh-provenance.html?q=${encodeURIComponent(it.id)}`} style={{ color: '#7cb3ff' }}>{it.id} ↗</a></div>
+                                    {(it.projectPage || it.reviewerPage) && (
+                                      <div className="sflow" style={{ display: 'flex', gap: 8, marginTop: 2 }}>
+                                        {it.projectPage && <a href={it.projectPage} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>Project page ↗</a>}
+                                        {it.reviewerPage && <a href={it.reviewerPage} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>Reviewer page ↗</a>}
+                                      </div>
+                                    )}
                                   </td>
                                   <td>
                                     <div>{it.displayTitle}</div>
