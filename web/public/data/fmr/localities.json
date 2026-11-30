@@ -11,9 +11,8 @@
   "senate_m": 253.5,
   "senate_from_m": 216.5,
   "status": {
-   "realigned": 20,
+   "realigned": 21,
    "renamed": 1,
-   "cut": 1,
    "inserted": 1
   },
   "actions": {
@@ -26,14 +25,13 @@
     "retain": 1
    },
    "house_senate": {
-    "realigned": 20,
+    "realigned": 21,
     "renamed": 1,
-    "possible_restatement": 1,
     "inserted": 1
    }
   },
   "churn": 21,
-  "total_links": 20
+  "total_links": 21
  },
  {
   "key": "nueva ecija|Guimba",

@@ -3,11 +3,13 @@ import DpwhBudgetControls, { billions } from './DpwhBudgetControls.jsx'
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Kpi, ProvenancePage } from './App.jsx'
+import { PageHeader, SiteNav } from './SiteHeader.jsx'
 import { DeltaBar, DetailTable, FieldDiff, Flags, Meta, ProjectDrawer, Remark } from './Detail.jsx'
 import { fmtBudget } from './lib.jsx'
 import { BudgetStageRail } from './StageRail.jsx'
 import AnnexTrail from './AnnexTrail.jsx'
 import './styles.css'
+import { PdfPageLink } from './PdfPreviewModal.jsx'
 
 const DpwhStageFlow = lazy(() => import('./Flow.jsx').then((module) => ({ default: module.DpwhStageFlow })))
 
@@ -192,7 +194,8 @@ function Evidence({ rec, initialStage, onClose, onJump }) {
         <FieldDiff label="Project title" to={row.nep.title} />
         <DetailTable label="Source reference" pairs={[
           ['Source ID', row.nep.id], ['amount', amount(row.nep.amount_php)],
-          ['PDF page', row.nep.pdf_page], ['region (normalized)', row.nep.region_key],
+          ['PDF page', row.nep.pdf_page != null ? <PdfPageLink docKey="dpwh-nep" page={row.nep.pdf_page} title="NEP FY 2027 Volume 2B">p. {row.nep.pdf_page} · Preview PDF</PdfPageLink> : null],
+          ['region (normalized)', row.nep.region_key],
           ['printed region', row.nep.region_key !== row.nep.region ? row.nep.region : null],
           ['office', row.nep.office], ['PAP', row.nep.pap], ['program', row.nep.program],
           ['zone', row.nep.zone === 'fap' ? 'foreign-assisted' : null],
@@ -211,7 +214,7 @@ function Evidence({ rec, initialStage, onClose, onJump }) {
           to={row.house.title} />
         <DetailTable label="Source reference" pairs={[
           ['Source ID', row.house.id], ['amount', amount(row.house.amount_php)],
-          ['PDF page', row.house.pdf_page],
+          ['PDF page', row.house.pdf_page != null ? <PdfPageLink docKey="hb3-ic" page={row.house.pdf_page} title="HB 10858 Vol I-C (3rd reading)">p. {row.house.pdf_page} · Preview PDF</PdfPageLink> : null],
           ['region (normalized)', row.house.region_key],
           ['printed region', row.house.region_key !== row.house.region ? row.house.region : null],
           ['office', row.house.office],
@@ -366,8 +369,8 @@ function App() {
     }
   }, [projects])
 
-  if (error) return <p role="alert">Unable to load the DPWH export ({error}).</p>
-  if (!bundle) return <div className="loading" role="status">Loading DPWH records…</div>
+  if (error) return <><SiteNav current="dpwh" /><p role="alert">Unable to load the DPWH export ({error}).</p></>
+  if (!bundle) return <><SiteNav current="dpwh" /><div className="loading" role="status">Loading DPWH records…</div></>
 
   const t = bundle.totals
   const totals = {
@@ -389,14 +392,13 @@ function App() {
         <DpwhStageFlow controls={bundle.budget_controls} projects={projects} totals={totals} />
       </Suspense>
     )} senateScope="Annex A-4 listed rows" data={{ projects, ...geography, manifest: { totals } }} config={config}
-    header={<>
-      <h1>DPWH Provenance Explorer — FY2027 budget chain</h1>
-      <span className="sub">NEP Vol 2B · House HB 10858 I-C 3rd reading · HGAB review set · Senate Annex A-4</span>
-      <div className="badges">
-        <span className="badge">{t.nep.rows.toLocaleString()} NEP · {t.house.rows.toLocaleString()} House · {t.senate.rows.toLocaleString()} A-4 rows</span>
-        <span className="badge">{review.hgab_rows.toLocaleString()} review rows · {review.flag_entries.toLocaleString()} red flags</span>
-      </div>
-    </>}
+    header={<PageHeader program="dpwh"
+        title="DPWH Provenance Explorer — FY2027 budget chain"
+        sub="NEP Vol 2B · House HB 10858 I-C 3rd reading · HGAB review set · Senate Annex A-4"
+        badges={[
+          `${t.nep.rows.toLocaleString()} NEP · ${t.house.rows.toLocaleString()} House · ${t.senate.rows.toLocaleString()} A-4 rows`,
+          `${review.hgab_rows.toLocaleString()} review rows · ${review.flag_entries.toLocaleString()} red flags`,
+        ]} />}
     footer={`DPWH export · ${bundle.inputs['analysis/data/dpwh_comparison_all_2027.csv'].slice(0, 8)} inputs · ${projects.length.toLocaleString()} chain records`}>
     {bundle.budget_controls && <DpwhBudgetControls controls={bundle.budget_controls}
       listed={t.senate.amount_php} />}

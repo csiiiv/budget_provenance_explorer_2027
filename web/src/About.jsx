@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client"
 import "./styles.css"
 import "./about.css"
-import SiteNav from "./SiteNav.jsx"
+import SiteNav from "./SiteHeader.jsx"
 
 import { lazy, Suspense, useEffect } from "react"
 import { guides, guideDownload, guideUrl, scrollToFragment } from "./guides.js"

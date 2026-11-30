@@ -7,8 +7,8 @@ python3 data_formalization/scripts/export_dpwh_web.py
 npm --prefix web run dev
 ```
 
-Open `http://localhost:5180/dpwh.html` or follow the DPWH link from the FMR
-or NIA dashboards. All three pages build with `npm --prefix web run build`.
+Open `http://localhost:5180/dpwh.html` or follow the DPWH link from the landing
+hub, FMR or NIA dashboards. All three pages build with `npm --prefix web run build`.
 With Playwright and Chromium available, run
 `python3 web/check_dpwh_smoke.py` after the build.
 

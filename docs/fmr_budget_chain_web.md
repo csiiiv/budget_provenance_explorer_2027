@@ -1,40 +1,130 @@
-# FMR budget-chain web app — Vite + React migration & per-stage actions
+# FMR Budget Explorer — Architecture, Multi-Page Suite & Provenance Chain
 
-Updated 23 November 2026. This document covers the web app, the matching
-rules tested against specific roads, and the remaining work.
+Updated 27 November 2026. This document covers how the Farm-to-Market Roads
+(FMR) explorer evolved from a single-page dashboard into a multi-page analysis
+suite adopting the NIA landing-hub pattern, along with its data pipeline,
+evidence drawer, PDF preview integration, and map filtering rules.
 
 ---
 
-## Part 1 — What we did
+## Part 1 — Multi-page suite (adopted from NIA)
 
-### 1.1 From single-file CDN app to Vite + React dev server
+### 1.1 Adopting the NIA hub-and-sub-pages structure
+
+Originally, `web/index.html` loaded the FMR provenance dashboard directly.
+When the NIA explorer introduced a dedicated program landing page (`nia.html`)
+linking out to focused analysis tools (`nia-provenance.html`, `nia-titles.html`,
+`nia-documents.html`, `nia-coordinates.html`, `nia_map.html`), FMR adopted the
+exact same structure so both programs share one visual language and navigation
+model:
+
+- **Program landing hub (`web/FMR.html` → `web/src/FmrLanding.jsx`)**:
+  Reuses the `nia-hub` layout classes from `web/src/niaSection.css` (eyebrow,
+  stage progression `NEP → House bill → DA working drafts → Senate committee`,
+  numbered tool cards, and methodology note).
+- **Single source of truth for navigation (`web/src/SiteHeader.jsx`)**:
+  Exports `sitePages`, `fmrPages`, and `niaPages` along with `SiteNav` (top
+  sticky bar), `SectionNav` (program tool tabs), and `PageHeader` (composite
+  header). Both the landing hub cards and the sub-page tab bar read from
+  `fmrPages`, so routes, labels, and descriptions cannot drift apart.
+- **Legacy deep-link preservation**:
+  Plain `FMR.html` (and `index.html`) renders the landing hub, while `?q=...`
+  bookmarks automatically redirect to `./FMR-provenance.html?q=...` so existing
+  project links continue to work.
+- **Vite multi-page build (`web/vite.config.js`)**:
+  Each HTML shell is registered under `build.rollupOptions.input` with
+  `base: './'` for relative-path compatibility on GitHub Pages.
+
+### 1.2 FMR pages and analysis tools
+
+| # | Route | Entry module | Purpose |
+|---|---|---|---|
+| Hub | `FMR.html` | `src/FmrLanding.jsx` | Program overview and numbered cards linking to all five analysis tools |
+| 01 | `FMR-provenance.html` | `src/main.jsx` → `src/App.jsx` | Full budget-chain dashboard: KPIs, filterable project table, Sankey money flow (`Flow.jsx`), regional bars (`Regions.jsx`), municipality grouping (`Localities.jsx`), and stage detail drawer (`Detail.jsx`) |
+| 02 | `FMR-titles.html` | `src/FmrTitles.jsx` → `src/App.jsx` (`mode="titles"`) | Side-by-side title comparison across Base title, NEP, House, DA Nov 5, DA Nov 12, and Senate stages, with stage amounts, source refs, and title-diff filtering |
+| 03 | `FMR-coordinates.html` | `src/FmrCoordinates.jsx` + `src/fmrCoordinateCoverage.mjs` | Cross-tabulates House funding against coordinate evidence classes (`usable`, `unparsed`, `title`, `none`), highlights funded records lacking usable GPS points, breaks down gaps by region, and exports filtered CSVs |
+| 04 | `FMR_map.html` | `src/FmrMap.jsx` + `src/FmrMapCanvas.jsx` | Interactive MapLibre GL geographic view (satellite/street basemaps) plotting stage-colored START/END/Section endpoints, dashed revision arrows (≥ 50 m moves), and an integrated `Detail` drawer |
+| 05 | `FMR_docs.html` | `src/FmrDocs.jsx` | Cross-checks FMR budget chains against the retained DA ANNEX C validation reports (`web/public/data/fmr-docs.json`), with match grades (`strong`, `weak`, `review`, `unmatched`), allocation-source filters, regional coverage, CSV export, and inline PDF previews |
+
+---
+
+## Part 2 — Evidence drawer, PDF previews, and map rules
+
+### 2.1 Detail drawer & Senate Annex A-1 PDF previews
+
+- **Structured realignment metadata (`web/src/Detail.jsx`)**:
+  Realignment evidence boxes (*Paired Senate insertion (realignment)* and
+  *Realigns a cut House road*) render key-value pairs in `DetailTable` rather
+  than collapsed inline spans, and `.meta` flex wrapping is defined globally in
+  `web/src/styles.css`.
+- **Clickable PDF citations (`PdfPageLink`, `SenateRowRef`, `SenatePageRef`)**:
+  Annex A-1 row IDs (`senate_a1:p16:r147`) parse their embedded page number and
+  open `PdfPreviewModal` (`web/src/PdfPreviewModal.jsx`) directly on that page.
+  NEP (`fmr-nep`), House (`hb-ib`), Senate (`senate-a1`), and DA validation
+  report (`fmr-val/<path>`) citations all use the same modal.
+- **Range-capable local PDF server (`web/pdfSourcePlugin.mjs`)**:
+  A Vite middleware serves local source PDFs under `/pdf-source/<key>` with
+  HTTP `206 Partial Content` Range support (`disableAutoFetch: true`,
+  `disableStream: true` in `pdfjs-dist`), so the browser fetches only the PDF
+  xref and byte ranges for the requested page.
+
+### 2.2 Project map filtering & realigned coordinate precedence
+
+Implemented in `web/src/fmrCoordinateCoverage.mjs` and `web/src/FmrMap.jsx`:
+
+- **Hide zero-funded chains**:
+  `effectiveFundingM(project)` resolves end-of-chain funding as
+  `restated_by.sv_m ?? senate.sv_m ?? house_m ?? 0`. Chains where
+  `isZeroFunded(project)` is true (true Senate cuts to ₱0 with no paired
+  insertion, or unfunded drafts) are omitted from the map canvas, and the
+  header discloses how many zero-funded chains are hidden.
+- **Senate-stage coordinate precedence on realignments**:
+  In `stageCoordinatePoints(project)`, the `senate` stage reads
+  `project.restated_by?.to_coords ?? project.senate?.senate_coords`. For a
+  realigned chain (e.g., Brgy. 41 Balacad `ib:p670:r4`, where the ₱0 cut row
+  `senate_a1:p9:r79` merely reprinted flawed NEP coordinates and the paired
+  ₱10M insertion `senate_a1:p16:r147` supplied corrected GPS endpoints), the
+  Senate stage displays the funded insertion's coordinates rather than being
+  shadowed by the cut row. Raw printed coordinates in earlier stages are kept
+  as recorded by the source rather than silently discarded by the parser.
+
+---
+
+## Part 3 — Migration history & data pipeline
+
+### 3.1 From single-file CDN app to Vite + React multi-page app
 
 The app started as one `web/index.html` with Preact + `htm` + ECharts pulled
 from jsDelivr and a `python3 -m http.server` behind it. As the UI grew
-(drawer diffs, grouping panel, evidence boxes) that setup lost us hot
-reloading, real modules, and type-checked deps. The repo already ran the
-identical stack in `analysis/web` (React 19 + Vite 6), so `web/` was
-migrated to match.
+(drawer diffs, grouping panel, evidence boxes, and then the multi-page suite)
+it was migrated to React 19 + Vite 6.
 
-**New layout**
+**Current FMR layout**
 
 ```
 web/
-  index.html            # shell only
-  vite.config.js        # react plugin; copies public/data into dist/ on build
-  package.json          # react 19, react-dom 19, echarts 5, vite 6
+  FMR.html                  # FMR landing hub
+  FMR-provenance.html       # 01 Provenance explorer
+  FMR-titles.html           # 02 Title comparison
+  FMR-coordinates.html      # 03 Coordinate coverage
+  FMR_map.html              # 04 Project map
+  FMR_docs.html             # 05 Validation reports cross-check
+  vite.config.js            # multi-page inputs, pdfSourcePlugin, data copy
+  pdfSourcePlugin.mjs       # HTTP 206 Range server for local source PDFs
   src/
-    main.jsx            # React entry point
-    App.jsx             # header KPIs + panel composition + drill-down state
-    lib.jsx             # labels/colors, fmt helpers, stage-chip logic, useLedger()
-    Flow.jsx            # ECharts sankey: NEP → House → Senate money flow
-    Regions.jsx         # per-region stage bars
-    Localities.jsx      # grouping analysis (municipality-level)
-    Explorer.jsx        # filterable chain table + drawer trigger
-    Detail.jsx          # per-stage drawer (NEP / House / DA / Senate cards,
-                        #   FieldDiff strike-throughs, callouts, evidence boxes)
-    styles.css          # dark theme, status + action pills
-  public/data/fmr/      # exporter output (moved from web/data via git mv)
+    SiteHeader.jsx          # shared SiteNav, SectionNav, PageHeader, fmrPages
+    FmrLanding.jsx          # FMR landing hub (reuses niaSection.css)
+    main.jsx / App.jsx      # provenance explorer + title comparison mode
+    FmrTitles.jsx           # lazy wrapper for App mode="titles"
+    FmrCoordinates.jsx      # coordinate coverage dashboard
+    fmrCoordinateCoverage.mjs # endpoint parser, coverage model, funding filter
+    FmrMap.jsx / FmrMapCanvas.jsx # MapLibre GL map + stage/revision controls
+    FmrDocs.jsx             # DA ANNEX C validation-report cross-check
+    PdfPreviewModal.jsx     # range-request pdfjs-dist modal + PdfPageLink
+    Flow.jsx / Regions.jsx / Localities.jsx / Explorer.jsx / Detail.jsx
+  public/data/fmr/          # export_web.py output (manifest, projects, regions, localities, lineage)
+  public/data/fmr-docs.json # export_fmr_docs.py output
+  public/data/export/fmr/   # downloadable CSVs, full.json, SHA256SUMS.txt
 ```
 
 ### Data and build entry points

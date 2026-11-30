@@ -17,12 +17,13 @@ function ReviewMarks({ reviews = [], original = false, agency = 'DA' }) {
   )
 }
 
-export default function StageRail({ project, onSelect, selected }) {
+export default function StageRail({ project, onSelect, selected, onlyStage }) {
   const actions = project.actions || {}
   const reviews = project.da_reviews || {}
   const flagged = [...(reviews.nov5 || []), ...(reviews.nov12 || [])]
   const daAction = (vintage) =>
-    (project.da_revision?.[vintage]?.disposition === 'new' ? 'coordinate correction'
+    (project.da_revision?.reason === 'coordinate_order' ? 'Coordinate order corrected'
+      : project.da_revision?.[vintage]?.disposition === 'new' ? 'coordinate correction'
       : project.da_revision?.[vintage]?.disposition)
     || project[vintage]?.disposition
     || (project.nep || project.house_m != null ? 'no_da' : null)
@@ -56,7 +57,7 @@ export default function StageRail({ project, onSelect, selected }) {
       !(note === 'Title revised' && notes.includes('Title corrected')) &&
       !(note === 'Coordinates differ' && notes.includes('Coordinates corrected')))
   }
-  const senateNotes = senate ? changes(
+  const senateNotes = insertion?.reason === 'coordinate_order' ? ['Coordinate order corrected'] : senate ? changes(
     { title: senate.hb_title, coords: insertion?.from_coords ?? senate.hb_coords, amount: senate.gab_m },
     { title: insertion?.title ?? senate.senate_title, coords: insertion?.to_coords ?? senate.senate_coords,
       amount: insertion?.sv_m ?? senate.sv_m }
@@ -72,7 +73,7 @@ export default function StageRail({ project, onSelect, selected }) {
   ]
 
   return <BudgetStageRail stages={stages} ids={['nep', 'house', 'da5', 'da12', 'senate']}
-    onSelect={onSelect} selected={selected} />
+    onSelect={onSelect} selected={selected} onlyStage={onlyStage} />
 }
 
 export function BudgetStageRail({ stages, ids, onSelect, selected, agency, onlyStage, labels = actionLabel }) {

@@ -16,7 +16,13 @@ npm --prefix web run dev
 
 | Program | Local URL | Evidence and matching |
 | --- | --- | --- |
-| FMR | http://localhost:5180/ | [Budget-chain notes](docs/fmr_budget_chain_web.md) · [Matching edge cases](docs/fmr_budget_chain_edge_cases.md) |
+| Explorers home | http://localhost:5180/ | Landing page for the three program explorers |
+| FMR overview | http://localhost:5180/FMR.html | Landing page for all five FMR analysis tools |
+| FMR provenance | http://localhost:5180/FMR-provenance.html | [Budget-chain & suite notes](docs/fmr_budget_chain_web.md) · [Matching edge cases](docs/fmr_budget_chain_edge_cases.md) |
+| FMR titles | http://localhost:5180/FMR-titles.html | Side-by-side titles across NEP · House · DA drafts · Senate |
+| FMR coordinate coverage | http://localhost:5180/FMR-coordinates.html | Funding vs. coordinate evidence, regional gaps, and CSV export |
+| FMR map | http://localhost:5180/FMR_map.html | Funded road endpoints and stage-to-stage coordinate revisions on an interactive map |
+| FMR validation reports | http://localhost:5180/FMR_docs.html | DA ANNEX C validation reports cross-checked against FMR chains |
 | NIA overview | http://localhost:5180/nia.html | Landing page for all five NIA analysis tools |
 | NIA provenance | http://localhost:5180/nia-provenance.html | [Explorer notes](docs/nia_provenance_explorer.md) · [Workbook review evidence](docs/nia_review_data_sources.md) |
 | NIA titles | http://localhost:5180/nia-titles.html | Side-by-side titles across NEP · House · workbooks · Senate |
@@ -36,8 +42,8 @@ Build the explorer pages and About page with `npm --prefix web run build`. Serve
 
 Pushes to `main` that touch `web/` (or the deploy workflow) build `web/dist/`
 and publish it via GitHub Pages. After the first successful run, the site is
-at `https://csiiiv.github.io/budget_provenance_explorer_2027/` (FMR index,
-`nia.html`, `nia-provenance.html`, `nia-titles.html`, `nia-documents.html`, `nia-coordinates.html`, `nia_map.html`, `dpwh.html`). The Vite `base`
+at `https://csiiiv.github.io/budget_provenance_explorer_2027/` (landing hub,
+`FMR.html`, `nia.html`, `nia-provenance.html`, `nia-titles.html`, `nia-documents.html`, `nia-coordinates.html`, `nia_map.html`, `dpwh.html`). The Vite `base`
 is `./` so asset paths work under the project-pages subpath.
 
 ## Regenerate explorer data
@@ -48,6 +54,7 @@ running them.
 
 ```sh
 python3 data_formalization/scripts/export_web.py --program fmr
+python3 data_formalization/scripts/export_fmr_docs.py
 python3 data_formalization/scripts/export_nia_web.py
 python3 data_formalization/scripts/export_dpwh_web.py
 npm --prefix web run build
@@ -55,7 +62,10 @@ npm --prefix web run build
 
 FMR and NIA also export downloadable CSVs, full JSON and SHA-256 checksums
 under `web/public/data/export/`. DPWH publishes its browser bundle as
-`web/public/data/dpwh.json`.
+`web/public/data/dpwh.json`. The FMR validation-report cross-check writes
+`web/public/data/fmr-docs.json` (requires the validation-report PDFs under
+`DA_FMR_DATA/VALIDATION_REPORTS/`; uses pdfplumber when available and falls
+back to filename-only matching for image-only scans).
 
 ## Evidence and source layout
 
