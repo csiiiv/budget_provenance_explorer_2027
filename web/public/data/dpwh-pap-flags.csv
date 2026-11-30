@@ -1,0 +1,1140 @@
+﻿program,pap,dimension,category,house_count,house_php,senate_count,senate_php
+All programs,All PAPs,total,all,15977,539789450000,12505,440748911250
+All programs,All PAPs,flags,any,15876,530781710000,12407,432157671250
+All programs,All PAPs,documents,none,2113,62452799000,1099,38046396000
+All programs,All PAPs,documents,partial,9430,329963439000,7804,282715871250
+All programs,All PAPs,documents,complete,4427,147269212000,3596,119892644000
+All programs,All PAPs,documents,unchecked,7,104000000,6,94000000
+All programs,All PAPs,families,documents,15740,526998611000,12278,428513572250
+All programs,All PAPs,families,nep,6904,208207203000,3716,118585644000
+All programs,All PAPs,families,cost,11270,206590768000,8600,165520661000
+All programs,All PAPs,families,history,2109,56656203750,1854,49743167000
+All programs,All PAPs,families,location,952,24240866000,613,16865829000
+All programs,All PAPs,flags,no-listed-rdc,7731,262187507000,7455,252917784250
+All programs,All PAPs,flags,no-listed-dpwh-transparency-documents,15219,495774380000,11820,399814537250
+All programs,All PAPs,flags,missing-development-council,10782,361398411000,8405,300125218250
+All programs,All PAPs,flags,potential-nep-insertion,5542,157919325000,2799,81903658000
+All programs,All PAPs,flags,dpwh-transparency-match-not-verified,6877,211673159000,3718,123322066000
+All programs,All PAPs,flags,house-bill-only-our-comparison,6186,171268878000,3122,89232873000
+All programs,All PAPs,flags,no-selected-nep-counterpart,6098,170390419000,3093,88471274000
+All programs,All PAPs,flags,missing-geotagged-photos,4242,141809009000,2744,101296858000
+All programs,All PAPs,flags,missing-bp-202,2292,65663924000,1121,38631248000
+All programs,All PAPs,flags,missing-pow,2284,68980632000,1162,41429948000
+All programs,All PAPs,flags,missing-certificate-of-implementability,2394,70289914000,1271,43852591000
+All programs,All PAPs,flags,implementing-office-changed-between-nep-and-hgab,66,3663073000,44,2230954000
+All programs,All PAPs,flags,nep-match-sources-disagree,860,24970387000,485,13552413000
+All programs,All PAPs,flags,high-cost-per-stated-meter-vs-peers,191,29317489000,165,24950378000
+All programs,All PAPs,flags,high-allocation-per-stated-meter,191,29317489000,165,24950378000
+All programs,All PAPs,flags,nep-counterpart-needs-scope-review,529,23210526000,384,16842981000
+All programs,All PAPs,flags,allocation-increase,215,10746845000,161,8464274000
+All programs,All PAPs,flags,no-listed-geotagged-photos,1252,47221195000,1188,45837495000
+All programs,All PAPs,flags,within-nep-counterpart-repeat-candidate,25,1431402000,17,1040752000
+All programs,All PAPs,flags,within-hgab-repeat-candidate,155,4906302000,100,3198586000
+All programs,All PAPs,flags,allocation-decrease,207,13435517000,166,11315989000
+All programs,All PAPs,flags,nep-counterpart-pairing-is-ambiguous,555,12121094000,293,6217616000
+All programs,All PAPs,flags,extreme-cost-per-stated-meter-vs-peers,111,14173270000,99,12196000000
+All programs,All PAPs,flags,very-short-printed-project-range,8,429520000,8,429520000
+All programs,All PAPs,flags,repeated-allocation-amount,10296,130747000000,7714,98483000000
+All programs,All PAPs,flags,high-allocation-vs-same-category-peers,384,14454408000,360,13628308000
+All programs,All PAPs,flags,historical-project-repeat-candidate,1454,44107842750,1356,40637134000
+All programs,All PAPs,flags,historical-gaa-title-recurrence,709,13792337250,585,11277306500
+All programs,All PAPs,flags,cost-per-meter-unavailable-length-review,1094,49932811000,993,44903915000
+All programs,All PAPs,flags,no-listed-pow,44,2794700000,44,2794700000
+All programs,All PAPs,flags,explicit-historical-chainage-overlap,17,215674000,17,215674000
+All programs,All PAPs,flags,rehabilitation-on-recorded-good-fair-segment,2,26425000,2,26425000
+All programs,All PAPs,flags,road-rehabilitation-recorded-segment-rated-good-fair,2,26425000,2,26425000
+All programs,All PAPs,flags,possible-project-doppelganger-coordinates-under-50-m-apart,123,3754300000,65,2427300000
+All programs,All PAPs,flags,mpb-location-boundary-match-unresolved,494,10993384000,272,6858360000
+All programs,All PAPs,flags,mpb-historical-site-or-scope-repeat-candidate,649,11613170000,596,9649320000
+All programs,All PAPs,flags,historical-gaa-coordinate-doppelganger-under-50-m,14,566000000,13,536000000
+All programs,All PAPs,flags,mpb-same-barangay-coordinate-pair,113,3357664000,68,1930400000
+All programs,All PAPs,flags,out-of-place-map-review-printed-coordinate,176,3309906000,124,1922406000
+All programs,All PAPs,flags,coordinate-falls-outside-its-named-locality-map-review,170,3079906000,118,1692406000
+All programs,All PAPs,flags,mpb-location-boundary-review,145,1798006000,104,1013506000
+All programs,All PAPs,flags,mpb-same-site-coordinate-candidate-under-50-m,12,188000000,10,142500000
+All programs,All PAPs,flags,mpb-location-boundary-review-point-at-boundary,1,10000000,1,10000000
+All programs,All PAPs,flags,conflicting-deo-and-congressional-district-labels-irreconcilable,117,4980012000,112,4813263000
+All programs,All PAPs,flags,bridge-rated-good-fair-in-inventory-assessment-date-needed,167,2005073000,161,1977258000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,total,all,46,1668650000,43,1480650000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,any,46,1668650000,43,1480650000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,documents,none,2,260000000,2,260000000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,documents,partial,40,1061674000,38,1023674000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,documents,complete,4,346976000,3,196976000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,families,documents,46,1668650000,43,1480650000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,families,nep,7,622088000,4,434088000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,no-listed-rdc,39,1046562000,39,1046562000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,no-listed-dpwh-transparency-documents,46,1668650000,43,1480650000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,missing-development-council,41,1291674000,40,1283674000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,missing-geotagged-photos,7,430081000,6,400081000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,potential-nep-insertion,6,422088000,3,234088000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,dpwh-transparency-match-not-verified,7,622088000,4,434088000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,house-bill-only-our-comparison,5,325112000,2,137112000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,no-selected-nep-counterpart,6,422088000,3,234088000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,no-listed-geotagged-photos,4,92286000,4,92286000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,missing-certificate-of-implementability,4,295001000,4,295001000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,nep-match-sources-disagree,1,96976000,1,96976000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,missing-bp-202,2,260000000,2,260000000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,missing-pow,2,260000000,2,260000000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Primary Roads,flags,allocation-decrease,1,200000000,1,200000000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,total,all,80,2226501000,59,1683003000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,any,80,2226501000,59,1683003000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,documents,none,10,467888000,5,258435000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,documents,partial,42,1192540000,40,1152540000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,documents,complete,28,566073000,14,272028000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,families,documents,80,2226501000,59,1683003000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,families,nep,46,1256700000,25,713202000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,families,history,5,68590000,2,52590000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,no-listed-rdc,34,969801000,34,969801000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,no-listed-dpwh-transparency-documents,80,2226501000,59,1683003000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,missing-development-council,51,1630428000,45,1410975000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,missing-geotagged-photos,12,547888000,6,308435000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,potential-nep-insertion,42,937744000,21,394246000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,missing-bp-202,10,467888000,5,258435000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,missing-pow,10,467888000,5,258435000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,dpwh-transparency-match-not-verified,46,1256700000,25,713202000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,house-bill-only-our-comparison,42,951219000,21,407721000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,missing-certificate-of-implementability,10,467888000,5,258435000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,no-selected-nep-counterpart,42,937744000,21,394246000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,nep-counterpart-needs-scope-review,4,318956000,4,318956000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,nep-match-sources-disagree,2,109125000,2,109125000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,allocation-increase,1,61300000,1,61300000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,within-hgab-repeat-candidate,5,68590000,2,52590000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,implementing-office-changed-between-nep-and-hgab,1,44085000,1,44085000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Secondary Roads,flags,allocation-decrease,1,44085000,1,44085000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,total,all,24,729404000,20,554636000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,any,24,729404000,20,554636000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,documents,none,1,50000000,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,documents,partial,12,244105000,11,144231000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,documents,complete,11,435299000,9,410405000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,families,documents,24,729404000,20,554636000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,families,nep,12,544501000,8,369733000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,potential-nep-insertion,12,544501000,8,369733000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,dpwh-transparency-match-not-verified,12,544501000,8,369733000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,house-bill-only-our-comparison,12,544501000,8,369733000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,no-listed-dpwh-transparency-documents,24,729404000,20,554636000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,no-selected-nep-counterpart,12,544501000,8,369733000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,missing-geotagged-photos,2,149874000,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,missing-development-council,13,294105000,11,144231000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,no-listed-rdc,12,184903000,12,184903000
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,missing-bp-202,1,50000000,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,missing-pow,1,50000000,0,0
+Asset Preservation Program,Construction/ Upgrading/ Rehabilitation of Drainage along National Roads - Tertiary Roads,flags,missing-certificate-of-implementability,1,50000000,0,0
+Asset Preservation Program,Preventive Maintenance - Primary Roads,total,all,235,14395583000,219,13270026000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,any,235,14395583000,219,13270026000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,documents,none,8,223482000,6,116422000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,documents,partial,196,12720729000,182,11702232000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,documents,complete,31,1451372000,31,1451372000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Preventive Maintenance - Primary Roads,families,documents,235,14395583000,219,13270026000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,families,nep,57,3239146000,42,2115794000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,families,cost,7,704566000,7,704566000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,families,history,3,244658000,3,244658000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,no-listed-rdc,177,10532623000,176,10530418000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,no-listed-dpwh-transparency-documents,235,14395583000,219,13270026000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,missing-development-council,201,12307938000,186,11198654000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,potential-nep-insertion,42,2476870000,30,1591975000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,dpwh-transparency-match-not-verified,50,2853127000,35,1729775000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,house-bill-only-our-comparison,38,2335394000,25,1276772000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,no-selected-nep-counterpart,43,2487070000,31,1602175000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,missing-geotagged-photos,16,1147348000,12,1002915000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,missing-bp-202,8,223482000,6,116422000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,missing-pow,8,223482000,6,116422000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,missing-certificate-of-implementability,10,258847000,8,151787000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,implementing-office-changed-between-nep-and-hgab,4,167343000,4,167343000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,nep-match-sources-disagree,12,596242000,9,389969000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,high-cost-per-stated-meter-vs-peers,7,704566000,7,704566000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,high-allocation-per-stated-meter,7,704566000,7,704566000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,nep-counterpart-needs-scope-review,7,366057000,4,127600000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,allocation-increase,4,147373000,3,98916000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,no-listed-geotagged-photos,4,665740000,4,665740000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,within-nep-counterpart-repeat-candidate,2,155000000,2,155000000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,within-hgab-repeat-candidate,3,244658000,3,244658000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,allocation-decrease,4,191786000,4,191786000
+Asset Preservation Program,Preventive Maintenance - Primary Roads,flags,nep-counterpart-pairing-is-ambiguous,1,10200000,1,10200000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,total,all,321,14433303000,273,11867052000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,any,321,14433303000,273,11867052000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,documents,none,11,639549000,5,331653000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,documents,partial,257,11015767000,234,10111466000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,documents,complete,53,2777987000,34,1423933000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,families,documents,321,14433303000,273,11867052000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,families,nep,104,5137797000,56,2571546000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,families,cost,14,1107753000,14,1107753000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,families,history,2,62145000,2,62145000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,no-listed-dpwh-transparency-documents,321,14433303000,273,11867052000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,dpwh-transparency-match-not-verified,96,4926187000,48,2359936000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,nep-counterpart-needs-scope-review,16,741462000,15,714872000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,missing-development-council,260,11222497000,237,10398933000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,no-listed-rdc,219,9226969000,219,9226969000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,potential-nep-insertion,80,4166500000,33,1626839000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,house-bill-only-our-comparison,69,3337155000,28,1262320000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,no-selected-nep-counterpart,81,4200305000,34,1660644000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,missing-pow,13,763610000,5,331653000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,missing-geotagged-photos,31,1668096000,19,971340000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,missing-bp-202,14,745772000,5,331653000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,missing-certificate-of-implementability,18,977082000,9,545326000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,allocation-decrease,4,139925000,4,139925000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,high-cost-per-stated-meter-vs-peers,13,1104233000,13,1104233000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,extreme-cost-per-stated-meter-vs-peers,7,461588000,7,461588000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,high-allocation-per-stated-meter,13,1104233000,13,1104233000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,implementing-office-changed-between-nep-and-hgab,8,692145000,3,266900000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,nep-match-sources-disagree,17,938891000,11,474065000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,allocation-increase,5,147743000,5,147743000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,no-listed-geotagged-photos,6,310149000,6,310149000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,nep-counterpart-pairing-is-ambiguous,1,33805000,1,33805000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,within-nep-counterpart-repeat-candidate,2,62145000,2,62145000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,within-hgab-repeat-candidate,2,62145000,2,62145000
+Asset Preservation Program,Preventive Maintenance - Secondary Roads,flags,very-short-printed-project-range,1,3520000,1,3520000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,total,all,181,7265937000,165,6336154000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,any,181,7265937000,165,6336154000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,documents,none,18,752073000,10,344814000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,documents,partial,148,5799386000,144,5589842000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,documents,complete,15,714478000,11,401498000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,families,cost,1,84690000,1,84690000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,families,documents,181,7265937000,165,6336154000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,families,nep,58,2436002000,42,1506219000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,families,history,4,217636000,3,181636000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,nep-counterpart-needs-scope-review,15,365585000,15,365585000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,high-cost-per-stated-meter-vs-peers,1,84690000,1,84690000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,dpwh-transparency-match-not-verified,58,2436002000,42,1506219000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,high-allocation-per-stated-meter,1,84690000,1,84690000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,missing-development-council,163,6424915000,153,5889656000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,no-listed-dpwh-transparency-documents,181,7265937000,165,6336154000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,missing-geotagged-photos,32,1503762000,22,1014959000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,potential-nep-insertion,42,2034417000,27,1140634000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,missing-bp-202,18,752073000,10,344814000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,missing-pow,18,752073000,10,344814000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,house-bill-only-our-comparison,37,1933451000,22,1054212000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,missing-certificate-of-implementability,23,932893000,14,447634000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,no-selected-nep-counterpart,43,2070417000,27,1140634000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,no-listed-rdc,122,4820563000,122,4820563000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,no-listed-geotagged-photos,9,494647000,9,494647000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,within-hgab-repeat-candidate,4,217636000,3,181636000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,nep-match-sources-disagree,7,172966000,5,86422000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,nep-counterpart-pairing-is-ambiguous,1,36000000,0,0
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,implementing-office-changed-between-nep-and-hgab,1,40000000,1,40000000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,allocation-increase,1,29028000,1,29028000
+Asset Preservation Program,Preventive Maintenance - Tertiary Roads,flags,allocation-decrease,1,33328000,1,33328000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",total,all,28,1604318000,26,1454318000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,any,28,1604318000,26,1454318000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",documents,none,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",documents,partial,22,868268000,22,868268000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",documents,complete,5,536050000,3,386050000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",documents,unchecked,0,0,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",families,documents,28,1604318000,26,1454318000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",families,nep,6,736050000,4,586050000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",families,cost,1,82730000,1,82730000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,no-listed-rdc,22,868268000,22,868268000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,no-listed-dpwh-transparency-documents,28,1604318000,26,1454318000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,missing-development-council,23,1068268000,23,1068268000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,potential-nep-insertion,5,536050000,3,386050000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,dpwh-transparency-match-not-verified,6,736050000,4,586050000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,house-bill-only-our-comparison,5,536050000,3,386050000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,no-selected-nep-counterpart,5,536050000,3,386050000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,high-cost-per-stated-meter-vs-peers,1,82730000,1,82730000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,high-allocation-per-stated-meter,1,82730000,1,82730000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,missing-geotagged-photos,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,missing-bp-202,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,missing-pow,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,nep-counterpart-needs-scope-review,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,missing-certificate-of-implementability,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Primary Roads",flags,allocation-decrease,1,200000000,1,200000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",total,all,132,5736126000,115,4580226000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,any,132,5736126000,115,4580226000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",documents,none,11,597070000,9,550070000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",documents,partial,104,4343756000,98,3820356000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",documents,complete,17,795300000,8,209800000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",documents,unchecked,0,0,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",families,documents,132,5736126000,115,4580226000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",families,nep,45,2358338000,28,1202438000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",families,cost,1,1000000,1,1000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,no-listed-rdc,88,3411782000,88,3411782000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,no-listed-dpwh-transparency-documents,132,5736126000,115,4580226000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,missing-development-council,111,4658426000,106,4340426000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,dpwh-transparency-match-not-verified,44,2324344000,27,1168444000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,nep-counterpart-needs-scope-review,9,462574000,9,462574000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,potential-nep-insertion,34,1765870000,18,705870000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,house-bill-only-our-comparison,31,1674484000,17,717084000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,no-selected-nep-counterpart,35,1861770000,18,705870000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,missing-geotagged-photos,14,822970000,10,580070000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,nep-match-sources-disagree,9,457614000,5,163214000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,nep-counterpart-pairing-is-ambiguous,1,95900000,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,missing-certificate-of-implementability,14,779570000,9,550070000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,allocation-increase,2,87000000,2,87000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,missing-bp-202,11,597070000,9,550070000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,missing-pow,11,597070000,9,550070000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,allocation-decrease,3,67408000,3,67408000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,very-short-printed-project-range,1,1000000,1,1000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Secondary Roads",flags,extreme-cost-per-stated-meter-vs-peers,1,1000000,1,1000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",total,all,90,3575480000,83,3269414000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,any,90,3575480000,83,3269414000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",documents,none,2,38500000,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",documents,partial,70,2894295000,68,2824295000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",documents,complete,18,642685000,15,445119000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",documents,unchecked,0,0,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",families,cost,2,124249000,2,124249000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",families,documents,90,3575480000,83,3269414000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",families,nep,39,1436543000,32,1130477000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,high-cost-per-stated-meter-vs-peers,2,124249000,2,124249000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,high-allocation-per-stated-meter,2,124249000,2,124249000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,extreme-cost-per-stated-meter-vs-peers,1,60750000,1,60750000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,missing-development-council,71,2906795000,68,2824295000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,no-listed-rdc,64,2622215000,64,2622215000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,no-listed-dpwh-transparency-documents,90,3575480000,83,3269414000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,potential-nep-insertion,24,884684000,17,578618000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,dpwh-transparency-match-not-verified,26,953265000,19,647199000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,house-bill-only-our-comparison,21,842564000,14,536498000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,no-selected-nep-counterpart,24,884684000,17,578618000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,allocation-decrease,7,305000000,7,305000000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,missing-geotagged-photos,3,82500000,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,missing-bp-202,3,64500000,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,missing-pow,2,38500000,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,missing-certificate-of-implementability,2,38500000,0,0
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,nep-match-sources-disagree,3,42120000,3,42120000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,nep-counterpart-needs-scope-review,2,68581000,2,68581000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,implementing-office-changed-between-nep-and-hgab,3,104700000,3,104700000
+Asset Preservation Program,"Rehabilitation/ Reconstruction of Roads with Slips, Slope Collapse, and Landslide - Tertiary Roads",flags,allocation-increase,6,178278000,6,178278000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,total,all,127,18611152000,122,18433707000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,any,127,18611152000,122,18433707000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,documents,none,9,4248522000,8,4195132000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,documents,partial,111,12838635000,108,12725380000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,documents,complete,7,1523995000,6,1513195000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,families,documents,127,18611152000,122,18433707000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,families,nep,17,4677015000,13,4541287000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,families,cost,11,5789166000,11,5789166000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,families,history,1,21694000,1,21694000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,missing-geotagged-photos,19,4865904000,17,4800976000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,potential-nep-insertion,13,4171506000,9,4035778000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,missing-bp-202,9,4248522000,8,4195132000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,missing-pow,9,4248522000,8,4195132000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,dpwh-transparency-match-not-verified,16,4630706000,12,4494978000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,missing-development-council,120,17087157000,116,16920512000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,house-bill-only-our-comparison,12,4147043000,8,4011315000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,missing-certificate-of-implementability,11,4355338000,10,4301948000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,no-listed-dpwh-transparency-documents,127,18611152000,122,18433707000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,no-selected-nep-counterpart,13,4171506000,9,4035778000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,no-listed-rdc,108,13946757000,107,13905040000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,no-listed-geotagged-photos,10,669639000,10,669639000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,high-cost-per-stated-meter-vs-peers,11,5789166000,11,5789166000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,high-allocation-per-stated-meter,11,5789166000,11,5789166000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,extreme-cost-per-stated-meter-vs-peers,5,418146000,5,418146000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,nep-counterpart-needs-scope-review,1,59200000,1,59200000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,allocation-decrease,3,446309000,3,446309000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,rehabilitation-on-recorded-good-fair-segment,1,21694000,1,21694000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,road-rehabilitation-recorded-segment-rated-good-fair,1,21694000,1,21694000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads,flags,nep-match-sources-disagree,1,24463000,1,24463000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,total,all,181,6587927000,151,5088819000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,any,181,6587927000,151,5088819000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,documents,none,18,904237000,12,530637000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,documents,partial,138,4954080000,116,3843468000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,documents,complete,25,729610000,23,714714000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,families,documents,181,6587927000,151,5088819000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,families,nep,69,2927633000,41,1439134000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,families,cost,4,426800000,2,231800000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,families,history,3,61158000,3,61158000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,missing-geotagged-photos,39,2069240000,14,615637000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,potential-nep-insertion,57,2509939000,29,1021440000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,missing-bp-202,18,904237000,12,530637000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,missing-pow,18,904237000,12,530637000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,dpwh-transparency-match-not-verified,67,3052206000,39,1563707000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,missing-development-council,139,4813314000,127,4319105000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,house-bill-only-our-comparison,50,2233464000,22,744965000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,missing-certificate-of-implementability,18,904237000,12,530637000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,no-listed-dpwh-transparency-documents,181,6587927000,151,5088819000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,no-selected-nep-counterpart,57,2509939000,29,1021440000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,implementing-office-changed-between-nep-and-hgab,2,162160000,2,162160000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,nep-match-sources-disagree,9,419829000,9,419829000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,high-cost-per-stated-meter-vs-peers,4,426800000,2,231800000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,extreme-cost-per-stated-meter-vs-peers,3,331800000,2,231800000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,high-allocation-per-stated-meter,4,426800000,2,231800000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,no-listed-rdc,110,3429397000,108,3418788000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,nep-counterpart-needs-scope-review,9,338267000,9,338267000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,no-listed-geotagged-photos,1,30000000,1,30000000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,rehabilitation-on-recorded-good-fair-segment,1,4731000,1,4731000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,road-rehabilitation-recorded-segment-rated-good-fair,1,4731000,1,4731000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,allocation-increase,2,43000000,2,43000000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,allocation-decrease,1,38500000,1,38500000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,within-nep-counterpart-repeat-candidate,2,56427000,2,56427000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Secondary Roads,flags,within-hgab-repeat-candidate,2,56427000,2,56427000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,total,all,108,2885909000,95,2452449000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,any,108,2885909000,95,2452449000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,documents,none,4,86470000,2,49436000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,documents,partial,90,2386696000,81,2042275000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,documents,complete,14,412743000,12,360738000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,documents,unchecked,0,0,0,0
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,families,documents,108,2885909000,95,2452449000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,families,nep,33,1342475000,25,1148636000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,families,cost,3,118000000,2,68000000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,no-listed-rdc,78,1673901000,73,1434280000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,no-listed-dpwh-transparency-documents,108,2885909000,95,2452449000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,missing-development-council,93,2463166000,83,2091711000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,potential-nep-insertion,25,1070058000,17,876219000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,implementing-office-changed-between-nep-and-hgab,2,160000000,2,160000000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,dpwh-transparency-match-not-verified,29,1192799000,21,998960000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,nep-match-sources-disagree,5,190074000,4,168069000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,no-selected-nep-counterpart,25,1070058000,17,876219000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,allocation-increase,7,258738000,7,258738000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,missing-geotagged-photos,8,185132000,4,120798000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,house-bill-only-our-comparison,22,971596000,15,799762000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,nep-counterpart-needs-scope-review,4,122741000,4,122741000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,missing-bp-202,4,86470000,2,49436000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,missing-pow,5,96470000,2,49436000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,missing-certificate-of-implementability,6,93784000,4,56750000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,high-cost-per-stated-meter-vs-peers,3,118000000,2,68000000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,high-allocation-per-stated-meter,3,118000000,2,68000000
+Asset Preservation Program,Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Tertiary Roads,flags,no-listed-geotagged-photos,1,15862000,1,15862000
+Bridge Program,Construction of New Bridges,total,all,29,5719293000,26,5589293000
+Bridge Program,Construction of New Bridges,flags,any,29,5719293000,26,5589293000
+Bridge Program,Construction of New Bridges,documents,none,2,80000000,0,0
+Bridge Program,Construction of New Bridges,documents,partial,20,1383800000,19,1333800000
+Bridge Program,Construction of New Bridges,documents,complete,7,4255493000,7,4255493000
+Bridge Program,Construction of New Bridges,documents,unchecked,0,0,0,0
+Bridge Program,Construction of New Bridges,families,cost,23,4562468000,20,4432468000
+Bridge Program,Construction of New Bridges,families,documents,29,5719293000,26,5589293000
+Bridge Program,Construction of New Bridges,families,nep,12,1488505000,9,1358505000
+Bridge Program,Construction of New Bridges,families,history,3,111680000,2,61680000
+Bridge Program,Construction of New Bridges,flags,cost-per-meter-unavailable-length-review,22,4542468000,19,4412468000
+Bridge Program,Construction of New Bridges,flags,no-listed-dpwh-transparency-documents,29,5719293000,26,5589293000
+Bridge Program,Construction of New Bridges,flags,potential-nep-insertion,7,1046825000,5,966825000
+Bridge Program,Construction of New Bridges,flags,dpwh-transparency-match-not-verified,12,2513665000,10,2433665000
+Bridge Program,Construction of New Bridges,flags,missing-development-council,22,1463800000,19,1333800000
+Bridge Program,Construction of New Bridges,flags,house-bill-only-our-comparison,7,1046825000,5,966825000
+Bridge Program,Construction of New Bridges,flags,no-selected-nep-counterpart,7,1046825000,5,966825000
+Bridge Program,Construction of New Bridges,flags,no-listed-rdc,14,1046960000,14,1046960000
+Bridge Program,Construction of New Bridges,flags,nep-counterpart-needs-scope-review,1,200000000,1,200000000
+Bridge Program,Construction of New Bridges,flags,allocation-increase,2,330000000,2,330000000
+Bridge Program,Construction of New Bridges,flags,missing-geotagged-photos,4,194440000,2,114440000
+Bridge Program,Construction of New Bridges,flags,no-listed-geotagged-photos,2,114440000,2,114440000
+Bridge Program,Construction of New Bridges,flags,missing-bp-202,2,80000000,0,0
+Bridge Program,Construction of New Bridges,flags,missing-pow,2,80000000,0,0
+Bridge Program,Construction of New Bridges,flags,missing-certificate-of-implementability,2,80000000,0,0
+Bridge Program,Construction of New Bridges,flags,very-short-printed-project-range,1,20000000,1,20000000
+Bridge Program,Construction of New Bridges,flags,extreme-cost-per-stated-meter-vs-peers,1,20000000,1,20000000
+Bridge Program,Construction of New Bridges,flags,implementing-office-changed-between-nep-and-hgab,1,50000000,0,0
+Bridge Program,Construction of New Bridges,flags,allocation-decrease,1,50000000,0,0
+Bridge Program,Construction of New Bridges,flags,historical-project-repeat-candidate,1,50000000,0,0
+Bridge Program,Construction of New Bridges,flags,within-nep-counterpart-repeat-candidate,2,61680000,2,61680000
+Bridge Program,Construction of New Bridges,flags,within-hgab-repeat-candidate,2,61680000,2,61680000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,total,all,281,3845294000,260,3558077000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,any,281,3845294000,260,3558077000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,documents,none,11,503678000,3,349970000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,documents,partial,251,3119206000,241,3010497000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,documents,complete,19,222410000,16,197610000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,documents,unchecked,0,0,0,0
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,families,cost,273,3380222000,258,3233107000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,families,documents,281,3845294000,260,3558077000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,families,history,168,2006073000,162,1978258000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,families,location,52,770572000,50,760772000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,families,nep,34,737041000,15,454134000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,conflicting-deo-and-congressional-district-labels-irreconcilable,52,770572000,50,760772000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,missing-development-council,261,3617884000,244,3360467000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,no-listed-rdc,241,2991268000,239,2986958000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,no-listed-dpwh-transparency-documents,281,3845294000,260,3558077000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,bridge-rated-good-fair-in-inventory-assessment-date-needed,167,2005073000,161,1977258000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,cost-per-meter-unavailable-length-review,273,3380222000,258,3233107000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,repeated-allocation-amount,132,1069000000,128,1019000000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,missing-geotagged-photos,17,664308000,9,510600000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,potential-nep-insertion,22,436337000,6,191970000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,missing-bp-202,11,503678000,3,349970000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,missing-pow,11,503678000,3,349970000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,dpwh-transparency-match-not-verified,29,713557000,10,430650000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,house-bill-only-our-comparison,27,503477000,8,220570000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,missing-certificate-of-implementability,13,528178000,4,369470000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,no-selected-nep-counterpart,27,503477000,8,220570000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,no-listed-geotagged-photos,6,160630000,6,160630000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,allocation-decrease,2,205000000,2,205000000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,high-allocation-vs-same-category-peers,6,268960000,6,268960000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,historical-project-repeat-candidate,1,1000000,1,1000000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,nep-counterpart-needs-scope-review,1,10080000,1,10080000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,nep-match-sources-disagree,5,67140000,2,28600000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,nep-counterpart-pairing-is-ambiguous,5,67140000,2,28600000
+Bridge Program,Rehabilitation/ Major Repair of Permanent Bridges,flags,allocation-increase,4,18484000,4,18484000
+Bridge Program,Replacement of Permanent Weak Bridges,total,all,177,11690636000,172,11549832000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,any,177,11690636000,172,11549832000
+Bridge Program,Replacement of Permanent Weak Bridges,documents,none,6,759150000,4,700000000
+Bridge Program,Replacement of Permanent Weak Bridges,documents,partial,164,10485762000,163,10444108000
+Bridge Program,Replacement of Permanent Weak Bridges,documents,complete,7,445724000,5,405724000
+Bridge Program,Replacement of Permanent Weak Bridges,documents,unchecked,0,0,0,0
+Bridge Program,Replacement of Permanent Weak Bridges,families,cost,175,11465636000,171,11349832000
+Bridge Program,Replacement of Permanent Weak Bridges,families,documents,177,11690636000,172,11549832000
+Bridge Program,Replacement of Permanent Weak Bridges,families,location,12,1278760000,11,1237106000
+Bridge Program,Replacement of Permanent Weak Bridges,families,nep,16,1447528000,11,1306724000
+Bridge Program,Replacement of Permanent Weak Bridges,families,history,1,25000000,1,25000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,cost-per-meter-unavailable-length-review,175,11465636000,171,11349832000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,no-listed-dpwh-transparency-documents,177,11690636000,172,11549832000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,no-listed-rdc,164,10831708000,164,10831708000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,missing-development-council,170,11244912000,167,11144108000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,conflicting-deo-and-congressional-district-labels-irreconcilable,12,1278760000,11,1237106000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,implementing-office-changed-between-nep-and-hgab,3,260000000,3,260000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,allocation-increase,4,280000000,4,280000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,missing-geotagged-photos,29,1882080000,27,1822930000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,potential-nep-insertion,8,730804000,4,610000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,missing-bp-202,6,759150000,4,700000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,missing-pow,6,759150000,4,700000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,dpwh-transparency-match-not-verified,9,737528000,4,596724000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,house-bill-only-our-comparison,11,967528000,6,826724000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,missing-certificate-of-implementability,9,918150000,7,859000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,no-selected-nep-counterpart,11,967528000,6,826724000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,no-listed-geotagged-photos,23,1122930000,23,1122930000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,nep-match-sources-disagree,3,236724000,2,216724000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,nep-counterpart-pairing-is-ambiguous,3,236724000,2,216724000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,historical-project-repeat-candidate,1,25000000,1,25000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,nep-counterpart-needs-scope-review,1,200000000,1,200000000
+Bridge Program,Replacement of Permanent Weak Bridges,flags,allocation-decrease,1,200000000,1,200000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,total,all,122,2842245000,111,2470128000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,any,122,2842245000,111,2470128000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,documents,none,2,218560000,2,218560000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,documents,partial,110,2459719000,101,2113768000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,documents,complete,10,163966000,8,137800000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,documents,unchecked,0,0,0,0
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,families,cost,122,2842245000,111,2470128000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,families,documents,122,2842245000,111,2470128000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,families,location,21,710115000,21,710115000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,families,nep,14,552117000,4,255000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,families,history,2,68000000,2,68000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,conflicting-deo-and-congressional-district-labels-irreconcilable,21,710115000,21,710115000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,missing-development-council,105,2447328000,103,2332328000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,no-listed-rdc,102,2188768000,101,2113768000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,no-listed-dpwh-transparency-documents,122,2842245000,111,2470128000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,cost-per-meter-unavailable-length-review,122,2842245000,111,2470128000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,repeated-allocation-amount,23,360000000,23,360000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,missing-geotagged-photos,14,554511000,6,283560000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,no-listed-geotagged-photos,4,65000000,4,65000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,missing-bp-202,2,218560000,2,218560000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,missing-pow,2,218560000,2,218560000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,missing-certificate-of-implementability,2,218560000,2,218560000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,nep-counterpart-needs-scope-review,2,240000000,1,200000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,dpwh-transparency-match-not-verified,14,552117000,4,255000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,nep-match-sources-disagree,4,163074000,0,0
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,house-bill-only-our-comparison,13,352117000,3,55000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,allocation-decrease,2,240000000,1,200000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,historical-project-repeat-candidate,2,68000000,2,68000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,high-allocation-vs-same-category-peers,1,50000000,1,50000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,potential-nep-insertion,9,189043000,3,55000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,no-selected-nep-counterpart,12,312117000,3,55000000
+Bridge Program,Retrofitting/ Strengthening of Permanent Bridges,flags,nep-counterpart-pairing-is-ambiguous,3,123074000,0,0
+Bridge Program,Widening of Permanent Bridges,total,all,227,13493005000,220,12864210000
+Bridge Program,Widening of Permanent Bridges,flags,any,227,13493005000,220,12864210000
+Bridge Program,Widening of Permanent Bridges,documents,none,1,40000000,1,40000000
+Bridge Program,Widening of Permanent Bridges,documents,partial,213,12680447000,207,12093652000
+Bridge Program,Widening of Permanent Bridges,documents,complete,13,772558000,12,730558000
+Bridge Program,Widening of Permanent Bridges,documents,unchecked,0,0,0,0
+Bridge Program,Widening of Permanent Bridges,families,cost,227,13493005000,220,12864210000
+Bridge Program,Widening of Permanent Bridges,families,documents,227,13493005000,220,12864210000
+Bridge Program,Widening of Permanent Bridges,families,location,31,2120565000,29,2005270000
+Bridge Program,Widening of Permanent Bridges,families,nep,14,1123245000,10,956450000
+Bridge Program,Widening of Permanent Bridges,flags,cost-per-meter-unavailable-length-review,226,13473005000,220,12864210000
+Bridge Program,Widening of Permanent Bridges,flags,no-listed-dpwh-transparency-documents,227,13493005000,220,12864210000
+Bridge Program,Widening of Permanent Bridges,flags,no-listed-rdc,202,12158652000,200,11738652000
+Bridge Program,Widening of Permanent Bridges,flags,missing-development-council,212,12500447000,206,11913652000
+Bridge Program,Widening of Permanent Bridges,flags,conflicting-deo-and-congressional-district-labels-irreconcilable,31,2120565000,29,2005270000
+Bridge Program,Widening of Permanent Bridges,flags,repeated-allocation-amount,14,280000000,12,240000000
+Bridge Program,Widening of Permanent Bridges,flags,potential-nep-insertion,8,302495000,5,167200000
+Bridge Program,Widening of Permanent Bridges,flags,dpwh-transparency-match-not-verified,10,533995000,6,367200000
+Bridge Program,Widening of Permanent Bridges,flags,house-bill-only-our-comparison,10,533995000,6,367200000
+Bridge Program,Widening of Permanent Bridges,flags,no-selected-nep-counterpart,8,302495000,5,167200000
+Bridge Program,Widening of Permanent Bridges,flags,nep-counterpart-needs-scope-review,2,231500000,1,200000000
+Bridge Program,Widening of Permanent Bridges,flags,nep-match-sources-disagree,2,231500000,1,200000000
+Bridge Program,Widening of Permanent Bridges,flags,allocation-increase,4,689250000,4,689250000
+Bridge Program,Widening of Permanent Bridges,flags,missing-certificate-of-implementability,6,245000000,5,225000000
+Bridge Program,Widening of Permanent Bridges,flags,missing-geotagged-photos,10,542500000,9,522500000
+Bridge Program,Widening of Permanent Bridges,flags,no-listed-geotagged-photos,8,482500000,8,482500000
+Bridge Program,Widening of Permanent Bridges,flags,allocation-decrease,2,131500000,1,100000000
+Bridge Program,Widening of Permanent Bridges,flags,missing-bp-202,1,40000000,1,40000000
+Bridge Program,Widening of Permanent Bridges,flags,missing-pow,2,60000000,1,40000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,total,all,4528,134993811000,3695,110927872250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,any,4512,133758581000,3680,109702642250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,documents,none,650,22463385000,408,15204469000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,documents,partial,2541,75119279000,2100,63561549250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,documents,complete,1333,37357147000,1184,32117854000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,documents,unchecked,4,54000000,3,44000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,families,cost,3685,72099458000,3005,58626314000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,families,documents,4469,132833581000,3639,108787642250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,families,nep,1743,55374635000,992,33193410000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,families,history,677,12687076750,624,11948418000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,families,location,4,80000000,2,40000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,potential-nep-insertion,1461,46436632000,791,26711882000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,dpwh-transparency-match-not-verified,1757,56172052000,1006,34419074000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,repeated-allocation-amount,3505,50549500000,2858,41219500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,house-bill-only-our-comparison,1617,50106189000,882,28930814000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,no-listed-dpwh-transparency-documents,4286,121462017000,3460,97656078250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,no-selected-nep-counterpart,1546,48170724000,845,27748974000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,no-listed-rdc,2369,59532149000,2292,57569188250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,missing-development-council,2933,86695111000,2301,69600415250
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,high-allocation-vs-same-category-peers,117,5743518000,113,5550668000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,missing-geotagged-photos,1391,50895361000,1007,39678595000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,missing-bp-202,669,23659885000,415,15404469000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,missing-pow,668,23734885000,415,15519469000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,nep-match-sources-disagree,168,4699877000,101,2849252000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,missing-certificate-of-implementability,722,23961885000,437,15987669000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,nep-counterpart-pairing-is-ambiguous,85,1734092000,54,1037092000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,historical-project-repeat-candidate,581,10010433750,550,9652575000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,historical-gaa-title-recurrence,224,3947479250,205,3607245500
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,cost-per-meter-unavailable-length-review,264,13649735000,204,10036670000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,no-listed-geotagged-photos,487,19509603000,475,19337153000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,allocation-increase,50,2130500000,41,1816500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,nep-counterpart-needs-scope-review,127,4504625000,81,2933000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,allocation-decrease,52,1766061000,40,1510936000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,high-cost-per-stated-meter-vs-peers,106,11455205000,94,10241976000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,high-allocation-per-stated-meter,106,11455205000,94,10241976000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,extreme-cost-per-stated-meter-vs-peers,68,7558676000,62,6775656000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,no-listed-pow,1,25000000,1,25000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,within-nep-counterpart-repeat-candidate,10,238475000,5,60000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,implementing-office-changed-between-nep-and-hgab,8,278000000,5,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,within-hgab-repeat-candidate,26,496750000,15,384950000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,explicit-historical-chainage-overlap,14,121915000,14,121915000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,possible-project-doppelganger-coordinates-under-50-m-apart,4,80000000,2,40000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Access Roads and/or Bridges from the National Roads leading to Major/ Strategic Public Buildings/ Facilities,flags,very-short-printed-project-range,1,5000000,1,5000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,total,all,16,1670000000,13,1525000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,any,16,1670000000,13,1525000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,documents,none,2,200000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,documents,partial,9,1025000000,9,1025000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,documents,complete,5,445000000,2,300000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,documents,unchecked,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,families,documents,16,1670000000,13,1525000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,families,nep,4,325000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,families,history,1,25000000,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,no-listed-rdc,11,1145000000,10,1125000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,no-listed-dpwh-transparency-documents,15,1420000000,12,1275000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,missing-geotagged-photos,4,770000000,4,770000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,missing-development-council,11,1225000000,11,1225000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,no-listed-geotagged-photos,2,570000000,2,570000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,potential-nep-insertion,4,325000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,missing-bp-202,2,200000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,missing-pow,2,200000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,dpwh-transparency-match-not-verified,4,325000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,house-bill-only-our-comparison,4,325000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,missing-certificate-of-implementability,2,200000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,no-selected-nep-counterpart,4,325000000,2,200000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Coastal Roads to augment Resiliency of Coastal Communities,flags,historical-gaa-title-recurrence,1,25000000,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,total,all,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,any,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,documents,none,19,370000000,14,269000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,documents,partial,8,205000000,3,20000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,documents,complete,2,125000000,1,50000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,documents,unchecked,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,families,documents,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,families,nep,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,families,location,1,10000000,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,missing-geotagged-photos,20,420000000,14,269000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,potential-nep-insertion,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,missing-bp-202,21,470000000,14,269000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,missing-pow,19,370000000,14,269000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,nep-match-sources-disagree,16,389000000,15,314000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,missing-development-council,26,525000000,17,289000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,missing-certificate-of-implementability,21,427500000,15,276500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,no-listed-dpwh-transparency-documents,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,no-selected-nep-counterpart,29,700000000,18,339000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,dpwh-transparency-match-not-verified,15,436000000,4,75000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,house-bill-only-our-comparison,13,311000000,3,25000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,no-listed-rdc,6,120000000,6,120000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,possible-project-doppelganger-coordinates-under-50-m-apart,1,10000000,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Local Ports and Boat Landing,flags,implementing-office-changed-between-nep-and-hgab,1,5000000,1,5000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,total,all,5765,83706551000,3978,55648116000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,any,5762,83656551000,3975,55598116000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,documents,none,1093,14546338000,495,6206326000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,documents,partial,3096,47666021000,2349,34505490000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,documents,complete,1573,21444192000,1131,14886300000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,documents,unchecked,3,50000000,3,50000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,families,documents,5731,83033551000,3946,55014116000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,families,location,786,16407954000,469,10132666000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,families,history,995,17007558000,834,13299911000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,families,nep,3524,51007468000,1854,25681523000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,families,cost,5420,58113530000,3773,40361280000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,mpb-location-boundary-match-unresolved,494,10993384000,272,6858360000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,no-listed-rdc,1926,29179263000,1806,26405273000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,no-listed-dpwh-transparency-documents,5667,80425051000,3906,52657616000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,missing-development-council,3912,58046339000,2668,38218796000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,mpb-historical-site-or-scope-repeat-candidate,645,11291170000,592,9327320000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,historical-gaa-coordinate-doppelganger-under-50-m,14,566000000,13,536000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,historical-project-repeat-candidate,646,11491170000,593,9527320000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,potential-nep-insertion,2833,38706744000,1437,18530447000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,dpwh-transparency-match-not-verified,3516,50391288000,1869,25356843000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,house-bill-only-our-comparison,3299,47591598000,1679,23185767000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,no-selected-nep-counterpart,3229,45894598000,1642,22266267000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,missing-geotagged-photos,1937,24741275000,1134,13308146000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,missing-bp-202,1234,15724888000,507,6555826000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,missing-pow,1167,15396058000,505,6359826000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,missing-certificate-of-implementability,1203,15492008000,560,6884826000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,mpb-same-barangay-coordinate-pair,113,3357664000,68,1930400000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,possible-project-doppelganger-coordinates-under-50-m-apart,98,2053300000,50,1256300000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,repeated-allocation-amount,5393,57219500000,3751,39630500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,nep-counterpart-needs-scope-review,223,3916370000,165,2530256000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,allocation-decrease,40,549500000,31,473000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,no-listed-geotagged-photos,440,4943070000,400,4533320000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,out-of-place-map-review-printed-coordinate,147,1858006000,106,1073506000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,coordinate-falls-outside-its-named-locality-map-review,144,1788006000,103,1003506000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,mpb-location-boundary-review,145,1798006000,104,1013506000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,nep-match-sources-disagree,474,8952854000,250,4723320000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,nep-counterpart-pairing-is-ambiguous,396,7187854000,205,3735820000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,historical-gaa-title-recurrence,444,6863388000,349,5196591000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,allocation-increase,87,2484614000,53,1509500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,within-hgab-repeat-candidate,101,2833500000,70,2149500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,implementing-office-changed-between-nep-and-hgab,9,417350000,6,190000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,mpb-same-site-coordinate-candidate-under-50-m,12,188000000,10,142500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,high-allocation-vs-same-category-peers,231,7423030000,211,6789780000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,within-nep-counterpart-repeat-candidate,3,83000000,2,68000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,BIP - Multi-Purpose Buildings/ Facilities to support Social Services,flags,mpb-location-boundary-review-point-at-boundary,1,10000000,1,10000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,total,all,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,any,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,documents,none,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,documents,partial,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,documents,complete,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,documents,unchecked,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,families,documents,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,missing-geotagged-photos,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,missing-bp-202,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,missing-pow,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,dpwh-transparency-match-not-verified,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,missing-development-council,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,missing-certificate-of-implementability,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Rehabilitation of Disaster-Related Infrastructure and Other Facilities,flags,no-listed-dpwh-transparency-documents,1,1000000000,1,1000000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,total,all,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,any,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,documents,none,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,documents,partial,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,documents,complete,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,documents,unchecked,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,families,documents,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,missing-geotagged-photos,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,missing-bp-202,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,missing-pow,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,missing-development-council,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,missing-certificate-of-implementability,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Septage and Sewerage,flags,no-listed-dpwh-transparency-documents,1,100000000,1,100000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,total,all,529,7740725000,448,6638325000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,any,529,7740725000,448,6638325000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,documents,none,36,384000000,21,198000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,documents,partial,379,4632900000,332,4048900000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,documents,complete,114,2723825000,95,2391425000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,documents,unchecked,0,0,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,families,documents,529,7740725000,448,6638325000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,families,nep,128,2858325000,55,1828425000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,families,location,3,115000000,3,115000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,families,cost,443,3960900000,375,3316900000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,families,history,2,20000000,0,0
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,potential-nep-insertion,101,2157500000,38,1235000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,dpwh-transparency-match-not-verified,130,2710825000,57,1680925000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,missing-development-council,383,3944900000,330,3238900000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,house-bill-only-our-comparison,117,2539825000,44,1509925000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,no-listed-dpwh-transparency-documents,516,7560825000,435,6458425000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,no-selected-nep-counterpart,115,2338325000,43,1313425000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,no-listed-rdc,366,3684400000,359,3615400000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,missing-pow,41,594000000,22,318000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,missing-certificate-of-implementability,43,556500000,25,353000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,missing-bp-202,40,474000000,21,198000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,allocation-decrease,4,345000000,4,345000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,allocation-increase,4,137500000,4,137500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,implementing-office-changed-between-nep-and-hgab,2,110000000,2,110000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,out-of-place-map-review-printed-coordinate,2,110000000,2,110000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,missing-geotagged-photos,122,2096000000,96,1823500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,repeated-allocation-amount,429,3392000000,361,2748000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,no-listed-geotagged-photos,72,1442000000,68,1395500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,nep-counterpart-needs-scope-review,5,235000000,4,230000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,nep-match-sources-disagree,18,394325000,8,286925000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,high-allocation-vs-same-category-peers,29,968900000,29,968900000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,nep-counterpart-pairing-is-ambiguous,14,180825000,5,78425000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,possible-project-doppelganger-coordinates-under-50-m-apart,1,5000000,1,5000000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,within-nep-counterpart-repeat-candidate,1,2500000,1,2500000
+CONVERGENCE AND SPECIAL SUPPORT PROGRAM,Water Supply System,flags,within-hgab-repeat-candidate,2,20000000,0,0
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,total,all,1300,71032897000,1019,58062694000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,any,1256,67391437000,975,54421234000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,documents,none,93,6157860000,36,2640437000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,documents,partial,349,19984897000,213,14519047000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,documents,complete,858,44890140000,770,40903210000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,documents,unchecked,0,0,0,0
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,families,documents,1201,65569737000,920,52599534000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,families,nep,493,29845882000,226,17838679000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,families,location,6,999000000,6,999000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,families,cost,687,14387000000,497,10651000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,families,history,78,3892644000,64,3312644000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,no-listed-dpwh-transparency-documents,1106,59672921000,830,47014718000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,missing-geotagged-photos,200,14370749000,113,9069736000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,missing-bp-202,99,6615360000,37,2654437000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,missing-pow,114,7102860000,37,2654437000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,dpwh-transparency-match-not-verified,479,29087082000,215,17426879000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,nep-match-sources-disagree,63,2907210000,36,1949350000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,missing-development-council,355,20709672000,186,12851899000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,house-bill-only-our-comparison,445,24993232000,183,13406029000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,missing-certificate-of-implementability,100,6717950000,40,3030437000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,nep-counterpart-pairing-is-ambiguous,41,1688830000,22,1050300000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,no-selected-nep-counterpart,426,24134852000,172,12866979000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,potential-nep-insertion,384,22096022000,149,11466679000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,possible-project-doppelganger-coordinates-under-50-m-apart,4,849000000,4,849000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,repeated-allocation-amount,687,14387000000,497,10651000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,nep-counterpart-needs-scope-review,34,3272730000,25,2980400000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,within-nep-counterpart-repeat-candidate,1,575000000,1,575000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,allocation-increase,10,1324200000,7,984200000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,no-listed-rdc,427,19328867000,411,18168867000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,allocation-decrease,28,2201150000,25,2106150000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,no-listed-geotagged-photos,62,5189885000,61,5107885000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,historical-project-repeat-candidate,65,3349644000,60,3082644000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,historical-gaa-title-recurrence,25,1579752000,18,1256752000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,within-hgab-repeat-candidate,5,125000000,1,5000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,conflicting-deo-and-congressional-district-labels-irreconcilable,1,100000000,1,100000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,implementing-office-changed-between-nep-and-hgab,3,100000000,3,100000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,out-of-place-map-review-printed-coordinate,1,50000000,1,50000000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,explicit-historical-chainage-overlap,1,14252000,1,14252000
+Flood Management Program,Construction/ Maintenance of Flood Mitigation Structures and Drainage Systems,flags,no-listed-pow,1,10000000,1,10000000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,total,all,158,16222881000,135,13539648000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,any,125,12620331000,102,9937098000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,documents,none,15,987592000,7,410592000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,documents,partial,49,5923462000,39,4941525000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,documents,complete,94,9311827000,89,8187531000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,documents,unchecked,0,0,0,0
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,families,documents,123,12356932000,100,9673699000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,families,history,12,869280000,12,869280000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,families,nep,44,4120677000,23,1766981000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,families,cost,5,250000000,4,200000000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,no-listed-dpwh-transparency-documents,109,10733277000,86,8050044000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,allocation-decrease,4,466603000,4,466603000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,historical-project-repeat-candidate,11,864500000,11,864500000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,no-listed-rdc,47,5193694000,46,5044157000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,missing-development-council,51,5452399000,37,4293462000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,allocation-increase,2,422000000,2,422000000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,implementing-office-changed-between-nep-and-hgab,2,120000000,1,70000000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,potential-nep-insertion,36,3007778000,17,878378000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,dpwh-transparency-match-not-verified,37,3551482000,15,1017786000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,house-bill-only-our-comparison,33,2997186000,14,817786000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,no-selected-nep-counterpart,37,3107778000,17,878378000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,missing-geotagged-photos,30,2946247000,18,1969247000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,missing-bp-202,16,999592000,8,422592000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,missing-pow,17,1049592000,8,422592000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,missing-certificate-of-implementability,17,1049592000,8,422592000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,nep-match-sources-disagree,5,210592000,3,60592000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,nep-counterpart-pairing-is-ambiguous,1,100000000,0,0
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,no-listed-geotagged-photos,12,1701207000,12,1701207000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,historical-gaa-title-recurrence,4,266780000,4,266780000
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,nep-counterpart-needs-scope-review,1,124296000,0,0
+Flood Management Program,Construction/ Rehabilitation of Flood Mitigation Facilities within Major River Basins and Principal Rivers,flags,repeated-allocation-amount,5,250000000,4,200000000
+National Building Program,Multipurpose / Facilities,total,all,209,12875943000,150,9465747000
+National Building Program,Multipurpose / Facilities,flags,any,204,12397443000,147,9393747000
+National Building Program,Multipurpose / Facilities,documents,none,26,1716647000,14,1244147000
+National Building Program,Multipurpose / Facilities,documents,partial,152,9363796000,116,7218600000
+National Building Program,Multipurpose / Facilities,documents,complete,31,1795500000,20,1003000000
+National Building Program,Multipurpose / Facilities,documents,unchecked,0,0,0,0
+National Building Program,Multipurpose / Facilities,families,documents,199,12247443000,145,9333747000
+National Building Program,Multipurpose / Facilities,families,nep,46,3617768000,22,2230147000
+National Building Program,Multipurpose / Facilities,families,cost,58,1220000000,36,695000000
+National Building Program,Multipurpose / Facilities,families,location,36,1748900000,22,865900000
+National Building Program,Multipurpose / Facilities,families,history,4,322000000,4,322000000
+National Building Program,Multipurpose / Facilities,flags,missing-geotagged-photos,83,5384347000,63,4233847000
+National Building Program,Multipurpose / Facilities,flags,no-listed-rdc,151,9293796000,121,7572600000
+National Building Program,Multipurpose / Facilities,flags,no-listed-geotagged-photos,56,3662700000,49,2989700000
+National Building Program,Multipurpose / Facilities,flags,missing-development-council,172,10752443000,129,8362747000
+National Building Program,Multipurpose / Facilities,flags,potential-nep-insertion,25,1331647000,7,439147000
+National Building Program,Multipurpose / Facilities,flags,dpwh-transparency-match-not-verified,37,2822647000,15,1640147000
+National Building Program,Multipurpose / Facilities,flags,house-bill-only-our-comparison,26,1341647000,8,449147000
+National Building Program,Multipurpose / Facilities,flags,no-listed-dpwh-transparency-documents,48,2953647000,24,1761147000
+National Building Program,Multipurpose / Facilities,flags,no-selected-nep-counterpart,25,1331647000,7,439147000
+National Building Program,Multipurpose / Facilities,flags,repeated-allocation-amount,58,1220000000,36,695000000
+National Building Program,Multipurpose / Facilities,flags,missing-bp-202,26,1716647000,14,1244147000
+National Building Program,Multipurpose / Facilities,flags,missing-pow,68,4476347000,56,4003847000
+National Building Program,Multipurpose / Facilities,flags,missing-certificate-of-implementability,65,4291547000,53,3819047000
+National Building Program,Multipurpose / Facilities,flags,coordinate-falls-outside-its-named-locality-map-review,26,1291900000,15,688900000
+National Building Program,Multipurpose / Facilities,flags,out-of-place-map-review-printed-coordinate,26,1291900000,15,688900000
+National Building Program,Multipurpose / Facilities,flags,possible-project-doppelganger-coordinates-under-50-m-apart,15,757000000,8,277000000
+National Building Program,Multipurpose / Facilities,flags,mpb-historical-site-or-scope-repeat-candidate,4,322000000,4,322000000
+National Building Program,Multipurpose / Facilities,flags,historical-gaa-title-recurrence,2,300000000,2,300000000
+National Building Program,Multipurpose / Facilities,flags,historical-project-repeat-candidate,4,322000000,4,322000000
+National Building Program,Multipurpose / Facilities,flags,allocation-decrease,8,615121000,6,410000000
+National Building Program,Multipurpose / Facilities,flags,nep-counterpart-needs-scope-review,12,1491000000,8,1201000000
+National Building Program,Multipurpose / Facilities,flags,no-listed-pow,42,2759700000,42,2759700000
+National Building Program,Multipurpose / Facilities,flags,allocation-increase,3,240000000,1,180000000
+National Building Program,Multipurpose / Facilities,flags,nep-match-sources-disagree,1,10000000,1,10000000
+Network Development Program,Construction of By-Pass and Diversion Roads,total,all,374,44786384000,319,37678768000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,any,374,44786384000,319,37678768000
+Network Development Program,Construction of By-Pass and Diversion Roads,documents,none,16,1674309000,8,826865000
+Network Development Program,Construction of By-Pass and Diversion Roads,documents,partial,310,36624967000,282,33566305000
+Network Development Program,Construction of By-Pass and Diversion Roads,documents,complete,48,6487108000,29,3285598000
+Network Development Program,Construction of By-Pass and Diversion Roads,documents,unchecked,0,0,0,0
+Network Development Program,Construction of By-Pass and Diversion Roads,families,documents,374,44786384000,319,37678768000
+Network Development Program,Construction of By-Pass and Diversion Roads,families,history,103,12372420000,97,11740420000
+Network Development Program,Construction of By-Pass and Diversion Roads,families,cost,58,6610489000,47,4237107000
+Network Development Program,Construction of By-Pass and Diversion Roads,families,nep,103,13980106000,57,7331192000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,no-listed-rdc,202,24315907000,194,23862005000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,no-listed-dpwh-transparency-documents,374,44786384000,319,37678768000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,historical-project-repeat-candidate,102,12232420000,96,11600420000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,missing-development-council,310,36286172000,282,33108170000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,missing-geotagged-photos,93,11050633000,75,9372085000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,potential-nep-insertion,67,8598248000,31,3820190000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,missing-bp-202,16,1674309000,8,826865000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,missing-pow,16,1674309000,8,826865000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,high-cost-per-stated-meter-vs-peers,17,4950489000,10,2777107000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,dpwh-transparency-match-not-verified,149,17523556000,102,10869842000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,high-allocation-per-stated-meter,17,4950489000,10,2777107000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,house-bill-only-our-comparison,65,8268308000,31,3809000000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,missing-certificate-of-implementability,19,1994309000,11,1146865000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,no-selected-nep-counterpart,69,9198248000,31,3820190000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,historical-gaa-title-recurrence,6,602938000,6,602938000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,no-listed-geotagged-photos,29,4350120000,29,4350120000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,extreme-cost-per-stated-meter-vs-peers,6,1258750000,5,900000000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,nep-counterpart-needs-scope-review,24,2890381000,16,1619525000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,allocation-decrease,21,3381034000,16,2545252000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,implementing-office-changed-between-nep-and-hgab,5,360057000,3,170057000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,allocation-increase,4,590000000,4,590000000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,nep-match-sources-disagree,8,1609940000,2,91190000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,nep-counterpart-pairing-is-ambiguous,2,600000000,0,0
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,repeated-allocation-amount,39,1470000000,35,1270000000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,very-short-printed-project-range,2,190000000,2,190000000
+Network Development Program,Construction of By-Pass and Diversion Roads,flags,explicit-historical-chainage-overlap,2,79507000,2,79507000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,total,all,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,any,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,documents,none,0,0,0,0
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,documents,partial,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,documents,complete,0,0,0,0
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,documents,unchecked,0,0,0,0
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,families,documents,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,families,history,1,200000000,1,200000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,families,cost,1,315000000,1,315000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,missing-geotagged-photos,1,200000000,1,200000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,missing-development-council,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,no-listed-rdc,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,no-listed-dpwh-transparency-documents,2,515000000,2,515000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,no-listed-geotagged-photos,1,200000000,1,200000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,historical-project-repeat-candidate,1,200000000,1,200000000
+Network Development Program,Construction of Flyovers/ Interchanges/ Underpasses/ Long Span Bridges,flags,cost-per-meter-unavailable-length-review,1,315000000,1,315000000
+Network Development Program,Construction of Missing Links/ New Roads,total,all,165,22661099000,128,18396613000
+Network Development Program,Construction of Missing Links/ New Roads,flags,any,165,22661099000,128,18396613000
+Network Development Program,Construction of Missing Links/ New Roads,documents,none,9,940500000,4,295500000
+Network Development Program,Construction of Missing Links/ New Roads,documents,partial,130,18554188000,116,17174618000
+Network Development Program,Construction of Missing Links/ New Roads,documents,complete,26,3166411000,8,926495000
+Network Development Program,Construction of Missing Links/ New Roads,documents,unchecked,0,0,0,0
+Network Development Program,Construction of Missing Links/ New Roads,families,documents,165,22661099000,128,18396613000
+Network Development Program,Construction of Missing Links/ New Roads,families,history,44,6373591000,37,5293675000
+Network Development Program,Construction of Missing Links/ New Roads,families,nep,53,6343166000,17,2178680000
+Network Development Program,Construction of Missing Links/ New Roads,families,cost,11,3601460000,10,3301460000
+Network Development Program,Construction of Missing Links/ New Roads,flags,no-listed-rdc,89,12699895000,88,12599895000
+Network Development Program,Construction of Missing Links/ New Roads,flags,no-listed-dpwh-transparency-documents,165,22661099000,128,18396613000
+Network Development Program,Construction of Missing Links/ New Roads,flags,historical-project-repeat-candidate,39,5493675000,37,5293675000
+Network Development Program,Construction of Missing Links/ New Roads,flags,missing-development-council,129,18571618000,118,17265118000
+Network Development Program,Construction of Missing Links/ New Roads,flags,potential-nep-insertion,34,3789986000,8,589500000
+Network Development Program,Construction of Missing Links/ New Roads,flags,dpwh-transparency-match-not-verified,71,9289209000,35,5124723000
+Network Development Program,Construction of Missing Links/ New Roads,flags,nep-match-sources-disagree,12,1243700000,3,300000000
+Network Development Program,Construction of Missing Links/ New Roads,flags,no-selected-nep-counterpart,34,3789986000,8,589500000
+Network Development Program,Construction of Missing Links/ New Roads,flags,allocation-decrease,11,1231300000,5,750800000
+Network Development Program,Construction of Missing Links/ New Roads,flags,missing-geotagged-photos,42,6276250000,29,4836680000
+Network Development Program,Construction of Missing Links/ New Roads,flags,missing-bp-202,10,975500000,4,295500000
+Network Development Program,Construction of Missing Links/ New Roads,flags,missing-pow,11,1067000000,4,295500000
+Network Development Program,Construction of Missing Links/ New Roads,flags,house-bill-only-our-comparison,32,3558286000,7,439500000
+Network Development Program,Construction of Missing Links/ New Roads,flags,missing-certificate-of-implementability,12,1252000000,4,295500000
+Network Development Program,Construction of Missing Links/ New Roads,flags,high-cost-per-stated-meter-vs-peers,9,3391460000,8,3091460000
+Network Development Program,Construction of Missing Links/ New Roads,flags,high-allocation-per-stated-meter,9,3391460000,8,3091460000
+Network Development Program,Construction of Missing Links/ New Roads,flags,extreme-cost-per-stated-meter-vs-peers,9,3391460000,8,3091460000
+Network Development Program,Construction of Missing Links/ New Roads,flags,no-listed-geotagged-photos,8,1342937000,8,1342937000
+Network Development Program,Construction of Missing Links/ New Roads,flags,nep-counterpart-needs-scope-review,16,1960980000,6,996980000
+Network Development Program,Construction of Missing Links/ New Roads,flags,allocation-increase,4,665500000,1,265000000
+Network Development Program,Construction of Missing Links/ New Roads,flags,within-hgab-repeat-candidate,3,719916000,0,0
+Network Development Program,Construction of Missing Links/ New Roads,flags,within-nep-counterpart-repeat-candidate,1,131500000,0,0
+Network Development Program,Construction of Missing Links/ New Roads,flags,implementing-office-changed-between-nep-and-hgab,5,208600000,1,8600000
+Network Development Program,Construction of Missing Links/ New Roads,flags,historical-gaa-title-recurrence,3,207000000,1,47000000
+Network Development Program,Construction of Missing Links/ New Roads,flags,very-short-printed-project-range,2,210000000,2,210000000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,total,all,51,1656179000,48,1573179000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,any,51,1656179000,48,1573179000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,documents,none,3,316500000,3,316500000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,documents,partial,33,940809000,31,880809000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,documents,complete,15,398870000,14,375870000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Off-Carriageway Improvement - Primary Roads,families,documents,51,1656179000,48,1573179000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,families,nep,23,945946000,20,862946000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,families,cost,11,295501000,10,272501000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,no-listed-rdc,26,622184000,26,622184000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,no-listed-dpwh-transparency-documents,51,1656179000,48,1573179000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,missing-development-council,36,1257309000,34,1197309000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,missing-geotagged-photos,3,316500000,3,316500000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,potential-nep-insertion,22,745946000,19,662946000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,missing-bp-202,3,316500000,3,316500000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,missing-pow,3,316500000,3,316500000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,dpwh-transparency-match-not-verified,23,945946000,20,862946000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,house-bill-only-our-comparison,22,745946000,19,662946000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,missing-certificate-of-implementability,3,316500000,3,316500000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,no-selected-nep-counterpart,22,745946000,19,662946000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,high-cost-per-stated-meter-vs-peers,3,96801000,3,96801000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,high-allocation-per-stated-meter,3,96801000,3,96801000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,extreme-cost-per-stated-meter-vs-peers,1,5000000,1,5000000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,nep-counterpart-needs-scope-review,1,200000000,1,200000000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,allocation-decrease,1,200000000,1,200000000
+Network Development Program,Off-Carriageway Improvement - Primary Roads,flags,cost-per-meter-unavailable-length-review,8,198700000,7,175700000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,total,all,79,3030074000,57,2192074000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,any,79,3030074000,57,2192074000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,documents,none,9,388000000,2,253000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,documents,partial,59,2179856000,45,1526856000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,documents,complete,11,462218000,10,412218000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,families,documents,79,3030074000,57,2192074000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,families,nep,37,1473218000,15,635218000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,families,cost,17,885800000,14,766800000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,no-listed-rdc,34,1138356000,34,1138356000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,no-listed-dpwh-transparency-documents,79,3030074000,57,2192074000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,missing-development-council,67,2367856000,47,1779856000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,missing-geotagged-photos,13,772000000,3,297000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,potential-nep-insertion,36,1270218000,14,432218000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,dpwh-transparency-match-not-verified,42,1773218000,20,935218000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,house-bill-only-our-comparison,36,1270218000,14,432218000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,no-selected-nep-counterpart,36,1270218000,14,432218000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,missing-bp-202,9,388000000,2,253000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,missing-pow,10,428000000,2,253000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,missing-certificate-of-implementability,10,428000000,2,253000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,high-cost-per-stated-meter-vs-peers,4,320000000,4,320000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,high-allocation-per-stated-meter,4,320000000,4,320000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,repeated-allocation-amount,11,550000000,9,450000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,nep-counterpart-needs-scope-review,1,203000000,1,203000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,no-listed-geotagged-photos,1,44000000,1,44000000
+Network Development Program,Off-Carriageway Improvement - Secondary Roads,flags,cost-per-meter-unavailable-length-review,3,65800000,2,46800000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,total,all,42,1077879000,32,848379000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,any,42,1077879000,32,848379000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,documents,none,9,238500000,8,221500000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,documents,partial,29,726685000,20,514185000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,documents,complete,4,112694000,4,112694000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,families,documents,42,1077879000,32,848379000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,families,nep,21,493543000,11,264043000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,families,cost,7,278600000,6,228600000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,missing-geotagged-photos,13,280350000,12,263350000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,potential-nep-insertion,19,433193000,10,253693000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,missing-bp-202,9,238500000,8,221500000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,missing-pow,9,238500000,8,221500000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,dpwh-transparency-match-not-verified,21,493543000,11,264043000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,missing-development-council,38,965185000,28,735685000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,house-bill-only-our-comparison,19,433193000,10,253693000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,missing-certificate-of-implementability,9,238500000,8,221500000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,no-listed-dpwh-transparency-documents,42,1077879000,32,848379000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,no-selected-nep-counterpart,19,433193000,10,253693000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,no-listed-rdc,19,518865000,19,518865000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,high-cost-per-stated-meter-vs-peers,7,278600000,6,228600000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,high-allocation-per-stated-meter,7,278600000,6,228600000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,extreme-cost-per-stated-meter-vs-peers,6,275600000,5,225600000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,no-listed-geotagged-photos,4,41850000,4,41850000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,implementing-office-changed-between-nep-and-hgab,1,50000000,0,0
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,nep-counterpart-needs-scope-review,2,60350000,1,10350000
+Network Development Program,Off-Carriageway Improvement - Tertiary Roads,flags,allocation-decrease,1,50000000,0,0
+Network Development Program,Paving of Unpaved Roads - Primary Roads,total,all,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,flags,any,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,documents,none,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Primary Roads,documents,partial,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,documents,complete,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Primary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Primary Roads,families,documents,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,flags,no-listed-dpwh-transparency-documents,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,flags,missing-certificate-of-implementability,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,flags,no-listed-rdc,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Primary Roads,flags,missing-development-council,1,5000000,1,5000000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,total,all,3,21992000,3,21992000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,any,3,21992000,3,21992000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,documents,none,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,documents,partial,3,21992000,3,21992000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,documents,complete,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,families,documents,3,21992000,3,21992000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,families,nep,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,potential-nep-insertion,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,missing-bp-202,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,missing-pow,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,nep-match-sources-disagree,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,dpwh-transparency-match-not-verified,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,missing-development-council,3,21992000,3,21992000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,no-listed-dpwh-transparency-documents,3,21992000,3,21992000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,no-selected-nep-counterpart,1,9352000,1,9352000
+Network Development Program,Paving of Unpaved Roads - Secondary Roads,flags,no-listed-rdc,2,12640000,2,12640000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,total,all,13,569029000,12,494029000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,any,13,569029000,12,494029000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,documents,none,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,documents,partial,11,484029000,11,484029000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,documents,complete,2,85000000,1,10000000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,families,documents,13,569029000,12,494029000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,families,nep,8,327356000,7,252356000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,potential-nep-insertion,2,85000000,1,10000000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,dpwh-transparency-match-not-verified,4,145518000,3,70518000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,house-bill-only-our-comparison,2,85000000,1,10000000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,no-listed-dpwh-transparency-documents,13,569029000,12,494029000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,no-selected-nep-counterpart,2,85000000,1,10000000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,no-listed-rdc,9,423511000,9,423511000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,missing-development-council,11,484029000,11,484029000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,implementing-office-changed-between-nep-and-hgab,2,106582000,2,106582000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,nep-counterpart-needs-scope-review,2,60518000,2,60518000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,allocation-increase,5,232356000,5,232356000
+Network Development Program,Paving of Unpaved Roads - Tertiary Roads,flags,allocation-decrease,1,10000000,1,10000000
+Network Development Program,Road Widening - Primary Roads,total,all,71,4836582000,66,4635740000
+Network Development Program,Road Widening - Primary Roads,flags,any,71,4836582000,66,4635740000
+Network Development Program,Road Widening - Primary Roads,documents,none,3,101112000,0,0
+Network Development Program,Road Widening - Primary Roads,documents,partial,65,4493962000,63,4394232000
+Network Development Program,Road Widening - Primary Roads,documents,complete,3,241508000,3,241508000
+Network Development Program,Road Widening - Primary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Road Widening - Primary Roads,families,documents,71,4836582000,66,4635740000
+Network Development Program,Road Widening - Primary Roads,families,nep,9,523591000,4,322749000
+Network Development Program,Road Widening - Primary Roads,families,cost,1,5000000,1,5000000
+Network Development Program,Road Widening - Primary Roads,flags,no-listed-rdc,59,4071483000,59,4071483000
+Network Development Program,Road Widening - Primary Roads,flags,no-listed-dpwh-transparency-documents,71,4836582000,66,4635740000
+Network Development Program,Road Widening - Primary Roads,flags,missing-development-council,68,4595074000,63,4394232000
+Network Development Program,Road Widening - Primary Roads,flags,potential-nep-insertion,9,523591000,4,322749000
+Network Development Program,Road Widening - Primary Roads,flags,dpwh-transparency-match-not-verified,9,523591000,4,322749000
+Network Development Program,Road Widening - Primary Roads,flags,house-bill-only-our-comparison,7,433371000,4,322749000
+Network Development Program,Road Widening - Primary Roads,flags,no-selected-nep-counterpart,9,523591000,4,322749000
+Network Development Program,Road Widening - Primary Roads,flags,missing-geotagged-photos,4,106112000,1,5000000
+Network Development Program,Road Widening - Primary Roads,flags,high-cost-per-stated-meter-vs-peers,1,5000000,1,5000000
+Network Development Program,Road Widening - Primary Roads,flags,extreme-cost-per-stated-meter-vs-peers,1,5000000,1,5000000
+Network Development Program,Road Widening - Primary Roads,flags,high-allocation-per-stated-meter,1,5000000,1,5000000
+Network Development Program,Road Widening - Primary Roads,flags,implementing-office-changed-between-nep-and-hgab,1,84747000,0,0
+Network Development Program,Road Widening - Primary Roads,flags,missing-bp-202,3,101112000,0,0
+Network Development Program,Road Widening - Primary Roads,flags,missing-pow,3,101112000,0,0
+Network Development Program,Road Widening - Primary Roads,flags,nep-match-sources-disagree,2,90220000,0,0
+Network Development Program,Road Widening - Primary Roads,flags,missing-certificate-of-implementability,3,101112000,0,0
+Network Development Program,Road Widening - Secondary Roads,total,all,213,10900467000,189,8748537000
+Network Development Program,Road Widening - Secondary Roads,flags,any,213,10900467000,189,8748537000
+Network Development Program,Road Widening - Secondary Roads,documents,none,8,402750000,3,128345000
+Network Development Program,Road Widening - Secondary Roads,documents,partial,191,9662478000,175,7929953000
+Network Development Program,Road Widening - Secondary Roads,documents,complete,14,835239000,11,690239000
+Network Development Program,Road Widening - Secondary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Road Widening - Secondary Roads,families,documents,213,10900467000,189,8748537000
+Network Development Program,Road Widening - Secondary Roads,families,nep,44,3289870000,20,1137940000
+Network Development Program,Road Widening - Secondary Roads,families,cost,2,385500000,0,0
+Network Development Program,Road Widening - Secondary Roads,flags,no-listed-rdc,169,7468474000,168,7402799000
+Network Development Program,Road Widening - Secondary Roads,flags,no-listed-dpwh-transparency-documents,213,10900467000,189,8748537000
+Network Development Program,Road Widening - Secondary Roads,flags,missing-development-council,189,8828078000,178,8058298000
+Network Development Program,Road Widening - Secondary Roads,flags,missing-geotagged-photos,20,1825100000,3,128345000
+Network Development Program,Road Widening - Secondary Roads,flags,potential-nep-insertion,33,2605161000,12,663406000
+Network Development Program,Road Widening - Secondary Roads,flags,dpwh-transparency-match-not-verified,38,2934434000,16,915902000
+Network Development Program,Road Widening - Secondary Roads,flags,nep-match-sources-disagree,11,669579000,9,501856000
+Network Development Program,Road Widening - Secondary Roads,flags,no-selected-nep-counterpart,34,2631811000,13,690056000
+Network Development Program,Road Widening - Secondary Roads,flags,house-bill-only-our-comparison,26,2124328000,5,214850000
+Network Development Program,Road Widening - Secondary Roads,flags,high-cost-per-stated-meter-vs-peers,2,385500000,0,0
+Network Development Program,Road Widening - Secondary Roads,flags,extreme-cost-per-stated-meter-vs-peers,2,385500000,0,0
+Network Development Program,Road Widening - Secondary Roads,flags,high-allocation-per-stated-meter,2,385500000,0,0
+Network Development Program,Road Widening - Secondary Roads,flags,missing-pow,9,502750000,3,128345000
+Network Development Program,Road Widening - Secondary Roads,flags,missing-bp-202,8,402750000,3,128345000
+Network Development Program,Road Widening - Secondary Roads,flags,missing-certificate-of-implementability,9,418356000,4,143951000
+Network Development Program,Road Widening - Secondary Roads,flags,within-nep-counterpart-repeat-candidate,1,65675000,0,0
+Network Development Program,Road Widening - Secondary Roads,flags,allocation-increase,4,249981000,2,105481000
+Network Development Program,Road Widening - Secondary Roads,flags,implementing-office-changed-between-nep-and-hgab,2,142304000,1,65527000
+Network Development Program,Road Widening - Secondary Roads,flags,nep-counterpart-needs-scope-review,5,329273000,4,252496000
+Network Development Program,Road Widening - Secondary Roads,flags,allocation-decrease,1,89907000,1,89907000
+Network Development Program,Road Widening - Secondary Roads,flags,nep-counterpart-pairing-is-ambiguous,1,26650000,1,26650000
+Network Development Program,Road Widening - Tertiary Roads,total,all,38,2376194000,30,1891204000
+Network Development Program,Road Widening - Tertiary Roads,flags,any,38,2376194000,30,1891204000
+Network Development Program,Road Widening - Tertiary Roads,documents,none,3,396127000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,documents,partial,25,1385253000,21,1018929000
+Network Development Program,Road Widening - Tertiary Roads,documents,complete,10,594814000,7,485689000
+Network Development Program,Road Widening - Tertiary Roads,documents,unchecked,0,0,0,0
+Network Development Program,Road Widening - Tertiary Roads,families,documents,38,2376194000,30,1891204000
+Network Development Program,Road Widening - Tertiary Roads,families,nep,11,908576000,3,423586000
+Network Development Program,Road Widening - Tertiary Roads,flags,missing-geotagged-photos,6,747451000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,flags,potential-nep-insertion,10,871576000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,flags,dpwh-transparency-match-not-verified,12,959579000,4,474589000
+Network Development Program,Road Widening - Tertiary Roads,flags,missing-development-council,27,1607180000,23,1405515000
+Network Development Program,Road Widening - Tertiary Roads,flags,house-bill-only-our-comparison,11,908576000,3,423586000
+Network Development Program,Road Widening - Tertiary Roads,flags,no-listed-dpwh-transparency-documents,38,2376194000,30,1891204000
+Network Development Program,Road Widening - Tertiary Roads,flags,no-selected-nep-counterpart,10,871576000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,flags,no-listed-rdc,20,967926000,20,967926000
+Network Development Program,Road Widening - Tertiary Roads,flags,missing-bp-202,3,396127000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,flags,missing-pow,3,396127000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,flags,missing-certificate-of-implementability,3,396127000,2,386586000
+Network Development Program,Road Widening - Tertiary Roads,flags,nep-counterpart-needs-scope-review,1,37000000,1,37000000
+Network Development Program,Road Widening - Tertiary Roads,flags,nep-match-sources-disagree,1,37000000,1,37000000
+Network Development Program,Road Widening - Tertiary Roads,flags,allocation-decrease,1,37000000,1,37000000
