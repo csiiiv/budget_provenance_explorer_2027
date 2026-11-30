@@ -49,6 +49,7 @@ export default defineConfig({
         'nia-documents': fileURLToPath(new URL('./nia-documents.html', import.meta.url)),
         'nia-titles': fileURLToPath(new URL('./nia-titles.html', import.meta.url)),
         'dpwh-findings': fileURLToPath(new URL('./dpwh-findings.html', import.meta.url)),
+        'dpwh-clusters': fileURLToPath(new URL('./dpwh-clusters.html', import.meta.url)),
         'dpwh-provenance': fileURLToPath(new URL('./dpwh-provenance.html', import.meta.url)),
         dpwh: fileURLToPath(new URL('./dpwh.html', import.meta.url)),
       },

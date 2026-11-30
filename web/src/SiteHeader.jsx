@@ -75,6 +75,10 @@ export const dpwhPages = [
     index: '02', accent: 'var(--senate)',
     description: 'Compare documentary coverage and automated red flags by PAP or engineering office across the House and Senate stages.',
     features: ['PAP and office coverage matrices', 'House vs. Senate allocation breakdowns', 'Drill-down project records and CSV export'] },
+  { key: 'clusters', href: './dpwh-clusters.html', label: 'Clustering & grouping',
+    index: '03', accent: 'var(--nep)',
+    description: 'Identify Senate-surviving DPWH projects with repeated normalized titles or co-located GPS coordinates, grouped by cluster or office.',
+    features: ['Repeated-title clusters across barangays', 'Co-located GPS coordinate grids (~11m to ~1.1km)', 'Office rollups and CSV export'] },
 ]
 
 const programMeta = {
