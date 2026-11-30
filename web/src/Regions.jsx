@@ -3,8 +3,8 @@ import { fmtM, stageColor } from './lib.jsx'
 export default function Regions({ regions, senateScope }) {
   const max = Math.max(1, ...regions.flatMap((r) => [r.nep_m ?? 0, r.house_m ?? 0, r.senate_m ?? 0]))
   const short = (lab, key) => (lab || key || '').replace(/^REGION\s+/i, '').replace(/\s+-\s+/, ' · ')
-  const row = (label, v, color) => (
-    <div className="rrow" key={label}>
+  const row = (rowKey, label, v, color) => (
+    <div className="rrow" key={rowKey}>
       <div className="rlab" title={label}>{label}</div>
       <div className="rbar">
         <div className="rfill" style={{ width: Math.max(0, 100 * (v ?? 0) / max) + '%', background: color }}></div>
@@ -21,7 +21,7 @@ export default function Regions({ regions, senateScope }) {
           ([k, lab, c]) => (
             <div className="rcol" key={k}>
               <div className="rh" style={{ color: stageColor[c] }}>{lab}</div>
-              {regions.map((r) => row(short(r.label, r.key), r[k], stageColor[c]))}
+              {regions.map((r, i) => row(`${r.key ?? r.label ?? ''}-${i}`, short(r.label, r.key), r[k], stageColor[c]))}
             </div>
           ),
         )}
