@@ -83,6 +83,10 @@ export const dpwhPages = [
     index: '04', accent: 'var(--reinstated)',
     description: 'Place Senate-kept multi-purpose buildings with printed coordinates against OpenStreetMap residential outlines to find buildings inside subdivisions.',
     features: ['Printed coordinates tested against OSM outlines', 'Outline-level and per-MPB views with distances', 'Caveated placement, not an ownership finding'] },
+  { key: 'subdivisions-historical', href: './dpwh-mpb-subdivisions-historical.html', label: 'Historical MPBs (2015–2027)',
+    index: '05', accent: 'var(--da)',
+    description: 'Explore GPS-placed DPWH multi-purpose buildings across FY 2015–2027 against OpenStreetMap residential outlines to spot repeat subdivisions.',
+    features: ['FY 2015–2027 BetterGov MPB dataset (7,005 GPS-placed)', 'Filter by fiscal year, region, and OSM outline tier', 'Multi-year subdivision rollups and CSV export'] },
 ]
 
 const programMeta = {

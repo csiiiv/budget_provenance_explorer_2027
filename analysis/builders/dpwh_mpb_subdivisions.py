@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKBOOK = ROOT / 'bettergov-2027-senate-mpb.xlsx'
 SHEET = 'All 2027 HB MPB (incl Cut)'
 CANDIDATES = ROOT / 'analysis/data/osm_ph_subdivision_candidates.geojson'
+GATED_SIGNALS = ROOT / 'analysis/data/osm_ph_gated_signals.json'
 DPWH_BUNDLE = ROOT / 'web/public/data/dpwh.json'
 PSGC = ROOT / 'web/public/data/dpwh-psgc-locations.json'
 OUT = ROOT / 'web/public/data/dpwh-mpb-subdivisions.json'
@@ -198,15 +199,21 @@ def main():
             'nearest_kind': poly_meta[nearest_i]['kind'] if nearest_i is not None else '',
         })
 
+    gated_map = json.loads(GATED_SIGNALS.read_text(encoding='utf-8')).get('signals', {}) if GATED_SIGNALS.exists() else {}
     meta_by_id = {m['osm_id']: m for m in poly_meta}
     subdivisions = {}
     for osm_id, ids in by_sub.items():
         m = meta_by_id[osm_id]
+        g = gated_map.get(osm_id) or {}
         subdivisions[osm_id] = {
             'name': m['name'] or '(unnamed)',
             'kind': m['kind'],
             'tag_evidence': m['tag_evidence'],
             'osm_url': osm_url(osm_id),
+            'gated_tier': g.get('gated_tier', 'unknown'),
+            'gates': g.get('gates', 0),
+            'restricted_roads': g.get('restricted_roads', 0),
+            'perimeter_barriers': g.get('perimeter_barriers', 0),
             'mpb_ids': sorted(ids),
         }
 

@@ -11,6 +11,7 @@ const icons = {
   findings: <><path d="M4 19h16M7 16V9m5 7V5m5 11v-5"/><path d="M6 4h4l1 2h7"/></>,
   clusters: <><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/><path d="M9.6 9.5 11 14.2M14.4 9.5 13 14.2M10 8h4"/></>,
   subdivisions: <><path d="M3 20V10l4-3 4 3v10M11 20V6l4-2 6 3v13"/><path d="M6 14h.01M6 17h.01M15 11h.01M15 14h.01M15 17h.01"/></>,
+  'subdivisions-historical': <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
 }
 
 const tools = dpwhPages.filter(p => p.key !== 'home')

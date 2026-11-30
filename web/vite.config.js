@@ -51,6 +51,7 @@ export default defineConfig({
         'dpwh-findings': fileURLToPath(new URL('./dpwh-findings.html', import.meta.url)),
         'dpwh-clusters': fileURLToPath(new URL('./dpwh-clusters.html', import.meta.url)),
         'dpwh-mpb-subdivisions': fileURLToPath(new URL('./dpwh-mpb-subdivisions.html', import.meta.url)),
+        'dpwh-mpb-subdivisions-historical': fileURLToPath(new URL('./dpwh-mpb-subdivisions-historical.html', import.meta.url)),
         'dpwh-provenance': fileURLToPath(new URL('./dpwh-provenance.html', import.meta.url)),
         dpwh: fileURLToPath(new URL('./dpwh.html', import.meta.url)),
       },
