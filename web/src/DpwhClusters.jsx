@@ -57,7 +57,9 @@ function buildProjects(chains) {
       office: h.office || s?.office || 'Unspecified',
       pap: h.pap || s?.program || 'Unspecified',
       senatePage: s?.pdf_page ?? null,
-      action: c.actions?.house_senate || 'No Senate record',
+      action: c.actions?.house_senate === 'No Senate record' || !c.actions?.house_senate
+        ? 'Unchanged from House (not in A-4)'
+        : c.actions.house_senate,
     })
   }
   return out
@@ -337,7 +339,7 @@ function Dashboard({ bundle }) {
                               {cl.items.map((it) => (
                                 <tr key={it.id}>
                                   <td style={{ whiteSpace: 'nowrap' }}>
-                                    <a href={`./dpwh-provenance.html?q=${encodeURIComponent(it.id)}`}>{it.id} ↗</a>
+                                    <a href={`./dpwh-provenance.html?q=${encodeURIComponent(it.id)}`} style={{ color: '#7cb3ff' }}>{it.id} ↗</a>
                                   </td>
                                   <td>
                                     <div>{it.displayTitle}</div>
