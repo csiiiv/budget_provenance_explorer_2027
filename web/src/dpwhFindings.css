@@ -91,3 +91,9 @@
   .pap-tools{grid-template-columns:minmax(0,1fr)}
   .pap-table tbody td strong{font-size:17px}.pap-table tbody td small{font-size:14px}
 }
+
+/* Drill-down exports remain easy to locate on mobile and desktop. */
+.pap-record-exports{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.pap-record-exports small{flex-basis:100%;color:var(--dim);font-size:12px}
+.pap-record-dialog .pap-record-export-primary:not(:disabled){background:var(--nep);border-color:var(--nep);color:#10151c;font-weight:600}
+@media(max-width:760px){.pap-record-exports{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.pap-record-exports button{width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}}
