@@ -393,15 +393,13 @@ function App() {
         <DpwhStageFlow controls={bundle.budget_controls} projects={projects} totals={totals} />
       </Suspense>
     )} senateScope="Annex A-4 listed rows" data={{ projects, ...geography, manifest: { totals } }} config={config}
-    header={<PageHeader program="dpwh"
+    header={<PageHeader program="dpwh" section="provenance"
         title="DPWH Provenance Explorer — FY2027 budget chain"
         sub="NEP Vol 2B · House HB 10858 I-C 3rd reading · HGAB review set · Senate Annex A-4"
         badges={[
           `${t.nep.rows.toLocaleString()} NEP · ${t.house.rows.toLocaleString()} House · ${t.senate.rows.toLocaleString()} A-4 rows`,
           `${review.hgab_rows.toLocaleString()} review rows · ${review.flag_entries.toLocaleString()} red flags`,
-        ]}>
-      <p><a href="./dpwh-findings.html">PAP-level flag breakdown and allocations →</a></p>
-    </PageHeader>}
+        ]} />}
     footer={`DPWH export · ${bundle.inputs['analysis/data/dpwh_comparison_all_2027.csv'].slice(0, 8)} inputs · ${projects.length.toLocaleString()} chain records`}>
     {bundle.budget_controls && <DpwhBudgetControls controls={bundle.budget_controls}
       listed={t.senate.amount_php} />}

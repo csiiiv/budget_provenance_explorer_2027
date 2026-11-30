@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { SiteNav } from './SiteHeader.jsx'
+import { PageHeader } from './SiteHeader.jsx'
 import DpwhCellRecords from './DpwhCellRecords.jsx'
 import {useFindingsRoute} from './dpwhFindingsRoute.js'
 import './styles.css'
@@ -99,7 +99,9 @@ function App(){
     const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}))
     const a=document.createElement('a');a.href=u;a.download='dpwh-'+(isOffice?'deo':'pap')+'-'+stage+'-'+mode+'.csv';a.click();URL.revokeObjectURL(u)
   }
-  return <><SiteNav current="dpwh"/><header><h1>DPWH — Document coverage and flag breakdown</h1><p>FY2027 House third reading and Senate Committee Report · project-level documentary evidence and automated flags</p><a href="./dpwh.html">← DPWH provenance explorer</a></header><main>
+  return <><PageHeader program="dpwh" section="findings"
+      title="DPWH — Document coverage and flag breakdown"
+      sub="FY2027 House third reading and Senate Committee Report · project-level documentary evidence and automated flags" /><main>
     <section className="panel pap-tools"><label>Group by<select value={grouping} onChange={e=>update({group:e.target.value,region:'',officeType:'',q:'',sort:'total',dir:'desc'})}><option value="pap">Program / PAP</option><option value="office">Implementing office / DEO</option></select></label></section>
     {error?<p role="alert">Unable to load the findings: {error}</p>:!currentReport?<p role="status">Loading summaries…</p>:<>
     <details className="panel pap-methodology" open={scopeOpen} onToggle={e=>setScopeOpen(e.currentTarget.open)}><summary>Scope and methodology</summary><p>House project leaves grouped by official program and PAP or by the printed House region and implementing office, preserving uncategorized rows. Office grouping is not a legislative-district assignment; regional, central and unspecified offices are kept separately. Senate amounts reflect the linked Annex A-4 amendment; an unlisted House project is carried forward. Senate counts include only projects with a positive surviving allocation. This is a House-anchored estimate, not the entire Senate DPWH budget.</p><p>Document categories are based on the five key documents found in the HGAB review snapshot: zero, one to four, five, or unknown. Zero key documents does not necessarily mean no other documents exist. Five documents does not establish technical clearance. Automated flags and families overlap; each project is counted once per code or family, so their allocations must not be added.</p><p>Excluded: {num.format(report.excluded.house_controls)} House control chains; {num.format(report.excluded.senate_unlinked_rows)} Senate rows outside the House-leaf population ({money.format(report.excluded.senate_unlinked_php)}). Linked House amount mismatches: {num.format(report.excluded.linked_house_amount_mismatches)}. No risk status is inferred for these exclusions.</p></details>

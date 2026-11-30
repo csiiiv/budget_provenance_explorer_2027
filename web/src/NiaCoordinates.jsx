@@ -27,7 +27,8 @@ function Dashboard({bundle}){
   const [category,setCategory]=useState('')
   const [fund,setFund]=useState('')
   const [status,setStatus]=useState('')
-  const [q,setQ]=useState('')
+  const [q,setQ]=useState(()=>new URLSearchParams(window.location.search).get('q')||'')
+  useEffect(()=>{const u=new URL(window.location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');const n=`${u.pathname}${u.search}${u.hash}`,c=`${window.location.pathname}${window.location.search}${window.location.hash}`;if(n!==c)window.history.replaceState(window.history.state,'',n)},[q])
   const [page,setPage]=useState(1)
   const change=setter=>v=>{setter(v);setPage(1)}
   const scope=all.filter(r=>(!region||r.region===region)&&(!category||r.category===category))

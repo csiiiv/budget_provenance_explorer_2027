@@ -1,0 +1,47 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import './styles.css'
+import './niaSection.css'
+import { SiteNav, dpwhPages } from './SiteHeader.jsx'
+
+// DPWH hub, mirroring the FMR and NIA landing layout (nia-hub classes) so all
+// three program hubs share one visual language: intro, tool cards, methodology note.
+const icons = {
+  provenance: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M6.5 10v7a1 1 0 0 0 1 1H14"/></>,
+  findings: <><path d="M4 19h16M7 16V9m5 7V5m5 11v-5"/><path d="M6 4h4l1 2h7"/></>,
+}
+
+const tools = dpwhPages.filter(p => p.key !== 'home')
+
+function Landing() {
+  return <>
+    <SiteNav current="dpwh" />
+    <main className="nia-hub">
+      <section className="nia-hub-intro">
+        <p className="nia-hub-eyebrow">Department of Public Works and Highways · FY2027</p>
+        <h1>DPWH Budget Explorer</h1>
+        <p>Explore how DPWH infrastructure proposals, allocations, documentary evidence and automated review flags change across the budget process. Choose a tool to investigate the data from a different perspective.</p>
+        <div className="nia-hub-stages" aria-label="Budget sources"><span>NEP Vol. II-B</span><span aria-hidden="true">→</span><span>House bill</span><span aria-hidden="true">→</span><span>HGAB review set</span><span aria-hidden="true">→</span><span>Senate Annex A-4</span></div>
+      </section>
+      <section aria-labelledby="tools-heading">
+        <h2 id="tools-heading" className="nia-hub-section-title">Analysis tools</h2>
+        <div className="nia-hub-grid">{tools.map(p => <a className="nia-hub-card" key={p.key} href={p.href} style={{ '--tool-accent': p.accent }}>
+          <div className="nia-hub-card-top"><span className="nia-hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[p.key]}</svg></span><span className="nia-hub-index">{p.index}</span></div>
+          <h3>{p.label}</h3><p>{p.description}</p>
+          <ul>{p.features.map(f => <li key={f}>{f}</li>)}</ul>
+          <span className="nia-hub-open">Open {p.label.toLowerCase()} <span aria-hidden="true">↗</span></span>
+        </a>)}</div>
+      </section>
+      <section className="panel nia-hub-note"><h2>Sources and methodology</h2><p>These views use retained NEP, House third-reading, HGAB review-set and Senate Annex A-4 records. Automated review flags and document-coverage checks reflect available files in the retained drop and have limitations; a missing document is not proof of non-existence.</p><a href="./about.html">Read the methodology and source guides ↗</a></section>
+    </main>
+  </>
+}
+
+// Preserve old DPWH explorer bookmarks (?q= deep links) while making the
+// plain URL the DPWH hub, mirroring the FMR.html and nia.html redirect pattern.
+const url = new URL(window.location.href)
+if (url.searchParams.get('q')) {
+  window.location.replace('./dpwh-provenance.html' + url.search + url.hash)
+} else {
+  createRoot(document.getElementById('app')).render(<Landing />)
+}

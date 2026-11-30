@@ -34,7 +34,15 @@ function Dashboard({ projects }) {
   const [region, setRegion] = useState('')
   const [fund, setFund] = useState('')
   const [status, setStatus] = useState('')
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
+  useEffect(() => {
+    const u = new URL(window.location.href)
+    if (q) u.searchParams.set('q', q)
+    else u.searchParams.delete('q')
+    const next = `${u.pathname}${u.search}${u.hash}`
+    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== curr) window.history.replaceState(window.history.state, '', next)
+  }, [q])
   const [page, setPage] = useState(1)
   const change = setter => v => { setter(v); setPage(1) }
   const scope = all.filter(r => (!region || r.region === region))

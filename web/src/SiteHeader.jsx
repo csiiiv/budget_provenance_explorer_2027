@@ -65,10 +65,22 @@ export const niaPages = [
     features: ['Interactive geographic view', 'Workbook site coordinates', 'Project evidence drawer'] },
 ]
 
+export const dpwhPages = [
+  { key: 'home', href: './dpwh.html', label: 'DPWH overview' },
+  { key: 'provenance', href: './dpwh-provenance.html', label: 'Provenance explorer',
+    index: '01', accent: 'var(--house)',
+    description: 'Trace DPWH infrastructure items through NEP Vol. II-B, House HB 10858 third reading, the HGAB review set and Senate Annex A-4.',
+    features: ['Budget controls and stage flows', 'Project chains and Annex A-4 changes', 'Review flags and document evidence'] },
+  { key: 'findings', href: './dpwh-findings.html', label: 'Document & flag breakdown',
+    index: '02', accent: 'var(--senate)',
+    description: 'Compare documentary coverage and automated red flags by PAP or engineering office across the House and Senate stages.',
+    features: ['PAP and office coverage matrices', 'House vs. Senate allocation breakdowns', 'Drill-down project records and CSV export'] },
+]
+
 const programMeta = {
   fmr: { sections: fmrPages, navLabel: 'FMR tools' },
   nia: { sections: niaPages, navLabel: 'NIA tools' },
-  dpwh: {},
+  dpwh: { sections: dpwhPages, navLabel: 'DPWH tools' },
 }
 
 export function SiteNav({ current }) {

@@ -40,13 +40,23 @@ function Dashboard({ data }) {
   const [drop, setDrop] = useState('review')
   const [region, setRegion] = useState('')
   const [category, setCategory] = useState('')
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
   const [status, setStatus] = useState('')
   const [sort, setSort] = useState('gap')
   const [view, setView] = useState('projects')
   const [strength, setStrength] = useState('')
   const [folder, setFolder] = useState('')
-  const [pkgQuery, setPkgQuery] = useState('')
+  const [pkgQuery, setPkgQuery] = useState(() => new URLSearchParams(window.location.search).get('pkgQ') || '')
+  useEffect(() => {
+    const u = new URL(window.location.href)
+    if (query) u.searchParams.set('q', query)
+    else u.searchParams.delete('q')
+    if (pkgQuery) u.searchParams.set('pkgQ', pkgQuery)
+    else u.searchParams.delete('pkgQ')
+    const next = `${u.pathname}${u.search}${u.hash}`
+    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== curr) window.history.replaceState(window.history.state, '', next)
+  }, [query, pkgQuery])
   const [page, setPage] = useState(1)
   const active = data[drop]
   const rows = active.coverage

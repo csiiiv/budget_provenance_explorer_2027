@@ -145,6 +145,14 @@ export default function Explorer({ projects, regions, localities, locality, setL
     ['senate_insertion', 'Senate insertion'], ['da_only', 'DA without NEP/House link'],
   ]
   const [q, setQ] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (q) url.searchParams.set('q', q)
+    else url.searchParams.delete('q')
+    const next = `${url.pathname}${url.search}${url.hash}`
+    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== curr) window.history.replaceState(window.history.state, '', next)
+  }, [q])
   const [region, setRegion] = useState('')
   const [status, setStatus] = useState('')
   const [type, setType] = useState('')
