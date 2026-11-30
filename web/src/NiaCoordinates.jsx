@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import NiaSectionNav from './NiaSectionNav.jsx'
+import {PageHeader} from './SiteHeader.jsx'
 import {classes,funding,classify,summarize} from './niaCoordinateCoverage.mjs'
 import {csv} from './niaCoverageModel.mjs'
 import './styles.css'
@@ -61,5 +61,5 @@ function Dashboard({bundle}){
     <section className="panel"><h2>Interpretation and limitations</h2><p>Evidence is classified in this order: at least one eligible linked workbook point; nonempty raw linked workbook coordinate cell; coordinate-pattern detection in NEP, House, Senate or linked workbook descriptions; otherwise no detected evidence. Chains without October workbook rows (Senate insertions and reallocation recipients) carry evidence on their NIA submission-only entries, joined by Excel row, title, amount, and geography; held workbook matches are not automatically attributed. The text-pattern test is not a complete coordinate parser and may miss unusual formats. Chainage alone is not geographic coordinates.</p><p>Coverage does not establish accuracy, completeness, formal funding criteria or causation. The relationship between coordinate evidence and funding is descriptive. The map uses only eligible workbook points; other evidence remains available for review.</p></section>
   </main>
 }
-function App(){const [bundle,setBundle]=useState(null),[error,setError]=useState('');useEffect(()=>{fetch(new URL('data/nia.json',window.location.href)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(setBundle).catch(e=>setError(e.message))},[]);return <><header><h1>NIA Coordinate Coverage Analysis — FY2027</h1><NiaSectionNav current="coordinates"/></header>{error?<main role="alert">Unable to load NIA data: {error}</main>:bundle?<Dashboard bundle={bundle}/>:<main role="status">Loading NIA records…</main>}</>}
+function App(){const [bundle,setBundle]=useState(null),[error,setError]=useState('');useEffect(()=>{fetch(new URL('data/nia.json',window.location.href)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(setBundle).catch(e=>setError(e.message))},[]);return <><PageHeader program="nia" section="coordinates" title="NIA Coordinate Coverage Analysis — FY2027"/>{error?<main role="alert">Unable to load NIA data: {error}</main>:bundle?<Dashboard bundle={bundle}/>:<main role="status">Loading NIA records…</main>}</>}
 createRoot(document.getElementById('app')).render(<App/>)

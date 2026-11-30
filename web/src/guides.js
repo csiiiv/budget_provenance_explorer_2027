@@ -8,6 +8,7 @@ export const guides = [
     ["budget_provenance_explorer_design_guide", "Designing a provenance explorer"],
   ]],
   ["Program evidence", [
+    ["hard_pork_red_flags_fill_plan", "Infrastructure budget and document flag methodology"],
     ["fmr_budget_chain_web", "FMR budget chain and web app"],
     ["fmr_budget_chain_edge_cases", "FMR matching edge cases"],
     ["nia_provenance_explorer", "NIA explorer methodology"],

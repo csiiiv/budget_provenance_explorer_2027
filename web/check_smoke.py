@@ -59,7 +59,7 @@ def main():
             errors = []
             page.on('pageerror', lambda exc: errors.append(str(exc)))
             page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
-            page.goto(f'http://127.0.0.1:{server.server_port}/')
+            page.goto(f'http://127.0.0.1:{server.server_port}/FMR.html')
 
             explorer = page.locator('#explorer')
             expect(explorer.get_by_role('searchbox')).to_be_visible()

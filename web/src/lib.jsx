@@ -23,6 +23,7 @@ export const statusLabel = {
   reinstated: 'reinstated', none: '—',
 }
 export const reasonLabel = {
+  coordinate_order: 'latitude and longitude order corrected',
   coords: 'GPS coordinates corrected (title unchanged)',
   title: 'project name corrected',
   title_and_coords: 'name and GPS coordinates corrected',

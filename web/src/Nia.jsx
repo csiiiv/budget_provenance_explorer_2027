@@ -7,7 +7,8 @@ import { fmtBudget, fmtM } from './lib.jsx'
 import { BudgetStageRail } from './StageRail.jsx'
 import NiaCoordinateMap, { formatMapPoint, workbookMapPoints, submissionMapPoints } from './NiaCoordinateMap.jsx'
 import './styles.css'
-import NiaSectionNav from './NiaSectionNav.jsx'
+import { PageHeader, SiteNav } from './SiteHeader.jsx'
+import { PdfPageLink } from './PdfPreviewModal.jsx'
 
 const stages = [
   ['nep', 'NEP'], ['house', 'House'], ['oct10', 'NIA Oct 10'],
@@ -586,7 +587,10 @@ function Evidence({ rec, initialStage, sources, onClose, onJump, projects, title
               to={key === 'house' ? rec.stageTitles.house : r.title || r.senate_title || r.hb_title} />
             {r.source && <DetailTable label="Source reference" pairs={[
               ['Source ID', r.id],
-              ['source', r.source.source_pdf], ['PDF page', r.source.pdf_page],
+              ['source', r.source.source_pdf],
+              ['PDF page', r.source.pdf_page != null && (key === 'nep' || key === 'house')
+                ? <PdfPageLink docKey={key === 'nep' ? 'nia-nep' : 'hb-ib'} page={r.source.pdf_page} title={r.source.source_pdf || (key === 'nep' ? 'NIA NEP (FY 2027)' : 'HB 10858 Vol I-B')}>p. {r.source.pdf_page} · Preview PDF</PdfPageLink>
+                : r.source.pdf_page],
               ['printed page', r.source.printed_page], ['row', r.source.row_number],
               ['vertical position', r.source.y0], ['category', r.category], ['province', r.province],
             ]} />}
@@ -813,8 +817,8 @@ function App({ mode = 'explorer' } = {}) {
     }
   }, [bundle, compare])
 
-  if (error) return <p role="alert">Unable to load the NIA export ({error}).</p>
-  if (!bundle) return <div className="loading" role="status">Loading NIA records…</div>
+  if (error) return <><SiteNav current="nia" /><p role="alert">Unable to load the NIA export ({error}).</p></>
+  if (!bundle) return <><SiteNav current="nia" /><div className="loading" role="status">Loading NIA records…</div></>
 
   const totals = Object.fromEntries(Object.entries(bundle.totals).map(([stage, data]) =>
     [`${stage}_m`, data.amount_php / 1e6]))
@@ -829,21 +833,15 @@ function App({ mode = 'explorer' } = {}) {
   const delta = (bundle.totals.senate.amount_php - bundle.totals.house.amount_php) / 1e6
   return <><ProvenancePage data={{ projects, ...geography, manifest: { totals: { ...totals, counts } } }}
     config={config}
-    header={<>
-      <h1>{compare
-        ? 'NIA Title Comparison — FY2027 stages'
-        : 'NIA Provenance Explorer — FY2027 budget chain'}</h1>
-      <span className="sub">{compare
-        ? 'Side-by-side titles across NEP · House · NIA workbooks · Senate Annex A-3'
-        : 'NEP · House HB 10858 · NIA workbooks · Senate Annex A-3'}</span>
-      <div className="badges"><span className="badge">{bundle.totals.nep.rows} NEP · {bundle.totals.house.rows} House · {bundle.totals.senate.rows} Senate rows</span></div>
-      <a href="./index.html">FMR Provenance Explorer</a>
-      {' · '}
-      <a href="./dpwh.html">DPWH Provenance Explorer</a>
-      {' · '}
-      <NiaSectionNav current={compare ? 'titles' : 'provenance'} />
-      <Downloads program="nia" />
-    </>}
+    header={<PageHeader program="nia" section={compare ? 'titles' : 'provenance'}
+        title={compare
+          ? 'NIA Title Comparison — FY2027 stages'
+          : 'NIA Provenance Explorer — FY2027 budget chain'}
+        sub={compare
+          ? 'Side-by-side titles across NEP · House · NIA workbooks · Senate Annex A-3'
+          : 'NEP · House HB 10858 · NIA workbooks · Senate Annex A-3'}
+        badges={[`${bundle.totals.nep.rows} NEP · ${bundle.totals.house.rows} House · ${bundle.totals.senate.rows} Senate rows`]}
+        actions={<Downloads program="nia" />} />}
     footer={`NIA ledger ${bundle.inputs['data_formalization/data/ledger/nia.jsonl'].slice(0, 8)} · ${projects.length.toLocaleString()} chain records`}>
     <div className="kpirow">
       {compare ? <>

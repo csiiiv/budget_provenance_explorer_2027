@@ -1,6 +1,6 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import NiaSectionNav, { niaPages } from './NiaSectionNav.jsx'
+import { SiteNav, niaPages } from './SiteHeader.jsx'
 import './styles.css'
 import './niaSection.css'
 
@@ -13,7 +13,7 @@ const icons = {
 }
 function Landing() {
   return <>
-    <header className="nia-hub-top"><span className="sub">FY2027 Budget Provenance Explorers</span><nav aria-label="Other explorers"><a href="./index.html">FMR</a><a href="./dpwh.html">DPWH</a><a href="./about.html">About & methodology</a></nav></header>
+    <SiteNav current="nia" />
     <main className="nia-hub">
       <section className="nia-hub-intro">
         <p className="nia-hub-eyebrow">National Irrigation Administration · FY2027</p>

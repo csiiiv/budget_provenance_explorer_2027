@@ -4,7 +4,6 @@ import remarkGfm from "remark-gfm"
 import rehypeSlug from "rehype-slug"
 import { guides, guideDownload, guideUrl, scrollToFragment } from "./guides.js"
 
-const documents = import.meta.glob("../../docs/*.md", { import: "default", query: "?raw" })
 const guideNames = new Set(guides.flatMap(([, links]) => links.map(([name]) => name)))
 const repository = "https://github.com/csiiiv/DPWH-NEP-HB-2027-ANALYSIS"
 
@@ -39,7 +38,13 @@ export default function GuideReader({ name, title }) {
   useEffect(() => {
     document.title = `${title} | FY2027 Budget Explorers`
     let active = true
-    documents[`../../docs/${name}.md`]().then((text) => {
+    setSource(null)
+    setHeadings([])
+    setFailed(false)
+    fetch(guideDownload(name)).then((response) => {
+      if (!response.ok) throw new Error(`Guide request failed (${response.status})`)
+      return response.text()
+    }).then((text) => {
       if (active) setSource(text)
     }).catch(() => {
       if (active) setFailed(true)

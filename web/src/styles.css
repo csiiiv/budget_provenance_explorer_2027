@@ -127,7 +127,6 @@ tr.row:hover { background: var(--panel2); }
 .stage { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .stage h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .stage .t { font-size: 12.5px; color: var(--text); }
-.stage .meta { font-size: 11.5px; color: var(--dim); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
 .missing { border-style: dashed; opacity: .75; }
 .missing h4 { color: var(--faint); }
 .arrow { color: var(--faint); text-align: center; margin: 4px 0; font-size: 12px; }
@@ -263,6 +262,11 @@ footer { color: var(--faint); font-size: 11.5px; padding: 0 24px 18px; }
 
 .stage-status .stage-note { color: #d2b5f4; white-space: normal; }
 
+/* .meta pairs are used both inside .stage and in repboxes/callouts; keep the
+   key/value pairs visually separated instead of collapsing into one line. */
+.meta { font-size: 11.5px; color: var(--dim); margin-top: 4px; display: flex; gap: 4px 10px; flex-wrap: wrap; }
+.meta > span { min-width: 0; overflow-wrap: anywhere; }
+
 .drawer-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; margin-top: 8px; }
 .drawer-meta > span { min-width: 0; overflow-wrap: anywhere; }
 .detail .field { overflow-wrap: anywhere; }
@@ -271,6 +275,7 @@ footer { color: var(--faint); font-size: 11.5px; padding: 0 24px 18px; }
 .detail-table th, .detail-table td { text-align: left; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
 .detail-table th { width: 36%; color: var(--dim); }
 .detail-table td { font-variant-numeric: tabular-nums; }
+.repbox .detail-table { margin-top: 8px; }
 
 /* Annex A-3 hierarchy trail with printed region/province roll-ups */
 .annex-trail { margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Trail from './AnnexTrail.jsx'
 import StageRail from './StageRail.jsx'
+import { PdfPageLink } from './PdfPreviewModal.jsx'
 import {
   Chip, coordsDiffer, fmtCoords, fmtM, nepHouseChips, houseSenateChips, actionLabel,
   reasonLabel, statusLabel, titlesDiffer, typeLabel, typeShort,
@@ -114,7 +115,10 @@ function AnnexTrailWrap({ rec }) {
     rows={[{
       name: sub.name || s.region_label,
       amounts: `House ${fmtM(sub.gab_php / 1e6)} → Senate ${fmtM(sub.sv_php / 1e6)}`,
-      note: `${share ? `this row is ${share} of it` : 'region subtotal'} · annex p.${sub.pdf_page}`,
+      note: <>{`${share ? `this row is ${share} of it` : 'region subtotal'} · `}
+        {sub.pdf_page != null
+          ? <SenatePageRef page={sub.pdf_page} label={`annex p.${sub.pdf_page}`} />
+          : 'annex p.—'}</>,
     }]}
   />
 }
@@ -181,6 +185,39 @@ export function Meta({ pairs }) {
       {pairs.filter(([k, v]) => v != null && v !== '')
         .map(([k, v], i) => <span key={i}><b style={{ color: 'var(--faint)' }}>{k}:</b> {v}</span>)}
     </div>
+  )
+}
+
+// Annex A-1 row ids encode their own PDF page (senate_a1:p16:r147 → p. 16).
+export const SENATE_A1_DOC_KEY = 'senate-a1'
+export const SENATE_A1_TITLE = 'Senate CR Annex A-1 — DA Farm-to-Market Roads (FY 2027)'
+
+export function senateAnnexPage(rowId) {
+  const match = /^senate_a1:p(\d+):r\d+$/.exec(rowId || '')
+  return match ? Number(match[1]) : null
+}
+
+// Clickable Senate annex row reference — opens the annex PDF preview at the
+// row's page. Falls back to plain text for ids that don't parse.
+export function SenateRowRef({ rowId, children }) {
+  if (!rowId) return null
+  const page = senateAnnexPage(rowId)
+  if (page == null) return <>{children || rowId}</>
+  return (
+    <PdfPageLink docKey={SENATE_A1_DOC_KEY} page={page} title={SENATE_A1_TITLE}>
+      {children || rowId}
+    </PdfPageLink>
+  )
+}
+
+// Clickable Senate annex page reference (for records that carry a page but
+// not a row id).
+export function SenatePageRef({ page, label }) {
+  if (page == null) return null
+  return (
+    <PdfPageLink docKey={SENATE_A1_DOC_KEY} page={page} title={SENATE_A1_TITLE}>
+      {label || `p. ${page}`}
+    </PdfPageLink>
   )
 }
 
@@ -395,7 +432,9 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
           <Flags flags={rec.nep.flags} />
           <DetailTable label="Allocation" pairs={[[ 'NEP amount', fmtM(rec.nep.amount_m)]]} />
           <DetailTable label="Source reference" pairs={[
-            ['Source ID', rec.nep.id], ['PDF page', rec.nep.page], ['Match method', rec.nep.match],
+            ['Source ID', rec.nep.id],
+            ['PDF page', rec.nep.page != null ? <PdfPageLink docKey="fmr-nep" page={rec.nep.page} title="FMR NEP (FY 2027)">p. {rec.nep.page} · Preview PDF</PdfPageLink> : null],
+            ['Match method', rec.nep.match],
           ]} />
         </> : empty(emptyNep(rec))}</>, !rec.nep)}
 
@@ -417,7 +456,9 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
             from={coordsDiffer(rec.nep?.coords, rec.house_coords) ? fmtCoords(rec.nep.coords) : null}
             to={fmtCoords(rec.house_coords)} />
           <Flags flags={rec.house_flags} />
-          <DetailTable label="Source reference" pairs={[[ 'PDF page', rec.house_page]]} />
+          <DetailTable label="Source reference" pairs={[
+            ['PDF page', rec.house_page != null ? <PdfPageLink docKey="hb-ib" page={rec.house_page} title="HB 10858 Vol I-B (2nd reading)">p. {rec.house_page} · Preview PDF</PdfPageLink> : null],
+          ]} />
         </> : empty(emptyHouse(rec))}</>, rec.house_m == null)}
 
       </>}
@@ -466,8 +507,12 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
             to={fmtCoords(rec.restated_by?.to_coords || rec.senate.senate_coords
               || rec.senate.hb_coords)} />
           <DetailTable label="Annex A-1 source" pairs={[['Status', statusLabel[rec.senate.status]],
-                        ['annex action', rec.senate.source_status], ['annex page', rec.senate.page], ['match', rec.senate.match],
-                        ['annex row', rec.senate.id]]} />
+                        ['annex action', rec.senate.source_status],
+                        ['annex page', rec.senate.page != null
+                          ? <SenatePageRef page={rec.senate.page} label={`p. ${rec.senate.page} · Preview PDF`} />
+                          : null],
+                        ['match', rec.senate.match],
+                        ['annex row', rec.senate.id ? <SenateRowRef rowId={rec.senate.id} /> : null]]} />
         </> : empty(emptySenate(rec)), !rec.senate)}
 
       {rec.restated_by && (
@@ -475,17 +520,23 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
           <div className="lab">⇄ Paired Senate insertion (realignment)</div>
           <div className="empty" style={{ marginTop: 6 }}>
             {reasonLabel[rec.restated_by.reason] || 'Corrected'}. Annex deleted this House line
-            and re-inserted it as <b>{rec.restated_by.id}</b> for {fmtM(rec.restated_by.sv_m)}.
+            (row <SenateRowRef rowId={rec.restated_by.cut_id} />) and re-inserted it as{' '}
+            <SenateRowRef rowId={rec.restated_by.id}><b>{rec.restated_by.id}</b></SenateRowRef> for{' '}
+            {fmtM(rec.restated_by.sv_m)}.
             Effective Senate funding is the insertion amount, not ₱0.
           </div>
           <FieldDiff label="Title" from={null} to={rec.restated_by.title} />
           <FieldDiff label="GPS (cut → insertion)" mono={true}
             from={fmtCoords(rec.restated_by.from_coords)}
             to={fmtCoords(rec.restated_by.to_coords)} />
-          <Meta pairs={[['reason', rec.restated_by.reason],
-                        ['similarity', rec.restated_by.similarity + '%'],
-                        ['cut annex row', rec.restated_by.cut_id],
-                        ['insertion annex row', rec.restated_by.id]]} />
+          <DetailTable label="Realignment evidence" pairs={[
+            ['reason', reasonLabel[rec.restated_by.reason] || rec.restated_by.reason],
+            ['title similarity', rec.restated_by.similarity != null ? rec.restated_by.similarity + '%' : null],
+            ['cut annex row', rec.restated_by.cut_id
+              ? <SenateRowRef rowId={rec.restated_by.cut_id} /> : null],
+            ['insertion annex row', rec.restated_by.id
+              ? <SenateRowRef rowId={rec.restated_by.id} /> : null],
+          ]} />
           <div style={{ marginTop: 8 }}>
             <button className="linkish" onClick={() => onJump(rec.restated_by.id)}>
               Open paired insertion ({rec.restated_by.id}) →
@@ -546,7 +597,8 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
         <div className="repbox">
           <div className="lab">⇄ Realigns a cut House road</div>
           <div className="empty" style={{ marginTop: 6 }}>
-            Annex pattern: print the House road as a <b>cut</b> (Senate ₱0), then print this
+            Annex pattern: print the House road as a <b>cut</b> (Senate ₱0) on row{' '}
+            <SenateRowRef rowId={rec.replaces.id} />, then print this
             <b>insertion</b> ({fmtM(rec.senate?.sv_m)}) — {reasonLabel[rec.replaces.reason] || 'corrected'}.
             Similarity {rec.replaces.similarity}% vs the cut title.
           </div>
@@ -556,10 +608,14 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
           <FieldDiff label="GPS (cut → insertion)" mono={true}
             from={fmtCoords(rec.replaces.from_coords)}
             to={fmtCoords(rec.replaces.to_coords)} />
-          <Meta pairs={[['reason', rec.replaces.reason],
-                        ['cut GAB amount', fmtM(rec.replaces.gab_m)],
-                        ['cut annex row', rec.replaces.id],
-                        ['House locator', rec.replaces.house_id]]} />
+          <DetailTable label="Realignment evidence" pairs={[
+            ['reason', reasonLabel[rec.replaces.reason] || rec.replaces.reason],
+            ['title similarity', rec.replaces.similarity != null ? rec.replaces.similarity + '%' : null],
+            ['cut GAB amount', fmtM(rec.replaces.gab_m)],
+            ['cut annex row', rec.replaces.id ? <SenateRowRef rowId={rec.replaces.id} /> : null],
+            ['insertion annex row', rec.senate?.id ? <SenateRowRef rowId={rec.senate.id} /> : null],
+            ['House locator', rec.replaces.house_id],
+          ]} />
           {rec.replaces.house_id && (
             <div style={{ marginTop: 8 }}>
               <button className="linkish" onClick={() => onJump(rec.replaces.house_id)}>

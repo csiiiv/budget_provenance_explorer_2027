@@ -1,0 +1,29 @@
+/* FMR project map: stage filter chips + revision toggle */
+.fmr-map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 10px 12px;
+}
+.fmr-map-controls .chips { flex-wrap: nowrap; }
+.fmr-map-controls .coverage-note { flex-basis: 100%; margin: 0; }
+.fmr-map-controls .fmr-stage-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+.nia-map-page .fmr-map-controls {
+  position: absolute;
+  z-index: 1;
+  top: 78px;
+  left: 10px;
+  right: 10px;
+  max-width: calc(100% - 20px);
+  background: var(--panel);
+}
+.nia-map-page .fmr-map-controls .coverage-note { display: none; }

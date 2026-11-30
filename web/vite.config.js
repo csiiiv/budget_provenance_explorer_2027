@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import niaCoverageData from './niaCoverageData.mjs'
+import pdfSourcePlugin from './pdfSourcePlugin.mjs'
 import { cpSync } from 'node:fs'
 import { sanitizePublishedNia } from './niaPublicDocuments.mjs'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +16,7 @@ export default defineConfig({
   plugins: [
     react(),
     niaCoverageData(),
+    pdfSourcePlugin(),
     {
       name: 'copy-ledger-data',
       apply: 'build',
@@ -31,7 +33,14 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        fmr: fileURLToPath(new URL('./index.html', import.meta.url)),
+        home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        overview: fileURLToPath(new URL('./Overview.html', import.meta.url)),
+        fmr: fileURLToPath(new URL('./FMR.html', import.meta.url)),
+        'fmr-provenance': fileURLToPath(new URL('./FMR-provenance.html', import.meta.url)),
+        'fmr-titles': fileURLToPath(new URL('./FMR-titles.html', import.meta.url)),
+        'fmr-coordinates': fileURLToPath(new URL('./FMR-coordinates.html', import.meta.url)),
+        'fmr-map': fileURLToPath(new URL('./FMR_map.html', import.meta.url)),
+        'fmr-docs': fileURLToPath(new URL('./FMR_docs.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
         nia: fileURLToPath(new URL('./nia.html', import.meta.url)),
         'nia-provenance': fileURLToPath(new URL('./nia-provenance.html', import.meta.url)),

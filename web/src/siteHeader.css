@@ -1,0 +1,33 @@
+/* Canonical site-wide header chrome, imported only by SiteHeader.jsx so every
+   page inherits the same navigation: sticky site bar, program section tabs,
+   and the shared page-header layout (title · sub · badges/actions · tabs).
+   Specificity beats the generic header/.badges rules in styles.css, so load
+   order does not matter. */
+
+.site-bar { position: sticky; top: 0; z-index: 20; background: var(--bg);
+            border-bottom: 1px solid var(--line); padding: 7px 24px; }
+.site-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.site-name { font-size: 13px; font-weight: 600; color: var(--text);
+             text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
+.site-name:hover { color: var(--nep); }
+.site-links { display: flex; gap: 2px; flex-wrap: wrap; list-style: none;
+              margin: 0 0 0 auto; padding: 0; }
+.site-links a { display: block; font-size: 12.5px; color: var(--dim);
+                text-decoration: none; padding: 4px 10px; border-radius: 6px; }
+.site-links a:hover { color: var(--text); background: var(--panel2); }
+.site-links a[aria-current="page"] { color: var(--text); background: var(--panel2); font-weight: 600; }
+.site-links a:focus-visible { outline: 2px solid #8cbbff; outline-offset: 2px; }
+
+.section-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+               flex-basis: 100%; padding-top: 4px; }
+.section-nav a { font-size: 12px; text-decoration: none; color: var(--dim);
+                 border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px;
+                 background: var(--panel); }
+.section-nav a[aria-current="page"] { color: var(--text); border-color: var(--nep);
+                                      background: var(--panel2); font-weight: 600; }
+.section-nav a:hover { color: var(--text); border-color: var(--dim); }
+.section-nav a:focus-visible { outline: 2px solid var(--nep); outline-offset: 3px; }
+
+.page-header .page-actions { margin-left: auto; display: flex; gap: 10px;
+                             align-items: center; flex-wrap: wrap; }
+.page-header .page-actions .badges { margin-left: 0; }

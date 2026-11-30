@@ -239,7 +239,8 @@ export default function Explorer({ projects, regions, localities, locality, setL
     if (pairedSenateEntry(r)?.id === needle) return false
     if (!needle) return true
     if (config) return r.searchText.includes(needle)
-    return [r.title, id, r.senate?.id, r.restated_by?.title, r.da_revision?.da12.title,
+    return [r.title, id, r.senate?.id, r.restated_by?.title,
+      r.restated_by?.reason === 'coordinate_order' ? r.restated_by.id : null, r.da_revision?.da12.title,
       r.da_revision?.ctrl, r.da_evidence?.title, pairedSenateEntry(r)?.title, r.da12?.ctrl, r.da5?.ctrl]
       .some((value) => value?.toLowerCase().includes(needle))
   }), [needle, explorerProjects, pairedInsertions, config])
@@ -479,7 +480,7 @@ export default function Explorer({ projects, regions, localities, locality, setL
                           {r.baseTitle || <span className="title-missing">—</span>}
                           {r.baseTitleVaries && <span className="tag">heading varies</span>}
                           {r.type !== 'house' && (
-                            <span className="tag">{config?.typeLabels[r.type] ?? typeShort[r.type]}</span>
+                            <span className="tag">{config?.typeLabels?.[r.type] ?? typeShort[r.type]}</span>
                           )}
                         </td>
                       }
@@ -506,7 +507,7 @@ export default function Explorer({ projects, regions, localities, locality, setL
                       {r.da_replacement && <span className="tag possible-match-tag">DA-documented replacement</span>}
                       {pairedSenateEntry(r) && <span className="tag possible-match-tag">Possible Senate restatement</span>}
                       {r.replaces && <span className="tag">realigns cut</span>}
-                      {r.type !== 'house' && <span className="tag">{config?.typeLabels[r.type] ?? typeShort[r.type]}</span>}
+                      {r.type !== 'house' && <span className="tag">{config?.typeLabels?.[r.type] ?? typeShort[r.type]}</span>}
                     </td>}
                 <td className="region-col">{r.region || '—'}</td>
                 {!compareTitles && <>

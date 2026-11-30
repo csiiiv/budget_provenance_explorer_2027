@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { formatMapPoint, NiaMapCanvas, workbookMapPoints, submissionMapPoints } from './NiaCoordinateMap.jsx'
 import { adapt, Evidence } from './Nia.jsx'
 import './styles.css'
-import NiaSectionNav from './NiaSectionNav.jsx'
+import { PageHeader } from './SiteHeader.jsx'
 
 function NiaMapPage() {
   const [data, setData] = useState(null)
@@ -57,13 +57,11 @@ function NiaMapPage() {
   }, [])
 
   return <>
-    <header>
-      <h1>NIA Project Map — FY 2027</h1>
-      <NiaSectionNav current="map" />
-      {data?.points.length > 0 && <span className="sub">
+    <PageHeader program="nia" section="map"
+      title="NIA Project Map — FY 2027"
+      sub={data?.points.length > 0 && <span>
         {data.projectCount.toLocaleString()} projects · {data.points.length.toLocaleString()} workbook points
-      </span>}
-    </header>
+      </span>} />
     <main className="nia-map-page">
       {error ? <p role="alert">Unable to load NIA projects ({error}).</p>
         : !data ? <p role="status">Loading NIA projects…</p>

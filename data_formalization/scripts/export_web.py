@@ -753,6 +753,74 @@ def export_fmr() -> dict:
         if da_only:
             merged_da_ids.add(da_only['id'])
 
+    # Reconcile coordinate-order corrections printed as adjacent cuts and
+    # insertions in both DA drafts and in Annex A-1.
+    house_cuts = {
+        a1[rec['senate']['id']]['row_index']: rec for rec in records
+        if rec['type'] == 'house' and (rec.get('senate') or {}).get('status') == 'cut'
+    }
+    for key, targets in insertions.items():
+        if len(targets) != 1:
+            continue
+        target = targets[0]
+        evidence = target.get('da_evidence') or {}
+        if (not evidence.get('exact') or revisions.get(key) != [evidence.get('ctrl')]
+                or target.get('replaces')
+                or target['id'] in merged_senate_ids):
+            continue
+        house = house_cuts.get(a1[target['id']]['row_index'] - 1)
+        if (not house or house.get('restated_by')
+                or (target.get('da_replacement_of') or {}).get('id') not in (None, house['id'])
+                or (house.get('da_replacement') or {}).get('id') not in (None, target['id'])):
+            continue
+        cut = house['senate']
+        row = a1[cut['id']]
+        original_coords = row['hb_coords']
+        original_title = row['hb_title']
+        # Recover latitudes split out of the House column on extraction.
+        suffix = re.fullmatch(r'(.+?)\s+(\d{1,2}\.\d+)\s+(\d{1,2}\.\d+)', original_title)
+        if suffix and len(original_coords) == 2 and all(line.rstrip().endswith(',') for line in original_coords):
+            original_title = suffix[1]
+            original_coords = [f'{line.rstrip()} {lat}' for line, lat in zip(original_coords, suffix.groups()[1:])]
+        original_key = revision_key(house['region'], original_title, row['gab_php'], original_coords)
+        if not original_key or original_key[:3] != key[:3]:
+            continue
+        swapped = tuple(tuple((section, second, first) for section, first, second in points)
+                        for points in original_key[3:])
+        if swapped != key[3:] or original_key[3:] == key[3:]:
+            continue
+        for vintage, drafts in (('da5', da5), ('da12', da12)):
+            dropped = house.get(vintage) or {}
+            replacement = target.get(vintage) or {}
+            old_draft = drafts.get(dropped.get('ctrl')) or {}
+            new_draft = drafts.get(replacement.get('ctrl')) or {}
+            if (dropped.get('disposition') != 'dropped' or replacement.get('disposition') != 'new'
+                    or not dropped.get('excel_row')
+                    or replacement.get('excel_row') != dropped['excel_row'] + 1
+                    or old_draft.get('proposed_amount_php') != 0
+                    or 'correction of project coordinates' not in (new_draft.get('remarks') or '').casefold()
+                    or revision_key(house['region'], dropped.get('title'), old_draft.get('from_amount_php'),
+                                    dropped.get('from_coords')) != original_key
+                    or revision_key(house['region'], replacement.get('title'), new_draft.get('proposed_amount_php'),
+                                    replacement.get('to_coords')) != key):
+                break
+        else:
+            house.pop('da_replacement', None)
+            cut.update(status='realigned', hb_title=original_title, hb_coords=original_coords,
+                       senate_title=original_title, senate_coords=original_coords, sv_m=target['senate']['sv_m'],
+                       source_status='cut', source_sv_m=0)
+            house['restated_by'] = {
+                'id': target['id'], 'title': target['title'], 'sv_m': target['senate']['sv_m'],
+                'page': target['senate']['page'], 'reason': 'coordinate_order',
+                'from_coords': original_coords, 'to_coords': target['senate']['senate_coords'],
+                'cut_id': cut['id'],
+            }
+            house['da_revision'] = {
+                'ctrl': evidence['ctrl'], 'senate_id': target['id'], 'reason': 'coordinate_order',
+                'da5': target['da5'], 'da12': target['da12'],
+            }
+            merged_senate_ids.add(target['id'])
+
     # A dropped NEP control and the adjacent GPS correction in both drafts
     # can bridge the original endpoints to an exact DA–Senate match.
     original_nep_by_title = defaultdict(list)
@@ -1216,14 +1284,16 @@ def export_fmr() -> dict:
 
     def chain_simple(rec):
         sen = rec.get('senate') or {}
+        revision = rec.get('da_revision') or {}
+        da = revision if revision.get('reason') == 'coordinate_order' else rec
         return {
             'id': rec['id'], 'chain_type': rec['type'], 'title': rec.get('title'),
             'region': rec.get('region'), 'region_label': rec.get('region_label'),
             'province': rec.get('province'), 'municipality': rec.get('municipality'),
             'nep_amount_php': pesos((rec.get('nep') or {}).get('amount_m')),
             'house_amount_php': pesos(rec.get('house_m')),
-            'da5_proposed_php': pesos((rec.get('da5') or {}).get('proposed_m')),
-            'da12_proposed_php': pesos((rec.get('da12') or {}).get('proposed_m')),
+            'da5_proposed_php': pesos((da.get('da5') or {}).get('proposed_m')),
+            'da12_proposed_php': pesos((da.get('da12') or {}).get('proposed_m')),
             'senate_id': sen.get('id'), 'senate_pdf_page': sen.get('page'),
             'senate_status': sen.get('status'),
             'senate_gab_php': pesos(sen.get('gab_m')), 'senate_sv_php': pesos(sen.get('sv_m')),
