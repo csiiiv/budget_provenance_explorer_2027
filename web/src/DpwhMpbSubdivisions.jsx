@@ -45,6 +45,7 @@ function topValue(items, key) {
 function Dashboard({ bundle }) {
   const initParams = useMemo(() => new URLSearchParams(window.location.search), [])
   const [view, setView] = useState(() => (initParams.get('view') === 'mpbs' ? 'mpbs' : 'outlines'))
+  const [stage, setStage] = useState(() => (['senate', 'house', 'cut'].includes(initParams.get('stage')) ? initParams.get('stage') : 'senate'))
   const [region, setRegion] = useState(() => initParams.get('region') || '')
   const [kind, setKind] = useState(() => {
     const k = initParams.get('kind')
@@ -59,6 +60,7 @@ function Dashboard({ bundle }) {
     const u = new URL(window.location.href)
     const set = (k, v, dflt) => (v && v !== dflt ? u.searchParams.set(k, v) : u.searchParams.delete(k))
     set('view', view, 'outlines')
+    set('stage', stage, 'senate')
     set('region', region, '')
     set('kind', kind, 'strict')
     set('place', placement, 'inside')
@@ -66,14 +68,26 @@ function Dashboard({ bundle }) {
     const next = `${u.pathname}${u.search}${u.hash}`
     const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (next !== curr) window.history.replaceState(window.history.state, '', next)
-  }, [view, region, kind, placement, sort])
+  }, [view, stage, region, kind, placement, sort])
 
   const mpbById = useMemo(() => new Map(bundle.mpbs.map((m) => [m.id, m])), [bundle])
   const subdivisions = bundle.subdivisions || {}
   const needle = debouncedQ.trim().toLowerCase()
 
-  // Region scope drives every KPI and count on the page.
-  const scopedMpbs = useMemo(() => bundle.mpbs.filter((m) => !region || m.region === region), [bundle, region])
+  const matchStage = (m) => (stage === 'house' ? true : stage === 'cut' ? m.status === 'cut' : m.status !== 'cut')
+  const amt = (m) => (stage === 'senate' ? m.senate_php : m.house_php)
+
+  // Stage + region scope drives every KPI and count on the page.
+  const regionMpbs = useMemo(() => bundle.mpbs.filter((m) => !region || m.region === region), [bundle, region])
+  const stageCounts = useMemo(() => {
+    let senate = 0, cut = 0
+    for (const m of regionMpbs) {
+      if (m.status === 'cut') cut++
+      else senate++
+    }
+    return { senate, house: regionMpbs.length, cut }
+  }, [regionMpbs])
+  const scopedMpbs = useMemo(() => regionMpbs.filter(matchStage), [regionMpbs, stage])
   // Tier filter: an MPB counts as inside only through outlines in the selected tier.
   const matchKind = (k) => (kind === 'all' ? true : kind === 'strict' ? STRICT_KINDS.has(k) : k === kind)
   const insideMatches = (m) => m.inside.filter((id) => matchKind(subdivisions[id]?.kind))
@@ -95,9 +109,11 @@ function Dashboard({ bundle }) {
     const rows = []
     for (const [osmId, s] of Object.entries(subdivisions)) {
       if (!matchKind(s.kind)) continue
-      const members = s.mpb_ids.map((id) => mpbById.get(id)).filter((m) => m && (!region || m.region === region))
+      const members = s.mpb_ids.map((id) => mpbById.get(id)).filter((m) => m && (!region || m.region === region) && matchStage(m))
       if (!members.length) continue
-      const php = members.reduce((a, m) => a + m.senate_php, 0)
+      const senatePhp = members.reduce((a, m) => a + m.senate_php, 0)
+      const housePhp = members.reduce((a, m) => a + m.house_php, 0)
+      const php = stage === 'senate' ? senatePhp : housePhp
       const hay = [s.name, KIND_LABEL[s.kind], topValue(members, 'municipality'),
         ...members.map((m) => `${m.id} ${m.title} ${m.office}`)].join(' ').toLowerCase()
       if (needle && !hay.includes(needle)) continue
@@ -111,11 +127,13 @@ function Dashboard({ bundle }) {
         region: topValue(members, 'region'),
         count: members.length,
         php,
+        housePhp,
+        senatePhp,
         members,
       })
     }
     return rows.sort((a, b) => (sort === 'amount' ? (b.php - a.php) || (b.count - a.count) : (b.count - a.count) || (b.php - a.php)))
-  }, [subdivisions, mpbById, kind, region, needle, sort])
+  }, [subdivisions, mpbById, kind, region, stage, needle, sort])
 
   // MPB view: one row per placed MPB in scope, filtered by placement and outline kind.
   const mpbRows = useMemo(() => {
@@ -130,12 +148,12 @@ function Dashboard({ bundle }) {
       }
       return true
     })
-    return rows.sort((a, b) => (sort === 'amount' ? b.senate_php - a.senate_php : (a.nearest_m ?? 0) - (b.nearest_m ?? 0)))
-  }, [placedScoped, placement, kind, needle, sort, subdivisions])
+    return rows.sort((a, b) => (sort === 'amount' ? amt(b) - amt(a) : (a.nearest_m ?? 0) - (b.nearest_m ?? 0)))
+  }, [placedScoped, placement, kind, stage, needle, sort, subdivisions])
 
   const shownPhp = view === 'outlines'
     ? outlineRows.reduce((a, r) => a + r.php, 0)
-    : mpbRows.reduce((a, m) => a + m.senate_php, 0)
+    : mpbRows.reduce((a, m) => a + amt(m), 0)
   const shownCount = view === 'outlines' ? outlineRows.length : mpbRows.length
 
   const exportCsv = () => {
@@ -158,14 +176,13 @@ function Dashboard({ bundle }) {
     const blob = new Blob(['\ufeff', lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `dpwh-2027-mpb-subdivisions-${view}.csv`
+    a.download = `dpwh-2027-mpb-subdivisions-${stage}-${view}.csv`
     document.body.appendChild(a)
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
 
-  const c = bundle.counts
   const regions = [...new Set(bundle.mpbs.map((m) => m.region))].sort((a, b) => a.localeCompare(b))
   const generated = bundle.osm_source?.replication_timestamp?.slice(0, 10) || 'unknown date'
 
@@ -183,15 +200,21 @@ function Dashboard({ bundle }) {
           “Inside” means the printed point falls within an outline. It does not establish private ownership, gating,
           or title status. OSM coverage of subdivisions is partial, so an MPB outside every outline is not evidence that
           it sits on public land. The DHSUD License to Sell and HOA registries are not yet used.
-          MPBs without a printed coordinate ({numFmt.format(c.no_printed_coords)} of {numFmt.format(c.senate_mpb_lines)}) are not geocoded.
+          MPBs without a printed coordinate ({numFmt.format(scopedMpbs.length - placedScoped.length)} of {numFmt.format(scopedMpbs.length)} in current scope) are not geocoded.
         </div>
       </section>
 
       <div className="kpirow">
         <div className="kpi">
-          <div className="lab">Senate-kept MPB lines</div>
+          <div className="lab">{stage === 'senate' ? 'Senate-surviving MPB lines' : stage === 'cut' ? 'Senate-cut MPB lines' : 'All House MPB lines (incl. cut)'}</div>
           <div className="val">{numFmt.format(scopedMpbs.length)}</div>
-          <div className="note">{compactPeso(scopedMpbs.reduce((a, m) => a + m.senate_php, 0))} Senate CR total</div>
+          <div className="note">
+            {stage === 'senate'
+              ? `${compactPeso(scopedMpbs.reduce((a, m) => a + m.senate_php, 0))} Senate CR total`
+              : stage === 'cut'
+                ? `${compactPeso(scopedMpbs.reduce((a, m) => a + m.house_php, 0))} House total cut to ₱0`
+                : `${compactPeso(scopedMpbs.reduce((a, m) => a + m.house_php, 0))} House · ${compactPeso(scopedMpbs.reduce((a, m) => a + m.senate_php, 0))} Senate`}
+          </div>
         </div>
         <div className="kpi">
           <div className="lab">Placed by printed coordinates</div>
@@ -202,7 +225,7 @@ function Dashboard({ bundle }) {
           <div className="lab">Inside an OSM residential outline</div>
           <div className="val" style={{ color: 'var(--senate)' }}>{numFmt.format(insideScoped.length)}</div>
           <div className="note">
-            {compactPeso(insideScoped.reduce((a, m) => a + m.senate_php, 0))} · {pct(insideScoped.length, placedScoped.length)} of placed
+            {compactPeso(insideScoped.reduce((a, m) => a + amt(m), 0))} {stage === 'senate' ? 'Senate' : 'House'} · {pct(insideScoped.length, placedScoped.length)} of placed
           </div>
         </div>
         <div className="kpi">
@@ -213,13 +236,26 @@ function Dashboard({ bundle }) {
       </div>
 
       <section className="panel" style={{ marginTop: 14 }}>
-        <div className="chips" style={{ marginBottom: 12 }} role="group" aria-label="View">
-          <button type="button" className="chip" aria-pressed={view === 'outlines'} onClick={() => { setView('outlines'); setOpenKey(null) }}>
-            By subdivision outline ({numFmt.format(outlinesScoped)})
-          </button>
-          <button type="button" className="chip" aria-pressed={view === 'mpbs'} onClick={() => { setView('mpbs'); setOpenKey(null) }}>
-            MPB records ({numFmt.format(placedScoped.length)} placed)
-          </button>
+        <div className="chips" style={{ marginBottom: 12, justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+          <div className="chips" role="group" aria-label="View">
+            <button type="button" className="chip" aria-pressed={view === 'outlines'} onClick={() => { setView('outlines'); setOpenKey(null) }}>
+              By subdivision outline ({numFmt.format(outlinesScoped)})
+            </button>
+            <button type="button" className="chip" aria-pressed={view === 'mpbs'} onClick={() => { setView('mpbs'); setOpenKey(null) }}>
+              MPB records ({numFmt.format(placedScoped.length)} placed)
+            </button>
+          </div>
+          <div className="chips" role="group" aria-label="Budget stage">
+            <button type="button" className="chip" aria-pressed={stage === 'senate'} onClick={() => { setStage('senate'); setOpenKey(null) }}>
+              Senate surviving ({numFmt.format(stageCounts.senate)})
+            </button>
+            <button type="button" className="chip" aria-pressed={stage === 'house'} onClick={() => { setStage('house'); setOpenKey(null) }}>
+              All House records ({numFmt.format(stageCounts.house)})
+            </button>
+            <button type="button" className="chip" aria-pressed={stage === 'cut'} onClick={() => { setStage('cut'); setOpenKey(null) }}>
+              Cut in Senate ({numFmt.format(stageCounts.cut)})
+            </button>
+          </div>
         </div>
 
         <div className="filters">
@@ -248,12 +284,12 @@ function Dashboard({ bundle }) {
           )}
           <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="count">{view === 'outlines' ? 'Most MPBs first' : 'Nearest outline first'}</option>
-            <option value="amount">Largest Senate ₱ first</option>
+            <option value="amount">Largest {stage === 'senate' ? 'Senate' : 'House'} ₱ first</option>
           </select>
           <button type="button" className="chip" onClick={exportCsv} disabled={!shownCount}>Export CSV</button>
         </div>
         <div className="sflow" style={{ marginBottom: 8 }}>
-          Showing {numFmt.format(shownCount)} {view === 'outlines' ? 'outlines' : 'MPB records'} · {compactPeso(shownPhp)} Senate CR.
+          Showing {numFmt.format(shownCount)} {view === 'outlines' ? 'outlines' : 'MPB records'} · {compactPeso(shownPhp)} {stage === 'senate' ? 'Senate CR' : 'House bill'}.
           The outline-type filter sets which OSM tiers count as a subdivision; the default is the strict tags only.
         </div>
 
@@ -264,6 +300,7 @@ function Dashboard({ bundle }) {
                 <tr>
                   <th scope="col">OSM residential outline</th>
                   <th scope="col" style={{ textAlign: 'right' }}>MPBs inside</th>
+                  <th scope="col" style={{ textAlign: 'right' }}>House ₱</th>
                   <th scope="col" style={{ textAlign: 'right' }}>Senate ₱</th>
                 </tr>
               </thead>
@@ -278,11 +315,12 @@ function Dashboard({ bundle }) {
                           <div className="sflow">{KIND_LABEL[r.kind]} · {r.municipality || 'municipality unknown'} · {r.region}</div>
                         </td>
                         <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{numFmt.format(r.count)}</td>
-                        <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><strong>{pesoFmt.format(r.php)}</strong></td>
+                        <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pesoFmt.format(r.housePhp)}</td>
+                        <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><strong>{pesoFmt.format(r.senatePhp)}</strong></td>
                       </tr>
                       {isOpen && (
                         <tr>
-                          <td colSpan={3} style={{ padding: '10px 16px', background: 'var(--panel2)' }}>
+                          <td colSpan={4} style={{ padding: '10px 16px', background: 'var(--panel2)' }}>
                             <div className="sflow" style={{ marginBottom: 8 }}>
                               <a href={r.osmUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>OSM outline ↗</a>
                               {' · '}{r.tagEvidence}
@@ -291,8 +329,9 @@ function Dashboard({ bundle }) {
                               <thead>
                                 <tr>
                                   <th scope="col">MPB ID</th>
-                                  <th scope="col">Title (Senate)</th>
+                                  <th scope="col">Title</th>
                                   <th scope="col">Senate status</th>
+                                  <th scope="col" style={{ textAlign: 'right' }}>House ₱</th>
                                   <th scope="col" style={{ textAlign: 'right' }}>Senate ₱</th>
                                 </tr>
                               </thead>
@@ -312,6 +351,7 @@ function Dashboard({ bundle }) {
                                     <td style={{ whiteSpace: 'nowrap' }}>
                                       {m.status}{m.a4_page ? ` · A-4 p.${m.a4_page}` : ''}
                                     </td>
+                                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pesoFmt.format(m.house_php)}</td>
                                     <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pesoFmt.format(m.senate_php)}</td>
                                   </tr>
                                 ))}
@@ -324,7 +364,7 @@ function Dashboard({ bundle }) {
                   )
                 })}
                 {!outlineRows.length && (
-                  <tr><td colSpan={3} style={{ textAlign: 'center', padding: 24 }}>No outlines match these filters.</td></tr>
+                  <tr><td colSpan={4} style={{ textAlign: 'center', padding: 24 }}>No outlines match these filters.</td></tr>
                 )}
               </tbody>
             </table>
@@ -334,6 +374,7 @@ function Dashboard({ bundle }) {
                 <tr>
                   <th scope="col">MPB</th>
                   <th scope="col">Placement</th>
+                  <th scope="col" style={{ textAlign: 'right' }}>House ₱</th>
                   <th scope="col" style={{ textAlign: 'right' }}>Senate ₱</th>
                 </tr>
               </thead>
@@ -341,7 +382,7 @@ function Dashboard({ bundle }) {
                 {mpbRows.map((m) => (
                   <tr key={m.id}>
                     <td>
-                      <div><a href={PROVENANCE_HREF(m.chain_id || m.id)} style={{ color: '#7cb3ff' }}>{m.id} ↗</a></div>
+                      <div><a href={PROVENANCE_HREF(m.chain_id || m.id)} style={{ color: '#7cb3ff' }}>{m.id} ↗</a> <span className="sflow">({m.status})</span></div>
                       <div>{m.title}</div>
                       <div className="sflow">{m.office} · {m.region}{m.municipality ? ` · ${m.municipality}` : ''}</div>
                     </td>
@@ -356,11 +397,12 @@ function Dashboard({ bundle }) {
                           {m.nearest_m != null && <span className="sflow"> · nearest outline {m.nearest_name || '(unnamed)'} at ~{numFmt.format(Math.round(m.nearest_m))} m</span>}
                         </div>}
                     </td>
+                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pesoFmt.format(m.house_php)}</td>
                     <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pesoFmt.format(m.senate_php)}</td>
                   </tr>
                 ))}
                 {!mpbRows.length && (
-                  <tr><td colSpan={3} style={{ textAlign: 'center', padding: 24 }}>No MPB records match these filters.</td></tr>
+                  <tr><td colSpan={4} style={{ textAlign: 'center', padding: 24 }}>No MPB records match these filters.</td></tr>
                 )}
               </tbody>
             </table>

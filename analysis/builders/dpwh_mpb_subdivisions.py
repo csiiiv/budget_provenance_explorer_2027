@@ -41,7 +41,7 @@ from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKBOOK = ROOT / 'bettergov-2027-senate-mpb.xlsx'
-SHEET = 'Senate 2027 MPB (Kept)'
+SHEET = 'All 2027 HB MPB (incl Cut)'
 CANDIDATES = ROOT / 'analysis/data/osm_ph_subdivision_candidates.geojson'
 DPWH_BUNDLE = ROOT / 'web/public/data/dpwh.json'
 PSGC = ROOT / 'web/public/data/dpwh-psgc-locations.json'
@@ -213,6 +213,7 @@ def main():
     placed = [m for m in mpbs if m['lat'] is not None]
     inside_any = [m for m in placed if m['inside']]
     nearest_within_100 = [m for m in placed if not m['inside'] and m['nearest_m'] is not None and m['nearest_m'] <= 100]
+    senate_kept = [m for m in mpbs if m['status'] != 'cut']
 
     payload = {
         'generated_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -220,20 +221,23 @@ def main():
         'workbook_sheet': SHEET,
         'osm_source': source,
         'method': {
-            'universe': 'Senate-kept MPB lines (Senate 2027 MPB (Kept) sheet)',
+            'universe': 'All House MPB lines (All 2027 HB MPB (incl Cut) sheet); Senate-surviving subset is status != cut',
             'placement': 'Printed PH coordinate pair in the Senate title, else the House title',
             'containment': 'Point inside the OSM candidate outline (shapely within)',
             'distance': 'Approximate metres to nearest candidate outline (lon scaled by cos 12.5°)',
         },
         'counts': {
-            'senate_mpb_lines': len(mpbs),
-            'senate_mpb_php': sum(m['senate_php'] for m in mpbs),
+            'house_mpb_lines': len(mpbs),
+            'house_mpb_php': sum(m['house_php'] for m in mpbs),
+            'senate_mpb_lines': len(senate_kept),
+            'senate_mpb_php': sum(m['senate_php'] for m in senate_kept),
+            'cut_mpb_lines': len(mpbs) - len(senate_kept),
             'placed_with_printed_coords': len(placed),
-            'placed_php': sum(m['senate_php'] for m in placed),
+            'placed_php': sum(m['house_php'] for m in placed),
             'no_printed_coords': len(mpbs) - len(placed),
             'no_printed_coords_php': no_coord_php,
             'inside_any_subdivision': len(inside_any),
-            'inside_any_subdivision_php': sum(m['senate_php'] for m in inside_any),
+            'inside_any_subdivision_php': sum(m['house_php'] for m in inside_any),
             'nearest_within_100m_outside': len(nearest_within_100),
             'candidate_polygons': len(polys),
             'polygons_with_mpb': len(subdivisions),
