@@ -53,6 +53,7 @@ export default defineConfig({
         'dpwh-mpb-subdivisions': fileURLToPath(new URL('./dpwh-mpb-subdivisions.html', import.meta.url)),
         'dpwh-mpb-subdivisions-historical': fileURLToPath(new URL('./dpwh-mpb-subdivisions-historical.html', import.meta.url)),
         'dpwh-provenance': fileURLToPath(new URL('./dpwh-provenance.html', import.meta.url)),
+        da_appro: fileURLToPath(new URL('./da_appro.html', import.meta.url)),
         dpwh: fileURLToPath(new URL('./dpwh.html', import.meta.url)),
       },
     },

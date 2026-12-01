@@ -1,0 +1,24 @@
+﻿agency,stage,actual,expected,pass_check
+DA total,nep,171318954000,171318954000,True
+DA total,house,182473178000,182473178000,True
+DA total,senate,175040217000,175040217000,True
+Office of the Secretary,house,163741193000,163741193000,True
+Office of the Secretary,senate,153261455000,153261455000,True
+Agricultural Credit Policy Council,house,2861121000,2861121000,True
+Agricultural Credit Policy Council,senate,1903121000,1903121000,True
+Bureau of Fisheries and Aquatic Resources,house,11653614000,11653614000,True
+Bureau of Fisheries and Aquatic Resources,senate,13267614000,13267614000,True
+Fertilizer and Pesticide Authority,house,264026000,264026000,True
+Fertilizer and Pesticide Authority,senate,264026000,264026000,True
+National Fisheries Research and Development Institute,house,738396000,738396000,True
+National Fisheries Research and Development Institute,senate,738396000,738396000,True
+National Meat Inspection Service,house,346254000,346254000,True
+National Meat Inspection Service,senate,767673000,767673000,True
+Philippine Carabao Center,house,1373572000,1373572000,True
+Philippine Carabao Center,senate,3342930000,3342930000,True
+Philippine Center for Postharvest Development and Mechanization,house,519641000,519641000,True
+Philippine Center for Postharvest Development and Mechanization,senate,519641000,519641000,True
+Philippine Council for Agriculture and Fisheries,house,314523000,314523000,True
+Philippine Council for Agriculture and Fisheries,senate,314523000,314523000,True
+Philippine Fiber Industry Development Authority,house,660838000,660838000,True
+Philippine Fiber Industry Development Authority,senate,660838000,660838000,True
