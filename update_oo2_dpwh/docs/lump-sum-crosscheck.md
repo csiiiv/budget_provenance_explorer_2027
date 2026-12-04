@@ -66,4 +66,4 @@ Both scripts hash the source PDF into their output, so a changed PDF is detectab
 
 ## Viewer
 
-`/dpwh-lump-sum.html` renders KPI totals, one card per main item (PDF ask vs NEP vs House vs Senate A-4, matched House chains with document badges and flags, justifications), and searchable annex tabs. PDF previews are available in local development when the source PDF is present. The static build displays page numbers.
+`/dpwh-lump-sum.html` renders KPI totals, one card per main item (PDF ask vs NEP vs House vs Senate A-4, matched House chains with document badges and flags, justifications), and searchable annex tabs. The matched-chain details link to BetterGov’s NEP, House, Senate, and HGAB sources. The request PDF and its own annexes can be previewed in local development when the source PDF is present. The static build displays their page numbers.

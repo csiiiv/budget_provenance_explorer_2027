@@ -608,7 +608,9 @@ function Evidence({ rec, initialStage, sources, onClose, onJump, projects, title
                 from={row.senate_revision_comparison.nov13 ? rec.stageTitles.nov13 : rec.stageTitles.oct10}
                 to={r.senate_title} />}
               <DetailTable label="Annex A-3 source" pairs={[
-                ['Source ID', r.id], ['PDF page', r.pdf_page], ['Row', r.row_index],
+                ['Source ID', r.id],
+                ['PDF page', r.pdf_page != null && <PdfPageLink docKey="senate-a3" page={r.pdf_page} title="Senate Annex A-3">p. {r.pdf_page} · Preview PDF</PdfPageLink>],
+                ['Row', r.row_index],
                 ['Region (normalized)', r.region_key || null],
                 ['Linked House row', r.house_id], ['Match method', r.house_id && r.match],
               ]} />

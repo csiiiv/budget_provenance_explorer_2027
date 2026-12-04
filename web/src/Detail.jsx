@@ -638,7 +638,12 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
 
 export function ProjectDrawer({ rec, selected, onSelect, onClose, Rail = StageRail, typeLabel, titleDetails, children }) {
   return (
-    <aside className="detail open" aria-label="Project details" onKeyDown={(event) => { if (event.key === 'Escape') onClose() }}>
+    <aside className="detail open" aria-label="Project details" onKeyDown={(event) => {
+      if (event.key !== 'Escape' || event.target.closest('dialog') !== event.currentTarget.closest('dialog')) return
+      event.preventDefault()
+      event.stopPropagation()
+      onClose()
+    }}>
       <div className="drawer-header">
       <button className="close" autoFocus aria-label="Close project details" onClick={onClose}>✕</button>
       <h3>{rec.title}</h3>

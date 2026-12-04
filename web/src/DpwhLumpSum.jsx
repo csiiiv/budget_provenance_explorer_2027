@@ -4,6 +4,7 @@ import crosscheck from '../../update_oo2_dpwh/lump_sum/lump_sum_crosscheck.json'
 import annexes from '../../update_oo2_dpwh/lump_sum/lump_sum_annexes.json'
 import { PageHeader } from './SiteHeader.jsx'
 import DpwhSourcePage from './DpwhSourcePage.jsx'
+import { DpwhChainReference, DpwhChainReferences } from './DpwhChainReference.jsx'
 import './styles.css'
 import './dpwhLumpSum.css'
 
@@ -140,8 +141,20 @@ function MainItemCard({ item, onAnnexTab }) {
             NEP {peso(c.nep_amount_php)} · {c.senate_action ?? 'No Senate record'}
             {c.match_status && ` · ${c.match_status}`}
             {' · '}
-            <a href={`./dpwh-provenance.html?q=${encodeURIComponent(c.chain_id)}`}>{c.chain_id} ↗</a>
+            <DpwhChainReference chainId={c.chain_id} />
           </p>
+          <div className="lump-pages">
+            {c.nep_pdf_page != null && <DpwhSourcePage docKey="dpwh-nep" page={c.nep_pdf_page} title="NEP FY 2027 Volume II-B">
+              NEP p. {c.nep_pdf_page}
+            </DpwhSourcePage>}
+            {c.house_pdf_page != null && <DpwhSourcePage docKey="hb3-ic" page={c.house_pdf_page} title="HB 10858 Vol. I-C (third reading)">
+              House p. {c.house_pdf_page}
+            </DpwhSourcePage>}
+            {c.senate_pdf_page != null && <DpwhSourcePage docKey="senate-a4" page={c.senate_pdf_page} title="Senate Annex A-4">
+              Annex A-4 p. {c.senate_pdf_page}
+            </DpwhSourcePage>}
+            {c.hgab_reviewer_page && <a href={c.hgab_reviewer_page} target="_blank" rel="noreferrer">HGAB review ↗</a>}
+          </div>
           {c.flags?.length > 0 && <p className="lump-flags">{c.flags.join(' · ')}</p>}
         </li>)}
       </ul>
@@ -383,4 +396,4 @@ function Viewer() {
   </>
 }
 
-createRoot(document.getElementById('app')).render(<Viewer />)
+createRoot(document.getElementById('app')).render(<DpwhChainReferences><Viewer /></DpwhChainReferences>)

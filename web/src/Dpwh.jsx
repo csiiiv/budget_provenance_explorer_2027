@@ -1,7 +1,6 @@
 import { senateOutcome } from './lib.jsx'
 import DpwhBudgetControls, { billions } from './DpwhBudgetControls.jsx'
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { createRoot } from 'react-dom/client'
 import { Kpi, ProvenancePage } from './App.jsx'
 import { PageHeader, SiteNav } from './SiteHeader.jsx'
 import { DeltaBar, DetailTable, FieldDiff, Flags, Meta, ProjectDrawer, Remark } from './Detail.jsx'
@@ -279,7 +278,8 @@ function Evidence({ rec, initialStage, onClose, onJump }) {
         <DeltaBar label="House → Senate"
           {...amountChange(row.senate.gab_php, row.senate.sv_php, senateAction(row.senate))} />
         <DetailTable label="Annex A-4 source" pairs={[
-          ['Source ID', row.senate.id], ['PDF page', row.senate.pdf_page],
+          ['Source ID', row.senate.id],
+          ['PDF page', row.senate.pdf_page != null && <PdfPageLink docKey="senate-a4" page={row.senate.pdf_page} title="Senate Annex A-4">p. {row.senate.pdf_page} · Preview PDF</PdfPageLink>],
           ['cited HB page', row.senate.hb_page_cited], ['office', row.senate.office],
           ['region (normalized)', row.senate.region_key],
           ['printed region', row.senate.region_key !== row.senate.region
@@ -324,7 +324,7 @@ function aggregate(projects) {
   }
 }
 
-function App() {
+export default function DpwhProvenance() {
   const [bundle, setBundle] = useState(null)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -420,4 +420,6 @@ function App() {
   </ProvenancePage>
 }
 
-createRoot(document.getElementById('app')).render(<App />)
+export function DpwhChainDrawer({ chain, onClose }) {
+  return <Evidence rec={adapt(chain)} onClose={onClose} />
+}

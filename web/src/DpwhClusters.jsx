@@ -1,5 +1,6 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { DpwhChainReference, DpwhChainReferences } from './DpwhChainReference.jsx'
 import { PageHeader } from './SiteHeader.jsx'
 import { useDebouncedSearchParam } from './lib.jsx'
 import './styles.css'
@@ -48,6 +49,7 @@ function buildProjects(chains, psgcMap) {
     const [brgyCode, brgyName, muniCode, muniName, provName] = loc || ['', '', '', '', '']
     out.push({
       id: c.id,
+      chain: c,
       hbTitle: h.title || '',
       senateTitle,
       displayTitle,
@@ -455,7 +457,7 @@ function Dashboard({ bundle, psgc }) {
                               {cl.items.map((it) => (
                                 <tr key={it.id}>
                                   <td style={{ whiteSpace: 'nowrap' }}>
-                                    <div><a href={`./dpwh-provenance.html?q=${encodeURIComponent(it.id)}`} style={{ color: '#7cb3ff' }}>{it.id} ↗</a></div>
+                                    <div><DpwhChainReference chainId={it.id} chain={it.chain} /></div>
                                     {(it.projectPage || it.reviewerPage) && (
                                       <div className="sflow" style={{ display: 'flex', gap: 8, marginTop: 2 }}>
                                         {it.projectPage && <a href={it.projectPage} target="_blank" rel="noopener noreferrer" style={{ color: '#7cb3ff' }}>Project page ↗</a>}
@@ -519,4 +521,4 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('app')).render(<App />)
+createRoot(document.getElementById('app')).render(<DpwhChainReferences><App /></DpwhChainReferences>)

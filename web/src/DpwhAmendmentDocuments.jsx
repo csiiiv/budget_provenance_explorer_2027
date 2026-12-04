@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { PageHeader } from './SiteHeader.jsx'
 import DpwhSourcePage from './DpwhSourcePage.jsx'
+import { DpwhChainReference, DpwhChainReferences } from './DpwhChainReference.jsx'
 import { classifyDocumentTypes, documentTypes, dpwhKeyDocuments } from './dpwhDocumentTypes.mjs'
 import './styles.css'
 import './dpwhOo2Documents.css'
@@ -129,12 +130,14 @@ function HouseReference({ record }) {
         House p. {house.pdf_page}
       </DpwhSourcePage>
     </p>
-    <p>{house.office} · <a href={`./dpwh-provenance.html?q=${encodeURIComponent(record.chain_id)}`}>{record.chain_id} ↗</a>
+    <p>{house.office} · <DpwhChainReference chainId={record.chain_id} />
       {record.amount_matches === false && ' · Workbook amount differs'}
     </p>
     {record.match_note && <p>{record.match_note}</p>}
     {record.senate_action && <p><strong>Senate</strong> · {record.senate_action === 'No Senate record' ? 'No record linked in Annex A-4' : record.senate_action}
-      {record.senate?.pdf_page && ` · Annex A-4 p. ${record.senate.pdf_page}`}
+      {record.senate?.pdf_page && <> · <DpwhSourcePage docKey="senate-a4" page={record.senate.pdf_page} title="Senate Annex A-4">
+        Annex A-4 p. {record.senate.pdf_page}
+      </DpwhSourcePage></>}
     </p>}
     {nep ? <NepReference record={nep} /> : <p>No NEP record linked on this chain.</p>}
     {hgab ? <>
@@ -269,7 +272,7 @@ export default function DpwhAmendmentDocuments({ inventory, section, title }) {
     return true
   })
 
-  return <>
+  return <DpwhChainReferences>
     <PageHeader program="dpwh" section={section} title={title}
       sub="DPWH · FY2027"
       badges={[`${projects.filter(project => project.sheet !== "For assessment").length} amendment projects`, `${uniqueFolders} Drive folders`, `${uniqueFiles} inventoried files`]} />
@@ -301,5 +304,5 @@ export default function DpwhAmendmentDocuments({ inventory, section, title }) {
         project={project} typeFilter={type} />)}
       {!visible.length && <p className="panel">No projects match the current filters.</p>}
     </main>
-  </>
+  </DpwhChainReferences>
 }

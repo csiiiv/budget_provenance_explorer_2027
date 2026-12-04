@@ -1,3 +1,5 @@
+import { PdfPageLink } from './PdfPreviewModal.jsx'
+
 const formatAmount = new Intl.NumberFormat('en-PH', {
   minimumFractionDigits: 3,
   maximumFractionDigits: 3,
@@ -48,7 +50,7 @@ export default function DpwhBudgetControls({ controls, listed }) {
             <th scope="col">Listed A-4</th><th scope="col">Outside listed rows</th></tr></thead>
           <tbody>
             {rows.map((row) => <tr key={row.name}>
-              <th scope="row">{controlLabels[row.name] ?? row.name}{row.pdf_page && <> <small>p. {row.pdf_page}</small></>}</th>
+              <th scope="row">{controlLabels[row.name] ?? row.name}{row.pdf_page && <> <PdfPageLink docKey="senate-a4" page={row.pdf_page} title="Senate Annex A-4">p. {row.pdf_page}</PdfPageLink></>}</th>
               <td>{billions(row.senate_php)}</td><td>{billions(row.listed_php)}</td>
               <td>{billions(row.senate_php - (row.listed_php ?? 0))}</td>
             </tr>)}
@@ -62,15 +64,15 @@ export default function DpwhBudgetControls({ controls, listed }) {
     <details>
       <summary>Where to find DPWH amendments in the Senate report</summary>
       <ul className="dpwh-source-list">
-        <li><strong>Annex A, Line-by-Line Amendments, printed pp. 115–118 (PDF pp. 125–128).</strong>
+        <li><PdfPageLink docKey="senate-annex-a" page={125}>Annex A, Line-by-Line Amendments, printed pp. 115–118 (PDF pp. 125–128).</PdfPageLink>
           {" "}The DPWH section shows activity and project changes and the same department net reduction,
           rounded to thousands of pesos.</li>
-        <li><strong>Annex A-4, project details, p. 1 and following.</strong>
+        <li><PdfPageLink docKey="senate-a4" page={1}>Annex A-4, project details, p. 1 and following.</PdfPageLink>
           {" "}Lists DPWH project amendments and their printed controls in pesos. Annex A and A-4
           report the same department-level adjustment, so count it once.</li>
-        <li><strong>Committee Report General Summary, PDF p. 5.</strong>
+        <li><PdfPageLink docKey="senate-summary" page={5}>Committee Report General Summary, PDF p. 5.</PdfPageLink>
           {" "}The DPWH line confirms the same department total and net reduction in thousands of pesos.</li>
-        <li><strong>Annex B, Special and General Provisions, SP–Vol. I-B–1 (PDF p. 63).</strong>
+        <li><PdfPageLink docKey="senate-annex-b" page={63}>Annex B, Special and General Provisions, SP–Vol. I-B–1 (PDF p. 63).</PdfPageLink>
           {" "}The DPWH entry deletes the project-modification provision. It records a change to the
           bill’s text.</li>
       </ul>

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import './PdfPreviewModal.css'
+import { hostedPdfSourceUrl } from './pdfSources.mjs'
 
-// Build URL for the local Range-capable PDF endpoint (/pdf-source/<key>).
+// Documents with an asset URL can be loaded from a static deployment.
 export function pdfSourceUrl(docKey) {
-  return `/pdf-source/${encodeURIComponent(docKey)}`
+  return hostedPdfSourceUrl(docKey) ?? `/pdf-source/${encodeURIComponent(docKey)}`
 }
 
 let pdfjsPromise = null

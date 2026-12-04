@@ -1,24 +1,25 @@
 import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SiteNav } from './SiteHeader.jsx'
+import { hostedPdfSourceUrl } from './pdfSources.mjs'
 import data from './budgetOverviewData.json'
 import './styles.css'
 import './niaSection.css'
 import './overview.css'
 
 const programs = {
-  dpwh: { name: 'DPWH Operations', agency: 'DPWH', annex: 'A-4', explorer: './dpwh.html',
+  dpwh: { name: 'DPWH Operations', agency: 'DPWH', annex: 'A-4', nepSource: 'dpwh-nep', explorer: './dpwh.html',
     review: 'Yellow means five of five key document types found. Orange means one to four found. Red means zero found in the checked inventory. The House and Senate results use the review dataset’s existing key-document count linked through the recorded project ID. Lines with no checked review record appear in the matching queue, not in Red.',
     requirements: 'Program of works, BP 202 project profile, development council endorsement, geotagged photos, and certificate of implementability.' },
-  fmr: { name: 'Farm-to-market roads', agency: 'DA Farm-to-Market Roads', annex: 'A-1', explorer: './FMR.html',
+  fmr: { name: 'Farm-to-market roads', agency: 'DA Farm-to-Market Roads', annex: 'A-1', nepSource: 'fmr-nep', explorer: './FMR.html',
     review: 'A project with at least one attributed verification report counts as yellow. The document explorer’s existing strong and weak top matches qualify. Red means no candidate in the checked inventory. Candidates needing attribution appear in the matching queue.',
     evidenceLink: ['./FMR_docs.html?view=coverage&alloc=all_senate', 'Open FMR project coverage'],
     requirements: 'At least one field verification or validation report.' },
-  nia: { name: 'NIA irrigation', agency: 'NIA Irrigation', annex: 'A-3', explorer: './nia.html',
+  nia: { name: 'NIA irrigation', agency: 'NIA Irrigation', annex: 'A-3', nepSource: 'nia-nep', explorer: './nia.html',
     review: 'The POW for review inventory supplies the document indicators. Records with both a POW and photos count as yellow. Records with only one count as orange, and those with neither count as red. Photo availability uses the inventory’s existing indicator. Workbook amounts use House funding when nonzero, otherwise NEP funding. The committee column maps those classifications to funded Senate lines and uses Senate amounts.',
     evidenceLink: ['./nia-documents.html', 'Open NIA document coverage'],
     requirements: 'Program of works and geotagged photos.' },
-  hfep: { name: 'DOH health facilities', agency: 'DOH Health Facilities', annex: 'A-2',
+  hfep: { name: 'DOH health facilities', agency: 'DOH Health Facilities', annex: 'A-2', nepSource: 'hfep-nep',
     review: 'NEP and Senate each show their own source list. NEP + Senate List combines them by facility ID. Downloaded document packages count as orange. Restricted, missing, or broken links count as provisional red within the checked sources. Public resources awaiting download remain in the access-check queue.',
     requirements: 'Land title, certificate of implementability, and certificate of available manpower.' },
 }
@@ -251,6 +252,7 @@ function Overview() {
               })}
             </dl>
             <div className="overview-links">
+              <a href={hostedPdfSourceUrl(program.nepSource)}>NEP (PDF)</a>
               <a href={data[key].source}>Senate Annex {program.annex} (PDF)</a>
               {program.explorer && <a href={program.explorer}>Project explorer</a>}
             </div>

@@ -1,5 +1,6 @@
 import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { DpwhChainReference, DpwhChainReferences } from './DpwhChainReference.jsx'
 import { PageHeader } from './SiteHeader.jsx'
 import { useDebouncedSearchParam } from './lib.jsx'
 import { NiaMapCanvas, formatMapPoint } from './NiaCoordinateMap.jsx'
@@ -40,7 +41,6 @@ const formatGatedEvidence = (s) => {
   if (s.perimeter_barriers) parts.push(`${s.perimeter_barriers} wall/fence`)
   return parts.join(', ')
 }
-const PROVENANCE_HREF = (chainId) => `./dpwh-provenance.html?q=${encodeURIComponent(chainId)}`
 
 function csvCell(v) {
   const s = v == null ? '' : String(v)
@@ -105,9 +105,9 @@ function MpbMapModal({ target, onClose }) {
           {selected ? (
             <div>
               <strong>
-                <a href={PROVENANCE_HREF(selected.mpb.chain_id || selected.mpb.id)} style={{ color: '#7cb3ff' }}>
-                  {selected.mpb.id} ↗
-                </a>
+                <DpwhChainReference chainId={selected.mpb.chain_id || selected.mpb.id}>
+                  {selected.mpb.id}
+                </DpwhChainReference>
               </strong>
               {' · '}
               <span>{selected.mpb.title}</span>
@@ -127,9 +127,9 @@ function MpbMapModal({ target, onClose }) {
           {points.map((point, index) => (
             <li key={point.mpb.id || index}>
               <strong>
-                <a href={PROVENANCE_HREF(point.mpb.chain_id || point.mpb.id)} style={{ color: '#7cb3ff' }}>
-                  {point.mpb.id} ↗
-                </a>
+                <DpwhChainReference chainId={point.mpb.chain_id || point.mpb.id}>
+                  {point.mpb.id}
+                </DpwhChainReference>
               </strong>
               <span>{formatMapPoint(point)}</span>
               <small>
@@ -525,7 +525,7 @@ function Dashboard({ bundle }) {
                                 {r.members.map((m) => (
                                   <tr key={m.id}>
                                     <td style={{ whiteSpace: 'nowrap' }}>
-                                      <div><a href={PROVENANCE_HREF(m.chain_id || m.id)} style={{ color: '#7cb3ff' }}>{m.id} ↗</a></div>
+                                      <div><DpwhChainReference chainId={m.chain_id || m.id}>{m.id}</DpwhChainReference></div>
                                       <div className="sflow" style={{ display: 'flex', gap: 8, marginTop: 2, alignItems: 'center' }}>
                                         {m.lat != null && (
                                           <button
@@ -579,7 +579,7 @@ function Dashboard({ bundle }) {
                   <tr key={m.id}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <a href={PROVENANCE_HREF(m.chain_id || m.id)} style={{ color: '#7cb3ff' }}>{m.id} ↗</a>
+                        <DpwhChainReference chainId={m.chain_id || m.id}>{m.id}</DpwhChainReference>
                         <span className="sflow">({m.status})</span>
                         {m.lat != null && (
                           <button
@@ -645,4 +645,4 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('app')).render(<App />)
+createRoot(document.getElementById('app')).render(<DpwhChainReferences><App /></DpwhChainReferences>)
