@@ -2,9 +2,9 @@
 
 The cross-check compares the DPWH 2027 priority lump-sum request PDF against the provenance tracker, and parses the PDF's annex line items into structured JSON. Both datasets are inputs for the lump-sum viewer page.
 
-- Local source PDF `update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf` (pp. 1–8 main items, pp. 9–31 annexes)
-- [Lump-sum cross-check JSON](../lump_sum_crosscheck.json) — 11 main items matched to House chains
-- [Annex line items JSON](../lump_sum_annexes.json) — Annexes A, B, and C parsed row by row
+- Local source PDF `update_oo2_dpwh/lump_sum/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf` (pp. 1–8 main items, pp. 9–31 annexes)
+- [Lump-sum cross-check JSON](../lump_sum/lump_sum_crosscheck.json) — 11 main items matched to House chains
+- [Annex line items JSON](../lump_sum/lump_sum_annexes.json) — Annexes A, B, and C parsed row by row
 - [Viewer entry point](../../web/dpwh-lump-sum.html) — `/dpwh-lump-sum.html`
 
 ## What the PDF is
@@ -13,7 +13,7 @@ The PDF lists DPWH's FY2027 priority requests that **itemize lump-sum appropriat
 
 ## Cross-check structure
 
-Each of the 11 items in [lump_sum_crosscheck.json](../lump_sum_crosscheck.json) carries:
+Each of the 11 items in [lump_sum_crosscheck.json](../lump_sum/lump_sum_crosscheck.json) carries:
 
 | Field | Meaning |
 | --- | --- |
@@ -37,7 +37,7 @@ Matching runs fixed title patterns per item against the ~16,000 House project ch
 
 ## Annex line items
 
-[lump_sum_annexes.json](../lump_sum_annexes.json) parses the three annexes with pdfplumber word geometry (column x-cutoffs, anchor-based row grouping, wrapped-line folding). The viewer shows the source PDF page for each row.
+[lump_sum_annexes.json](../lump_sum/lump_sum_annexes.json) parses the three annexes with pdfplumber word geometry (column x-cutoffs, anchor-based row grouping, wrapped-line folding). The viewer shows the source PDF page for each row.
 
 | Annex | Pages | Rows | Ties to |
 | --- | --- | --- | --- |
@@ -58,11 +58,11 @@ Annex A rows carry region, LGU, province, amount, and coordinates; Annex B rows 
 Run from the repository root. The first builds the cross-check; the second re-parses the annexes.
 
 ```bash
-python3 update_oo2_dpwh/scripts/build_lump_sum_crosscheck.py
-python3 update_oo2_dpwh/scripts/build_lump_sum_annexes.py
+python3 update_oo2_dpwh/lump_sum/scripts/build_lump_sum_crosscheck.py
+python3 update_oo2_dpwh/lump_sum/scripts/build_lump_sum_annexes.py
 ```
 
-Both scripts hash the source PDF into their output, so a changed PDF is detectable. The cross-check reads the tracker bundle in `web/public/data/`; the annex parser needs only the PDF (and `pdfplumber`). [Cross-check generator](../scripts/build_lump_sum_crosscheck.py) · [Annex parser](../scripts/build_lump_sum_annexes.py)
+Both scripts hash the source PDF into their output, so a changed PDF is detectable. The cross-check reads the tracker bundle in `web/public/data/`; the annex parser needs only the PDF (and `pdfplumber`). [Cross-check generator](../lump_sum/scripts/build_lump_sum_crosscheck.py) · [Annex parser](../lump_sum/scripts/build_lump_sum_annexes.py)
 
 ## Viewer
 

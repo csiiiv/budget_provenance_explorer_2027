@@ -1,0 +1,38 @@
+{
+  "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF": {
+    "bytes": 2989066,
+    "types": [
+      "budget_execution"
+    ],
+    "note": "The scan shows a monthly disbursement programme."
+  },
+  "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BED NO.3 B3-A.PDF": {
+    "bytes": 2988860,
+    "types": [
+      "budget_execution"
+    ],
+    "note": "The scan shows a monthly disbursement programme."
+  },
+  "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/Certificate of Implemantability Sidewalk Improvement along Ortigas Avenue, K0012+(-529) to K0014+469, Manila East Rd, K0015+(-478) to K0017+131, Pasig City.pdf": {
+    "bytes": 377549,
+    "types": [
+      "has_certificate_of_implementability"
+    ],
+    "note": "The certification names the Ortigas sidewalk project and states that it is feasible for implementation within the proposed timeframe and funding."
+  },
+  "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/Geotag and Map Plotting Sidewalk Improvement along Ortigas Avenue, K0012+(-529) to K0014+469, Manila East Rd, K0015+(-478) to K0017+131, Pasig City.pdf": {
+    "bytes": 8035384,
+    "types": [
+      "has_geotagged_photos",
+      "maps"
+    ],
+    "note": "The PDF contains alternating sections headed GEOTAG PHOTO and MAP PLOTTING."
+  },
+  "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/PDC-Agana_Bridge.jpg": {
+    "bytes": 301191,
+    "types": [
+      "approvals"
+    ],
+    "note": "The issuer is the Provincial Governor’s Office of Tarlac. The certification acknowledges the project and states that the provincial government has no objection."
+  }
+}

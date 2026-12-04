@@ -15,6 +15,7 @@ export const documentTypes = [
   ['letters', 'Letters and transmittals', /\b(?:transmittal|letter|memorandum|memo)\b/i],
   ['plans', 'Engineering plans and designs', /\b(?:ded|detailed engineering|plans?|drawings?|sld)\b/i],
   ['maps', 'Maps and spatial files', /\b(?:kml|kmz|maps?|shapefile)\b/i],
+  ['budget_execution', 'Budget execution forms'],
   ['other', 'Other files'],
 ]
 

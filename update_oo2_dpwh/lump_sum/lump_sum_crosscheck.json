@@ -1,6 +1,6 @@
 {
   "source": {
-    "pdf": "update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf",
+    "pdf": "update_oo2_dpwh/lump_sum/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf",
     "pdf_pages_main": "1-8 (annexes excluded)",
     "pdf_sha256": "5c6f27a628ec7f739ace83351922d7515ef67eeacf64feb486151a12ef90d5f7",
     "tracker_house": "web/public/data/dpwh.json",

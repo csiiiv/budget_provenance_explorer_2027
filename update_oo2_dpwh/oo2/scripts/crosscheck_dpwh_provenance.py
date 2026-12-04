@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 MATCHES = ROOT / "oo2_match_to_dpwh.csv"
-PROVENANCE = ROOT.parent / "web/public/data/dpwh.json"
+PROVENANCE = ROOT.parents[1] / "web/public/data/dpwh.json"
 INVENTORY = ROOT / "drive_reference_inventory.json"
 FROM_AMOUNT = re.compile(r"\s+-\s+Php\s+([\d,]+(?:\.\d+)?)\s*$", re.IGNORECASE)
 

@@ -48,6 +48,7 @@ export default defineConfig({
         'nia-coordinates': fileURLToPath(new URL('./nia-coordinates.html', import.meta.url)),
         'nia-documents': fileURLToPath(new URL('./nia-documents.html', import.meta.url)),
         'nia-titles': fileURLToPath(new URL('./nia-titles.html', import.meta.url)),
+        'dpwh-oo1-documents': fileURLToPath(new URL('./dpwh-oo1-documents.html', import.meta.url)),
         'dpwh-oo2-documents': fileURLToPath(new URL('./dpwh-oo2-documents.html', import.meta.url)),
         'dpwh-lump-sum': fileURLToPath(new URL('./dpwh-lump-sum.html', import.meta.url)),
         'dpwh-findings': fileURLToPath(new URL('./dpwh-findings.html', import.meta.url)),
@@ -69,9 +70,10 @@ export default defineConfig({
     fs: {
       allow: [
         fileURLToPath(new URL('.', import.meta.url)),
-        fileURLToPath(new URL('../update_oo2_dpwh/drive_reference_inventory.json', import.meta.url)),
-        fileURLToPath(new URL('../update_oo2_dpwh/lump_sum_crosscheck.json', import.meta.url)),
-        fileURLToPath(new URL('../update_oo2_dpwh/lump_sum_annexes.json', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/oo1/drive_reference_inventory.json', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/oo2/drive_reference_inventory.json', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/lump_sum/lump_sum_crosscheck.json', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/lump_sum/lump_sum_annexes.json', import.meta.url)),
       ],
     },
     allowedHosts: true,

@@ -2,9 +2,9 @@
 """Build lump-sum priority-items JSON from the DPWH 2027 lump-sum PDF and
 cross-check each item against the provenance tracker (dpwh.json + finding records).
 
-Input : update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf (main pages 1-8)
+Input : update_oo2_dpwh/lump_sum/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf (main pages 1-8)
 Data  : web/public/data/dpwh.json, web/public/data/dpwh-finding-records.json
-Output: update_oo2_dpwh/lump_sum_crosscheck.json
+Output: update_oo2_dpwh/lump_sum/lump_sum_crosscheck.json
 """
 import json
 import os
@@ -12,11 +12,12 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PDF = os.path.join(ROOT, 'update_oo2_dpwh', 'Priority 2027 DPWH Lump Sum Items_with Annexes.pdf')
+DATA_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(DATA_DIR))
+PDF = os.path.join(DATA_DIR, 'Priority 2027 DPWH Lump Sum Items_with Annexes.pdf')
 DPWH_JSON = os.path.join(ROOT, 'web', 'public', 'data', 'dpwh.json')
 FINDING_JSON = os.path.join(ROOT, 'web', 'public', 'data', 'dpwh-finding-records.json')
-OUT = os.path.join(ROOT, 'update_oo2_dpwh', 'lump_sum_crosscheck.json')
+OUT = os.path.join(DATA_DIR, 'lump_sum_crosscheck.json')
 
 # The 11 main-section lump-sum requests. `patterns` match House line-item titles
 # in dpwh.json (lowercased substring). `pdf_pages` = main-text pages where the item
@@ -305,7 +306,7 @@ def main():
 
     out = {
         'source': {
-            'pdf': 'update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf',
+            'pdf': 'update_oo2_dpwh/lump_sum/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf',
             'pdf_pages_main': '1-8 (annexes excluded)',
             'pdf_sha256': subprocess.run(
                 ['sha256sum', PDF], capture_output=True, text=True

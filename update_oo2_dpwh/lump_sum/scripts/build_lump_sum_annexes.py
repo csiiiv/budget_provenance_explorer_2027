@@ -11,7 +11,7 @@ Annex B columns: no <95 · RO 101-125 · office 138-243 · name 246-447 · road 
 Annex C columns: no 159-170 · office 206-345 · location 350-465 · charger 469-533
   · units 541-595 · amount 643+.
 
-Output: update_oo2_dpwh/lump_sum_annexes.json
+Output: update_oo2_dpwh/lump_sum/lump_sum_annexes.json
 """
 import json
 import os
@@ -22,9 +22,9 @@ from collections import defaultdict
 
 import pdfplumber
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PDF = os.path.join(ROOT, 'update_oo2_dpwh', 'Priority 2027 DPWH Lump Sum Items_with Annexes.pdf')
-OUT = os.path.join(ROOT, 'update_oo2_dpwh', 'lump_sum_annexes.json')
+DATA_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PDF = os.path.join(DATA_DIR, 'Priority 2027 DPWH Lump Sum Items_with Annexes.pdf')
+OUT = os.path.join(DATA_DIR, 'lump_sum_annexes.json')
 
 # Annex A region labels appear as one or two words at x0 < 115, vertically
 # centered between the two project rows of the region. The canonical order
@@ -353,7 +353,7 @@ def main():
 
     out = {
         'source': {
-            'pdf': 'update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf',
+            'pdf': 'update_oo2_dpwh/lump_sum/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf',
             'pdf_sha256': subprocess.run(['sha256sum', PDF], capture_output=True, text=True).stdout.split()[0],
             'annex_a_pages': [9],
             'annex_b_pages': [10, 11, 12, 13, 14],

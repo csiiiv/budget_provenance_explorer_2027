@@ -1,4 +1,6 @@
-# Rebuild from the workbook with scripts/download_drive_references.py.
-/downloads/
-/downloads.7z
-/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf
+# OO2 supporting documents can be recreated from Drive.
+/oo2/downloads/
+/oo2/downloads.7z
+
+# Local source for lump-sum PDF previews and extraction.
+/lump_sum/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf

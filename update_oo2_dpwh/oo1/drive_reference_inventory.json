@@ -1,0 +1,2211 @@
+{
+  "workbook": "OO1 with supporting docs.xlsx",
+  "unique_drive_resources": 4,
+  "unique_downloaded_files": 31,
+  "status_counts": {
+    "downloaded": 12
+  },
+  "folder_summary": [
+    {
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "rows": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "amount_php": 1772217000,
+      "status": "downloaded",
+      "file_count": 7,
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "key_document_types_found": [
+        "BP 202",
+        "Program of Work",
+        "Certificate of implementability",
+        "Geotagged photos"
+      ]
+    },
+    {
+      "drive_id": "1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "rows": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "amount_php": 1918891000,
+      "status": "downloaded",
+      "file_count": 7,
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-A, Section_ Quirino-Andaya Highway-20261204T122943Z-1-001.zip",
+      "key_document_types_found": [
+        "BP 202",
+        "Program of Work",
+        "Certificate of implementability",
+        "Geotagged photos"
+      ]
+    },
+    {
+      "drive_id": "1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD",
+      "rows": [
+        21
+      ],
+      "amount_php": 35576000,
+      "status": "downloaded",
+      "file_count": 7,
+      "local_source_archive": null,
+      "key_document_types_found": [
+        "BP 202",
+        "Program of Work",
+        "Certificate of implementability",
+        "Geotagged photos"
+      ]
+    },
+    {
+      "drive_id": "16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7",
+      "rows": [
+        22
+      ],
+      "amount_php": 180000000,
+      "status": "downloaded",
+      "file_count": 10,
+      "local_source_archive": null,
+      "key_document_types_found": [
+        "BP 202",
+        "Program of Work",
+        "Certificate of implementability",
+        "Geotagged photos"
+      ]
+    }
+  ],
+  "dpwh_provenance": {
+    "source_bundle": "web/public/data/dpwh.json",
+    "source_bundle_sha256": "d797df0e2582635e5c53864aaa3bff0acac7863bee805ec46a60c0c10a851c8b"
+  },
+  "references": [
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 6,
+      "cell": "H6",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Daang Maharlika Road Development Project - Package B3-B, Section: R. Andaya Highway",
+      "from": null,
+      "to_amount": 1572830000,
+      "justification": "Package B3-B has an allocation of approximately Php 1.772 billion for the rehabilitation and upgrading of a 14.44-kilometer section from Km 326+640 to Km 341+291. The scope includes approximately 10.14 kilometers of 2-lane roadway and 4.26 kilometers of 4-lane roadway with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.",
+      "justification_cell": "F6",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "kind": "folder",
+      "workbook_house_title": "Daang Maharlika Road Development Project - Package B3-B, Section: R. Andaya Highway",
+      "status": "downloaded",
+      "directory": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "files": [
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF",
+          "bytes": 2989066,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BP FORM 202 and BED 2 for B3-B.PDF",
+          "bytes": 10271467,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/CERTIFICATE OF IMPLEMENTABILITY B3-B.pdf",
+          "bytes": 1031854,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/DUPA B3-B.pdf",
+          "bytes": 71810901,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/GEOTAGGED B3-B.PDF",
+          "bytes": 44719408,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/POW & ABC B3-B.PDF",
+          "bytes": 169243846,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c1018",
+              "house": {
+                "id": "c1018",
+                "kind": "project",
+                "title": "Daang Maharlika Road Development Project - Package B3-B, Section: R. Andaya Highway",
+                "amount_php": 1572830000,
+                "pdf_page": 150,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Asset Preservation Program",
+                "pap": "Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0150-000762",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A849",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0150-000762"
+              },
+              "comparison": {
+                "id": "house-reading:849",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 150
+              },
+              "senate_action": "No Senate record",
+              "senate": null,
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 7,
+      "cell": "H6",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "PNR Overpass Bridge (B00435LZ) along Andaya Highway (Package B3-B)",
+      "from": null,
+      "to_amount": 7465000,
+      "justification": "Package B3-B has an allocation of approximately Php 1.772 billion for the rehabilitation and upgrading of a 14.44-kilometer section from Km 326+640 to Km 341+291. The scope includes approximately 10.14 kilometers of 2-lane roadway and 4.26 kilometers of 4-lane roadway with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.",
+      "justification_cell": "F6",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "kind": "folder",
+      "workbook_house_title": "PNR Overpass Bridge (B00435LZ) along Andaya Highway (Package B3-B)",
+      "status": "downloaded",
+      "directory": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "files": [
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF",
+          "bytes": 2989066,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BP FORM 202 and BED 2 for B3-B.PDF",
+          "bytes": 10271467,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/CERTIFICATE OF IMPLEMENTABILITY B3-B.pdf",
+          "bytes": 1031854,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/DUPA B3-B.pdf",
+          "bytes": 71810901,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/GEOTAGGED B3-B.PDF",
+          "bytes": 44719408,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/POW & ABC B3-B.PDF",
+          "bytes": 169243846,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4123",
+              "house": {
+                "id": "c4123",
+                "kind": "project",
+                "title": "PNR Overpass Bridge (B00435LZ) along Andaya Highway (Package B3-B)",
+                "amount_php": 7465000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002923",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 12,
+                "red_flag_codes": [
+                  "bridge-rated-good-fair-in-inventory-assessment-date-needed",
+                  "cost-per-meter-unavailable-length-review",
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3054",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002923"
+              },
+              "comparison": {
+                "id": "house-reading:3054",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r455",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 8,
+      "cell": "H6",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Mauca Bridge (B00434LZ) along Andaya Highway (Package B3-B)",
+      "from": null,
+      "to_amount": 24403000,
+      "justification": "Package B3-B has an allocation of approximately Php 1.772 billion for the rehabilitation and upgrading of a 14.44-kilometer section from Km 326+640 to Km 341+291. The scope includes approximately 10.14 kilometers of 2-lane roadway and 4.26 kilometers of 4-lane roadway with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.",
+      "justification_cell": "F6",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "kind": "folder",
+      "workbook_house_title": "Mauca Bridge (B00434LZ) along Andaya Highway (Package B3-B)",
+      "status": "downloaded",
+      "directory": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "files": [
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF",
+          "bytes": 2989066,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BP FORM 202 and BED 2 for B3-B.PDF",
+          "bytes": 10271467,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/CERTIFICATE OF IMPLEMENTABILITY B3-B.pdf",
+          "bytes": 1031854,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/DUPA B3-B.pdf",
+          "bytes": 71810901,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/GEOTAGGED B3-B.PDF",
+          "bytes": 44719408,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/POW & ABC B3-B.PDF",
+          "bytes": 169243846,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4120",
+              "house": {
+                "id": "c4120",
+                "kind": "project",
+                "title": "Mauca Bridge (B00434LZ) along Andaya Highway (Package B3-B)",
+                "amount_php": 24403000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002920",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3048",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002920"
+              },
+              "comparison": {
+                "id": "house-reading:3048",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r434",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": [
+          {
+            "id": "p336:r21",
+            "title": "Mauca Br . (B00434LZ) along Rolando R. Andaya Highway",
+            "amount_php": 151000000,
+            "pdf_page": 336,
+            "region": "Region V",
+            "office": "Central Office",
+            "pap": "Widening of Permanent Bridges",
+            "program": "Bridge Program",
+            "zone": "non_fap",
+            "allocation_kind": "project",
+            "amount_matches": false
+          }
+        ]
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 9,
+      "cell": "H6",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Alayao Bridge (B00433LZ) along Andaya Highway (Package B3-B)",
+      "from": null,
+      "to_amount": 124970000,
+      "justification": "Package B3-B has an allocation of approximately Php 1.772 billion for the rehabilitation and upgrading of a 14.44-kilometer section from Km 326+640 to Km 341+291. The scope includes approximately 10.14 kilometers of 2-lane roadway and 4.26 kilometers of 4-lane roadway with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.",
+      "justification_cell": "F6",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "kind": "folder",
+      "workbook_house_title": "Alayao Bridge (B00433LZ) along Andaya Highway (Package B3-B)",
+      "status": "downloaded",
+      "directory": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "files": [
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF",
+          "bytes": 2989066,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BP FORM 202 and BED 2 for B3-B.PDF",
+          "bytes": 10271467,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/CERTIFICATE OF IMPLEMENTABILITY B3-B.pdf",
+          "bytes": 1031854,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/DUPA B3-B.pdf",
+          "bytes": 71810901,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/GEOTAGGED B3-B.PDF",
+          "bytes": 44719408,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/POW & ABC B3-B.PDF",
+          "bytes": 169243846,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4117",
+              "house": {
+                "id": "c4117",
+                "kind": "project",
+                "title": "Alayao Bridge (B00433LZ) along Andaya Highway (Package B3-B)",
+                "amount_php": 124970000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002917",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3040",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002917"
+              },
+              "comparison": {
+                "id": "house-reading:3040",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "No Senate record",
+              "senate": null,
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 10,
+      "cell": "H6",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Manangle Bridge (B00432LZ) along Andaya Highway (Package B3-B)",
+      "from": null,
+      "to_amount": 19654000,
+      "justification": "Package B3-B has an allocation of approximately Php 1.772 billion for the rehabilitation and upgrading of a 14.44-kilometer section from Km 326+640 to Km 341+291. The scope includes approximately 10.14 kilometers of 2-lane roadway and 4.26 kilometers of 4-lane roadway with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.",
+      "justification_cell": "F6",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "kind": "folder",
+      "workbook_house_title": "Manangle Bridge (B00432LZ) along Andaya Highway (Package B3-B)",
+      "status": "downloaded",
+      "directory": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "files": [
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF",
+          "bytes": 2989066,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BP FORM 202 and BED 2 for B3-B.PDF",
+          "bytes": 10271467,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/CERTIFICATE OF IMPLEMENTABILITY B3-B.pdf",
+          "bytes": 1031854,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/DUPA B3-B.pdf",
+          "bytes": 71810901,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/GEOTAGGED B3-B.PDF",
+          "bytes": 44719408,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/POW & ABC B3-B.PDF",
+          "bytes": 169243846,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4119",
+              "house": {
+                "id": "c4119",
+                "kind": "project",
+                "title": "Manangle Bridge (B00432LZ) along Andaya Highway (Package B3-B)",
+                "amount_php": 19654000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002919",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3046",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002919"
+              },
+              "comparison": {
+                "id": "house-reading:3046",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r427",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 11,
+      "cell": "H6",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Malangog Bridge (B00431LZ) along Andaya Highway (Package B3-B)",
+      "from": null,
+      "to_amount": 22895000,
+      "justification": "Package B3-B has an allocation of approximately Php 1.772 billion for the rehabilitation and upgrading of a 14.44-kilometer section from Km 326+640 to Km 341+291. The scope includes approximately 10.14 kilometers of 2-lane roadway and 4.26 kilometers of 4-lane roadway with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.",
+      "justification_cell": "F6",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y?usp=sharing",
+      "drive_id": "10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "kind": "folder",
+      "workbook_house_title": "Malangog Bridge (B00431LZ) along Andaya Highway (Package B3-B)",
+      "status": "downloaded",
+      "directory": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y",
+      "files": [
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BED NO.3 B3-B.PDF",
+          "bytes": 2989066,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/BP FORM 202 and BED 2 for B3-B.PDF",
+          "bytes": 10271467,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/CERTIFICATE OF IMPLEMENTABILITY B3-B.pdf",
+          "bytes": 1031854,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/DUPA B3-B.pdf",
+          "bytes": 71810901,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/GEOTAGGED B3-B.PDF",
+          "bytes": 44719408,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/POW & ABC B3-B.PDF",
+          "bytes": 169243846,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-10IMx6C8n7NJJXpFWumYk6r5eFyzyAg7Y/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-B, Section_ R. Andaya Highway-20261204T122946Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4118",
+              "house": {
+                "id": "c4118",
+                "kind": "project",
+                "title": "Malangog Bridge (B00431LZ) along Andaya Highway (Package B3-B)",
+                "amount_php": 22895000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002918",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3045",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002918"
+              },
+              "comparison": {
+                "id": "house-reading:3045",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r420",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 12,
+      "cell": "H12",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Daang Maharlika Road Development Project  - Package B3-A, Section: Quirino-Andaya Highway",
+      "from": null,
+      "to_amount": 1845741000,
+      "justification": "Package B3-A has an allocation of approximately Php 1.919 billion for the rehabilitation and upgrading of a 14.97-kilometer section from Km 311+640 to Km 326+640. The scope includes approximately 5.57 kilometers of 2-lane roadway and 9.24 kilometers of 4-lane roadway, with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.\n",
+      "justification_cell": "F12",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "drive_id": "1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "kind": "folder",
+      "workbook_house_title": "Daang Maharlika Road Development Project - Package B3-A, Section: Quirino-Andaya Highway",
+      "status": "downloaded",
+      "directory": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "files": [
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BED NO.3 B3-A.PDF",
+          "bytes": 2988860,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BP FORM 202 and BED 2 for B3-A.PDF",
+          "bytes": 11502783,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/CERTIFICATE OF IMPLEMENTABILITY B3-A.pdf",
+          "bytes": 1040762,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/DUPA B3-A.pdf",
+          "bytes": 52703710,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/GEOTAGGED B3-A.PDF",
+          "bytes": 42121050,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/POW & ABC B3-A.PDF",
+          "bytes": 119731447,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-A, Section_ Quirino-Andaya Highway-20261204T122943Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c1017",
+              "house": {
+                "id": "c1017",
+                "kind": "project",
+                "title": "Daang Maharlika Road Development Project - Package B3-A, Section: Quirino-Andaya Highway",
+                "amount_php": 1845741000,
+                "pdf_page": 150,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Asset Preservation Program",
+                "pap": "Rehabilitation/ Reconstruction/ Upgrading of Damaged Paved Roads - Primary Roads",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0150-000761",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A848",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0150-000761"
+              },
+              "comparison": {
+                "id": "house-reading:848",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 150
+              },
+              "senate_action": "No Senate record",
+              "senate": null,
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 13,
+      "cell": "H12",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Panaytayan Bridge (B00438LZ) along Andaya Highway (Package B3-A)",
+      "from": null,
+      "to_amount": 16404000,
+      "justification": "Package B3-A has an allocation of approximately Php 1.919 billion for the rehabilitation and upgrading of a 14.97-kilometer section from Km 311+640 to Km 326+640. The scope includes approximately 5.57 kilometers of 2-lane roadway and 9.24 kilometers of 4-lane roadway, with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.\n",
+      "justification_cell": "F12",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "drive_id": "1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "kind": "folder",
+      "workbook_house_title": "Panaytayan Bridge (B00438LZ) along Andaya Highway (Package B3-A)",
+      "status": "downloaded",
+      "directory": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "files": [
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BED NO.3 B3-A.PDF",
+          "bytes": 2988860,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BP FORM 202 and BED 2 for B3-A.PDF",
+          "bytes": 11502783,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/CERTIFICATE OF IMPLEMENTABILITY B3-A.pdf",
+          "bytes": 1040762,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/DUPA B3-A.pdf",
+          "bytes": 52703710,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/GEOTAGGED B3-A.PDF",
+          "bytes": 42121050,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/POW & ABC B3-A.PDF",
+          "bytes": 119731447,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-A, Section_ Quirino-Andaya Highway-20261204T122943Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4121",
+              "house": {
+                "id": "c4121",
+                "kind": "project",
+                "title": "Panaytayan Bridge (B00438LZ) along Andaya Highway (Package B3-A)",
+                "amount_php": 16404000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002921",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3051",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002921"
+              },
+              "comparison": {
+                "id": "house-reading:3051",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r441",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 14,
+      "cell": "H12",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Ragay Bridge (B00437LZ) along Andaya Highway (Package B3-A)",
+      "from": null,
+      "to_amount": 41647000,
+      "justification": "Package B3-A has an allocation of approximately Php 1.919 billion for the rehabilitation and upgrading of a 14.97-kilometer section from Km 311+640 to Km 326+640. The scope includes approximately 5.57 kilometers of 2-lane roadway and 9.24 kilometers of 4-lane roadway, with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.\n",
+      "justification_cell": "F12",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "drive_id": "1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "kind": "folder",
+      "workbook_house_title": "Ragay Bridge (B00437LZ) along Andaya Highway (Package B3-A)",
+      "status": "downloaded",
+      "directory": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "files": [
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BED NO.3 B3-A.PDF",
+          "bytes": 2988860,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BP FORM 202 and BED 2 for B3-A.PDF",
+          "bytes": 11502783,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/CERTIFICATE OF IMPLEMENTABILITY B3-A.pdf",
+          "bytes": 1040762,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/DUPA B3-A.pdf",
+          "bytes": 52703710,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/GEOTAGGED B3-A.PDF",
+          "bytes": 42121050,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/POW & ABC B3-A.PDF",
+          "bytes": 119731447,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-A, Section_ Quirino-Andaya Highway-20261204T122943Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4124",
+              "house": {
+                "id": "c4124",
+                "kind": "project",
+                "title": "Ragay Bridge (B00437LZ) along Andaya Highway (Package B3-A)",
+                "amount_php": 41647000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002924",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 10,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3055",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002924"
+              },
+              "comparison": {
+                "id": "house-reading:3055",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r462",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 15,
+      "cell": "H12",
+      "section": "CHANGES IN PROJECT TITLE",
+      "project_title": "Pangaluan Bridge (B00436LZ) along Andaya Highway (Package B3-A)",
+      "from": null,
+      "to_amount": 15099000,
+      "justification": "Package B3-A has an allocation of approximately Php 1.919 billion for the rehabilitation and upgrading of a 14.97-kilometer section from Km 311+640 to Km 326+640. The scope includes approximately 5.57 kilometers of 2-lane roadway and 9.24 kilometers of 4-lane roadway, with works covering pavement construction and rehabilitation, drainage and slope protection systems, traffic safety facilities, and other ancillary structures required to restore the corridor to national standards.\n",
+      "justification_cell": "F12",
+      "classification": null,
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8?usp=sharing",
+      "drive_id": "1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "kind": "folder",
+      "workbook_house_title": "Pangaluan Bridge (B00436LZ) along Andaya Highway (Package B3-A)",
+      "status": "downloaded",
+      "directory": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8",
+      "files": [
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BED NO.3 B3-A.PDF",
+          "bytes": 2988860,
+          "document_type_evidence": {
+            "types": [
+              "budget_execution"
+            ],
+            "note": "The scan shows a monthly disbursement programme."
+          },
+          "document_type_ids": [
+            "budget_execution"
+          ],
+          "document_types": [
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/BP FORM 202 and BED 2 for B3-A.PDF",
+          "bytes": 11502783,
+          "document_type_ids": [
+            "has_bp202",
+            "budget_execution"
+          ],
+          "document_types": [
+            "BP 202",
+            "Budget execution forms"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/CERTIFICATE OF IMPLEMENTABILITY B3-A.pdf",
+          "bytes": 1040762,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/DUPA B3-A.pdf",
+          "bytes": 52703710,
+          "document_type_ids": [
+            "cost"
+          ],
+          "document_types": [
+            "Cost and unit price analysis"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/GEOTAGGED B3-A.PDF",
+          "bytes": 42121050,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/POW & ABC B3-A.PDF",
+          "bytes": 119731447,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-1HXiXIHEYC7AE-3QwONgqhrtb5T4eXUs8/Tech Justification and Cert of validation _Andaya Hway.pdf",
+          "bytes": 1296383,
+          "document_type_ids": [
+            "profiles"
+          ],
+          "document_types": [
+            "Project profiles and justifications"
+          ]
+        }
+      ],
+      "local_source_archive": "Daang Maharlika Road Development Project - Package B3-A, Section_ Quirino-Andaya Highway-20261204T122943Z-1-001.zip",
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "exact_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c4122",
+              "house": {
+                "id": "c4122",
+                "kind": "project",
+                "title": "Pangaluan Bridge (B00436LZ) along Andaya Highway (Package B3-A)",
+                "amount_php": 15099000,
+                "pdf_page": 271,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Rehabilitation/ Major Repair of Permanent Bridges",
+                "region": "Region V",
+                "region_key": "Region V",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0271-002922",
+                "key_documents_found": 4,
+                "has_pow": true,
+                "has_bp202": true,
+                "has_development_council": false,
+                "has_geotagged_photos": true,
+                "has_certificate_of_implementability": true,
+                "red_flags": 6,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-development-council",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 6,
+                "senate_files_redacted": 5,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A3052",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0271-002922"
+              },
+              "comparison": {
+                "id": "house-reading:3052",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 271
+              },
+              "senate_action": "Cut to zero",
+              "senate": {
+                "id": "senate_a4:p13:r448",
+                "pdf_page": 13,
+                "sv_php": null
+              },
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 21,
+      "cell": "H21",
+      "section": "MARKED AS RED FLAGS",
+      "project_title": "Sidewalk Improvement along Ortigas Avenue, K0012+(-529) to K0014+469, Manila East Rd, K0015+(-478) to K0017+131, Pasig City",
+      "from": null,
+      "to_amount": 35576000,
+      "justification": "The proposed project is for the improvement of sidewalks along Ortigas Avenue to enhance pedestrian walkability and complement the construction of bus stops.",
+      "justification_cell": "F21",
+      "classification": "The proposed project is for the improvement of sidewalks along Ortigas Avenue to enhance pedestrian walkability and complement the construction of bus stops.",
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD",
+      "url": "https://drive.google.com/drive/folders/1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD",
+      "drive_id": "1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD",
+      "kind": "folder",
+      "workbook_house_title": "Ortigas Avenue - K0012+(-529) - K0014+469, Manila East Rd - K0015+(-478) to K0017+131, Pasig City (Off-Carriageway Improvement: Construction of Sidewalk)",
+      "status": "downloaded",
+      "directory": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD",
+      "files": [
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/261016 - Interim No Objection.pdf",
+          "bytes": 1766939,
+          "document_type_ids": [
+            "approvals"
+          ],
+          "document_types": [
+            "Other certifications and endorsements"
+          ]
+        },
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/BP202 Sidewalk Improvement along Ortigas Ave..pdf",
+          "bytes": 374916,
+          "document_type_ids": [
+            "has_bp202"
+          ],
+          "document_types": [
+            "BP 202"
+          ]
+        },
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/Certificate of Implemantability Sidewalk Improvement along Ortigas Avenue, K0012+(-529) to K0014+469, Manila East Rd, K0015+(-478) to K0017+131, Pasig City.pdf",
+          "bytes": 377549,
+          "document_type_evidence": {
+            "types": [
+              "has_certificate_of_implementability"
+            ],
+            "note": "The certification names the Ortigas sidewalk project and states that it is feasible for implementation within the proposed timeframe and funding."
+          },
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/Geotag and Map Plotting Sidewalk Improvement along Ortigas Avenue, K0012+(-529) to K0014+469, Manila East Rd, K0015+(-478) to K0017+131, Pasig City.pdf",
+          "bytes": 8035384,
+          "document_type_evidence": {
+            "types": [
+              "has_geotagged_photos",
+              "maps"
+            ],
+            "note": "The PDF contains alternating sections headed GEOTAG PHOTO and MAP PLOTTING."
+          },
+          "document_type_ids": [
+            "has_geotagged_photos",
+            "maps"
+          ],
+          "document_types": [
+            "Geotagged photos",
+            "Maps and spatial files"
+          ]
+        },
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/L - DPWH Ortigas BRT 23Sep26.PDF",
+          "bytes": 1330687,
+          "document_type_ids": [
+            "letters"
+          ],
+          "document_types": [
+            "Letters and transmittals"
+          ]
+        },
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/Letter Request of LGU Pasig.PDF",
+          "bytes": 1427128,
+          "document_type_ids": [
+            "letters"
+          ],
+          "document_types": [
+            "Letters and transmittals"
+          ]
+        },
+        {
+          "path": "downloads/folder-1aMLiOtc8oChFeWicRbAmG1NBkdLIHtDD/POW Sidewalk Improvement along Ortigas Ave..pdf",
+          "bytes": 301469,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        }
+      ],
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "workbook_column_a_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c3356",
+              "house": {
+                "id": "c3356",
+                "kind": "project",
+                "title": "Ortigas Avenue - K0012+(-529) - K0014+469, Manila East Rd - K0015+(-478) to K0017+131, Pasig City (Off-Carriageway Improvement: Construction of Sidewalk)",
+                "amount_php": 35576000,
+                "pdf_page": 244,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Network Development Program",
+                "pap": "Off-Carriageway Improvement - Primary Roads",
+                "region": "National Capital Region",
+                "region_key": "NCR",
+                "office": "Metro Manila 1st District Engineering Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0244-002429",
+                "key_documents_found": 4,
+                "has_pow": true,
+                "has_bp202": true,
+                "has_development_council": false,
+                "has_geotagged_photos": true,
+                "has_certificate_of_implementability": true,
+                "red_flags": 6,
+                "red_flag_codes": [
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-development-council",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 5,
+                "senate_files_redacted": 4,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "City of Mandaluyong, Lone District; City of Marikina, 1st District; City of Marikina, 2nd District; Pasig City, Lone District; San Juan City, Lone District; Taguig City, Lone District; Taguig City, 2nd District",
+                "office_scope": "shared_districts",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A2447",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0244-002429"
+              },
+              "comparison": {
+                "id": "house-reading:2447",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 244
+              },
+              "senate_action": "No Senate record",
+              "senate": null,
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    },
+    {
+      "workbook": "OO1 with supporting docs.xlsx",
+      "sheet": "Letter 1",
+      "row": 22,
+      "cell": "H22",
+      "section": "MARKED AS RED FLAGS",
+      "project_title": "Construction of Agana Br. (B01376LZ) along Romulo H-way, Tarlac City, Tarlac",
+      "from": null,
+      "to_amount": 180000000,
+      "justification": "This is a critical link between tarlac city proper and communities on the western side of tarlac. The collapse disrupted direct access, given that the parallel Aquino bridge likewise collapsed. The only remaining alternate route is through Gerona, but it is a much longer route.",
+      "justification_cell": "F22",
+      "classification": "This is a critical link between tarlac city proper and communities on the western side of tarlac. The collapse disrupted direct access, given that the parallel Aquino bridge likewise collapsed. The only remaining alternate route is through Gerona, but it is a much longer route.",
+      "supporting_docs_note": null,
+      "remarks": null,
+      "reference_cell_value": "https://drive.google.com/drive/folders/16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7?usp=sharing",
+      "drive_id": "16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7",
+      "kind": "folder",
+      "workbook_house_title": "Agana Br. (B01376LZ) along Romulo H-way, Tarlac City, Tarlac",
+      "status": "downloaded",
+      "directory": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7",
+      "files": [
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/AGANA_POW_Signed.pdf",
+          "bytes": 10543325,
+          "document_type_ids": [
+            "has_pow"
+          ],
+          "document_types": [
+            "Program of Work"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/BP202 - Construction of Agana Br. (B01376LZ) along Romulo H-way, Tarlac City, Tarlac.pdf",
+          "bytes": 204845,
+          "document_type_ids": [
+            "has_bp202"
+          ],
+          "document_types": [
+            "BP 202"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/CERTIFICATE OF IMPLEMENTABILITY - AGANA BR. & AQUINO BR..pdf",
+          "bytes": 243845,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/CERTIFICATE OF IMPLEMENTABILITY - AGANA BR..pdf",
+          "bytes": 963026,
+          "document_type_ids": [
+            "has_certificate_of_implementability"
+          ],
+          "document_types": [
+            "Certificate of implementability"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/Certificate of No Objection_Agana Bridge.pdf",
+          "bytes": 649207,
+          "document_type_ids": [
+            "approvals"
+          ],
+          "document_types": [
+            "Other certifications and endorsements"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/GEOTAGGED PHOTO/6344690d-d223-4e47-8c80-72a3ad9a186a.jpg",
+          "bytes": 64878,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/GEOTAGGED PHOTO/DI REPORT_AGANA BR (PHOTO).docx",
+          "bytes": 452812,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/GEOTAGGED PHOTO/a33b28bd-d599-40c1-b19d-584d8fa9dc84.jpg",
+          "bytes": 82282,
+          "document_type_ids": [
+            "has_geotagged_photos"
+          ],
+          "document_types": [
+            "Geotagged photos"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/PDC-Agana_Bridge.jpg",
+          "bytes": 301191,
+          "document_type_evidence": {
+            "types": [
+              "approvals"
+            ],
+            "note": "The issuer is the Provincial Governor’s Office of Tarlac. The certification acknowledges the project and states that the provincial government has no objection."
+          },
+          "document_type_ids": [
+            "approvals"
+          ],
+          "document_types": [
+            "Other certifications and endorsements"
+          ]
+        },
+        {
+          "path": "downloads/folder-16iJW5MWWg6A_gAPAHeRffkrCvvQHCs-7/PLAN_Agana_Bridge.pdf",
+          "bytes": 703604,
+          "document_type_ids": [
+            "plans"
+          ],
+          "document_types": [
+            "Engineering plans and designs"
+          ]
+        }
+      ],
+      "dpwh_provenance": {
+        "amended_project": {
+          "status": "workbook_column_a_title_and_amount",
+          "candidates": [
+            {
+              "chain_id": "hb:ic:c3684",
+              "house": {
+                "id": "c3684",
+                "kind": "project",
+                "title": "Agana Br. (B01376LZ) along Romulo H-way, Tarlac City, Tarlac",
+                "amount_php": 180000000,
+                "pdf_page": 257,
+                "expense_class": "CAPITAL OUTLAYS",
+                "program": "Bridge Program",
+                "pap": "Replacement of Permanent Weak Bridges",
+                "region": "Region III",
+                "region_key": "Region III",
+                "office": "Central Office"
+              },
+              "nep": null,
+              "hgab": {
+                "hgab_id": "HB10858-3-0257-002619",
+                "key_documents_found": 0,
+                "has_pow": false,
+                "has_bp202": false,
+                "has_development_council": false,
+                "has_geotagged_photos": false,
+                "has_certificate_of_implementability": false,
+                "red_flags": 12,
+                "red_flag_codes": [
+                  "conflicting-deo-and-congressional-district-labels-irreconcilable",
+                  "cost-per-meter-unavailable-length-review",
+                  "dpwh-transparency-match-not-verified",
+                  "house-bill-only-our-comparison",
+                  "missing-bp-202",
+                  "missing-certificate-of-implementability",
+                  "missing-development-council",
+                  "missing-geotagged-photos",
+                  "missing-pow",
+                  "no-listed-dpwh-transparency-documents",
+                  "no-selected-nep-counterpart",
+                  "potential-nep-insertion"
+                ],
+                "house_insertion": true,
+                "senate_files": 0,
+                "senate_files_redacted": 0,
+                "dpwh_transparency_files": 0,
+                "legislative_districts": "",
+                "office_scope": "no_district",
+                "dpwh_proposal_code": null,
+                "project_page": "https://budget.bettergov.ph/hgab/2027/dpwh/p/house-reading%3A2671",
+                "reviewer_page": "https://budget.bettergov.ph/hgab/2027/review?p=HB10858-3-0257-002619"
+              },
+              "comparison": {
+                "id": "house-reading:2671",
+                "match_status": "house_only_candidate",
+                "reading_status": "same_amount",
+                "house_minus_nep_php": null,
+                "transparency_php": null,
+                "nep_pdf_page": null,
+                "house_pdf_page": 257
+              },
+              "senate_action": "No Senate record",
+              "senate": null,
+              "amount_matches": true
+            }
+          ]
+        },
+        "nep_bridge_code_candidates": []
+      }
+    }
+  ]
+}

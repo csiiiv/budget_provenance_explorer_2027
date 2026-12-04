@@ -91,8 +91,12 @@ export const dpwhPages = [
     index: '06', accent: 'var(--reinstated)',
     description: 'Browse the supporting documents in the Drive folders referenced by the OO2 amendments workbook.',
     features: ['Per-project coverage of the five key document types', 'Searchable filenames and source folders'] },
+  { key: 'oo1-documents', href: './dpwh-oo1-documents.html', label: 'OO1 amendment documents',
+    index: '07', accent: 'var(--nep)',
+    description: 'Review workbook justifications, supporting documents, and budget references for OO1 road and bridge amendments.',
+    features: ['Document coverage by Drive folder', 'House, HGAB, NEP, and Senate references'] },
   { key: 'lump-sum', href: './dpwh-lump-sum.html', label: 'Lump sum requests',
-    index: '07', accent: 'var(--house)',
+    index: '08', accent: 'var(--house)',
     description: 'The 2027 DPWH priority lump-sum items with annex line items, cross-checked against the budget provenance tracker.',
     features: ['11 lump-sum requests with PDF pages and justifications', 'House/NEP/Senate cross-check per item', 'Annex A LPC projects, Annex B safety sites, Annex C EV stations'] },
 ]

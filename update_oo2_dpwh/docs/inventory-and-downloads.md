@@ -1,6 +1,6 @@
 # JSON inventory and downloaded files
 
-The inventory describes workbook rows, their supporting files, and linked budget records. A row can exist without a Drive URL or a written justification. Rows that share a folder can each carry their own project title, amount, and provenance references. [Drive reference inventory](../drive_reference_inventory.json)
+The inventory describes workbook rows, their supporting files, and linked budget records. A row can exist without a Drive URL or a written justification. Rows that share a folder can each carry their own project title, amount, and provenance references. [Drive reference inventory](../oo2/drive_reference_inventory.json)
 
 ## Workbook records
 
@@ -34,13 +34,13 @@ Resolve `files[].path` relative to the directory containing the inventory. The d
 
 The repository excludes the downloaded files from version control. To share a copy with the files, keep the inventory and its `downloads/` directory together so that the relative paths continue to resolve. [Downloader guide](drive-downloader.md)
 
-The shared Drive folder contains `downloads.7z`. Extract the archive alongside `drive_reference_inventory.json` so that its `downloads/` directory sits at the same level as the JSON. [Shared download archive](https://drive.google.com/drive/folders/1UlWkGjgTQRpg20pFNhfDNubpulyrlp5X?usp=sharing)
+The shared Drive folder contains `downloads.7z`. Extract the archive alongside `drive_reference_inventory.json` so that its `downloads/` directory sits at the same level as the JSON. [OO2 Drive data](https://drive.google.com/drive/folders/1UlWkGjgTQRpg20pFNhfDNubpulyrlp5X)
 
 ## Interpret document coverage
 
 The five key types used by the viewer are Program of Work, BP 202, development council endorsement, geotagged photos, and certificate of implementability. Coverage uses filenames, folder labels, and recorded content checks. One file can contribute to more than one type. A missing flag indicates that the inventory identified no matching file. An unavailable folder has unknown coverage.
 
-Where present, `files[].document_type_evidence` records the reviewed category and supporting note. It can also flag differences between the workbook and the file, such as station limits. Evidence is applied to the recorded path and file size. HGAB flags describe the HGAB review set, which has its own file coverage. [Document-type evidence](../document_type_evidence.json)
+Where present, `files[].document_type_evidence` records the reviewed category and supporting note. It can also flag differences between the workbook and the file, such as station limits. Evidence is applied to the recorded path and file size. HGAB flags describe the HGAB review set, which has its own file coverage. [Document-type evidence](../oo2/document_type_evidence.json)
 
 ## Trace a budget record
 
@@ -50,20 +50,20 @@ Where present, `files[].document_type_evidence` records the reviewed category an
 
 A provenance reference carries `chain_id` and may include `nep.id` or `hgab.hgab_id`. A direct FROM-title match carries its NEP source ID in `id`. Look up NEP IDs against `projects[].source_id` in the extract to find the PDF page. Look up HGAB IDs against `hgab_id` in the review data to find the reviewer URL in `reviewer_page`. [NEP source extract](../../analysis/data/nep_2027_source_projects.json) · [HGAB review set](../../dpwh_HGAB_REVIEW_SET/house-bill-2027-dpwh-projects.csv) · [DPWH provenance bundle](../../web/public/data/dpwh.json)
 
-The separate lump-sum cross-check stores `nep_source_id` and `hgab_id` alongside `chain_id` in `items[].chains[]` and uses the same BetterGov source IDs. See [the lump-sum guide](lump-sum-crosscheck.md) for its structure and tally findings. [Lump-sum cross-check](../lump_sum_crosscheck.json)
+The separate lump-sum cross-check stores `nep_source_id` and `hgab_id` alongside `chain_id` in `items[].chains[]` and uses the same BetterGov source IDs. See [the lump-sum guide](lump-sum-crosscheck.md) for its structure and tally findings. [Lump-sum cross-check](../lump_sum/lump_sum_crosscheck.json)
 
 ## Read the workbook match CSV
 
-[oo2_match_to_dpwh.csv](../oo2_match_to_dpwh.csv) records how each of the 70 OO2 amendment workbook rows was matched to a House chain: the match basis (`from`, `title`, or `from+amount`), the fuzzy match score, the matched House title, the chain ID, and the Senate outcome with the chain's key-document bucket. The cross-check script verifies each CSV row against the tracker before reusing it, so a workbook row whose title or amount no longer agrees is reported as a mismatch rather than silently reused.
+[oo2_match_to_dpwh.csv](../oo2/oo2_match_to_dpwh.csv) records how each of the 70 OO2 amendment workbook rows was matched to a House chain: the match basis (`from`, `title`, or `from+amount`), the fuzzy match score, the matched House title, the chain ID, and the Senate outcome with the chain's key-document bucket. The cross-check script verifies each CSV row against the tracker before reusing it, so a workbook row whose title or amount no longer agrees is reported as a mismatch rather than silently reused.
 
 ## Refresh source references
 
 Run these commands from the repository root. The first refreshes provenance fields in the existing Drive inventory. The second and third regenerate the lump-sum cross-check and its parsed annexes.
 
 ```bash
-python3 update_oo2_dpwh/scripts/crosscheck_dpwh_provenance.py
-python3 update_oo2_dpwh/scripts/build_lump_sum_crosscheck.py
-python3 update_oo2_dpwh/scripts/build_lump_sum_annexes.py
+python3 update_oo2_dpwh/oo2/scripts/crosscheck_dpwh_provenance.py
+python3 update_oo2_dpwh/lump_sum/scripts/build_lump_sum_crosscheck.py
+python3 update_oo2_dpwh/lump_sum/scripts/build_lump_sum_annexes.py
 ```
 
-[Provenance cross-check script](../scripts/crosscheck_dpwh_provenance.py) · [Lump-sum generator](../scripts/build_lump_sum_crosscheck.py) · [Annex parser](../scripts/build_lump_sum_annexes.py)
+[Provenance cross-check script](../oo2/scripts/crosscheck_dpwh_provenance.py) · [Lump-sum generator](../lump_sum/scripts/build_lump_sum_crosscheck.py) · [Annex parser](../lump_sum/scripts/build_lump_sum_annexes.py)

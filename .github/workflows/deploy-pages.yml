@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'web/**'
-      - 'update_oo2_dpwh/*.json'
+      - 'update_oo2_dpwh/**/*.json'
       - 'data_formalization/scripts/**'
       - 'analysis-nia/**'
       - 'analysis/data/**'
@@ -82,7 +82,7 @@ jobs:
           import json
           from pathlib import Path
           from collections import Counter
-          for page in ("dpwh.html", "dpwh-oo2-documents.html", "dpwh-lump-sum.html"):
+          for page in ("dpwh.html", "dpwh-oo1-documents.html", "dpwh-oo2-documents.html", "dpwh-lump-sum.html"):
               assert Path("dist", page).is_file(), page
           bundle = json.loads(Path("dist/data/dpwh.json").read_text())
           chains, totals = bundle["chains"], bundle["totals"]
