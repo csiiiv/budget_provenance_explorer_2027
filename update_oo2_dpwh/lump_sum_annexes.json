@@ -1,0 +1,2848 @@
+{
+  "source": {
+    "pdf": "update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf",
+    "pdf_sha256": "5c6f27a628ec7f739ace83351922d7515ef67eeacf64feb486151a12ef90d5f7",
+    "annex_a_pages": [
+      9
+    ],
+    "annex_b_pages": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "annex_c_pages": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "notes": [
+      "Annex A: 16 regions x 2 LPC projects = 32 lines at Php 90M each; NCR \"N/A - No NDRRMC-indicative list\", BARMM \"N/A - No funds in 2027 NEP\".",
+      "Annex B: intersection and school-zone safety improvements; No., regional office, implementing office, intersection/school name, road name.",
+      "Annex C: EV charging stations per office with charger type, units and amount; printed grand total 200 offices, 331 units, Php 203M."
+    ]
+  },
+  "annex_a": {
+    "title": "List of Proposed LPC Projects for GAA 2027",
+    "total_php": 2880000000,
+    "unavailable": [
+      {
+        "region": "NCR",
+        "reason": "No NDRRMC-indicative list"
+      },
+      {
+        "region": "BARMM",
+        "reason": "No funds in 2027 NEP"
+      }
+    ],
+    "projects": [
+      {
+        "region": "CAR",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Tineg, Abra",
+        "amount_php": 90000000.0,
+        "lat": 17.72269,
+        "lon": 120.81875,
+        "lgu": "Tineg",
+        "province": "Abra"
+      },
+      {
+        "region": "CAR",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Kiangan, Ifugao",
+        "amount_php": 90000000.0,
+        "lat": 16.77080359,
+        "lon": 121.0880551,
+        "lgu": "Kiangan",
+        "province": "Ifugao"
+      },
+      {
+        "region": "Region I",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Bangar, La Union",
+        "amount_php": 90000000.0,
+        "lat": 16.892952,
+        "lon": 120.421887,
+        "lgu": "Bangar",
+        "province": "La Union"
+      },
+      {
+        "region": "Region I",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Aringay, La Union",
+        "amount_php": 90000000.0,
+        "lat": 16.397332,
+        "lon": 120.357883,
+        "lgu": "Aringay",
+        "province": "La Union"
+      },
+      {
+        "region": "Region II",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, San Pablo, Isabela",
+        "amount_php": 90000000.0,
+        "lat": 17.446609,
+        "lon": 121.799789,
+        "lgu": "San Pablo",
+        "province": "Isabela"
+      },
+      {
+        "region": "Region II",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Kayapa, Nueva Vizcaya",
+        "amount_php": 90000000.0,
+        "lat": 16.347795,
+        "lon": 120.995604,
+        "lgu": "Kayapa",
+        "province": "Nueva Vizcaya"
+      },
+      {
+        "region": "Region III",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Carranglan, Nueva Ecija",
+        "amount_php": 90000000.0,
+        "lat": 15.96238,
+        "lon": 121.068419,
+        "lgu": "Carranglan",
+        "province": "Nueva Ecija"
+      },
+      {
+        "region": "Region III",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, San Narciso, Zambales",
+        "amount_php": 90000000.0,
+        "lat": 15.004339,
+        "lon": 120.095551,
+        "lgu": "San Narciso",
+        "province": "Zambales"
+      },
+      {
+        "region": "Region IV-A",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Polillo, Quezon",
+        "amount_php": 90000000.0,
+        "lat": 14.735,
+        "lon": 121.935833,
+        "lgu": "Polillo",
+        "province": "Quezon"
+      },
+      {
+        "region": "Region IV-A",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Majayjay, Laguna",
+        "amount_php": 90000000.0,
+        "lat": 14.135278,
+        "lon": 121.486389,
+        "lgu": "Majayjay",
+        "province": "Laguna"
+      },
+      {
+        "region": "MIMAROPA Region",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Brgy. Jose Leido Jr., Victoria, Oriental Mindoro",
+        "amount_php": 90000000.0,
+        "lat": 13.125298,
+        "lon": 121.29381,
+        "lgu": "Victoria",
+        "province": "Oriental Mindoro"
+      },
+      {
+        "region": "MIMAROPA Region",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Brgy. Central, San Jose, Occidental Mindoro",
+        "amount_php": 90000000.0,
+        "lat": 12.455832,
+        "lon": 121.045997,
+        "lgu": "San Jose",
+        "province": "Occidental Mindoro"
+      },
+      {
+        "region": "Region V",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Brgy. Bulacao, Gubat, Sorsogon",
+        "amount_php": 90000000.0,
+        "lat": 12.8891,
+        "lon": 124.0983,
+        "lgu": "Gubat",
+        "province": "Sorsogon"
+      },
+      {
+        "region": "Region V",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Brgy. 4, Garchitorena, Camarines Sur",
+        "amount_php": 90000000.0,
+        "lat": 13.881,
+        "lon": 123.703,
+        "lgu": "Garchitorena",
+        "province": "Camarines Sur"
+      },
+      {
+        "region": "Region VI",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Pilar, Capiz",
+        "amount_php": 90000000.0,
+        "lat": 11.475967,
+        "lon": 122.984895,
+        "lgu": "Pilar",
+        "province": "Capiz"
+      },
+      {
+        "region": "Region VI",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Tibiao, Antique",
+        "amount_php": 90000000.0,
+        "lat": 11.267168,
+        "lon": 122.053765,
+        "lgu": "Tibiao",
+        "province": "Antique"
+      },
+      {
+        "region": "NIR",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Talisay City, Negros Occidental",
+        "amount_php": 90000000.0,
+        "lat": 10.705869,
+        "lon": 123.03198,
+        "lgu": "Talisay City",
+        "province": "Negros Occidental"
+      },
+      {
+        "region": "NIR",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, La Carlota City, Negros Occidental",
+        "amount_php": 90000000.0,
+        "lat": 10.414012,
+        "lon": 122.973895,
+        "lgu": "La Carlota City",
+        "province": "Negros Occidental"
+      },
+      {
+        "region": "Region VII",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Brgy. Mercedes, Poro, Cebu",
+        "amount_php": 90000000.0,
+        "lat": 10.669082,
+        "lon": 124.400524,
+        "lgu": "Poro",
+        "province": "Cebu"
+      },
+      {
+        "region": "Region VII",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Brgy. Poblacion, Baclayon, Bohol",
+        "amount_php": 90000000.0,
+        "lat": 9.643602,
+        "lon": 123.904158,
+        "lgu": "Baclayon",
+        "province": "Bohol"
+      },
+      {
+        "region": "Region VIII",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Maydolong, Eastern Samar",
+        "amount_php": 90000000.0,
+        "lat": 11.497379,
+        "lon": 125.500389,
+        "lgu": "Maydolong",
+        "province": "Eastern Samar"
+      },
+      {
+        "region": "Region VIII",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Hinundayan, Southern Leyte",
+        "amount_php": 90000000.0,
+        "lat": 10.34414808,
+        "lon": 125.23028496,
+        "lgu": "Hinundayan",
+        "province": "Southern Leyte"
+      },
+      {
+        "region": "Region IX",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Sominot, Zamboanga del Sur",
+        "amount_php": 90000000.0,
+        "lat": 8.044444,
+        "lon": 123.3775,
+        "lgu": "Sominot",
+        "province": "Zamboanga del Sur"
+      },
+      {
+        "region": "Region IX",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Josefina, Zamboanga del Sur",
+        "amount_php": 90000000.0,
+        "lat": 8.206569,
+        "lon": 123.541808,
+        "lgu": "Josefina",
+        "province": "Zamboanga del Sur"
+      },
+      {
+        "region": "Region X",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Libona, Bukidnon",
+        "amount_php": 90000000.0,
+        "lat": 8.320377,
+        "lon": 124.795137,
+        "lgu": "Libona",
+        "province": "Bukidnon"
+      },
+      {
+        "region": "Region X",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Manolo Fortich, Bukidnon",
+        "amount_php": 90000000.0,
+        "lat": 8.37895,
+        "lon": 124.862476,
+        "lgu": "Manolo Fortich",
+        "province": "Bukidnon"
+      },
+      {
+        "region": "Region XI",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Maco, Davao de Oro",
+        "amount_php": 90000000.0,
+        "lat": 7.378672,
+        "lon": 125.856033,
+        "lgu": "Maco",
+        "province": "Davao de Oro"
+      },
+      {
+        "region": "Region XI",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Magsaysay, Davao del Sur",
+        "amount_php": 90000000.0,
+        "lat": 6.748208,
+        "lon": 125.144119,
+        "lgu": "Magsaysay",
+        "province": "Davao del Sur"
+      },
+      {
+        "region": "Region XII",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Makilala, Cotabato",
+        "amount_php": 90000000.0,
+        "lat": 6.956869,
+        "lon": 125.095232,
+        "lgu": "Makilala",
+        "province": "Cotabato"
+      },
+      {
+        "region": "Region XII",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Midsayap, North Cotabato",
+        "amount_php": 90000000.0,
+        "lat": 7.1433333,
+        "lon": 124.5036111,
+        "lgu": "Midsayap",
+        "province": "North Cotabato"
+      },
+      {
+        "region": "Region XIII",
+        "no": 1,
+        "title": "Construction of Ligtas Pinoy Center, Marihatag, Surigao del Sur",
+        "amount_php": 90000000.0,
+        "lat": 8.80227911,
+        "lon": 126.2810003,
+        "lgu": "Marihatag",
+        "province": "Surigao del Sur"
+      },
+      {
+        "region": "Region XIII",
+        "no": 2,
+        "title": "Construction of Ligtas Pinoy Center, Dapa, Surigao del Norte",
+        "amount_php": 90000000.0,
+        "lat": 10.018618,
+        "lon": 126.074748,
+        "lgu": "Dapa",
+        "province": "Surigao del Norte"
+      }
+    ]
+  },
+  "annex_b": {
+    "title": "List of Proposed Improvement to Intersections and School Zones",
+    "items": [
+      {
+        "page": 10,
+        "no": 1,
+        "ro": "I",
+        "office": "Regional Office No. I",
+        "name": "Manila North Road (S00034LZ) K0491+405 and Rodolfo G. Farinas Bypass Road (S06012LZ) Intersection",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 2,
+        "ro": "I",
+        "office": "Regional Office No. I",
+        "name": "Manila North Road (K0406+000) (S04074LZ) – Quirino Pandan Road (S00104LZ) Intersection",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 3,
+        "ro": "I",
+        "office": "Regional Office No. I",
+        "name": "Manila North Road (K0406+228) (S04074LZ) – Bantay Vigan Road (S05082LZ) – Municipal Road Intersection",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 4,
+        "ro": "I",
+        "office": "Regional Office No. I",
+        "name": "Manila North Road (K0406+450) (S04074LZ) – Bantay – Vigan Road Extension (S06013LZ) – Bantay – San Vicente Road (S06010LZ) Intersection",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 5,
+        "ro": "I",
+        "office": "Regional Office No. I",
+        "name": "Manila North Road (S00186LZ) K0270+250 and San Fernando Bypass Road (S06200LZ)",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 6,
+        "ro": "II",
+        "office": "Regional Office No. II",
+        "name": "Manila North Road (S00636LZ) K0665+067 and Calog-Pudtol Rd (S00652LZ) Intersection",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 7,
+        "ro": "II",
+        "office": "Regional Office No. II",
+        "name": "Manila North Road (S00636LZ) K0669+220 and Jct. Ayaga (Abulug)-Ballesteros-Aparri Rd (S00802LZ) and Ayaga-Sta. Marcela - Flora- Lasam Rd (S00800LZ) Intersection",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 10,
+        "no": 8,
+        "ro": "II",
+        "office": "Regional Office No. II",
+        "name": "Maharlika Highway (Cagayan Valley Rd) (S00887LZ) K0512+792 and Baybayog-Baggao- Dalin-Sta. Margarita Rd (S00663LZ) (Cagayan Intersection",
+        "road": "Daang Maharlika Valley Rd)"
+      },
+      {
+        "page": 10,
+        "no": 9,
+        "ro": "II",
+        "office": "Regional Office No. II",
+        "name": "Maharlika Highway (Cagayan Valley Rd) (S04163LZ) K0484+377 and Tuguegarao (Cagayan Bypass Rd (S00726LZ) Intersection",
+        "road": "Daang Maharlika Valley Rd)"
+      },
+      {
+        "page": 10,
+        "no": 10,
+        "ro": "II",
+        "office": "Regional Office No. II",
+        "name": "Daang Maharlika (LZ) (S00731LZ) K0397+650 (or 600) and Calamagui-Ilagan Rd Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 11,
+        "no": 11,
+        "ro": "III",
+        "office": "Regional Office No. III",
+        "name": "Daang Maharlika (LZ) (S01398LZ) K0073+100 and Sta Rita-Camias Old Rd (S01411LZ) Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 11,
+        "no": 12,
+        "ro": "III",
+        "office": "Regional Office No. III",
+        "name": "Daang Maharlika (LZ) (S01398LZ) K0076+145 and Sta Rita-Camias Old Rd Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 11,
+        "no": 13,
+        "ro": "IV-A",
+        "office": "Regional Office No. IV-A",
+        "name": "Maharlika Highway (S06108LZ) K0172+595 and Daang Maharlika Jct-Atimonan Pob Rd (S02028LZ) Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 11,
+        "no": 14,
+        "ro": "IV-A",
+        "office": "Regional Office No. IV-A",
+        "name": "Daang Maharlika (LZ) (S05868LZ) K0174+(- 106)and Daang Maharlika Jct-Atimonan Pob Rd Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 11,
+        "no": 15,
+        "ro": "VI",
+        "office": "Regional Office No. VI",
+        "name": "Iloilo-Capiz (New Route) (S00182PN) K0029+500 and Pototan-Tina-Lambunao Rd Iloilo-Capiz (S00169PN) Intersection",
+        "road": "(New Route)"
+      },
+      {
+        "page": 11,
+        "no": 16,
+        "ro": "VIII",
+        "office": "Regional Office No. VIII",
+        "name": "Daang Maharlika (LT) (S00022LT) K0908+515 Daang and Tacloban City Bypass Rd 4 Intersection",
+        "road": "Maharlika (LT)"
+      },
+      {
+        "page": 11,
+        "no": 17,
+        "ro": "VIII",
+        "office": "Regional Office No. VIII",
+        "name": "Maharlika Highway (Sn Isidro-Sn Juanico Br) and Dolongan-Basey Rd (S00121SM) - K0888 Daang +540",
+        "road": "Maharlika (LT)"
+      },
+      {
+        "page": 11,
+        "no": 18,
+        "ro": "IX",
+        "office": "Zamboanga City 1st DEO",
+        "name": "Pagadian City-Zamboanga City Rd (S01315MN) K1937+530 and Veterans Ave Intersection Zamboanga",
+        "road": "Pagadian City - City Road"
+      },
+      {
+        "page": 11,
+        "no": 19,
+        "ro": "IX",
+        "office": "Zamboanga City 1st DEO",
+        "name": "Pagadian City-Zamboanga City Rd (S01315MN) K1937+895 and Gov Lim Ave Intersection Zamboanga",
+        "road": "Pagadian City - City Road"
+      },
+      {
+        "page": 11,
+        "no": 20,
+        "ro": "IX",
+        "office": "Zamboanga del Sur 2nd DEO",
+        "name": "Pagadian City-Zamboanga City Rd (S01453MN) K1677+272 and Jct Dumalinao-Margosatubig Zamboanga Rd Intersection",
+        "road": "Pagadian City - City Road"
+      },
+      {
+        "page": 12,
+        "no": 21,
+        "ro": "IX",
+        "office": "Zamboanga Sibugay 2nd DEO",
+        "name": "Lanao-Pagadian-Zamboanga City Rd (S01113MN) K1801+315 and Ipil-Liloy- Zamboanga Sindangan Rd Intersection",
+        "road": "Pagadian City - City Road"
+      },
+      {
+        "page": 12,
+        "no": 22,
+        "ro": "XI",
+        "office": "Regional Office No. XI",
+        "name": "Daang Maharlika (MN) (S01364MN) K1478+052 and Tagum-Panabo Circum Rd Intersection",
+        "road": "Maharlika Highway"
+      },
+      {
+        "page": 12,
+        "no": 23,
+        "ro": "XI",
+        "office": "Regional Office No. XI",
+        "name": "Daang Maharlika (MN) (S00001MN) K1509+536 and Magsaysay Ave Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 12,
+        "no": 24,
+        "ro": "XII",
+        "office": "Regional Office No. XII",
+        "name": "Makar-Marbel Rd (S00242MN) K1658+375 and Albert Morrow Blvd Intersection",
+        "road": "Makar-Marbel Rd"
+      },
+      {
+        "page": 12,
+        "no": 25,
+        "ro": "XII",
+        "office": "Regional Office No. XII",
+        "name": "Marbel-Makar Rd (S00254MN) K1710+800 and Cotabato-Marbel Rd Intersection",
+        "road": "Makar-Marbel Rd"
+      },
+      {
+        "page": 12,
+        "no": 26,
+        "ro": "XIII Surigao",
+        "office": "del Norte 2nd DEO",
+        "name": "Maharlika Highway (Lipata-Surigao Sect) (S00337MN) K1122+175 and Maharlika Highway (Surigao-Agusan Sect) (S00339MN) and Surigao Wharf Rd. (S00363MN) Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 12,
+        "no": 27,
+        "ro": "XIII",
+        "office": "Regional Office No. XIII",
+        "name": "Maharlika Highway (Surigao-Agusan Sect) (S00339MN) K1146+090 and Surigao-Davao Coastal Rd (S00358MN) Intersectiion",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 12,
+        "no": 28,
+        "ro": "XIII",
+        "office": "Regional Office No. XIII",
+        "name": "Maharlika Highway (Surigao-Agusan Sect) (S00339MN) K1157+940 and Magpayang- Mainit Rd (S00353MN) Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 12,
+        "no": 29,
+        "ro": "XIII",
+        "office": "Regional Office No. XIII",
+        "name": "Maharlika Highway (Surigao-Agusan Sect) (S00419MN) K1232+888 and Butuan City- Cagayan de Oro City-Iligan City Road (Agusan- Misamis Or Rd) (S00421MN) Intersection",
+        "road": "Daang Maharlika"
+      },
+      {
+        "page": 12,
+        "no": 30,
+        "ro": "IV-B",
+        "office": "MIMAROPA Region",
+        "name": "Calapan South Rd (S00007MR) K0061+030 and Calapan CSR Jct-Pola Rd (S00010MR) Intersection",
+        "road": "South Road"
+      },
+      {
+        "page": 13,
+        "no": 31,
+        "ro": "VII",
+        "office": "Regional Office No. VII",
+        "name": "2nd Avenue (S00149CB and S00341CB) and 5th 5th Street (S00047CB) Intersection",
+        "road": "Street (CB) and 2nd Avenue (CB)"
+      },
+      {
+        "page": 13,
+        "no": 32,
+        "ro": "VII",
+        "office": "Regional Office No. VII",
+        "name": "2nd Avenue (S00149CB, S00150CB, S00151CB and S00341CB) and 8th Street (S00021CB, 2nd S00022CB, S00383CB and S00384CB) Intersection",
+        "road": "Avenue (CB) and 8th Stree (CB)"
+      },
+      {
+        "page": 13,
+        "no": 33,
+        "ro": "NCR",
+        "office": "North Manila DEO",
+        "name": "Esteban Abada High School - along Blumentritt Street",
+        "road": "Blumentritt Street"
+      },
+      {
+        "page": 13,
+        "no": 34,
+        "ro": "NCR",
+        "office": "North Manila DEO",
+        "name": "Felipe G. Calderon Integrated School - along Hermosa Street",
+        "road": "Hermosa Street"
+      },
+      {
+        "page": 13,
+        "no": 35,
+        "ro": "CAR",
+        "office": "Baguio City DEO",
+        "name": "Irisan National High School and Quirino Elementary School Irisan, Barangay Irisan, Baguio City",
+        "road": "Baguio-Bauang Rd"
+      },
+      {
+        "page": 13,
+        "no": 36,
+        "ro": "CAR",
+        "office": "Baguio City DEO",
+        "name": "Mil-an National High School and Loakan Elementary School, Barangay Loakan Proper, Baguio City",
+        "road": "Loakan Rd"
+      },
+      {
+        "page": 13,
+        "no": 37,
+        "ro": "NIR Negros",
+        "office": "Occidental 4th DEO",
+        "name": "Recreo Elementary School, Pontevedra, Negros Primary Occidental South",
+        "road": "Road-Bacolod Road (S00127NR)"
+      },
+      {
+        "page": 13,
+        "no": 38,
+        "ro": "NIR",
+        "office": "Negros Oriental 2nd DEO",
+        "name": "Magsaysay Memorial Elementary School, Dumaguete Sibulan, Negros Oriental",
+        "road": "Primary Road (N1)- North Road (S00353NR)"
+      },
+      {
+        "page": 13,
+        "no": 39,
+        "ro": "I",
+        "office": "La Union 1st DEO",
+        "name": "Saint Louis College, Lingsat, San Fernando City, La Union",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 13,
+        "no": 40,
+        "ro": "I",
+        "office": "La Union 2nd DEO",
+        "name": "Rosario Integrated School, Rosario, La Union",
+        "road": "Manila North Road"
+      },
+      {
+        "page": 13,
+        "no": 41,
+        "ro": "II",
+        "office": "Cagayan 3rd DEO",
+        "name": "Dadda Elementary School, Dadda, Tuguegarao City",
+        "road": ""
+      },
+      {
+        "page": 13,
+        "no": 42,
+        "ro": "II",
+        "office": "Cagayan 3rd DEO",
+        "name": "Namabbalan Elementary School, Namabbalan Norte, Tuguegarao City",
+        "road": ""
+      },
+      {
+        "page": 13,
+        "no": 43,
+        "ro": "III",
+        "office": "Pampanga 3rd DEO",
+        "name": "San Isidro Integrated School, Brgy. San Isidrom City of San Fernando, Pampanga",
+        "road": ""
+      },
+      {
+        "page": 13,
+        "no": 44,
+        "ro": "III",
+        "office": "Pampanga 3rd DEO",
+        "name": "Sindalan Elementary School, Brgy. Sindalan, City of San Fernando, Pampanga",
+        "road": ""
+      },
+      {
+        "page": 13,
+        "no": 45,
+        "ro": "IV-A",
+        "office": "Quezon 4th DEO",
+        "name": "Sto. Domingo Elementary School, Barangay Sto. Domingo, Calauag, Quezon",
+        "road": "Maharlika Highway"
+      },
+      {
+        "page": 13,
+        "no": 46,
+        "ro": "IV-A",
+        "office": "Quezon 4th DEO",
+        "name": "Sto. Domingo National High School, Barangay Sto. Domingo, Calauag, Quezon",
+        "road": "Maharlika Highway"
+      },
+      {
+        "page": 14,
+        "no": 47,
+        "ro": "V",
+        "office": "Albay 2nd DEO",
+        "name": "Daraga Community College, Daraga, Albay",
+        "road": "Maharlika Highway"
+      },
+      {
+        "page": 14,
+        "no": 48,
+        "ro": "V",
+        "office": "Albay 3rd DEO",
+        "name": "Oas Community College, Oas, Albay",
+        "road": "Maharlika Highway"
+      },
+      {
+        "page": 14,
+        "no": 49,
+        "ro": "VIII",
+        "office": "Samar 1st DEO",
+        "name": "San Policarpo Elementary School, Brgy. San Maharlika Policarpo, Calbayog City Isidro-Sn",
+        "road": "Highway (Sn Juanico Br)"
+      },
+      {
+        "page": 14,
+        "no": 50,
+        "ro": "VIII",
+        "office": "Samar 1st DEO",
+        "name": "Capoocan Elementary School, Brgy. Capoocan, Calbayog City Maharlika",
+        "road": "Highway (Sn"
+      },
+      {
+        "page": 14,
+        "no": 51,
+        "ro": "VIII",
+        "office": "Samar 1st DEO",
+        "name": "Isidro-Sn Matobato Elementary School, Brgy. Matobato, Calbayog City",
+        "road": "Juanico Br)"
+      },
+      {
+        "page": 14,
+        "no": 52,
+        "ro": "X",
+        "office": "Bukidnon 3rd DEO",
+        "name": "Kisolon Central Elementary School, Kisolon, Sumilao, Bukidnon",
+        "road": "Sayre Highway"
+      },
+      {
+        "page": 14,
+        "no": 53,
+        "ro": "X",
+        "office": "Bukidnon 3rd DEO",
+        "name": "Manolo Fortich Central Elementary School, Tankulan, Manolo Fortich, Bukidnon",
+        "road": "Sayre Highway"
+      },
+      {
+        "page": 14,
+        "no": 54,
+        "ro": "XI",
+        "office": "Davao de Oro 1st DEO",
+        "name": "Olaycon Integrated School, Brgy. Olaycon, Monkayo, Davao de Oro",
+        "road": ""
+      },
+      {
+        "page": 14,
+        "no": 55,
+        "ro": "XI",
+        "office": "Davao Del Sur DEO",
+        "name": "Royal Valley SDA ES, Davao Mission, Inc., Digos City, Davao del Sur",
+        "road": "Maharlika Highway (Digos-Makar)"
+      },
+      {
+        "page": 14,
+        "no": 56,
+        "ro": "XIII",
+        "office": "Butuan City DEO",
+        "name": "Ampayon Central Elementary School, P2, Brgy. Ampayon, Butuan City",
+        "road": "Maharlika Highway"
+      },
+      {
+        "page": 14,
+        "no": 57,
+        "ro": "XIII",
+        "office": "Butuan City DEO",
+        "name": "North Eastern Mindanao Academy, P10, Brgy. Los Angeles, Butuan City",
+        "road": "Maharlika Highway"
+      }
+    ]
+  },
+  "annex_c": {
+    "title": "Detailed Distribution of Electric Vehicle Charging Stations",
+    "grand_total": {
+      "offices": 200,
+      "units": 331,
+      "amount_php": 203000000
+    },
+    "stations": [
+      {
+        "section": "CENTRAL OFFICE",
+        "page": 15,
+        "no": 1,
+        "office": "DPWH Central Office",
+        "location": "Bonifacio Drive, Port Area, Manila",
+        "charger": "60 kW DC",
+        "units": 1,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "CENTRAL OFFICE",
+        "page": 15,
+        "no": 2,
+        "office": "Bureau of Research and Standards",
+        "location": "EDSA, Quezon City",
+        "charger": "60 kW DC",
+        "units": 1,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "CENTRAL OFFICE",
+        "page": 15,
+        "no": 3,
+        "office": "Central Office Motorpool",
+        "location": "Bonifacio Drive, Port Area, Manila",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 3000000.0
+      },
+      {
+        "section": "CENTRAL OFFICE",
+        "page": 15,
+        "no": 4,
+        "office": "Fairview Motorpool",
+        "location": "Sta. Catalina St., Brgy. Holy Spirit, Quezon City",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 3000000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 15,
+        "no": 1,
+        "office": "Malabon-Navotas DEO",
+        "location": "C-4 Road, Bagumbayan North, Navotas City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 15,
+        "no": 2,
+        "office": "Metro Manila 1st DEO",
+        "location": "West Bank Road Manggahan Floodway, Rosario, Pasig City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 15,
+        "no": 3,
+        "office": "Metro Manila 2nd DEO",
+        "location": "Old Sucat Road, Brgy. San Dionisio, Parañaque City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 16,
+        "no": 4,
+        "office": "Metro Manila 3rd DEO",
+        "location": "APDC-BAI Compound, R. Valenzuela Extn., Marulas, Valenzuela City",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 16,
+        "no": 5,
+        "office": "North Manila DEO",
+        "location": "Aciete Street Nagtahan, Manila",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 16,
+        "no": 6,
+        "office": "Quezon City 1st DEO",
+        "location": "Sta. Catalina St., Brgy. Holy Spirit, Quezon City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 16,
+        "no": 7,
+        "office": "Quezon City 2nd DEO",
+        "location": "790 EDSA, Quezon City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 16,
+        "no": 8,
+        "office": "Las Piñas-Muntinlupa DEO",
+        "location": "2nd St., Port Area, Manila",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NATIONAL CAPITAL REGION",
+        "page": 16,
+        "no": 9,
+        "office": "South Manila DEO",
+        "location": "8th Street, corner Bonifacio Drive, Port Area, Manila",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 1,
+        "office": "Abra DEO",
+        "location": "Bangued, Abra",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 2,
+        "office": "Apayao 1st DEO",
+        "location": "Conner, Apayao",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 3,
+        "office": "Apayao 2nd DEO",
+        "location": "Luna, Apayao",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 4,
+        "office": "Baguio City DEO",
+        "location": "Engineer's Hill, Baguio City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 5,
+        "office": "Benguet 1st DEO",
+        "location": "La Trinidad, Benguet",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 6,
+        "office": "Benguet 2nd DEO",
+        "location": "Buguias, Benguet",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 16,
+        "no": 7,
+        "office": "Ifugao 1st DEO",
+        "location": "Lagawe, Ifugao",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 17,
+        "no": 8,
+        "office": "Ifugao 2nd DEO",
+        "location": "Galunugon, Aguinaldo, Ifugao",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 17,
+        "no": 9,
+        "office": "Lower Kalinga DEO",
+        "location": "Tabuk City, Kalinga",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 17,
+        "no": 10,
+        "office": "Upper Kalinga DEO",
+        "location": "Pesil, Kalinga",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 17,
+        "no": 11,
+        "office": "Mountain Province 1st DEO",
+        "location": "Bontoc, Mountain Province",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH CORDILLERA ADMINISTRATIVE REGION",
+        "page": 17,
+        "no": 12,
+        "office": "Mountain Province 2nd DEO",
+        "location": "Natonin, Mountain Province",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 1,
+        "office": "Ilocos Norte 1st DEO",
+        "location": "Airport Avenue, Cavit, Laoag City, Ilocos Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 2,
+        "office": "Ilocos Norte 2nd DEO",
+        "location": "San Nicolas, Ilocos Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 3,
+        "office": "Ilocos Sur 1st DEO",
+        "location": "Bantay, Ilocos Sur",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 4,
+        "office": "Ilocos Sur 2nd DEO",
+        "location": "Candon, Ilocos Sur",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 5,
+        "office": "La Union 1st DEO",
+        "location": "Lingsat, San Fernando City, La Union",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 6,
+        "office": "La Union 2nd DEO",
+        "location": "San Joaquin Sur, Agoo, La Union",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 7,
+        "office": "Pangasinan 1st DEO",
+        "location": "Alaminos City, Pangasinan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 17,
+        "no": 8,
+        "office": "Pangasinan 2nd DEO",
+        "location": "Lingayen, Pangasinan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 18,
+        "no": 9,
+        "office": "Pangasinan 3rd DEO",
+        "location": "Tumana, Rosales, Pangasinan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION I",
+        "page": 18,
+        "no": 10,
+        "office": "Pangasinan 4th DEO",
+        "location": "Sta. Barbara, Pangasinan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 1,
+        "office": "Batanes DEO",
+        "location": "Basco, Batanes",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 2,
+        "office": "Cagayan 1st DEO",
+        "location": "Aparri, Cagayan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 3,
+        "office": "Cagayan 2nd DEO",
+        "location": "Libertad, Abulug, Cagayan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 4,
+        "office": "Cagayan 3rd DEO",
+        "location": "Tuguegarao City, Cagayan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 5,
+        "office": "Isabela 1st DEO",
+        "location": "Ilagan, Isabela",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 6,
+        "office": "Isabela 2nd DEO",
+        "location": "Roxas, Isabela",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 7,
+        "office": "Isabela 3rd DEO",
+        "location": "Cauayan City, Isabela",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 8,
+        "office": "Isabela 4th DEO",
+        "location": "San Isidro, Isabela",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 9,
+        "office": "Nueva Vizcaya 1st DEO",
+        "location": "Bayombong, Nueva Vizcaya",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 10,
+        "office": "Nueva Vizcaya 2nd DEO",
+        "location": "Malasin, Dupax del Norte, Nueva Vizcaya",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION II",
+        "page": 18,
+        "no": 11,
+        "office": "Quirino DEO",
+        "location": "Cabarroguis, Quirino",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 18,
+        "no": 1,
+        "office": "Aurora DEO",
+        "location": "Barangay Reserva, Baler, Aurora",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 18,
+        "no": 2,
+        "office": "Bataan 1st DEO",
+        "location": "Orani, Bataan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 3,
+        "office": "Bataan 2nd DEO",
+        "location": "Balanga, Bataan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 4,
+        "office": "Bataan 3rd DEO",
+        "location": "Vicarville Subd., Bagong Silang, Balanga, Bataan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 5,
+        "office": "Bulacan 1st DEO",
+        "location": "Tikay, City of Malolos, Bulacan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 6,
+        "office": "Bulacan 2nd DEO",
+        "location": "Pulong Buhangin, Sta. Maria, Bulacan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 7,
+        "office": "Bulacan 3rd DEO",
+        "location": "Graceville Subdivision, Brgy. Tambubong, San Rafael, Bulacan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 8,
+        "office": "Nueva Ecija 1st DEO",
+        "location": "Talavera, Nueva Ecija",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 9,
+        "office": "Nueva Ecija 2nd DEO",
+        "location": "San Isidro, Cabanatuan City, Nueva Ecija",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 10,
+        "office": "Pampanga 1st DEO",
+        "location": "Sindalan, San Fernando, Pampanga",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 11,
+        "office": "Pampanga 2nd DEO",
+        "location": "San Antonio, Guagua, Pampanga",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 12,
+        "office": "Pampanga 3rd DEO",
+        "location": "San Francisco St., Brgy. Pampang, Angeles City, Pampanga",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 13,
+        "office": "Tarlac 1st DEO",
+        "location": "Parsolingan, Gerona, Tarlac",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 19,
+        "no": 14,
+        "office": "Tarlac 2nd DEO",
+        "location": "Brgy. San Francisco, Concepcion, Tarlac",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 20,
+        "no": 15,
+        "office": "Zambales 1st DEO",
+        "location": "Palanginan, Iba, Zambales",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION III",
+        "page": 20,
+        "no": 16,
+        "office": "Zambales 2nd DEO",
+        "location": "San Nicolas, Castillejos, Zambales",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 1,
+        "office": "Batangas 1st DEO",
+        "location": "Brgy. Lanatan, Balayan, Batangas",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 2,
+        "office": "Batangas 2nd DEO",
+        "location": "Kumintang Ilaya, Batangas City, Batangas",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 3,
+        "office": "Batangas 3rd DEO",
+        "location": "J. Gonzales St., Tanauan City, Batangas",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 4,
+        "office": "Batangas 4th DEO",
+        "location": "Lipa City, Batangas",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 5,
+        "office": "Cavite 1st DEO",
+        "location": "Capitol Compound, Trece Martires City, Cavite",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 6,
+        "office": "Cavite 2nd DEO",
+        "location": "Manggas II, Alfonso, Cavite",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 7,
+        "office": "Cavite 3rd DEO",
+        "location": "Carmona, Cavite",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 8,
+        "office": "Laguna 1st DEO",
+        "location": "Manuel L. Quezon Ave., Brgy. Calios, Sta. Cruz, Laguna",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 20,
+        "no": 9,
+        "office": "Laguna 2nd DEO",
+        "location": "Brgy. Bambang, Los Baños, Laguna",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 10,
+        "office": "Laguna 3rd DEO",
+        "location": "San Pablo City, Laguna",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 11,
+        "office": "Quezon 1st DEO",
+        "location": "Lucban, Quezon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 12,
+        "office": "Quezon 2nd DEO",
+        "location": "Dalahican Road, Lucena City, Quezon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 13,
+        "office": "Quezon 3rd DEO",
+        "location": "Catanauan, Quezon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 14,
+        "office": "Quezon 4th DEO",
+        "location": "Gumaca, Quezon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 15,
+        "office": "Rizal 1st DEO",
+        "location": "Binangonan, Rizal",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IV-A",
+        "page": 21,
+        "no": 16,
+        "office": "Rizal 2nd DEO",
+        "location": "No. 16 Westbank Rd., Rosario, Pasig City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 1,
+        "office": "Mindoro Occidental DEO",
+        "location": "Mamburao, Occidental Mindoro",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 2,
+        "office": "Mindoro Oriental DEO",
+        "location": "Calapan City, Oriental Mindoro",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 3,
+        "office": "Palawan 1st DEO",
+        "location": "Roxas, Palawan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 4,
+        "office": "Palawan 2nd DEO",
+        "location": "National Highway, Brgy. Antipuluan, Narra, Palawan",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 5,
+        "office": "Palawan 3rd DEO",
+        "location": "Puerto Princesa City, Palawan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 6,
+        "office": "Romblon DEO",
+        "location": "Odiongan, Romblon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH MIMAROPA REGION",
+        "page": 21,
+        "no": 7,
+        "office": "Southern Mindoro DEO",
+        "location": "Roxas, Oriental Mindoro",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 1,
+        "office": "Albay 1st DEO",
+        "location": "Airport Site, Legazpi City, Albay",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 2,
+        "office": "Albay 2nd DEO",
+        "location": "Airport Site, Legazpi City, Albay",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 3,
+        "office": "Albay 3rd DEO",
+        "location": "Paulog, Ligao City, Albay",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 4,
+        "office": "Camarines Norte DEO",
+        "location": "F. Pimentel Avenue, Daet, Camarines Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 5,
+        "office": "Camarines Norte Sub-DEO",
+        "location": "F. Pimentel Avenue, Daet, Camarines Norte",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 6,
+        "office": "Camarines Sur 1st DEO",
+        "location": "Baras, Canaman, Camarines Sur",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 7,
+        "office": "Camarines Sur 2nd DEO",
+        "location": "Baras, Canaman, Camarines Sur",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 8,
+        "office": "Camarines Sur 3rd DEO",
+        "location": "Baras, Canaman, Camarines Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 9,
+        "office": "Camarines Sur 4th DEO",
+        "location": "Caraycayon, Tigaon, Camarines Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 10,
+        "office": "Camarines Sur 5th DEO",
+        "location": "Baao, Camarines Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 11,
+        "office": "Catanduanes DEO",
+        "location": "Virac, Catanduanes",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 12,
+        "office": "Masbate 1st DEO",
+        "location": "San Fernando, Masbate",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 22,
+        "no": 13,
+        "office": "Masbate 2nd DEO",
+        "location": "Masbate City, Masbate",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 23,
+        "no": 14,
+        "office": "Masbate 3rd DEO",
+        "location": "Dimasalang, Masbate",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 23,
+        "no": 15,
+        "office": "Sorsogon 1st DEO",
+        "location": "Sorsogon City, Sorsogon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION V",
+        "page": 23,
+        "no": 16,
+        "office": "Sorsogon 2nd DEO",
+        "location": "Gubat, Sorsogon",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 1,
+        "office": "Aklan DEO",
+        "location": "Kalibo, Aklan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 2,
+        "office": "Antique DEO",
+        "location": "San Jose, Antique",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 3,
+        "office": "Capiz 1st DEO",
+        "location": "Roxas City, Capiz",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 4,
+        "office": "Capiz 2nd DEO",
+        "location": "Dumalag, Capiz",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 5,
+        "office": "Guimaras DEO",
+        "location": "Jordan, Guimaras",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 6,
+        "office": "Iloilo 1st DEO",
+        "location": "Fort San Pedro, Iloilo City, Iloilo",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 7,
+        "office": "Iloilo 2nd DEO",
+        "location": "Balabag, Dumangas, Iloilo",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 8,
+        "office": "Iloilo 3rd DEO",
+        "location": "Barotac Viejo, Iloilo",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 9,
+        "office": "Iloilo 4th DEO",
+        "location": "Sta. Barbara, Iloilo",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 10,
+        "office": "Iloilo 6th DEO",
+        "location": "Pototan, Iloilo Old STI Building",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VI",
+        "page": 23,
+        "no": 11,
+        "office": "Iloilo City DEO",
+        "location": "Mission Rd., Brgy. Montinola, Jaro, Iloilo City, Iloilo",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 23,
+        "no": 1,
+        "office": "Negros Occidental 1st DEO",
+        "location": "Talisay City, Negros Occidental",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 2,
+        "office": "Bacolod City DEO",
+        "location": "Bacolod City, Negros Occidental",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 3,
+        "office": "Negros Occidental 2nd DEO",
+        "location": "Binalbagan, Negros Occidental",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 4,
+        "office": "Negros Occidental 3rd DEO",
+        "location": "Kabankalan City, Negros Occidental",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 5,
+        "office": "Negros Occidental 4th DEO",
+        "location": "Bago City, Negros Occidental",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 6,
+        "office": "Negros Occidental 5th DEO",
+        "location": "Center Mall Building, FC Ledesma Avenue, San Carlos City, Negros Occidental",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 7,
+        "office": "Negros Oriental 1st DEO",
+        "location": "Tinogan, Bindoy, Negros Oriental",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 8,
+        "office": "Negros Oriental 2nd DEO",
+        "location": "Tinogan, Bindoy, Negros Oriental",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 9,
+        "office": "Negros Oriental 3rd DEO",
+        "location": "Dumaguete City, Negros Oriental",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH NEGROS ISLAND REGION",
+        "page": 24,
+        "no": 10,
+        "office": "Siquijor DEO",
+        "location": "Larena, Siquijor",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 24,
+        "no": 1,
+        "office": "Bohol 1st DEO",
+        "location": "Tagbilaran City, Bohol",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 24,
+        "no": 2,
+        "office": "Bohol 2nd DEO",
+        "location": "Ubay, Bohol",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 24,
+        "no": 3,
+        "office": "Bohol 3rd DEO",
+        "location": "Guindulman, Bohol",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 24,
+        "no": 4,
+        "office": "Cebu 1st DEO",
+        "location": "Biasong, Talisay City, Cebu",
+        "charger": "7 kW AC",
+        "units": 4,
+        "amount_php": 800000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 5,
+        "office": "Cebu 2nd DEO",
+        "location": "Dalaguete, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 6,
+        "office": "Cebu 3rd DEO",
+        "location": "Ibo, Toledo City, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 7,
+        "office": "Cebu 4th DEO",
+        "location": "Medellin, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 8,
+        "office": "Cebu 5th DEO",
+        "location": "Poblacion, Danao City, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 9,
+        "office": "Cebu 6th DEO",
+        "location": "A.C. Cortes Avenue, Mandaue City, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 10,
+        "office": "Cebu 7th DEO",
+        "location": "Cogon, Dumanjug, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VII",
+        "page": 25,
+        "no": 11,
+        "office": "Cebu City DEO",
+        "location": "V. Sotto St., Cebu City, Cebu",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 1,
+        "office": "Biliran DEO",
+        "location": "Naval, Biliran",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 2,
+        "office": "Eastern Samar DEO",
+        "location": "Borongan, Eastern Samar",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 3,
+        "office": "Leyte 1st DEO",
+        "location": "Pawing, Palo, Leyte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 4,
+        "office": "Leyte 2nd DEO",
+        "location": "Mac Arthur, Leyte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 5,
+        "office": "Leyte 3rd DEO",
+        "location": "Villaba, Leyte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 6,
+        "office": "Leyte 4th DEO",
+        "location": "Ormoc City, Leyte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 7,
+        "office": "Leyte 5th DEO",
+        "location": "Baybay, Leyte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 8,
+        "office": "Northern Samar 1st DEO",
+        "location": "Catarman, Northern Samar",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 25,
+        "no": 9,
+        "office": "Northern Samar 2nd DEO",
+        "location": "Brgy. Buradub, Laoang, Northern Samar",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 26,
+        "no": 10,
+        "office": "Samar 1st DEO",
+        "location": "Brgy. San Policarpio, Calbayog City, Samar",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 26,
+        "no": 11,
+        "office": "Samar 2nd DEO",
+        "location": "Brgy. Guindapunan, Catbalogan, Samar",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 26,
+        "no": 12,
+        "office": "Southern Leyte 1st DEO",
+        "location": "Ibarra, Maasin City, Southern Leyte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 26,
+        "no": 13,
+        "office": "Southern Leyte 2nd DEO",
+        "location": "Sogod, Southern Leyte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION VIII",
+        "page": 26,
+        "no": 14,
+        "office": "Tacloban City DEO",
+        "location": "New Bus Terminal, Brgy. 91, Abucay, Tacloban City, Leyte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 1,
+        "office": "Isabela City DEO",
+        "location": "Tabuk, Isabela City, Basilan",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 2,
+        "office": "Zamboanga City 1st DEO",
+        "location": "Divisoria, Zamboanga City",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 3,
+        "office": "Zamboanga City 2nd DEO",
+        "location": "Divisoria, Zamboanga City",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 4,
+        "office": "Zamboanga del Norte 1st DEO",
+        "location": "Segabe, Piñan, Zamboanga del Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 5,
+        "office": "Zamboanga del Norte 2nd DEO",
+        "location": "Sta. Isabel, Dipolog City, Zamboanga del Norte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 6,
+        "office": "Zamboanga del Norte 3rd DEO",
+        "location": "Osukan, Labason, Zamboanga del Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 26,
+        "no": 7,
+        "office": "Zamboanga del Norte 4th DEO",
+        "location": "Siocon, Zamboanga del Norte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 27,
+        "no": 8,
+        "office": "Zamboanga del Sur 1st DEO",
+        "location": "Pagadian City, Zamboanga del Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 27,
+        "no": 9,
+        "office": "Zamboanga del Sur 2nd DEO",
+        "location": "Guipos, Zamboanga del Sur",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 27,
+        "no": 10,
+        "office": "Zamboanga Sibugay 1st DEO",
+        "location": "Diplahan, Zamboanga Sibugay",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION IX",
+        "page": 27,
+        "no": 11,
+        "office": "Zamboanga Sibugay 2nd DEO",
+        "location": "Ipil, Zamboanga Sibugay",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 1,
+        "office": "Bukidnon 1st DEO",
+        "location": "Capitol Compound, San Victores St., Malaybalay, Bukidnon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 2,
+        "office": "Bukidnon 2nd DEO",
+        "location": "2nd Sayre Highway, Don Carlos, Bukidnon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 3,
+        "office": "Bukidnon 3rd DEO",
+        "location": "Dicklum, Manolo Fortich, Bukidnon",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 4,
+        "office": "Bukidnon 4th DEO",
+        "location": "City of Valencia, Bukidnon",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 5,
+        "office": "Cagayan de Oro City 1st DEO",
+        "location": "Bulua, Cagayan de Oro City",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 6,
+        "office": "Cagayan de Oro City 2nd DEO",
+        "location": "Puntod, Cagayan de Oro City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 7,
+        "office": "Camiguin DEO",
+        "location": "Mambajao, Camiguin",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 27,
+        "no": 8,
+        "office": "Iligan City DEO",
+        "location": "Del Carmen, Iligan City",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 28,
+        "no": 9,
+        "office": "Lanao del Norte 1st DEO",
+        "location": "Tubod, Lanao del Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 28,
+        "no": 10,
+        "office": "Lanao del Norte 2nd DEO",
+        "location": "Magpatao, Lala, Lanao del Norte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 28,
+        "no": 11,
+        "office": "Misamis Occidental 1st DEO",
+        "location": "Oroquieta City, Misamis Occidental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 28,
+        "no": 12,
+        "office": "Misamis Occidental 2nd DEO",
+        "location": "Tangub City, Misamis Occidental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 28,
+        "no": 13,
+        "office": "Misamis Oriental 1st DEO",
+        "location": "Purok 26, Gingoog City, Misamis Oriental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION X",
+        "page": 28,
+        "no": 14,
+        "office": "Misamis Oriental 2nd DEO",
+        "location": "Balase St., El Salvador City, Misamis Oriental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 28,
+        "no": 1,
+        "office": "Davao City DEO",
+        "location": "L.M. Guerrero St., Davao City",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 28,
+        "no": 2,
+        "office": "Davao City 2nd DEO",
+        "location": "Tirol St., Tugbok, Davao City",
+        "charger": "60 kW DC",
+        "units": 2,
+        "amount_php": 1500000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 28,
+        "no": 3,
+        "office": "Davao City 3rd DEO",
+        "location": "DPWH-EMD Compound, Panacan, Davao City",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 28,
+        "no": 4,
+        "office": "Davao de Oro 1st DEO",
+        "location": "Humabon St., Purok 18, Poblacion, Nabunturan, Davao de Oro",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 28,
+        "no": 5,
+        "office": "Davao de Oro 2nd DEO",
+        "location": "Purok 18, Poblacion, Nabunturan, Davao de Oro",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 29,
+        "no": 6,
+        "office": "Davao del Norte DEO",
+        "location": "km 48, Brgy. Canocotan, Tagum City, Davao del Norte",
+        "charger": "7 kW AC",
+        "units": 4,
+        "amount_php": 800000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 29,
+        "no": 7,
+        "office": "Davao del Norte 2nd DEO",
+        "location": "Brgy. Taba, Carmen, Davao del Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 29,
+        "no": 8,
+        "office": "Davao del Sur DEO",
+        "location": "Lapu-Lapu St., Brgy. Zone 3, Digos City, Davao del Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 29,
+        "no": 9,
+        "office": "Davao Occidental DEO",
+        "location": "National Highway, Brgy. Buhangin, Malita, Davao Occidental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 29,
+        "no": 10,
+        "office": "Davao Oriental 1st DEO",
+        "location": "Baganga, Davao Oriental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XI",
+        "page": 29,
+        "no": 11,
+        "office": "Davao Oriental 2nd DEO",
+        "location": "Mati-ao, City of Mati, Davao Oriental",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 29,
+        "no": 1,
+        "office": "Cotabato 1st DEO",
+        "location": "Villarica, Midsayap, North Cotabato",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 29,
+        "no": 2,
+        "office": "Cotabato 2nd DEO",
+        "location": "Lanao, Kidapawan City, North Cotabato",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 29,
+        "no": 3,
+        "office": "Cotabato 3rd DEO",
+        "location": "Matalam, North Cotabato",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 29,
+        "no": 4,
+        "office": "Sarangani DEO",
+        "location": "Alabel, Sarangani Province",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 29,
+        "no": 5,
+        "office": "South Cotabato 1st DEO",
+        "location": "General Santos City, South Cotabato",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 30,
+        "no": 6,
+        "office": "South Cotabato 2nd DEO",
+        "location": "Koronadal City, South Cotabato",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 30,
+        "no": 7,
+        "office": "Sultan Kudarat 1st DEO",
+        "location": "Isulan, Sultan Kudarat",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XII",
+        "page": 30,
+        "no": 8,
+        "office": "Sultan Kudarat 2nd DEO",
+        "location": "Lebak, Sultan Kudarat",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 1,
+        "office": "Agusan del Norte DEO",
+        "location": "J. Rosales Avenue, Butuan City, Agusan del Norte",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 2,
+        "office": "Agusan del Sur 1st DEO",
+        "location": "Patin-ay, Prosperidad, Agusan del Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 3,
+        "office": "Agusan del Sur 2nd DEO",
+        "location": "Brgy. Karaos, San Francisco, Agusan del Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 4,
+        "office": "Butuan City DEO",
+        "location": "R. Palma Street, Brgy. Dagohoy, Butuan City",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 5,
+        "office": "Surigao del Norte 1st DEO",
+        "location": "Dapa, Siargao Island, Surigao del Norte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 6,
+        "office": "Surigao del Norte 2nd DEO",
+        "location": "Gov. Jose Sering Road, Surigao City, Surigao del Norte",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 7,
+        "office": "Surigao del Sur 1st DEO",
+        "location": "Telaje, Tandag City, Surigao del Sur",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 8,
+        "office": "Surigao del Sur 2nd DEO",
+        "location": "Mancarogo, Bislig City, Surigao del Sur",
+        "charger": "22 kW AC",
+        "units": 2,
+        "amount_php": 1200000.0
+      },
+      {
+        "section": "DPWH REGION XIII",
+        "page": 30,
+        "no": 9,
+        "office": "Dinagat Islands DEO",
+        "location": "San Jose, Dinagat Islands",
+        "charger": "7 kW AC",
+        "units": 2,
+        "amount_php": 400000.0
+      }
+    ],
+    "parse_note": "200 station rows extracted (all 200 rows, 200 distinct offices). Row-level amounts reconcile exactly with every printed regional subtotal and the Php 203M grand total. The units column does not reconcile anywhere: rows sum to 402 units, printed regional subtotals sum to 407, and the printed grand total says 331 units. Unit pricing is also mixed (most 60 kW DC rows show 2 units for Php 1.5M while two Central Office rows show 2 units for Php 3M). Only the peso column is internally consistent; treat the units column as unreliable."
+  }
+}

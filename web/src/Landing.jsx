@@ -26,7 +26,7 @@ const destinations = [
     features: ['Provenance, title and coverage tools', 'Workbook-to-Senate crosswalks', 'Document and coordinate evidence audits'] },
   { key: 'dpwh', href: './dpwh.html', label: 'Public Works and Highways', short: 'DPWH', index: '03', accent: 'var(--house)',
     description: 'DPWH budget items across NEP Vol 2B, the third-reading House volume, the HGAB review set and Senate Annex A-4.',
-    features: ['Budget chain with review findings', 'Red-flag and reviewer evidence', 'Cited Senate line matching'] },
+    features: ['Budget chain with review findings', 'Red-flag and reviewer evidence', 'OO2 amendment documents and lump sum requests'] },
 ]
 
 function Landing() {

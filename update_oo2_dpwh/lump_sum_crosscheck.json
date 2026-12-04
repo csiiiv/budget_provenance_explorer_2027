@@ -1,0 +1,1009 @@
+{
+  "source": {
+    "pdf": "update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf",
+    "pdf_pages_main": "1-8 (annexes excluded)",
+    "pdf_sha256": "5c6f27a628ec7f739ace83351922d7515ef67eeacf64feb486151a12ef90d5f7",
+    "tracker_house": "web/public/data/dpwh.json",
+    "tracker_docs": "web/public/data/dpwh-finding-records.json",
+    "notes": [
+      "PDF amounts are DPWH priority requests itemizing 2027 lump-sum appropriations.",
+      "House/NEP/SENATE amounts come from the provenance tracker chain matching.",
+      "House = HB (NEP after House Appropriations); SENATE No-record = carried at House level.",
+      "Annexes A (LPC per-LGU list), B (intersections/school zones), and C (EVCS) are parsed separately into lump_sum_annexes.json (see build_lump_sum_annexes.py)."
+    ]
+  },
+  "items": [
+    {
+      "id": "A.1",
+      "section": "A. Contingent Funds",
+      "title": "Rehabilitation / Reconstruction / Construction of Road Slips / Collapses including slope protection along National Roads – Primary and Secondary Roads",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "justification": "Requested as a standby contingency fund for quick response after road slips/collapses. The current QRF line item (Rehabilitation of Disaster-Related Infrastructure) is too restrictive: new-construction slope stabilization works cannot be charged to it, and only clearing works were charged for slips in Bukidnon and Mt. Province where no pre-existing slope protection existed. Itemizing the fund would let DPWH immediately restore connectivity and construct stabilizing structures without requesting new appropriations.",
+      "pdf_request_php": 404000000,
+      "breakdown": {
+        "primary_php": 200000000,
+        "secondary_php": 204000000
+      },
+      "house_chains": 2,
+      "house_amount_php": 404000000,
+      "nep_amount_php": 704000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 2,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c1626",
+          "nep_source_id": "p243:r23",
+          "hgab_id": "HB10858-3-0173-001169",
+          "house_title": "Rehabilitation/ Reconstruction/ Construction of Road Slips/ Collapses including slope protection along National Roads - Primary Roads",
+          "house_amount_php": 200000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c1705",
+          "nep_source_id": "p246:r22",
+          "hgab_id": "HB10858-3-0177-001223",
+          "house_title": "Rehabilitation/ Reconstruction/ Construction of Road Slips/ Collapses including slope protection along National Roads - Secondary Roads",
+          "house_amount_php": 204000000,
+          "nep_amount_php": 204000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_amount_same",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.2",
+      "section": "A. Contingent Funds",
+      "title": "Access Roads and/or Bridges to Public Buildings / Facilities",
+      "pdf_pages": [
+        2
+      ],
+      "justification": "Requested as a contingency fund source to restore reliable access of communities to public buildings/facilities such as schools, hospitals, and health centers. Examples include community-built footbridges washed out by sudden river rises (e.g., Hanging Bridge at Sitio Panluan, Mindoro Oriental, where 12 teachers were stranded), which are often classified as local infrastructure outside the implementing agency mandate and thus ineligible for QRF.",
+      "pdf_request_php": 203000000,
+      "breakdown": {
+        "primary_php": 203000000
+      },
+      "house_chains": 1,
+      "house_amount_php": 203000000,
+      "nep_amount_php": 203000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 0,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c8183",
+          "nep_source_id": "p455:r0",
+          "hgab_id": "HB10858-3-0447-006398",
+          "house_title": "Construction/ Improvement/ Repair/ Rehabilitation of Access Roads and/or Bridges leading to Major/ Strategic Public Buildings/ Facilities for Enhanced Public Service Delivery and/ or Regional Connectivity",
+          "house_amount_php": 203000000,
+          "nep_amount_php": 203000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_amount_same",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.3",
+      "section": "A. Contingent Funds",
+      "title": "Improvement / Rehabilitation of Pumping Stations and Flood Gates",
+      "pdf_pages": [
+        2
+      ],
+      "justification": "Requested to restore and maintain operational capacity of pumping stations and flood gates: condition assessment, clearing/desilting, temporary pumping, and urgent repair of damaged components. Cited problem: Metro Manila pumping stations left non-operational after construction due to delayed repairs (e.g., Diokno Pumping Station, built 2019, operational only after repairs this year).",
+      "pdf_request_php": 150000000,
+      "house_chains": 1,
+      "house_amount_php": 150000000,
+      "nep_amount_php": 150000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 0,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c5309",
+          "nep_source_id": "p364:r20",
+          "hgab_id": "HB10858-3-0320-003887",
+          "house_title": "Improvement / Rehabilitation of Pumping Stations, Drainage Structures, and Flood Gates",
+          "house_amount_php": 150000000,
+          "nep_amount_php": 150000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_amount_same",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B.1",
+      "section": "B. Bridge Program",
+      "title": "Replacement of Bridges along National Roads",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "justification": "Part of a Php 600M bridge lump sum for replacement, retrofitting, strengthening, and major repair of permanent bridges along national roads vulnerable to unforeseen damage. Based on the 2025 DPWH Bridge Management System, ~2,000 permanent bridges have load capacities of 10 tons and below, highly vulnerable to deterioration from overloaded trucks in violation of RA 8794. This item covers permanent weak bridges where retrofitting is no longer feasible (e.g., Piggatan Bridge, Alcala, Cagayan, collapsed Oct 6, 2025 under two overloaded trucks, 7 injuries).",
+      "pdf_request_php": 200000000,
+      "house_chains": 1,
+      "house_amount_php": 200000000,
+      "nep_amount_php": 500000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c3799",
+          "nep_source_id": "p316:r5",
+          "hgab_id": "HB10858-3-0261-002721",
+          "house_title": "Replacement of Bridges along National Road",
+          "house_amount_php": 200000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B.2",
+      "section": "B. Bridge Program",
+      "title": "Structural Retrofitting/ Strengthening along National Bridges",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "justification": "Retrofitting/strengthening works — column jacketing, seismic isolators, seat extensions — to improve structural capacity and seismic resilience of existing permanent bridges along national roads, particularly older bridges with identified structural deficiencies (e.g., Lilo-an Bridge, Southern Leyte, built 1977, under a 5-ton load limit after structural damage).",
+      "pdf_request_php": 200000000,
+      "house_chains": 1,
+      "house_amount_php": 200000000,
+      "nep_amount_php": 500000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c3970",
+          "nep_source_id": "p321:r20",
+          "hgab_id": "HB10858-3-0267-002823",
+          "house_title": "Structural Retrofitting/ Strengthening along National Bridges",
+          "house_amount_php": 200000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "cost-per-meter-unavailable-length-review",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B.3",
+      "section": "B. Bridge Program",
+      "title": "Rehabilitation/ Major Repair of Bridges along National Roads",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "justification": "Restoration of structural integrity and design capacity of existing permanent bridges along national roads — deck deterioration, girder damage, scouring — to prevent load restrictions, closure, or failure (e.g., Mauca Bridge, Andaya Highway, Lupi, Camarines Sur, built 1992, showed abnormal vibrations under a loaded truck during a February 2026 field inspection).",
+      "pdf_request_php": 200000000,
+      "house_chains": 1,
+      "house_amount_php": 200000000,
+      "nep_amount_php": 500000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c4166",
+          "nep_source_id": "p326:r31",
+          "hgab_id": "HB10858-3-0273-002958",
+          "house_title": "Rehabilitation/ Major Repair of Bridges along National Roads",
+          "house_amount_php": 200000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "section": "C. Construction of Evacuation Centers (Ligtas Pinoy Centers)",
+      "title": "Construction of Evacuation Centers (Ligtas Pinoy Centers)",
+      "pdf_pages": [
+        5
+      ],
+      "justification": "Allocated to specific Ligtas Pinoy Center (LPC) projects, estimated at Php 75M per LPC (up to Php 90M in geographically challenged locations). Based on the NDRRMC-endorsed indicative list of 210 LGUs for FY2027; locations validated by DPWH Regional Offices per prescribed priority order and site suitability. Itemized per-LGU list in Annex A (excluded from this cross-check per user request). Note: NCR has no NDRRMC-indicative list in Annex A, yet the House bill carries an NCR line — 16 regions x Php 180M = Php 2.88B.",
+      "pdf_request_php": 2880000000,
+      "breakdown": {
+        "per_lpc_estimated_php": 75000000,
+        "geographically_challenged_up_to_php": 90000000,
+        "ndrrmc_endorsed_lgus": 210
+      },
+      "house_chains": 17,
+      "house_amount_php": 3060000000,
+      "nep_amount_php": 3060000000,
+      "house_minus_pdf_php": 180000000,
+      "nep_minus_house_php": 0,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 17,
+      "chains_with_ge_1_key_doc": 17,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c18312",
+          "nep_source_id": "p679:r12",
+          "hgab_id": "HB10858-3-0929-016069",
+          "house_title": "Construction of Evacuation Centers - Cordillera Administrative Region",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 4,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-development-council",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18313",
+          "nep_source_id": "p679:r13",
+          "hgab_id": "HB10858-3-0929-016070",
+          "house_title": "Construction of Evacuation Centers - MIMAROPA Region",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18314",
+          "nep_source_id": "p679:r14",
+          "hgab_id": "HB10858-3-0929-016071",
+          "house_title": "Construction of Evacuation Centers - National Capital Region",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18315",
+          "nep_source_id": "p679:r15",
+          "hgab_id": "HB10858-3-0929-016072",
+          "house_title": "Construction of Evacuation Centers - Negros Island Region",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18316",
+          "nep_source_id": "p679:r16",
+          "hgab_id": "HB10858-3-0929-016073",
+          "house_title": "Construction of Evacuation Centers - Region I",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 4,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-development-council",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18317",
+          "nep_source_id": "p679:r17",
+          "hgab_id": "HB10858-3-0929-016074",
+          "house_title": "Construction of Evacuation Centers - Region II",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18318",
+          "nep_source_id": "p679:r18",
+          "hgab_id": "HB10858-3-0929-016075",
+          "house_title": "Construction of Evacuation Centers - Region III",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18319",
+          "nep_source_id": "p679:r19",
+          "hgab_id": "HB10858-3-0929-016076",
+          "house_title": "Construction of Evacuation Centers - Region IV-A",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18320",
+          "nep_source_id": "p679:r20",
+          "hgab_id": "HB10858-3-0929-016077",
+          "house_title": "Construction of Evacuation Centers - Region IX",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18321",
+          "nep_source_id": "p679:r21",
+          "hgab_id": "HB10858-3-0929-016078",
+          "house_title": "Construction of Evacuation Centers - Region V",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18322",
+          "nep_source_id": "p679:r22",
+          "hgab_id": "HB10858-3-0929-016079",
+          "house_title": "Construction of Evacuation Centers - Region VI",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18323",
+          "nep_source_id": "p679:r23",
+          "hgab_id": "HB10858-3-0929-016080",
+          "house_title": "Construction of Evacuation Centers - Region VII",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18324",
+          "nep_source_id": "p679:r24",
+          "hgab_id": "HB10858-3-0929-016081",
+          "house_title": "Construction of Evacuation Centers - Region VIII",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 2,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18325",
+          "nep_source_id": "p679:r25",
+          "hgab_id": "HB10858-3-0929-016082",
+          "house_title": "Construction of Evacuation Centers - Region X",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18326",
+          "nep_source_id": "p679:r26",
+          "hgab_id": "HB10858-3-0929-016083",
+          "house_title": "Construction of Evacuation Centers - Region XI",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18327",
+          "nep_source_id": "p679:r27",
+          "hgab_id": "HB10858-3-0929-016084",
+          "house_title": "Construction of Evacuation Centers - Region XII",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c18328",
+          "nep_source_id": "p679:r28",
+          "hgab_id": "HB10858-3-0929-016085",
+          "house_title": "Construction of Evacuation Centers - Region XIII",
+          "house_amount_php": 180000000,
+          "nep_amount_php": 180000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "amount_same",
+          "key_documents_found": 1,
+          "document_bucket": "partial",
+          "flags": [
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-geotagged-photos",
+            "no-listed-pow",
+            "no-listed-rdc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D.1",
+      "section": "D. Road Safety",
+      "title": "Off-Carriageway Road Safety Facilities/Devices along National Roads – Primary and Secondary Roads",
+      "pdf_pages": [
+        5
+      ],
+      "justification": "Intersection improvements, signalization, safer sidewalks and other active transport measures responding to reported road accidents and safety incidents, particularly in school zones (e.g., M.T. Villanueva Avenue, Naga City, where a teacher from Camarines Sur National High School was fatally struck while crossing a pedestrian lane). Identified critical intersections and school zones listed in Annex B (excluded here).",
+      "pdf_request_php": 703000000,
+      "breakdown": {
+        "primary_php": 500000000,
+        "secondary_php": 203000000
+      },
+      "house_chains": 2,
+      "house_amount_php": 403000000,
+      "nep_amount_php": 703000000,
+      "house_minus_pdf_php": -300000000,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 2,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c3353",
+          "nep_source_id": "p302:r28",
+          "hgab_id": "HB10858-3-0244-002428",
+          "house_title": "Off-Carriageway Road Safety Facilities/Devices along National Roads - Primary Roads",
+          "house_amount_php": 200000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c3459",
+          "nep_source_id": "p306:r6",
+          "hgab_id": "HB10858-3-0248-002494",
+          "house_title": "Off-Carriageway Road Safety Facilities/Devices along National Roads - Secondary Roads",
+          "house_amount_php": 203000000,
+          "nep_amount_php": 203000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_amount_same",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E.1",
+      "section": "E. Flood Management",
+      "title": "Repair/Rehabilitation/Improvement/Maintenance of Flood Mitigation Structures and Drainage Systems (Oplan Kontra Baha) and within Major River Basins and Principal Rivers",
+      "pdf_pages": [
+        6
+      ],
+      "justification": "Drainage component (Php 500M): sustain declogging/maintenance, expand Oplan Kontra Baha to urbanized and flood-prone areas including uncovered regions, keep pumping stations, flood gates, and outfalls operational; cover equipment deployment, waste disposal, and waterway obstruction clearing. River-basin component (Php 200M): sustain dredging, desilting, and clearing of rivers and tributaries to restore water-carrying capacity; equipment rental, hauling, and disposal of dredged materials; repair and maintenance of flood gates and outfalls.",
+      "pdf_request_php": 700000000,
+      "breakdown": {
+        "drainage_systems_and_flood_mitigation_structures_php": 500000000,
+        "major_river_basins_and_principal_rivers_php": 200000000
+      },
+      "house_chains": 2,
+      "house_amount_php": 700000000,
+      "nep_amount_php": 1000000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 2,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c5310",
+          "nep_source_id": "p364:r21",
+          "hgab_id": "HB10858-3-0320-003888",
+          "house_title": "Repair/ Rehabilitation/ Improvement/ Maintenance of Flood Mitigation Structures and Drainage Systems (Oplan Kontra Baha)",
+          "house_amount_php": 500000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_amount_same",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        },
+        {
+          "chain_id": "hb:ic:c6424",
+          "nep_source_id": "p401:r9",
+          "hgab_id": "HB10858-3-0370-004851",
+          "house_title": "Repair/ Rehabilitation/ Improvement/ Maintenance of Flood Mitigation Facilities within Major River Basins and Principal Rivers (Oplan Kontra Baha)",
+          "house_amount_php": 200000000,
+          "nep_amount_php": 500000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E.2",
+      "section": "E. Flood Management",
+      "title": "Construction of Coastal Engineering Structures for Disaster Resiliency (JICA pilots: Legazpi City, Albay and Batan, Aklan)",
+      "pdf_pages": [
+        6,
+        7
+      ],
+      "justification": "The Php 220M lump sum under the HGAB is proposed to be itemized into two pilot line items under the JICA Technical Cooperation Project for Capacity Development in Coastal Engineering for Disaster Resiliency. Legazpi pilot: raise the inadequate coastal-road seawall (damaged by Typhoon Goni 2020), install wave-dissipating blocks, and beach nourishment. Batan pilot: beach nourishment (sand mound) to counter significant shoreline retreat in Barangay Songcolan that has damaged existing coastal protection. Implementation results feed the Department’s coastal engineering guidelines.",
+      "pdf_request_php": 220000000,
+      "breakdown": {
+        "legazpi_city_albay_pilot_php": 110000000,
+        "batan_aklan_pilot_php": 110000000
+      },
+      "house_chains": 1,
+      "house_amount_php": 220000000,
+      "nep_amount_php": 520000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 300000000,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c5308",
+          "nep_source_id": "p364:r19",
+          "hgab_id": "HB10858-3-0319-003886",
+          "house_title": "Construction of Coastal Engineering Structures for Disaster Resiliency",
+          "house_amount_php": 220000000,
+          "nep_amount_php": 520000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "Nationwide",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_candidate_decrease",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "allocation-decrease",
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F.1",
+      "section": "F. Installation of Electric Vehicle Charging Stations",
+      "title": "Installation of Electric Vehicle Charging Stations",
+      "pdf_pages": [
+        8
+      ],
+      "justification": "Install EV charging stations in Central and Regional Offices to support government EV operations and compliance with RA 11697 (Electric Vehicle Industry Development Act) and EV charging standards; support the Department’s transition to cleaner transportation. Distribution list in Annex C (excluded here).",
+      "pdf_request_php": 203000000,
+      "house_chains": 1,
+      "house_amount_php": 203000000,
+      "nep_amount_php": 203000000,
+      "house_minus_pdf_php": 0,
+      "nep_minus_house_php": 0,
+      "senate_status": "No Senate record (carried at House level)",
+      "cut_count": 0,
+      "chains_with_doc_records": 1,
+      "chains_with_ge_1_key_doc": 0,
+      "chains": [
+        {
+          "chain_id": "hb:ic:c18368",
+          "nep_source_id": "p681:r19",
+          "hgab_id": "HB10858-3-0931-016125",
+          "house_title": "Installation of Electric Vehicle Charging Stations",
+          "house_amount_php": 203000000,
+          "nep_amount_php": 203000000,
+          "senate_amount_php": null,
+          "senate_action": "No Senate record",
+          "region": "NCR",
+          "office": "Central Office",
+          "match_status": "transparency_gap_then_amount_same",
+          "key_documents_found": 0,
+          "document_bucket": "none",
+          "flags": [
+            "dpwh-transparency-match-not-verified",
+            "missing-bp-202",
+            "missing-certificate-of-implementability",
+            "missing-development-council",
+            "missing-geotagged-photos",
+            "missing-pow",
+            "nep-counterpart-needs-scope-review",
+            "no-listed-dpwh-transparency-documents"
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "pdf_request_php": 6063000000,
+    "house_amount_php": 5943000000,
+    "nep_amount_php": 8043000000,
+    "house_minus_pdf_php": -120000000,
+    "nep_minus_house_php": 2100000000
+  }
+}

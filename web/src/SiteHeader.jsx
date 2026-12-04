@@ -87,6 +87,14 @@ export const dpwhPages = [
     index: '05', accent: 'var(--da)',
     description: 'Explore GPS-placed DPWH multi-purpose buildings across FY 2015–2027 against OpenStreetMap residential outlines to spot repeat subdivisions.',
     features: ['FY 2015–2027 BetterGov MPB dataset (7,005 GPS-placed)', 'Filter by fiscal year, region, and OSM outline tier', 'Multi-year subdivision rollups and CSV export'] },
+  { key: 'oo2-documents', href: './dpwh-oo2-documents.html', label: 'OO2 amendment documents',
+    index: '06', accent: 'var(--reinstated)',
+    description: 'Browse the supporting documents in the Drive folders referenced by the OO2 amendments workbook.',
+    features: ['Per-project coverage of the five key document types', 'Searchable filenames and source folders'] },
+  { key: 'lump-sum', href: './dpwh-lump-sum.html', label: 'Lump sum requests',
+    index: '07', accent: 'var(--house)',
+    description: 'The 2027 DPWH priority lump-sum items with annex line items, cross-checked against the budget provenance tracker.',
+    features: ['11 lump-sum requests with PDF pages and justifications', 'House/NEP/Senate cross-check per item', 'Annex A LPC projects, Annex B safety sites, Annex C EV stations'] },
 ]
 
 const programMeta = {

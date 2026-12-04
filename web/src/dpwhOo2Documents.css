@@ -1,0 +1,66 @@
+.oo2-viewer {
+  width: 100%;
+  max-width: 1160px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+}
+
+.oo2-controls select { min-height: 40px; max-width: 100%; }
+.oo2-meta { margin: 0; color: var(--dim); font-size: 12px; }
+.oo2-controls .oo2-meta + .oo2-meta { margin-top: 4px; }
+
+.oo2-project-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.oo2-project h2 {
+  margin: 4px 0 6px;
+  color: var(--text);
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.oo2-amount { display: grid; gap: 3px; text-align: right; }
+.oo2-amount strong { font-variant-numeric: tabular-nums; }
+.oo2-amount span { font-size: 12px; }
+.oo2-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 12px; color: var(--dim); }
+.oo2-links a { color: #9dc4ff; }
+.oo2-files { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.oo2-files summary { cursor: pointer; color: #9dc4ff; width: fit-content; }
+.oo2-files section { margin: 10px 0; }
+.oo2-files h3 { margin: 0; font-size: 13px; }
+.oo2-files h3 span, .oo2-files small { color: var(--dim); }
+.oo2-files ul { margin: 4px 0; padding-left: 20px; font-size: 12px; overflow-wrap: anywhere; }
+.oo2-files li + li { margin-top: 3px; }
+
+.oo2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .oo2-viewer { padding-inline: 12px; }
+  .oo2-project-top { grid-template-columns: minmax(0, 1fr); }
+  .oo2-amount { display: flex; flex-wrap: wrap; gap: 4px 12px; text-align: left; }
+}
+
+.oo2-crosscheck p { margin: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+.oo2-crosscheck-record { border-left: 2px solid var(--line); padding: 4px 10px; margin: 8px 0; }
+.oo2-crosscheck-record a { color: #9dc4ff; }
+
+.oo2-file-evidence { display: block; }
+
+.oo2-crosscheck .oo2-justification {
+  white-space: pre-wrap;
+  margin: 7px 0;
+}

@@ -9,6 +9,7 @@ import { fmtBudget } from './lib.jsx'
 import { BudgetStageRail } from './StageRail.jsx'
 import AnnexTrail from './AnnexTrail.jsx'
 import './styles.css'
+import { dpwhKeyDocuments as KEY_DOCS } from './dpwhDocumentTypes.mjs'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
 
 const DpwhStageFlow = lazy(() => import('./Flow.jsx').then((module) => ({ default: module.DpwhStageFlow })))
@@ -27,12 +28,6 @@ const stageActions = [
 const typeOptions = [
   ['house', 'House project rows'], ['nep_only', 'NEP without House link'],
   ['senate_only', 'Senate A-4 row without House link'], ['control', 'House control or FAP total'],
-]
-const KEY_DOCS = [
-  ['has_pow', 'Program of Work'], ['has_bp202', 'BP 202'],
-  ['has_development_council', 'Development council endorsement'],
-  ['has_geotagged_photos', 'Geotagged photos'],
-  ['has_certificate_of_implementability', 'Certificate of implementability'],
 ]
 const flagFamily = {
   documents: 'Documents', nep: 'NEP comparison', cost: 'Amount and cost',

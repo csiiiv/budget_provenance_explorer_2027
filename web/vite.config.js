@@ -48,6 +48,8 @@ export default defineConfig({
         'nia-coordinates': fileURLToPath(new URL('./nia-coordinates.html', import.meta.url)),
         'nia-documents': fileURLToPath(new URL('./nia-documents.html', import.meta.url)),
         'nia-titles': fileURLToPath(new URL('./nia-titles.html', import.meta.url)),
+        'dpwh-oo2-documents': fileURLToPath(new URL('./dpwh-oo2-documents.html', import.meta.url)),
+        'dpwh-lump-sum': fileURLToPath(new URL('./dpwh-lump-sum.html', import.meta.url)),
         'dpwh-findings': fileURLToPath(new URL('./dpwh-findings.html', import.meta.url)),
         'dpwh-clusters': fileURLToPath(new URL('./dpwh-clusters.html', import.meta.url)),
         'dpwh-mpb-subdivisions': fileURLToPath(new URL('./dpwh-mpb-subdivisions.html', import.meta.url)),
@@ -64,6 +66,14 @@ export default defineConfig({
   //   allowedHosts: ['g7-test-2.simple-systems.dev']
   server: {
     port: 5180,
+    fs: {
+      allow: [
+        fileURLToPath(new URL('.', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/drive_reference_inventory.json', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/lump_sum_crosscheck.json', import.meta.url)),
+        fileURLToPath(new URL('../update_oo2_dpwh/lump_sum_annexes.json', import.meta.url)),
+      ],
+    },
     allowedHosts: true,
   },
   // inotify watches fail under this sandbox (EMFILE); polling keeps HMR alive

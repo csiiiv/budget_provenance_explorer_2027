@@ -32,6 +32,8 @@ const DOC_FILES = {
   'senate-a5': resolve(SENATE_PDF_ROOT, 'Annex A-5 Details of BSGC-DOT-TIEZA and TPB.pdf'),
   'senate-annex-a': resolve(SENATE_PDF_ROOT, 'Annex A - Line By Line Amendments (1).pdf'),
   'senate-annex-b': resolve(SENATE_PDF_ROOT, 'Annex B - Amendments to the Special and General Provisions.pdf'),
+  // OO2/DPWH 2027 lump-sum priority request (update_oo2_dpwh)
+  'dpwh-lump-sum': resolve(REPO_ROOT, 'update_oo2_dpwh/Priority 2027 DPWH Lump Sum Items_with Annexes.pdf'),
   'senate-summary': resolve(SENATE_PDF_ROOT, 'General Summary of Committee Report No. __ on House Bill No. 10858 (FY 2027 GAB).pdf'),
 }
 
