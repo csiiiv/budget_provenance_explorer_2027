@@ -20,13 +20,25 @@ The inventory connects budget amendment rows to their workbook justifications, s
 
 ## Open the viewers
 
-From the repository root, install the web dependencies and start the development server.
+The DPWH overview links to the amendment and lump-sum tools. [Live DPWH overview](https://csiiiv.github.io/budget_provenance_explorer_2027/dpwh.html)
+
+- [OO1 Amendment Documents](https://csiiiv.github.io/budget_provenance_explorer_2027/dpwh-oo1-documents.html) covers the road and bridge amendments.
+- [OO2 Amendment Documents](https://csiiiv.github.io/budget_provenance_explorer_2027/dpwh-oo2-documents.html) includes the supplemental workbook and its assessment rows under **Workbook scope**.
+- [Lump Sum Requests](https://csiiiv.github.io/budget_provenance_explorer_2027/dpwh-lump-sum.html) covers the main requests and three annexes.
+
+The amendment summary shows project totals, document coverage, and HGAB links for the full inventory. Search the table by project title, justification, filename, or provenance ID. Use the buttons in each table row to open the justification, supporting files, or NEP and HGAB cross-check in a modal. Select a chain ID to open its project drawer on the same page. Close it with the close button or Escape to return to the current view.
+
+Copy the address bar URL to share an amendment table view. It preserves search, workbook scope, document type, and coverage filters, plus any open justification, supporting files, or provenance modal. Browser Back and Forward restore those views.
+
+NEP, House, and Senate page references preview BetterGov-hosted PDFs at the cited page. HGAB review links open the corresponding BetterGov project review. The lump-sum request PDF and its own annexes can be previewed locally when the source PDF is present. [DPWH NEP Volume II-B](https://budget-assets.bettergov.ph/hgab/2027/pdf/nep2027-vol-iib.pdf) · [House Volume I-C](https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-3r-vol-ic.pdf) · [Senate Annex A-4](https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf)
+
+## Run locally
+
+From the repository root, install the web dependencies and start Vite.
 
 ```bash
 npm --prefix web ci
 npm --prefix web run dev
 ```
 
-Open `/dpwh-oo2-documents.html` or `/dpwh-lump-sum.html` on the address shown by Vite, or select **OO2 amendment documents** / **Lump sum requests** from the DPWH overview. Use **Workbook scope** to browse amendments or assessment rows. Search by project title, justification, filename, or provenance ID. Open a project's **Workbook justification**, file list, or **NEP and HGAB cross-check** for the source details. [Documents viewer entry point](../../web/dpwh-oo2-documents.html) · [Lump-sum viewer entry point](../../web/dpwh-lump-sum.html)
-
-The DPWH overview also links to **Lump sum requests**, which includes the main requests and three annexes. NEP, House, and Senate references open the PDFs hosted by BetterGov. Local development can also preview the lump-sum request PDF when it is present in the configured location. [Lump sum cross-check guide](lump-sum-crosscheck.md)
+Open `/dpwh.html` on the address printed by Vite to reach the same viewers. [DPWH overview entry point](../../web/dpwh.html)

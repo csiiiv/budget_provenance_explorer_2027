@@ -29,6 +29,8 @@ function About() {
           <p>Follow a Philippine FY2027 budget item from the National Expenditure Program (NEP) through
             the House bill and Senate committee amendments. Agency drafts and review records add evidence
             about proposed revisions, flagged issues, and how they were resolved.</p>
+          <p>Explore the source code, data, and documentation.
+            {" "}<a href="https://github.com/csiiiv/budget_provenance_explorer_2027">GitHub repository</a></p>
         </div>
 
         <div className="about-layout">

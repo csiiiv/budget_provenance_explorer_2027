@@ -8,7 +8,7 @@ The 12 project rows reference four Drive folders. The Daang Maharlika B3-A and B
 
 Each folder has a BP 202, Program of Work, certificate of implementability, and geotagged photos. The Agana file named `PDC-Agana_Bridge.jpg` is a provincial governor’s no-objection certification. The Ortigas geotag packet contains photos and map plots and appears in both categories. [Content review notes](../oo1/document_type_evidence.json)
 
-The extracted `oo1/downloads/` directory includes all 14 files from the B3-A and B3-B ZIPs, verified byte-for-byte, plus 17 files from the Ortigas and Agana folders. The original two ZIPs are optional backups once the extracted files are available. Keep `downloads/` next to `drive_reference_inventory.json` so the file paths resolve. [OO1 Drive data](https://drive.google.com/drive/folders/1urwCt1vOlYPay7WBKqER-P7BUF3ICs9u)
+The extracted `oo1/downloads/` directory includes all 14 files from the B3-A and B3-B ZIPs, verified byte-for-byte, plus 17 files from the Ortigas and Agana folders. The original two ZIPs are optional backups once the extracted files are available. Keep `downloads/` next to `drive_reference_inventory.json` so the file paths resolve. [OO1 archive](https://drive.google.com/file/d/1AuE7TEVkaNwzux6eNMfbV9uUsEB9u2CZ/view) · [OO1 Drive folder](https://drive.google.com/drive/folders/1urwCt1vOlYPay7WBKqER-P7BUF3ICs9u)
 
 ## Read the provenance references
 

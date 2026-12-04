@@ -25,7 +25,7 @@ Each of the 11 items in [lump_sum_crosscheck.json](../lump_sum/lump_sum_crossche
 | `house_minus_pdf_php`, `nep_minus_house_php` | Deltas of the House amount against the PDF ask and the NEP. |
 | `senate_status`, `cut_count` | Senate Annex A-4 outcome summary and zero-cut chain count. |
 | `chains_with_doc_records`, `chains_with_ge_1_key_doc` | HGAB document coverage counts (records present; at least one of the five key documents). |
-| `chains[]` | Per-chain detail: `chain_id`, `nep_source_id`, `hgab_id`, House title and amount, NEP amount, Senate action, region, office, match status, document bucket, and flags. |
+| `chains[]` | Per-chain detail: `chain_id`, `nep_source_id`, `hgab_id`, House title and amount, NEP amount, Senate action, region, office, match status, document bucket, and flags. Source fields include `nep_pdf_page`, `house_pdf_page`, `senate_pdf_page`, and `hgab_reviewer_page` where available. |
 
 Matching runs fixed title patterns per item against the ~16,000 House project chains in the provenance tracker (`web/public/data/dpwh.json`), then reads NEP, Senate A-4, and HGAB finding records for each matched chain. `totals` aggregates the eleven items: PDF asks ₱6.063B against House ₱5.943B and NEP ₱8.043B.
 
@@ -66,4 +66,4 @@ Both scripts hash the source PDF into their output, so a changed PDF is detectab
 
 ## Viewer
 
-`/dpwh-lump-sum.html` renders KPI totals, one card per main item (PDF ask vs NEP vs House vs Senate A-4, matched House chains with document badges and flags, justifications), and searchable annex tabs. The matched-chain details link to BetterGov’s NEP, House, Senate, and HGAB sources. The request PDF and its own annexes can be previewed in local development when the source PDF is present. The static build displays their page numbers.
+`/dpwh-lump-sum.html` renders KPI totals, one card per main item (PDF ask vs NEP vs House vs Senate A-4, matched House chains with document badges and flags, justifications), and searchable annex tabs. Expand **Matched House chains** and select a chain ID to open its project drawer on the same page. The listed PDF page references open BetterGov previews, and **HGAB review** opens the corresponding reviewer record. The request PDF and its own annexes can be previewed in local development when the source PDF is present. The static build displays their page numbers.

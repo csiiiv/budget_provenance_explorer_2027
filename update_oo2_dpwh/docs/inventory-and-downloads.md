@@ -34,7 +34,7 @@ Resolve `files[].path` relative to the directory containing the inventory. The d
 
 The repository excludes the downloaded files from version control. To share a copy with the files, keep the inventory and its `downloads/` directory together so that the relative paths continue to resolve. [Downloader guide](drive-downloader.md)
 
-The shared Drive folder contains `downloads.7z`. Extract the archive alongside `drive_reference_inventory.json` so that its `downloads/` directory sits at the same level as the JSON. [OO2 Drive data](https://drive.google.com/drive/folders/1UlWkGjgTQRpg20pFNhfDNubpulyrlp5X)
+The shared Drive folder contains `downloads_oo2.7z`. Extract the archive alongside `drive_reference_inventory.json` so that its `downloads/` directory sits at the same level as the JSON. [OO2 archive](https://drive.google.com/file/d/1z2FjTQM4lyf1uNzDnZLb_R68nRodscVn/view) · [OO2 Drive folder](https://drive.google.com/drive/folders/1UlWkGjgTQRpg20pFNhfDNubpulyrlp5X)
 
 ## Interpret document coverage
 
@@ -43,6 +43,8 @@ The five key types used by the viewer are Program of Work, BP 202, development c
 Where present, `files[].document_type_evidence` records the reviewed category and supporting note. It can also flag differences between the workbook and the file, such as station limits. Evidence is applied to the recorded path and file size. HGAB flags describe the HGAB review set, which has its own file coverage. [Document-type evidence](../oo2/document_type_evidence.json)
 
 ## Trace a budget record
+
+In the amendment viewers, select a chain ID to open its project drawer in place. PDF page references open BetterGov previews at the cited page.
 
 - **Amended-project candidates** are stored under `dpwh_provenance.amended_project.candidates[]`. The match status distinguishes an exact House title and amount match from title-only matches and reviewed or crosswalk candidates.
 - **Prior-project references** can appear under `dpwh_provenance.workbook_from_nep.matches[]` for exact workbook FROM-title matches. A different House chain selected by the crosswalk can appear under `dpwh_provenance.csv_match.reference`.
