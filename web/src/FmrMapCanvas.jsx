@@ -1,31 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { BASEMAPS, DEFAULT_BASEMAP } from './mapBasemaps.mjs'
 import { formatMapPoint } from './NiaCoordinateMap.jsx'
 import './FmrMapCanvas.css'
-
-const DEFAULT_BASEMAP = 'satellite'
-
-const BASEMAPS = {
-  street: {
-    label: 'Street',
-    style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
-  },
-  satellite: {
-    label: 'Satellite',
-    style: {
-      version: 8,
-      sources: {
-        imagery: {
-          type: 'raster',
-          tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-          tileSize: 256,
-          maxzoom: 23,
-          attribution: 'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
-        },
-      },
-      layers: [{ id: 'imagery', type: 'raster', source: 'imagery' }],
-    },
-  },
-}
 
 // High-contrast stage palette (well-separated hues on both satellite and street basemaps).
 export const STAGE_COLORS = {
@@ -91,6 +67,7 @@ export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSele
         map = new lib.Map({
           container: container.current,
           style: BASEMAPS[basemapRef.current].style,
+          maxZoom: BASEMAPS[basemapRef.current].maxZoom,
           bounds,
           fitBoundsOptions: { padding: 44, maxZoom: 15 },
           renderWorldCopies: false,
@@ -147,6 +124,7 @@ export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSele
     setBasemap(next)
     if (mapRef.current) {
       setStatus('loading')
+      mapRef.current.stop().setMaxZoom(BASEMAPS[next].maxZoom)
       mapRef.current.setStyle(BASEMAPS[next].style, { diff: false })
     }
   }

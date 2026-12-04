@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PageHeader } from './SiteHeader.jsx'
 import { useDebouncedSearchParam } from './lib.jsx'
-import { NiaMapCanvas, formatMapPoint } from './NiaCoordinateMap.jsx'
+import { NiaMapCanvas, GoogleMapsLink, formatMapPoint } from './NiaCoordinateMap.jsx'
 import './styles.css'
 
 // Historical DPWH multi-purpose buildings (FY 2015–2027, from BetterGov's
@@ -107,7 +107,7 @@ function MpbMapModal({ target, onClose }) {
               {' · '}
               <span>{selected.mpb.title}</span>
               <div className="sflow">
-                {formatMapPoint(selected)} · {selected.mpb.office} · {selected.mpb.region}
+                {formatMapPoint(selected)} · <GoogleMapsLink point={selected} /> · {selected.mpb.office} · {selected.mpb.region}
                 {' · '}{pesoFmt.format(selected.mpb.amount_php)}
               </div>
             </div>
@@ -122,7 +122,8 @@ function MpbMapModal({ target, onClose }) {
           {points.map((point, index) => (
             <li key={`${point.mpb.year}:${point.mpb.id}:${index}`}>
               <strong>FY {point.mpb.year} · {point.mpb.id}</strong>
-              <span>{formatMapPoint(point)}</span>
+              <span>{formatMapPoint(point)}</span>{' '}
+              <GoogleMapsLink point={point} />
               <small>
                 {point.mpb.title} · {pesoFmt.format(point.mpb.amount_php)}
               </small>

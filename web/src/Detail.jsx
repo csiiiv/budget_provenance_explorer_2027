@@ -357,7 +357,7 @@ export function Downloads({ program }) {
   )
 }
 
-export default function Detail({ rec, initialStage, projects, onClose, onJump }) {
+export default function Detail({ rec, initialStage, projects, onClose, onJump, titleDetails }) {
   const [selected, setSelected] = useState(initialStage ??
     (rec.type === 'senate_insertion' ? 'senate' : rec.type === 'da_only' ? 'da12' : rec.nep ? 'nep' : 'house'))
   const stage = (title, color, body, missing) => (
@@ -383,7 +383,7 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump })
     ? rec.restated_by.sv_m : rec.senate?.sv_m
 
   return (
-    <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose}>
+    <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose} titleDetails={titleDetails}>
       {(selected === 'da5' || selected === 'da12' || selected === 'senate') &&
         (rec.da_replacement || rec.da_replacement_of) && (
           <div className="callout">

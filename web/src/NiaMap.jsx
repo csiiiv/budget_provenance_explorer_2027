@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { formatMapPoint, NiaMapCanvas, workbookMapPoints, submissionMapPoints } from './NiaCoordinateMap.jsx'
+import { GoogleMapsLink, formatMapPoint, NiaMapCanvas, workbookMapPoints, submissionMapPoints } from './NiaCoordinateMap.jsx'
 import { adapt, Evidence } from './Nia.jsx'
 import './styles.css'
 import { PageHeader } from './SiteHeader.jsx'
@@ -73,7 +73,8 @@ function NiaMapPage() {
       titleDetails={point && <div className="drawer-current-point" role="status">
         <span>Current point:</span>{' '}
         {point.coordinate_pair_text && <><mark>{point.coordinate_pair_text}</mark>{' | '}</>}
-        <span>{formatMapPoint(point)}</span>
+        <span>{formatMapPoint(point)}</span>{' '}
+        <GoogleMapsLink point={point} />
       </div>}
       onClose={() => setSelection(null)} onJump={(id, stage) => setSelection({ id, stage })} />}
   </>

@@ -1,36 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { BASEMAPS, DEFAULT_BASEMAP } from './mapBasemaps.mjs'
 import './NiaCoordinateMap.css'
-
-const DEFAULT_BASEMAP = 'satellite'
-
-const BASEMAPS = {
-  street: {
-    label: 'Street',
-    style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
-  },
-  satellite: {
-    label: 'Satellite',
-    style: {
-      version: 8,
-      sources: {
-        imagery: {
-          type: 'raster',
-          tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-          tileSize: 256,
-          maxzoom: 23,
-          attribution: 'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
-        },
-      },
-      layers: [{ id: 'imagery', type: 'raster', source: 'imagery' }],
-    },
-  },
-}
 
 import { workbookMapPoints, submissionMapPoints } from './niaCoordinateCoverage.mjs'
 export { workbookMapPoints, submissionMapPoints }
 
 export function formatMapPoint({ latitude, longitude }) {
   return `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`
+}
+
+function googleMapsUrl({ latitude, longitude }) {
+  const query = encodeURIComponent(`${latitude},${longitude}`)
+  return `https://www.google.com/maps/search/?api=1&query=${query}`
+}
+
+export function GoogleMapsLink({ point }) {
+  return <a href={googleMapsUrl(point)} target="_blank" rel="noopener noreferrer">
+    Open in Google Maps
+  </a>
 }
 
 export function NiaMapCanvas({ points, onSelectProject }) {
@@ -58,6 +45,7 @@ export function NiaMapCanvas({ points, onSelectProject }) {
         map = new lib.Map({
           container: container.current,
           style: BASEMAPS[basemapRef.current].style,
+          maxZoom: BASEMAPS[basemapRef.current].maxZoom,
           bounds,
           fitBoundsOptions: { padding: 44, maxZoom: 15 },
           renderWorldCopies: false,
@@ -75,9 +63,16 @@ export function NiaMapCanvas({ points, onSelectProject }) {
           marker.className = 'nia-map-marker'
           marker.textContent = index + 1
           marker.setAttribute('aria-label', `Point ${index + 1}, ${formatMapPoint(point)}`)
+          const popupContent = document.createElement('div')
+          const link = document.createElement('a')
+          link.href = googleMapsUrl(point)
+          link.target = '_blank'
+          link.rel = 'noopener noreferrer'
+          link.textContent = 'Open in Google Maps'
+          popupContent.append(formatMapPoint(point), document.createElement('br'), link)
           new lib.Marker({ element: marker })
             .setLngLat([point.longitude, point.latitude])
-            .setPopup(new lib.Popup({ offset: 14 }).setText(formatMapPoint(point)))
+            .setPopup(new lib.Popup({ offset: 14 }).setDOMContent(popupContent))
             .addTo(map)
         }
         observer = new ResizeObserver(() => map.resize())
@@ -101,6 +96,7 @@ export function NiaMapCanvas({ points, onSelectProject }) {
     setBasemap(next)
     if (mapRef.current) {
       setStatus('loading')
+      mapRef.current.stop().setMaxZoom(BASEMAPS[next].maxZoom)
       mapRef.current.setStyle(BASEMAPS[next].style, { diff: false })
     }
   }
@@ -171,6 +167,7 @@ export default function NiaCoordinateMap({ project, onClose }) {
       {points.map((point, index) => <li key={index}>
         <strong>{[point.section_label, point.role !== 'unspecified' && point.role].filter(Boolean).join(' · ') || 'Site'}</strong>
         <span>{formatMapPoint(point)}</span>
+        <GoogleMapsLink point={point} />
         <small>NIA coordinate workbook · Y{point.row}</small>
       </li>)}
     </ol>

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { DpwhChainReference, DpwhChainReferences } from './DpwhChainReference.jsx'
 import { PageHeader } from './SiteHeader.jsx'
 import { useDebouncedSearchParam } from './lib.jsx'
-import { NiaMapCanvas, formatMapPoint } from './NiaCoordinateMap.jsx'
+import { NiaMapCanvas, GoogleMapsLink, formatMapPoint } from './NiaCoordinateMap.jsx'
 import './styles.css'
 
 // Senate-kept DPWH multi-purpose buildings placed against OpenStreetMap
@@ -112,7 +112,7 @@ function MpbMapModal({ target, onClose }) {
               {' · '}
               <span>{selected.mpb.title}</span>
               <div className="sflow">
-                {formatMapPoint(selected)} · {selected.mpb.office} · {selected.mpb.region}
+                {formatMapPoint(selected)} · <GoogleMapsLink point={selected} /> · {selected.mpb.office} · {selected.mpb.region}
                 {' · '}House {pesoFmt.format(selected.mpb.house_php)} · Senate {pesoFmt.format(selected.mpb.senate_php)}
               </div>
             </div>
@@ -131,7 +131,8 @@ function MpbMapModal({ target, onClose }) {
                   {point.mpb.id}
                 </DpwhChainReference>
               </strong>
-              <span>{formatMapPoint(point)}</span>
+              <span>{formatMapPoint(point)}</span>{' '}
+              <GoogleMapsLink point={point} />
               <small>
                 {point.mpb.title} · Senate {pesoFmt.format(point.mpb.senate_php)}
               </small>

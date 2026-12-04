@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { FmrMapCanvas, STAGE_COLORS, STAGE_LABELS, STAGE_ORDER, REVISION_MIN_METERS, metersBetween, bearingOf } from './FmrMapCanvas.jsx'
 import { stageCoordinatePoints, isZeroFunded } from './fmrCoordinateCoverage.mjs'
 import Detail from './Detail.jsx'
+import { GoogleMapsLink, formatMapPoint } from './NiaCoordinateMap.jsx'
 import { useLedger } from './lib.jsx'
 import './styles.css'
 import './niaSection.css'
@@ -119,6 +120,10 @@ function FmrMapPage() {
     </main>
     {selectedProject && <Detail key={`${selection.id}:${selection.stage || ''}`} rec={selectedProject}
       initialStage={selection.stage} projects={data?.projects ?? []}
+      titleDetails={selection.point && <div className="drawer-current-point">
+        <span>Current point: {formatMapPoint(selection.point)}</span>{' '}
+        <GoogleMapsLink point={selection.point} />
+      </div>}
       onClose={() => setSelection(null)}
       onJump={(id, stage) => { const t = byId.get(id); if (t) setSelection({ id, stage }) }} />}
   </>

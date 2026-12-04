@@ -16,6 +16,7 @@
 .nia-map-basemaps { display: flex; gap: 6px; margin-bottom: 8px; }
 .nia-map-canvas { height: clamp(200px, 53dvh, 470px); border-radius: 6px; background: var(--panel2); }
 .nia-map-canvas .maplibregl-popup { color: #202832; }
+.nia-map-canvas .maplibregl-popup a { color: #174a83; text-decoration: underline; }
 .nia-map-canvas .nia-map-marker {
   width: 28px;
   height: 28px;
