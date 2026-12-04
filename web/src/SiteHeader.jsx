@@ -14,6 +14,7 @@ export const sitePages = [
   { key: 'fmr', href: './FMR.html', label: 'FMR', title: 'Farm-to-Market Roads' },
   { key: 'nia', href: './nia.html', label: 'NIA', title: 'National Irrigation Administration' },
   { key: 'dpwh', href: './dpwh.html', label: 'DPWH', title: 'Department of Public Works and Highways' },
+  { key: 'da_appro', href: './da_appro.html', label: 'DA Appropriations', title: 'Department of Agriculture appropriation comparison' },
   { key: 'about', href: './about.html', label: 'About', title: 'Methodology and source guides' },
 ]
 
