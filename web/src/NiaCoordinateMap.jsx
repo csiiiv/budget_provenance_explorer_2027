@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { BASEMAPS, DEFAULT_BASEMAP } from './mapBasemaps.mjs'
+import { BASEMAPS, DEFAULT_BASEMAP, prepareBasemaps } from './mapBasemaps.mjs'
 import './NiaCoordinateMap.css'
 
 import { workbookMapPoints, submissionMapPoints } from './niaCoordinateCoverage.mjs'
@@ -40,17 +40,18 @@ export function NiaMapCanvas({ points, onSelectProject }) {
         ])
         if (!active) return
         lib.setWorkerUrl(workerUrl)
+        prepareBasemaps(lib)
         const bounds = new lib.LngLatBounds()
         for (const point of points) bounds.extend([point.longitude, point.latitude])
         map = new lib.Map({
           container: container.current,
           style: BASEMAPS[basemapRef.current].style,
-          maxZoom: BASEMAPS[basemapRef.current].maxZoom,
           bounds,
           fitBoundsOptions: { padding: 44, maxZoom: 15 },
           renderWorldCopies: false,
         })
         mapRef.current = map
+        container.current.__map = map
         map.addControl(new lib.NavigationControl({ showCompass: false }))
         map.addControl(new lib.ScaleControl())
         map.on('idle', () => setStatus((current) => current === 'loading' ? 'ready' : current))
@@ -96,7 +97,6 @@ export function NiaMapCanvas({ points, onSelectProject }) {
     setBasemap(next)
     if (mapRef.current) {
       setStatus('loading')
-      mapRef.current.stop().setMaxZoom(BASEMAPS[next].maxZoom)
       mapRef.current.setStyle(BASEMAPS[next].style, { diff: false })
     }
   }

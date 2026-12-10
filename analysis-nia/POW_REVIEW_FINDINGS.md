@@ -1,14 +1,26 @@
 # NIA PBC Drop — [POW FOR REVIEW] Program of Works Mapping
 
-**Built:** 25 November 2026  
-**Source (local):** `NIA_DATA/[POW FOR REVIEW] PROGRAM OF WORKS AND PICTURES/` (17 region folders; 1,583 files; 910 PDFs; 620 site images)  
-**Source (Drive):** [PEOPLE'S BUDGET COALITION REQUIREMENTS](https://drive.google.com/drive/u/0/folders/1orH0hcmtfTuYRz4qdOBXwcYhIKk1Yt-m)  
+**Built:** 25 November 2026 (re-synced 5 December 2026)  
+**Source (local):** `NIA_DATA/[POW FOR REVIEW] PROGRAM OF WORKS AND PICTURES/` (17 region folders; 1,960 upstream files fully mirrored; 1,436 PDFs; 738 site images)  
+**Source (Drive):** [PEOPLE'S BUDGET COALITION REQUIREMENTS](https://drive.google.com/drive/u/0/folders/1orH0hcmtfTuYRz4qdOBXwcYhIKk1Yt-m) → [\[POW FOR REVIEW\] subfolder](https://drive.google.com/drive/u/0/folders/1g7d3hQXSGi7nbnNMPLIAxtUE77A8u0NA)  
+**Mirror refresh:** `python3 scripts/nia_pbc_drive.py --drop pow --reconcile` (manifest, drift report, and `--download`)  
 **Target records:** NIA Senate hearing workbook project rows (`senate_nia_dataset.json`, 937 rows, submission titles)  
 **Artifact:** [`data/program_of_works/pow_review_availability.json`](data/program_of_works/pow_review_availability.json)  
 **Extractor:** [`data/program_of_works/extract_pow_review_availability.py`](data/program_of_works/extract_pow_review_availability.py)  
-**Tests:** [`tests/test_pow_review_availability.py`](tests/test_pow_review_availability.py)  
+**Tests:** [`tests/test_pow_review_availability.py`](tests/test_pow_review_availability.py)
+
+Batch folders with several project children (for example
+`ESTABLISHMENT OF PUMP IRRIGATION PROJECT` → `EMILIA SPIP`, `ALLIG SPIP`, …)
+are descended into separately. An earlier collector pass treated the parent as
+one package, so Emilia was attributed 64 sibling files instead of its own 6.  
 
 Follow-up to the first PBC POW mapping ([POW_AVAILABILITY_FINDINGS.md](POW_AVAILABILITY_FINDINGS.md), 62 packages → 61 Senate rows, Nov 12 2026). The FOR REVIEW drop is ~25× larger and nests deeper.
+
+> **5 December re-sync:** the drop was re-downloaded from Drive
+> (674 new or changed files, +8.2G → 12G total mirror). All 1,960 upstream
+> files are now byte-reconciled with the manifest. The 2026-11-25 numbers
+> in section 1 are kept below for the record; the regenerated artifact now
+> reports 841 packages and 621 supported Senate rows.
 
 ---
 
@@ -16,13 +28,14 @@ Follow-up to the first PBC POW mapping ([POW_AVAILABILITY_FINDINGS.md](POW_AVAIL
 
 | Bucket | Senate submitted projects | vs first drop |
 |---|---:|---:|
-| With POW | 491 | 61 |
-| With geotagged photos | 249 | 34 |
-| No supporting docs in drop | 434 | 876 |
+| With POW | 491 → **619** | 61 |
+| With geotagged photos | 249 → **330** | 34 |
+| No supporting docs in drop | 434 → **316** | 876 |
 
-649 packages; match strength after guards: **553 strong / 84 weak / 11
-unmatched / 1 review**. Only strong matches attribute coverage. Absence of a
-package means it was missing from this PBC upload — not that no POW exists.
+649 → **841** packages; match strength after guards: **747 strong / 79
+weak / 14 unmatched / 1 review** (was 553 / 84 / 11 / 1). Only strong
+matches attribute coverage. Absence of a package means it was missing from
+this PBC upload — not that no POW exists.
 
 ## 2. How the drop is parsed
 

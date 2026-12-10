@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { fmtBudget, statusLabel, statusOrder, typeShort,
-         actionStages, actionLabel, actionColor, useDebouncedSearchParam } from './lib.jsx'
+         actionStages, actionLabel, actionColor, useDebouncedSearchParam,
+         verbChangeLabel } from './lib.jsx'
 import Detail from './Detail.jsx'
 import StageRail from './StageRail.jsx'
 
@@ -123,6 +124,10 @@ function ChipRow({ options, selected, setSelected, countLabel, facetKey, ariaLab
 
 const titleCollator = new Intl.Collator('en', { sensitivity: 'base', ignorePunctuation: true, numeric: true })
 
+function readSearchParams() {
+  return new URLSearchParams(window.location.search)
+}
+
 export default function Explorer({ projects, regions, localities, locality, setLocalityKey, config }) {
   const stages = config?.stages ?? actionStages
   const reviewOptions = config?.reviewOptions ?? REVIEW_OPTIONS
@@ -144,23 +149,58 @@ export default function Explorer({ projects, regions, localities, locality, setL
     ['house', 'House project'], ['nep_only', 'NEP without House link'],
     ['senate_insertion', 'Senate insertion'], ['da_only', 'DA without NEP/House link'],
   ]
+  const defaultTitleSort = config?.defaultTitleSort ?? ''
   const [q, debouncedQ, setQ] = useDebouncedSearchParam('q', 220)
-  const [region, setRegion] = useState('')
-  const [status, setStatus] = useState('')
-  const [type, setType] = useState('')
-  const [review, setReview] = useState('')
-  const [flagType, setFlagType] = useState('')
-  const [fix, setFix] = useState('')
-  const [coverage, setCoverage] = useState('')
-  const [titleDiff, setTitleDiff] = useState('')
-  const [titleSort, setTitleSort] = useState(config?.defaultTitleSort ?? '')
-  const [comparison, setComparison] = useState('')
-  const [acts, setActs] = useState({})   // stage key -> action key
+  const [region, setRegion] = useState(() => readSearchParams().get('region') || '')
+  const [status, setStatus] = useState(() => readSearchParams().get('status') || '')
+  const [type, setType] = useState(() => readSearchParams().get('type') || '')
+  const [review, setReview] = useState(() => readSearchParams().get('review') || '')
+  const [flagType, setFlagType] = useState(() => readSearchParams().get('flagType') || '')
+  const [fix, setFix] = useState(() => readSearchParams().get('fix') || '')
+  const [coverage, setCoverage] = useState(() => readSearchParams().get('coverage') || '')
+  const [titleDiff, setTitleDiff] = useState(() => readSearchParams().get('titleDiff') || '')
+  const [titleSort, setTitleSort] = useState(
+    () => readSearchParams().get('sort') || defaultTitleSort)
+  const [comparison, setComparison] = useState(() => readSearchParams().get('comparison') || '')
+  const [acts, setActs] = useState(() => {
+    const params = readSearchParams()
+    const next = {}
+    for (const { key } of (config?.stages ?? actionStages)) {
+      const value = params.get(key)
+      if (value) next[key] = value
+    }
+    return next
+  })   // stage key -> action key
   const [page, setPage] = useState(0)
   const [visible, setVisible] = useState(PAGE)
   const [sel, setSel] = useState(null)
   const scrollRoot = useRef(null)
   const sentinel = useRef(null)
+
+  // Keep filter state in the URL (except q, which useDebouncedSearchParam owns).
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    const set = (key, value) => {
+      if (value) url.searchParams.set(key, value)
+      else url.searchParams.delete(key)
+    }
+    set('region', region)
+    set('locality', locality?.key ?? '')
+    set('type', type)
+    set('status', status)
+    set('review', review)
+    set('flagType', flagType)
+    set('fix', fix)
+    set('coverage', coverage)
+    set('titleDiff', titleDiff)
+    set('comparison', comparison)
+    set('sort', titleSort && titleSort !== defaultTitleSort ? titleSort : '')
+    for (const { key } of stages) set(key, acts[key] || '')
+    const next = `${url.pathname}${url.search}${url.hash}`
+    const curr = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== curr) window.history.replaceState(window.history.state, '', next)
+  }, [region, locality, type, status, review, flagType, fix, coverage, titleDiff,
+      comparison, titleSort, defaultTitleSort, acts, stages])
 
   // municipalities visible under current region filter
   const muniOptions = useMemo(
@@ -207,7 +247,7 @@ export default function Explorer({ projects, regions, localities, locality, setL
       if (pairedInsertions.has(project.id)) continue
       for (const action of stageValues(project, stage.key)) counts[action] = (counts[action] || 0) + 1
     }
-    const options = Object.keys(counts).sort((a, b) => counts[b] - counts[a])
+    const options = stage.options ?? Object.keys(counts).sort((a, b) => counts[b] - counts[a])
     return { ...stage, counts, options }
   }), [explorerProjects, pairedInsertions, stages])
 
@@ -488,13 +528,19 @@ export default function Explorer({ projects, regions, localities, locality, setL
                       const prev = compareTitles.slice(0, i)
                         .map(({ key: k, derived: d }) => d ? null : r.stageTitles?.[k])
                         .filter(Boolean).at(-1)
-                      const changed = text && prev && text.replace(/\s+/g, ' ').trim().toLowerCase()
-                        !== prev.replace(/\s+/g, ' ').trim().toLowerCase()
+                      const change = r.stageTitleChanges?.[key] ?? (
+                        text && prev && text.replace(/\s+/g, ' ').trim().toLowerCase()
+                          !== prev.replace(/\s+/g, ' ').trim().toLowerCase()
+                      )
+                      const verbOnly = change === 'verb'
+                      const changed = Boolean(change)
                       const value = r.stageAmounts?.[key]
                       const ref = r.stageRefs?.[key]
                       const baselineRef = r.baselineTitleRefs?.[key]
-                      return <td key={key} className={`title-col${changed ? ' title-changed' : ''}`}>
+                      return <td key={key}
+                                 className={`title-col${changed ? (verbOnly ? ' title-verb' : ' title-changed') : ''}`}>
                         {text || <span className="title-missing">—</span>}
+                        {verbOnly && <span className="tag">verb only · {verbChangeLabel(prev, text)}</span>}
                         {value != null && <div className="title-amount">{fmtBudget(value, '₱')}</div>}
                         {ref && <div className="title-ref">{ref}</div>}
                         {baselineRef && <div className="title-ref">{baselineRef}</div>}

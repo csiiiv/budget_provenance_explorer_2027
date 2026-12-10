@@ -1,4 +1,5 @@
 /* FMR validation-report cross-check page. Reuses niaCoverage.css layout. */
+.fmrdocs-source-links { overflow-wrap: anywhere; }
 .fmrdocs-strong { background: #2fbf71; }
 .fmrdocs-weak { background: #4f8ff7; }
 .fmrdocs-review { background: #f5a623; }

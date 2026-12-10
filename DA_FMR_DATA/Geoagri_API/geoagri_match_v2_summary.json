@@ -1,0 +1,38 @@
+{
+ "rows": 1668,
+ "verdicts": {
+  "confirmed": 838,
+  "none": 284,
+  "spatial": 196,
+  "possible": 350
+ },
+ "by_source": {
+  "NEP": {
+   "confirmed": 365,
+   "none": 111,
+   "spatial": 80,
+   "possible": 148
+  },
+  "HGAB": {
+   "confirmed": 473,
+   "none": 173,
+   "possible": 202,
+   "spatial": 116
+  }
+ },
+ "thresholds": {
+  "confirm_m": 1000,
+  "near_m": 2000,
+  "far_veto_m": 5000,
+  "strong": 1.4,
+  "possible": 1.15,
+  "phpm_band": [
+   100,
+   500000
+  ]
+ },
+ "da_overlay": {
+  "nep_rows_with_da_correction": 21
+ },
+ "generated": "2026-11-14 00:51"
+}

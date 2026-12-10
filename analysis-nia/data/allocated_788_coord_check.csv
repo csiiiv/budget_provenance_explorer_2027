@@ -1,0 +1,2109 @@
+row,kind,region,province,submit,has_any_coord,has_coord_Y,y_nonempty,label,coords_y_raw
+14,left_project,Cordillera Administrative Region,Abra,3000000,True,True,True,Abra River Irrigation System: Construction of Service Road w/ Protection Works  and Appurtenant Structures; Drainage Crossing,"17° 35' 13.25"" N, 120° 38' 23.23"" E"
+17,left_project,Cordillera Administrative Region,Apayao,3700000,True,True,True,West Apayao Abulug Irrigation System: Concreting of Existing Service Road,"Start: 18°20'25.03""N, 121°22'45.09""E
+End: 18°20'33.36""N, 121°22'43.37""E"
+20,left_project,Cordillera Administrative Region,Ifugao,5000000,True,True,True,Hapid Irrigation System: Construction of Service Road at Barangay Magulon area,"Start: 16°39'32.41""N, 121°9'22.37""E
+Culvert: 16°39'31.33""N, 121°9'32.5""E
+Drainage: 16°39'30.09""N, 121°9'21.9""E
+Protectio"
+23,left_project,Cordillera Administrative Region,Kalinga,3000000,True,True,True,Upper Chico River Irrigation System: Construction of Protection Works and Portland Cement Concrete Pavement (PCCP) with Embankment,"Start: 17°24'36.16""N, 121°32'32.35""E
+End: 17°24'27.72""N, 121°32'27.85""E"
+27,left_project,Region 1,Ilocos Sur,5000000,True,True,True,Banaoang PIS: Concreting of Access Road at Lateral B Sta. 0+200 - 0+300,"Lateral B1 - Start: 17°20'53.60""N, 120°29'31.41""E, End: 17°21'5.16""N, 120°29'31.15""E
+
+Lateral C - Start: 17°21'5.35""N, 1"
+30,left_project,Region 1,Pangasinan,5000000,True,True,True,Agno RIS: Concreting of Service Road @ Lateral L (Sta. 6+500 - 7+000),"Start: 15°56'44.20""N 120°27'52.49""E
+End:  15°56'28.72""N 120°27'49.79""E
+ 
+"
+33,left_project,Region 1,Pangasinan,2800000,True,True,True,"Amburayan RIS: Concreting of Canal Service Road w/ Pavement Protection @ Sta. 6+000.00 - Sta. 6+070.00, MC","START: 16°50'56.01""N, 120°26'22.21""E 
+ END: 16°50'54.06""N, 120°26'20.97""E"
+35,left_project,Region 1,Pangasinan,2000000,True,True,True,"Masalip RIS: Concreting of Canal Service Road w/ Pavement Protection @ Sta. 4+830.00 to Sta. 4+880.00, MCA","START:  16°19'50.67""N, 120°22'39.97""E
+END:  16°19'49.44""N, 120°22'37.28""E"
+39,left_project,Region 2,Nueva Vizcaya,5500000,True,True,True,Colocol INIS: Construction of Concrete Road S,"16°30'37.09""N, 121°12'59.61""E (Start) ;  16°30'40.86""N, 121°12'58.73""E (End)"
+42,left_project,Region 2,Isabela,5000000,True,True,True,"Pasa SRIS: Construction of Concrete Road at Sta. 1+680.00 - 2+080.00 
+along main Canal","START: 17°10'35.3""N, 121°57'46.9""E
+END: 17°10'20.18""N, 121°57'44.04""E"
+45,left_project,Region 2,Quirino,4200000,True,True,True,"Addalam River Irrigation System (ADRIS): Construction of Concrete Road along 
+Lateral A at Station 6+500.00 - Station 7+150","Start: 16°30'31.91""N, 121°34'40.78""E
+End: 16°30'39.55""N, 121°34'32.66""E"
+49,left_project,MARIIS,Isabela,11025000,True,False,True,"MAGAT-RIS: Concreting of Canal Service Road Along - MMC, 
+Sta. 24+130 - 24+880 (0.750 km)","START-16°46'57.3''N, 121° 42′ 07.96″ E
+END-16°46'32.9''N, 121° 42′ 04.58″ E
+"
+51,left_project,MARIIS,Isabela,3675000,True,True,True,"MAGAT-RIS: Concreting of Canal Service  Road Along - OC-4, 
+Sta. 0+000 - 0+200 (0.200 km)","START-16°47'54.92""N, 121°31'34.82""E
+END-16° 47′ 56.95″ N, 121°31'45.42''E"
+55,left_project,REGION 3,Aurora,5000000,True,True,True,"Amro RIS: Construction of Service Road along Brgy. Calantas 
+(Sta. 0+000 - Sta. 0+500)","Start:  16°19'7.72""N, 122° 7'6.77""E 
+End:  16°19'12.03""N, 122° 7'14.91""E"
+58,left_project,REGION 3,Tarlac,9700000,True,True,True,"TASMORIS (Tarlac RIS): Concreting of Service Road at Lateral ABC-1 
+(Amucao East FIA) Sta. 0+000 to Sta. 1+000","START: 15°28'25.56""N, 120°41'18.42""E
+END: 15° 28′ 24.96″ N, 120°41'34.57''E"
+62,left_project,UPRIIS,Bulacan,2450000,True,True,True,"Penaranda RIS: Construction of PCCP as Solar Dryer @ Lateral C Extension, 
+Sta. 0+000-0+260","Start: 15°13′59.97″N, 120°58′49.85″E
+End: 15°13′59.10″N, 120°58′58.26″E"
+65,left_project,UPRIIS,Tarlac,2450000,True,True,True,"TRIS Lower: Construction of PCCP at Lateral G3b TRIS Lower at 
+Sta. 1+237.78 - 1+404.28","Start - 15°39'43.41""N, 120°52'47.70""E
+End - 15°39'42.97""N, 120°52'42.12""E"
+67,left_project,UPRIIS,Tarlac,2450000,True,True,True,"Pampanga River IS: Construction of PCCP at PRIS C, Sta. 14+693.00 - 14+883.00","Start-   15°35'3.72""N, 121° 1'50.76""E;                                       
+End- 15°34'57.69""N, 121° 1'49.63""E"
+69,left_project,UPRIIS,Tarlac,2450000,True,True,True,"Pamaldan Cinco Cinco Irrigation System: Construction of PCCP @DC-2, 
+Sta. 17+178.00 - Sta. 17+428.00 ( SAMON)","Start- 15°30'37.12""N,120°56'26.19""E   
+End  15°30'33.26""N,120°56'24.49""E"
+71,left_project,UPRIIS,Tarlac,2450000,True,True,True,PRIS-SDC: Improvement of Irrigation Canal Roadways (Science City of Muñoz area) PCCP Lateral E Sta.5+870-6+040,"Start : 15°43′13.73″N,120°51′52.16″E                                                
+END: 15°43′10.96″N, 120°51′47.59″E"
+73,left_project,UPRIIS,Tarlac,2450000,True,True,True,"PRIS-SDC PH2: Construction of Portland Cement Concrete Pavement (PCCP) at 
+Sub-Lateral L-5 (Sta. 0+000 - STA. 0+440)","START: 15°43'11""N, 120°47'02""E
+END: 15°43'07""N, 120°46'57""E"
+77,left_project,Region IV-A,Laguna,4700000,True,True,True,Sta. Maria RIS: Construction of Service Road,"START:  14°29'13.32""N, 121°24'48.48""E
+END:  14°29'4.46""N, 121°24'33.51""E"
+80,left_project,Region IV-A,Batangas,10000000,True,True,True,Palico RIS: Construction of Concrete Pavement,"Start: 14° 3'8.30""N,  120°40'26.29""E End:  14° 3'13.14""N, 120°39'54.43""E  
+"
+84,left_project,Region IV-B,Palawan,5000000,True,True,True,"Batang-Batang RIS: Concreting of Service Road at Lateral C Supply Canal, 
+0+000.00- 0+400.00","BBLateral B- Start: 9°14'15.57""N,118°19'48.49""E 
+                   End:  9°14'12.08""N, 118°19'49.28""E 
+BBLateral C-1 Su"
+87,left_project,Region IV-B,Oriental Mindoro,5000000,True,True,True,Bansud RIS: Concreting of Service Road (N. Lateral C Sta. 0+000.00 - 0+300.00),"START: 12°51'41.5""N 121°27'28.3""E
+END: 12°51'35.7""N 121°27'35.5""E"
+90,left_project,Region IV-B,Occidental Mindoro,4700000,True,True,True,"Pagbahan RIS: Construction of Service Road from Sta. 0+173 to 
+Sta. 0+353 Main Canal","START - 13°9'45""N, 120°44'5"" E
+END - 13° 9' 40"" N,120° 44' 1"" E"
+94,left_project,Region 5,Camarines Norte,5200000,False,False,True,"Daet-Talisay RIS: Concreting of Service Road South Main Canal 
+Sta. 0+000 -0+430","Start: 14°5'59.17'' N  122°55'39.93'' E, End:14°6'0.91'' N,  122°55'47.92'' E"
+97,left_project,Region 5,Camarines Sur,4000000,True,True,True,"Libmanan-Cabusao PIS: Concreting of Service Road along Main Canal 
+(Sta. 2+718.00 - 2+754.00)","Start:  13°44'36.10""N, 123° 0'30.53""E
+End:  13°44'33.72""N, 123° 0'42.05""E"
+99,left_project,Region 5,Camarines Sur,3000000,True,True,True,"Tigman-Hinagyanan-Inarihan RIS: Concreting of Service Road along Turnout #10 
+Sta. 0+000.00 - 0+270.00","Start: 13° 39′ 57.68″ N, 123° 09′ 53.97″ E
+End: 13° 39′ 59.19″ N, 123° 09′ 48.06″ E"
+104,left_project,Region 5,Sorsogon,1250000,True,True,True,"San Ramon RIS: Concreting of NIS Service Roads 
+(Sta. 1264.11 -1+334.2 of Main Canal)","Start: 12°39'23.9""N 123°56'14.9""E End:12°39'24.7""N 123°56'14.3""E "
+106,left_project,Region 5,Sorsogon,1250000,True,True,True,"San Francisco RIS: Concreting of Service Roads 
+(Sta. 3+266.00 - 3+332.00 of Main Canal)","Start: 12°42'52.6""N 123°54'14.4""E End: 12°42'51.5""N 123°54'13.3""E"
+110,left_project,Region 6,Negros Occidental,5700000,True,True,True,Bago RIS: Concreting of Service Roads,"Start:10° 33' 5.88"" N, 123° 2' 0.56"" E, End: 10° 32' 58.53"" N, 123° 1' 52.51"" E"
+113,left_project,Region 6,Antique,4000000,True,True,True,Sibalom-San Jose RIS: Concreting of Service Road along Lat. B (Proper) Road,"Start: 10°45'6.09""N, 122°0'35.29""E
+End: 10°45'9.10""N, 122°0'32.54""E"
+116,left_project,Region 6,Iloilo,5000000,True,True,True,Jalaur RIS: Concreting of NIA Service Road (Extension Area),"Start: 10°57'33.6""N 122°41'47.2""E
+End: 10°57'28.6""N 122°41'48.1""E"
+120,left_project,Region 7,Bohol,3000000,True,True,True,"Bohol Integrated Irrigation System (Bayongan IS): Repair and Improvements of 
+Service Road with a length of 200 meters along Main Canal (0+400~+870)","Start: 9°57'16.47""N, 124°21'34.66""E
+End: 9°57'20.98""N, 124°21'39.05""E"
+122,left_project,Region 7,Bohol,4700000,True,True,True,"Bohol Integrated Irrigation System (Malinao IS): Repair and Improvements of 
+Service Road with a length of 300 meters along Main Canal (0+420~0+720)","Start: 9°50'07.0346"" N, 124°18'39.2620"" E
+End: 9°50'09.6462"" N,  124°18'39.1706"" E"
+124,left_project,Region 7,Bohol,7000000,True,True,True,"Tubigon (Ilihan) SRIS: Repair and Improvements of Service Roads from 
+Sta. 0+100 to Sta.0+530 leading to Ilihan Brgy. Road","Start: 9°55'34.08"" N, 123°56'0.87"" E
+End: 9°55'35.38"" N, 123°56'16.51"" E"
+128,left_project,Region 8,Leyte,8000000,True,True,True,Bao RIS: Road Concreting along Lateral D,"Lateral D
+     Start - 11° 5' 38.52"" N, 124° 33' 38.16"" E
+     End  - 11° 5' 33.92"" N, 124° 33' 21.30"" E"
+130,left_project,Region 8,Leyte,6700000,True,True,True,Hindang-Hilongos IS: Road Concreting of Main Canal,"Main Canal
+     Start - 10° 25' 54.57"" N, 124° 46' 5.38"" E
+     End - 10° 25' 39.87"" N, 124° 46' 2.99"" E"
+134,left_project,Region 9,Zaboanga del Sur,5000000,True,True,True,"Dipolo RIS: Concreting of existing Service Road at Dipolo MC1 
+Sta. 5+165-6+000 and Guitran MC Sta. 1+226-1+440","along Dumingag MC 
+Start: 8° 9'2.12""N, 123°19'52.88""E
+End:   8° 9'4.38""N, 123°19'48.39""E
+
+along Guitran MC
+Start: 8° 9'4"
+136,left_project,Region 9,Zaboanga del Sur,4700000,True,True,True,"Salug RIS: Concreting of Existing Service Roads along Lateral A1 West 
+Sta. 0+000 - 0+200","Start: 8° 7'6.50""N, 123°25'15.89""E
+End:  8° 6'56.84""N, 123°25'19.48""E"
+138,left_project,Region 9,Zaboanga del Sur,5000000,True,True,True,"Salug RIS: Concreting of Existing Service Roads along Lateral A (Balogo) 
+Sta. 0+000 - 0+214","Start: 8° 3'43.84""N, 123°31'39.96""E
+End:   8° 3'34.14""N, 123°31'45.40""E"
+142,left_project,Region 10,Lanao del Sur,14700000,True,True,True,"Malaig RIS: Repair and Improvement of Service Roads @ Main Canal 
+Sta. 0+000-2+501","Start: 7° 42.393'N, 124° 18.596'E
+End: 7° 42.667'N, 124° 18.633'E"
+146,left_project,Region 11,Davao Oriental,2000000,True,True,True,"Lupon IS: Concreting of 0.10 kilometers Service Road along Lateral C to 
+improve accessibility","Start: 6°54'38.30"" N, 126°00'27.70"" E
+End: 6°54'36.5"" N 126°00'25.0"" E"
+149,left_project,Region 11,Davao de Oro,1500000,False,False,True,"Batutu RIS: Concreting of Service Roads  along MC East Sta. 0+749.2 to 
+Sta. 0+849.2 (Cogonon) to provide easy access for the delivery of 
+agricultural products","Start: 7° 34'34''N, 126°6'18''E
+End:  7° 34'36''N, 126°6'20''E"
+152,left_project,Region 11,Davao del Norte,3250000,True,True,True,Saug RIS: Road Concreting along Lateral A West Sta. 0+300-1+000,"Start: 7° 36' 29.55"" N, 125° 45' 34.91"" E
+End: 7° 36' 22.35"" N, 125° 45' 36.93"" E"
+154,left_project,Region 11,Davao del Norte,1950000,True,True,True,Lasang RIS: Road Concreting along Lateral A4 Sta. 0+000-0+150,"Start: 7° 20' 20.58"" N, 125° 39' 20.87"" E
+End: 7° 20' 23.17"" N, 125° 39' 21.24"" E"
+157,left_project,Region 11,Daval del Sur,4000000,True,True,True,"Padada RIS: Concreting of Service Road along Parat RMC at Sta. 0+000.00 - 0+300 
+to provide easy access for the delivery of agricultural products","Start: 6.713486°N, 125.289078°E
+End: 6.713378°N, 125.292217°E"
+159,left_project,Region 11,Daval del Sur,2000000,True,True,True,"Mal RIS: Concreting of Service Road along RMC and RMC Supplementary at 
+Sta. 0+000.00 - 0 + 150 to provide easy access for the delivery of 
+agricultural products","Start: 6.653403°N, 125.226897°E
+End: 6.653403°N, 125.228703°E"
+163,left_project,Region 12,Cotabato,4500000,True,True,True,Mlang RIS: Road Concreting of Service Road at Main Canal Sta. 0+370 - 0+620,"Start: 6° 56' 28.12"" N, :  124° 55' 14.37"" E
+End:  6° 56' 30.52"" N, :  124° 55' 8.23"" E"
+166,left_project,Region 12,Sultan Kudarat,2000000,True,True,True,"Lambayong RIS: Road Surfacing 1. Lateral D4 (Sta. 0+000-1+300) L=1,300 mts","Start: 6° 47' 21.06"" N, :  124° 40' 58.75"" E
+End:  6° 47' 19.51"" N, :  124° 55' 8.23"" E"
+169,left_project,Region 12,Maguindanao,1500000,True,True,True,"Alip RIS: Road concreting of 0.090-km linking Road Lat. B to Damawato Road 
+Sta. 0+000 - 0+090","Start:  6°46'49.04""NN; 124°51'43.63""E E
+End:   6°46'50.73""N;  124°51'43.78""E"
+171,left_project,Region 12,Maguindanao,1500000,True,True,True,"Kabulnan RIS: Concreting of 0.090-km Service Road at Left Main Canal 
+Sta. 0+550-0+640","Start:   6°53'44.77"" N; 124°29'15.87""E
+End:   6°53'46.02""N; 124°29'15.87""E
+"
+174,left_project,Region 12,South Cotabato,2000000,True,True,True,Siluay RIS: Improvement of Service Roads along Main Canal,"Start:  6° 8'47.34""N; 125° 8'47.42""E
+End:   6° 8'47.34""N; 125° 9'37.21""E
+"
+176,left_project,Region 12,South Cotabato,2000000,True,True,True,"Buayan RIS: Improvement of Service Roads along Main Canal from 
+Tinagacan Diversion Structure","Start:   6° 7'10.04""N; 125°12'53.42""E
+End:   6° 7'38.73""N;  125°13'43.72""E
+"
+178,left_project,Region 12,South Cotabato,1200000,True,True,True,Marbel 1 RIS: Improvement of Service Roads along Lateral I (Road Surfacing),"Start:   6°31'32.24"" N;  124°49'16.88""E
+End:   6°32'16.03""N; 124°48'38.92""E
+"
+182,left_project,Region 13,Agusan del Norte,5000000,True,True,True,"Cabadbaran-Taguibo RIS: Concreting of Service Roads at Taguibo MC 
+(Sta. 0+000-0+145)","Start: 8°59'50.97""N, 125°38'15.52""E
+End: 8°59'50.10""N, 125°38'13.19""E"
+184,left_project,Region 13,Agusan del Norte,4700000,True,True,True,MAP IS: Concreting of Service Roads at Main Canal (Sta. 9+221-9+295),"Start: 8°42'27.00""N, 125°36'41.37""E
+End: 8°42'27.69""N, 125°36'39.13""E"
+187,left_project,Region 13,Agusan del Sur,5000000,True,True,True,Simulao RIS: Concreting of Service Roads at Main Canal,"Start: 8° 4'22.10""N, 126° 6'39.82""E
+End: 8° 4'22.93""N, 126° 6'30.74""E"
+192,left_project,Region 7,Bohol,490676000,True,True,True,"Malinao Dam Improvement Project: Modification of Dam and Spillway 
+and Irrigation Facilities","9°49'35.9""N, 124°18'30.1"" E"
+197,left_project,Region 12,North Cotabato,600000000,True,True,True,"Maridagao River Irrigation System Improvement Project: Construction of Flood Road Dike along Pulangui River, Irrigation and Drainage Facilities, Access Roads, 
+and Solar Pumps","
+
+Flood Road Dike
+Start:  6°58'25.89""N, 124°37'51.62""E
+End:   7° 1'2.95""N, 124°33'38.10""E
+Pump1: 6°57'8.48""N, 124°40'18."
+200,left_project,Region 12,North Cotabato,100000000,False,False,False,Rehabilitation and Protection of Watershed Management,
+205,left_project,Cordillera Administrative Region,Abra,17000000,True,True,True,"Abra River Irrigation System: Repair of Canal Lining along the Diversion Canal, 
+Sub-lateral Canal along the Lateral Canal and Appurtenant Structures","17°37'24.2""N 120°41'08.3""E"
+208,left_project,Cordillera Administrative Region,Ifugao,17400000,True,True,True,Hapid Irrigation System: Repair/Rehabilitation of Canal Lining,": 16°45'27.47""N, 121°11'43.34""E
+: 16°41'39.31""N, 121°13'36.05""E
+: 16°44'42.42""N, 121°13'50.25""E
+: 16°45'10.61""N, 121°13'"
+211,left_project,Cordillera Administrative Region,Kalinga,8500000,True,True,True,"Upper Chico River Irrigation System: Repair of Canal Lining, Protection Works  & 
+Canal Structure","Lat. C- Tabuk
+start 17°27'45.65""N, 121°27'29.87""E
+end  17°27'48.53""N, 121°27'31.24""E
+TSC-2B
+start  17°27'24.42""N, 121°29"
+214,left_project,Cordillera Administrative Region,Isabela,30000000,False,False,True,Upper Chico River Irrigation System: Protection works,"DC2 
+start 17˚21'28.43"" N, 121˚34'43.74"" E
+end 17˚21'29.73"" N, 121˚34'46.33"" E
+start 17˚21'31.33"" N, 121˚34'50.35"" E
+end"
+218,left_project,Region 1,Ilocos Norte,5000000,True,True,True,"Madongan RIS: Construction of Canal Lining at MR-1 Extension Canal at 
+Sta. 0+000 - 0+650","Start:  18° 0'50.25""N, 120°45'31.50""E 
+End:  18° 1'9.68""N, 120°45'38.19""E"
+220,left_project,Region 1,Ilocos Norte,50000000,True,True,True,Laoag-Vintar RIS: Improvement of Bacsil North Water Impounding System,"Impounding Dam:  18°12'7.56""N, 120°40'8.00""E
+"
+225,left_project,Region 1,Ilocos Sur,8000000,True,True,True,Banaoang PIS: Repair of Canal Lining at Lateral I Sta. 5+156.50 - Sta. 5+683.00,"Start:   17°39'25.20""N, 120°22'48.00""E
+End:   17°39'20.16""N, 120°22'32.88""E"
+228,left_project,Region 1,La Union,2000000,True,True,True,"Amburayan RIS: Repair of Canal Lining @ Sta.15+963.00 - 15+993.00, MC","START: 16°50'17.94""N, 120°25'51.17""E 
+END: 16°50'11.84""N, 120°25'50.81""E"
+230,left_project,Region 1,La Union,3000000,True,True,True,"Amburayan RIS: Repair of Canal Lining @Sta. 12+681.00 - 12+751.00, MC","START: 16°51'35.44""N, 120°26'27.82""E 
+ END: 16°51'34.26""N, 120°26'28.41""E"
+232,left_project,Region 1,La Union,2000000,True,True,True,"Masalip RIS: Repair of Canal Lining @ Sta. 0+127.00-0+224.70, 
+Sta. 0+242.70-0+351.00, Lat. A","START: 16°19'40.00""N, 120°22'18.35""E 
+END: 16°19'40.63""N, 120°22'18.31""E"
+234,left_project,Region 1,La Union,3000000,True,True,True,"Masalip RIS: Canal Lining @ Sta. 3+070.00 - 3+150.00, Sta. 3+829.00 - 3+925.50, Sta. 3+968.40 - 4+031.40, Sta. 4+061.50 - 4+126.50, Sta. 4+602.30 - 4+617.60, 
+Lat. A-Extra and Repair of Road Crossing @ Sta. 3+240.00+3+269.00","Wasteway: 16°21'12.58""N, 120°24'20.25""E 
+Canal Lining
+START: 16°22'4.53""N, 120°24'4.54""E
+END: 16°22'09.77""N, 120°24'06.4"
+237,left_project,Region 1,Pangasinan,20355000,True,True,True,Ambayoan RIS: Repair of Canal Lining @ ADRIS Main Canal (Sta. 4+000 - 4+585),"Start:16° 6'17.11""N  120°44'1.34""E
+End:  16° 6'18.18""N 120°44'6.24""E""
+
+"
+241,left_project,Region 2,Cagayan,4000000,True,True,True,Magapit Pump Irrigation System: Improvement of Canals and Canal Structures,"Start 18°14'30.63"" N, 121°45'45.79"" E
+End  18°14'30.84"" N, 121°45'41.94"" E
+
+
+ Start 18°14'29.61"" N, 121°45'48.83"" E 
+End"
+243,left_project,Region 2,Cagayan,4000000,True,True,True,Zinundungan River Irrigation System: Improvement of Canals and Canal Structures,"start 18° 5'15.56""N, 121°33'16.29""E                                                                                     "
+245,left_project,Region 2,Cagayan,4900000,True,True,True,Chico River Pump Irrigation System: Improvement of Siphon Along Lateral E,"17°38'30.67""N, 121°29'55.17""E"
+247,left_project,Region 2,Cagayan,50000000,True,True,True,Visitacion IS: Construction of Embankment Protection with Steel Sheet Pile,"Start: 18°24'48.46""N, 122°11'32.34""N
+
+End: 18°24'48.40""N, 122°11'25.54""E "
+250,left_project,Region 2,Isabela,4000000,True,True,True,Pasa SRIS: Repair of  Canal Lining at Sta. 2+246-2+280 and 2+930-2+960 along lateral A  Sta. 0+107 - 0+529 along Lateral D,"CL Lateral D
+Start: 17°11'5.62""N, 121°56'16.27""E
+End:  17°10'58.79""N, 121°56'3.88""E
+
+CL Lateral A Extra
+Start: 17°10'54."
+252,left_project,Region 2,Isabela,3000000,True,True,True,San Pablo-Cabagan IS: Construction of Concrete Canal Lining at Stations 2+612.97 - 2+780.00 along Main Canal,"Start: Lat: 17°26'14.31""N Long: 121°49'22.30""E
+
+End: Lat: 17°26'7.44""N Long: 121°49'22.55""E"
+254,left_project,Region 2,Isabela,3000000,True,True,True,"Mallig River Irrigation System: Construction of Structured Wall Pipe at 
+Station 1+970.55-2+000.5 along Main Canal","CL at Lateral A
+Start: 17°11’49.25”, 121°34’22.3”
+End: 17°11’40.26, 121°34’29.43”
+
+Slope Protection at Lateral B
+Start: "
+256,left_project,Region 2,Isabela,150000000,True,True,True,"Mallig RIS: Construction of Slope Protection at Mallig Dam Intake and 
+Construction of Slope Protection at Casili Dam Intake","MALLIG DAM INTAKE:17°14'13.4196""N 121°34'.5864""E 
+
+CASILI DAM INTAKE: 17°14'13.776""N 121°33'.7116""E 
+
+DOUBLE BARREL: 17°"
+263,left_project,Region 2,Nueva Vizcaya,10000000,True,True,True,Colocol INIS: Construction of Bench Flume,"START:  16°30'35.60""N, 121°10'59.30""E; END:  16°30'36.69""N, 121°11'4.19""E"
+266,left_project,Region 2,Quirino,10000000,True,True,True,"Addalam River Irrigation System (ADRIS): Improvement of MC Canal Lining 
+@ Station 13+145.50 - Station 13+187, Sta. 13+400 - Station 13+494","Start:  16°31'44.67""N, 121°36.82""E 7'1""End:  16°31'47.71""N, 121°37'16.56""E @Station 13+028 - Station 13+120.00
+Start:  1"
+270,left_project,MARIIS,Isabela,100000000,True,True,True,"Magat RIS: Furnish and Installation of type II  U-shaped Sheet Pile through Rehabilitation of Scoured Embankment along Approach Channel of PS No. 1 
+Left and Right Side","Sta. 0+199 - 0+329 (130m) 
+START - 16° 50' 36.76"" N (right side), 121° 47' 04.46"" E (right side)
+END - 16° 50' 38.93"" N "
+276,left_project,Region 3,Pampanga,100000000,True,True,True,"Angat Maasim RIS: Improvement of Bitukang Manok Creek, Lateral C, 
+Lateral C-Extra and various irrigation facilities","Bitukang Manok
+Start:15°0'58.01"" N, 120°51'28.22"" E
+End:15°0'18.78"" N, 120°48'26.97"" E
+
+Lateral C
+Start:15°1'26.94"" N, 1"
+279,left_project,Region 3,Tarlac,15000000,True,True,True,"TASMORIS (O'donnell Side): Construction of Canal Lining at Lateral B-1 and 
+Concreting of Service Road at Lateral B in Brgy. Calingcuan","Lining at Lateral B-2
+Start: 15°24'11.13""N, 120°35'17.72""E
+End: 15°24'19.38""N, 120°35'26.23""E
+
+Main Canal Farmditch 
+Sta"
+281,left_project,Region 3,Tarlac,50000000,True,True,True,"TASMORIS (Tarlac RIS): Improvement of Facilities of TASMORIS-Lacson Canal and Road improvement along Lacson Canal, Lacson Creek & Lateral B","Canal Lining:
+Lacson Canal
+Start: 15°29'33.00""N, 120°39'53.50""E
+End:  15°29'40.73""N, 120°40'1.31""E
+
+Roads:
+Lacson Canal:"
+283,left_project,Region 3,Tarlac,15000000,True,True,True,"TASMORIS (O'donnell Side): Construction of Canal Lining at Lateral B-1 and 
+Concreting of Service Road at Lateral B in Brgy. Calingcuan","Start:  15°23'33.19""N, 120°34'5.39""E
+End:  15°23'29.59""N,  120°34'28.65""E"
+293,left_project,UPRIIS,Nueva Ecija,100000000,True,True,True,"Aliaga IS: Repair of Scoured Embankment @ Santiago Dam, Construction of 
+Concrete Lining @ Lateral Am and Lateral Am Supply Canal","Start 15°28'58.44""N, 120°50'5.72""E, End 15°28'53.18""N, 120°50'2.39""E
+Start 15°29'47.58""N, 120°50'19.57""E , End 15°28'48."
+295,left_project,UPRIIS,Nueva Ecija,25000000,True,True,True,PRIS-SDC: Construction of Slope Protection at Nagpandayan Reservoir,"RIGHT SIDE START: 15°36'22.234""N, 120°46'08.990""E
+END: 15°36'27.486""N, 120°46'14.902""E
+LEFT SIDE START: 15°36'20.455""N, "
+297,left_project,UPRIIS,Nueva Ecija,50000000,True,True,True,"Construction of Concrete Canal Lining at lateral B-7, SDA, and Improvement of Drainage Waterway at Brgy. 1 & Pulong Bahay: Construction of Concrete 
+Canal Lining at lateral B-7, SDA, and Improvement of Drainage Waterway at 
+Brgy. 1 & Pulong Bahay","Start - 15°34'18.11""N, 120°51'32.03""E
+End - 15°32'43.61""N, 120°49'42.46""E"
+323,left_project,Region 4A,Quezon,100000000,True,True,True,"Quipot IS: Construction of Canal Lining, Canal Structures and 
+Other Irrigation Facilities","Main Canal 
+Start 13°54'2.68""N 121°20'25.72""E
+End  13°53'46.14""N, 121°20'26.70""E
+Lateral A
+start  13°52'19.19""N, 121°21'"
+327,left_project,Region 4B,Occidental Mindoro,5000000,True,True,True,"Lumintao RIS: Repair of Canal Lining and Canal Structure from 
+Sta. 0+165 to 0+365 Matabiaga-Malawaan IA","Start: 12°30'36.48""N, 120° 57'4.16""E
+End: 12°30'28.29""N, 120°57'1.81""E
+                
+"
+329,left_project,Region 4B,Occidental Mindoro,5000000,True,True,True,"Mongpong RIS: Repair of Canal Lining and Canal Structure from 
+Sta. 3+400 to 3+600 MC-8","Start:12°48'20.15""N,  120°49'53.84""E
+End: 12°48'10.69""N, 120°49'49.42""E 
+"
+332,left_project,Region 4B,Oriental Mindoro,7500000,True,True,True,Pula RIS: Repair of Downstream Apron,"LATERAL D START :13°02'26.3""N, 121°27'58.9""E
+LATERAL D END : 13°02'21.0""N, 121°28'03.8""E
+
+LATERAL B1-A START : 13°04'25."
+334,left_project,Region 4B,Oriental Mindoro,2500000,True,True,True,Bansud RIS: Concreting of Canal Lining Lateral AX Sta. 0+000.00 - 0+300.00),"LATERAL AX START: 12°50'24.8""N, 121°26'17.9""E
+LATERAL AX END: 12°50'21.0""N, 121°26'27.2""E"
+337,left_project,Region 4B,Palawan,12900000,True,True,True,"Batang-Batang RIS:  Construction of Canal Lining and Canal Structures at 
+Sta. 4+276.00- 4+676, BBMain Canal and Sta. 0+200.00- 0+250.00, BBmain Canal","BB MAIN CANAL Start: 9°14′46.82″ N, 118°20′20.23″E
+BB MAIN CANAL End:   9°14'49.86""N, 118°20'33.05""E
+BB MAIN CANAL MTO#1"
+339,left_project,Region 4B,Palawan,10000000,True,True,True,"Malatgao RIS: Construction of Canal Lining at Canal Structures at Sta. 2+670.00- 2+793.00, Lateral BS and Sta. 1+000.00- 1+315.00, Lateral CS and Sta. 0+250.00- 0+550.00, Lateral DS","LATERAL BS START: 9°19'08.41""N, 118°25'53.32""E
+LATERAL BS END:   9°19'6.12""N, 118°25'56.80""E
+
+LATERAL CS START: 9°19'24."
+343,left_project,Region 5,Camarines Norte,1500000,True,True,True,"Daet-Talisay RIS: Repair/Improvement of Canal Lining at Sta. 0+000-0+514.20,
+Lat. A-1b; Installation of Diesel Engine Pump at Tail end of Lateral A1 and 
+Lateral A1c","Start - 14°07'33.6""N, 127°57'32""E
+End - 14°07'20""N, 122°57'31""E"
+345,left_project,Region 5,Camarines Norte,1400000,False,False,True,"Daet-Talisay RIS: Repair/Improvement of Canal Lining at 
+Sta. 3+115.50-4+216.80 SMC","Canal (1)     Start:14°5'37.17''N ,122°57'5.59''E                        End:14°5'39.02''N, 122°57'8.96''E              "
+348,left_project,Region 5,Camarines Sur,8000000,True,True,True,"Libmanan-Cabusao PIS: Repair/Rehabilitation of Trapezoidal Canal Left and Right Embankment (Main Canal Sta. 7+642-8+300), Headgates (MC-1 Sta. 8+593.00, 
+MC-2 Sta. 9+393.00, and F1-1 Sta. 9+844),  and Construction of Waste Way 
+(Sta. 11+145)","START: 13°44'15.54""N, 123° 3'5.18""E
+END: 13°46'1.67""N, 123° 3'2.92""E"
+350,left_project,Region 5,Camarines Sur,14000000,True,True,True,"Libmanan-Cabusao PIS: Repair/Rehabilitation of Trapezoidal Canal Embankment 
+(Main Canal Sta. 0+000.00 - 0+720.00, Sta. 0+542.00 - 0+562.00, 4+471.00 - 4+862.00, 5+000.00-5+200.00), Headgate Lateral B (Sta 5+550.00) and 
+Headgate Lateral C (Sta. 6+920.00)","START: 13°44'32.59""N, 122°59'45.03""E
+END: 13°44'12.23""N, 123° 1'34.77""E"
+352,left_project,Region 5,Camarines Sur,9000000,True,True,True,"Tigman-Hinagyanan-Inarihan RIS: Repair/Rehabilitation of Canalization at MC-1 
+Canal (Sta. 0+000.00 -0+100.00) at Tigman Main Canal, Canal Lining at Inarihan 
+Line-Main Canal (Sta. 9+320.00 - 9+652.00 ), Construction of Outfall Structure 
+at Sta. 9+562.00 (Inarihan Main Canal), Rehabilitation of Outfall B-3 Structure,  
+MC-SP2 Outfall Structure-Replacement of Steelgate, TO1 (Sta. 0+200.00 - 
+0+300.00), TO2 (Sta. 0+030.00 - 0+080.00), Turnout 11 
+(Sta. 0+050.00 - 0+100.00) along Hinagyanan line, Lateral A (raising of canal) 
+(Sta. 1+040-1+240) at Inarihan Line, and Replacement of turnoutgates at 
+MC7A-1, Lateral D4, TO A1-1 and A1-2 within Inarihan Line","TIGMAN MAIN CANAL TO1:
+START: 13°45'40.34""N, 123°18'0.33""E
+END:  13°45'42.49""N, 123°18'1.48""E
+INARIHAN MAIN CANAL:
+START"
+354,left_project,Region 5,Camarines Sur,2000000,True,True,True,"Barit RIS: Repair/Rehabilitation of Canal Embankment at Sta. 0+048.20 - 0+117.25, Repair of Steel Gates and Intake Gates #2, #3, and #4, and Installation of Sluice 
+Gate's Lifting Cable","Steel Gate and Installation of Sluice Gate:
+START: 13.390340, 123.427365
+Sta. 0+048.20 to 0+080.00 Canal Embankment:
+STA"
+357,left_project,Region 5,Sorsogon,3500000,True,True,True,"San Ramon RIS: Repair of Canal Structures along Sta 6+204.90 - 6+207.90, 
+Sta 2+408.16 CL of Main Canal, Concreting of Sublateral Canals 0+000.00-0+300 including Electrification for Diversion's Water Master's Quarter and 
+Automated Gates","Sublateral Canal from Sta 1+141.20 of Lateral A-1
+Start: 12°40'15.7""N 123°54'50.3""E
+End: 12°40'20.3""N 123°54'47.8""E
+Subl"
+359,left_project,Region 5,Sorsogon,3500000,True,True,True,"San Francisco RIS: Repair of Canal Lining along Sta 0+522.70-1+720.00, 
+Canal Structure along Sta 0+377.50, 0+52270, 1+900.00 of Main Canal, 
+Sta 0+000 - 0+400.00 of Sublateral A","Sublateral Canal from 3+523.50 of Main Canal
+Start: 12°42'44.8""N 123°54'09.7""E
+End: 12°42'41.4""N 123°54'15.4""E 
+Sublater"
+363,left_project,Region 6,Aklan,5000000,True,True,True,Aklan RIS: Rehabilitation of Aklan RIS - West Side,"Lateral C Canal: Sta. 0+484-0+628 
+    Start: 11°41'11.69""N,  122°22'19.30""E
+    End : 11°41'12.65""N,  122°22'24.14""E
+La"
+366,left_project,Region 6,Antique,10000000,True,True,True,"Sibalom-San Jose RIS:  Canal Lining/Bench Flume Lat. A Proper, Lat. B Proper,
+Lat. D-1 Proper","Start:  10°47'14.78""N, 122°1'48.41""E  
+End:  10°47'14.71""N, 122°42'.54""E   "
+368,left_project,Region 6,Antique,10000000,True,True,True,"Sibalom-San Jose RIS: Canal Lining/Bench Flume  Lat. D-3, Lat. D-4","Start:  10°46'55.26""N, 121°57'24.01""E  
+End:  10°46'38.22""N, 121°57'24.82""E   "
+371,left_project,Region 6,Iloilo,8000000,True,True,True,Aganan RIS: Repair/ Rehabilitation (Concreting) of Canal @ Main Canal,"Start: 10°43'01.8""N 122°27'49.7""E
+End: 10°42'54.6""N 122°27'53.5""E"
+374,left_project,Region 6,Negros Occidental,6000000,True,True,True,Bago RIS: Rehab/Improvement of Bench Flume and Drainage Canal,"Start:  10°35'5.4""N, 122°54'43.37""E  
+End:  10°35'15.76""N, 122°54'27.9""E   "
+376,left_project,Region 6,Negros Occidental,3900000,True,True,True,"Pangiplan RIS: Construction of Slope Protection, Concreting of Bench flume 
+Lareral  D-2","10° 9' 13.61"" N
+122° 56' 43.58"" E"
+380,left_project,Region 7,Bohol,9900000,True,True,True,"Bohol Integrated Irrigation System (Malinao IS): Repair/Construction of I-1 (0+500-0+650), Main Canal (23+850~24+060), Main Canal (24+500~24+600), MC-29-3 (0+000~0+500), MC-29B (0+000~0+200), Main Canal (22+980~23+030), I-1 (0+500~1+000)","MC    
+Start:         9°56'13.9858"" N, 124°19'07.9615"" E
+End:           9°56'10.4372"" N, 124°19'02.1241"" E
+
+MC 29-3
+Star"
+382,left_project,Region 7,Bohol,4000000,True,True,True,"Bohol Integrated Irrigation System (Malinao IS): Repair/Construction MFD Lining 
+MC-25A (0+000-0+100) MC-26A (0+000-0+200) MC-27A1 (0+000-0+200) 
+MC-22G (0+078-0+278) MC-22B (0+280-0+450) MC-22F (0+000-0+400)","MC-25 A
+Start:          9°55'51.4416"" N, 124°21'08.6746"" E
+End:            9°55'49.2235"" N, 124°21'04.6541"" E
+
+MC-26A-1
+"
+384,left_project,Region 7,Bohol,9000000,True,True,True,"Mabini SRIS: Repair of Canal MC 5A, MC 5A Gap, MC 9-2 Canal Cover, Lateral D, 
+Lateral D Cover , Lateral D-1, Lateral D-2, Lateral E, Lateral E-1, MC 13A, 
+Lateral F, Lateral F Canal Cover, Lateral A, Lateral B
+Repair/Construction of Canal Structure of Cart Crossing (MC & Lat. A), 
+Lateral A MFD 1-1 Road Crossing Structure, Turnouts  (11 Units)","Lat A2
+Start: 9° 53'37.55""N, 124° 28'55.00""E
+End: 9° 53'39.22""N, 124° 28'53.13""E
+Lat B-1
+Start: 9° 54'17.43""N, 24° 28'29"
+387,left_project,Region 7,Cebu,16000000,True,True,True,"Can-asujan SRIS: Repair of  Siphon at Lateral D with a total length of 729  meters at 
+Sta. 0+000 to 0+160 & Sta. 0+951 to 1+020 & lateral canal at along Sta. 0+000 to 0+500","Lateral D- 
+Start: 10° 4'39.49""N, 123°37'49.19""E
+End: 10° 4'33.75""N, End: 123°37'53.93""E
+
+Ejector #1- 10° 8'27.24""N, 123"
+390,left_project,Region 7,Negros Oriental,500000,True,True,True,Dauin SRIS: Repair of Lined Canal with Cover (Sta. 0+050 - 0+072),"Start: 9°13'18.97""N 123°13'20.86""E
+End:   9°13'19.59""N 123°13'41.67""E"
+392,left_project,Region 7,Negros Oriental,3500000,True,True,True,Sta. Agueda-Datagon IS: Repair of Lined Canal at Naga Intake (Sta. 0+300 - 0+650),"Start: 9° 23' 17.45"" N, 123° 05' 20.38"" E
+End: 9° 31' 17.76"" N, 123° 05' 39.8544"" E"
+396,left_project,Region 8,Leyte,11000000,True,True,True,"Tibak RIS: Repair/Improvement of Kilot Checkgate & Tahaw Diversion Canal 
+Sta. 0+000-0+600","Checkgate - 11° 6' 44.201"" N, 124° 57' 32.83"" E
+Canal
+ Start - 11° 7' 4.235"" N, 124° 57' 13.29"" E
+ End - 11° 6' 56.52"" N"
+398,left_project,Region 8,Leyte,13900000,True,True,True,Dagutan RIS: Repair/Improvement of Diversion Dam (Downstream Apron),"10° 58' 16.003"" N, 124° 53' 54.790"" E"
+400,left_project,Region 8,Leyte,5000000,True,True,True,Bao RIS: Repair/Improvement of Canal Lining at Lateral A Sta. 0+528 - 1+188,"Lateral A
+     Start - 11° 7' 22.96"" N, 124° 34' 5.18"" E
+     End - 11° 7' 28.603"" N, 124° 33' 46.82"" E
+"
+402,left_project,Region 8,Leyte,5000000,True,True,True,"Hindang-Hilongos IS: Repair/Improvement of Diversion Works 
+(Slope Protection Upstream)","Dam - 10° 25' 58.246"" N, 124° 46' 3.94"" E 
+"
+407,left_project,Region 8,Southern Leyte,8000000,True,True,True,Das-ay RIS: Repair/Improvement of Diversion Works & Canal System,"Dam - 10° 21' 56.315"" N, 125° 10' 8.15"" E"
+414,left_project,Region 9,Zamboanga del Sur,200000000,True,True,True,"Labangan RIS: Installation of Interlocking Concrete Blocks (I-Blocks) Downstream of Bokong Dam and Construction of Slope Protection along the Left Bank, Upstream and Downstream portion of Bokong Dam","7°54'50.59""N, 123°26'12.65""E"
+421,left_project,Region 10,Bukidnon,200000000,True,True,True,Pulangui RIS: Sedimentation Control and Irrigation Project,"8° 00' 01.31"" N, 124° 57' 47.71"" E"
+446,left_project,Region 11,Davao del Norte,50000000,True,True,True,Lasang RIS: Repair and Rehabilitation of Existing Embankment in Tuganay Creek Junction Drainage 60 Structure,"7°23'39.95 N, 125°41'19.29"" E"
+448,left_project,Region 11,Davao del Norte,50000000,True,True,True,"Libuganon RIS: Repair and Rehabilitation of Existing Embankment in Magcreek 
+Brgy. Salvacion","7° 25′ 16.49″ N, 125°43'13.11""""E"""
+450,left_project,Region 11,Davao del Norte,50000000,True,False,True,Kipaliku RIS: Repair and Rehabilitation of Existing Embankment in Lunga-og Dam Upstream Left Side,"7°32'48.99""""N, 125°37'31.47""""E"""
+454,left_project,Region 12,Cotabato,3200000,True,True,True,Kabacan RIS: Concreting of Canal at PACD2 Sta.0+425-0+635,"MC PACD2
+Start:  7° 2'55.16""N; 124°51'44.87""E
+End:   7° 2'48.80""N; 124°51'43.30""
+Thr. X-ing w/ T.O. L&R Sta. 0+614.46
+  "
+456,left_project,Region 12,Cotabato,5700000,True,True,True,Malasila RIS: Construction of Protection Works at New Barbaza Downstream 35meters,"Start:   6°52'13.50""N;  124°55'53.25""E
+End:    6°52'12.39""N; 124°55'52.67""E"
+458,left_project,Region 12,Cotabato,3200000,True,True,True,Libungan RIS: Construction of Slope Protection @ Sadaan Glad MD (35m),"Start:   7° 9'0.01""N; 124°31'31.36""E
+End:   7° 8'58.98""N; 124°31'31.35""E
+"
+461,left_project,Region 12,Maguindanao,1900000,True,True,True,Alip RIS: Concreting of 0.250 km Earth Canal Sedada MC Sta. 1+390 - 1+640,"Start:  6°46'12.24""N; 124°52'23.53""E
+End:   6°46'12.69""N; 124°52'15.18""E
+"
+463,left_project,Region 12,Maguindanao,1900000,True,True,True,Kabulnan RIS: Repair of 0.100-km Main Canal at Main Cana Sta. 0+000-0+100,"Start:  6°49'49.73""; 124°26'5.18""E
+End:   6°49'50.21""N; 124°26'5.30""E"
+466,left_project,Region 12,South Cotabato,10000000,True,True,True,Ala RIS: Repair of Lateral C Sta. 1+523 - 1+533; and Repair/Replacement of 10 Steelgates along Main Canal,"2 steel gates (5+640): 6°29'3.26""N; 124°38'52.26""E
+1 steel gate (6+564):  6°29'30.00""N; 124°38'38.80""E
+1 steel gate (7+8"
+468,left_project,Region 12,South Cotabato,8000000,True,True,True,"Marbel 2 RIS: Repair of Structure and Construction of Bank Protection Works at Agura Structure; and Repair/Replacement of 5 Steelgates along Main Canal, Lateral C","Agura Check Structure (  6°32'20.98""N; 124°52'42.71""E)
+"
+471,left_project,Region 12,Sultan Kudarat,9000000,True,True,True,"Tacurong RIS: Damaged Protection Dike Downstream Remove and Replace 
+at Buenacosa C&W (Sta. 0+000 -0+020)","Latitude:   6°33'6.63""N
+Longiturde: 124°40'57.67""E"
+475,left_project,Region 13,Surigao del Sur,100000000,True,True,True,Tago RIS: Repair of Irrigation Canal,"Memie Dam: 8°54'42.29"" N, 126°6'56.34"" E
+Balisong Dam: 8°57'7.70"" N, 126°13'49.70"" E
+LMC:
+   9°0'51.77"" N, 126°10'34.19"""
+477,left_project,Region 13,Surigao del Sur,150000000,True,True,True,Sta. Felomina CIS: Repair & Completion of Dam with its Appurtenant Structures,"Diversion Dam: 9°3'4.96 ""N, 126°8'1.55""E 
+Main Canal: 9°3'31.24 ""N, 126°9'56.36""E"
+485,left_project,Cordillera Administrative Region,Abra,10000000,True,True,True,"Abra River Irrigation System: Restoration of Canal Lining along the 
+Supplemental Source of Upper Primary Canal and Construction of Appurtenant structures. Replacement of Dilapidated Steel Gates along the Upper Primary Canal 
+and Construction of  Appurtenant Structures","17°36'55.8""N 120°40'03.6""E"
+488,left_project,Cordillera Administrative Region,Apayao,12000000,True,True,True,"West Apayao Abulug Irrigation System: Restoration of Damaged/Deteriorated Canal Structures, Construction of Canal Lining Protection Wall & Project Facilities","Start: 18°12'40.48""N, 121°22'26.17""E
+End: 18°12'46.44""N, 121°22'28.21""E"
+491,left_project,Cordillera Administrative Region,Ifugao,12000000,True,True,True,Hapid Irrigation System: Restoration of Concrete Canals,": 16°45'28.95""N, 121°11'51.37""E
+: 16°45'31.15""N, 121°12'1.8""E
+: 16°45'24.76""N, 121°12'29.71""E
+: 16°45'26.44""N, 121°12'43"
+494,left_project,Cordillera Administrative Region,Isabela,8500000,True,True,True,Upper Chico River Irrigation System: Restoration of Canal Lining & Canal Structure,"Canal Structure (Transition Box):
+17°15′26.59″ N,  121°38′15.34″ E
+wasteway:
+17°15′25.66″ N,  121°38′15.06″ E
+Lateral A-"
+498,left_project,Region 1,Ilocos Norte,8000000,True,True,True,Papa RIS: Construction of Canal Lining at Sta. 3+000-4+000 OGF PR-2,"Start:  17°58'29.02""N, 120°43'52.89""E   
+End:  17°58'39.00""N, 120°43'46.19""E"
+501,left_project,Region 1,Ilocos Sur,9500000,True,True,True,"Banaoang PIS: Repair of Canal Lining at Lateral G Sta. 2+892 - Sta. 3+160 and 
+Various Canal Structures along Main Canal and Lateral G","Lateral G - Start: 17°38'16.04""N, 120°24'5.47""E, End: 17°38'13.78""N, 120°23'52.60""E
+
+Main Canal - Start:  17°38'38.61""N,"
+503,left_project,Region 1,Ilocos Sur,10000000,True,True,True,Sta. Lucia-Candon NIS: Repair of Canal Lining,"Lateral C1 - Start:  17° 6'41.31""N, 120°27'14.61"", End:  17° 6'36.95""N, 120°27'4.96""E
+
+MC - Start:  17° 6'49.55""N, 120°2"
+506,left_project,Region 1,Pangasinan,15000000,True,True,True,San Fabian RIS: Construction of Canal Lining @ Lateral AF (Sta.0+552.5 - 0+800),"Start: 16°7'26.29""N 120°27'8.67""E 
+End: 16°7'22.28""N   120°27'1.36""E  
+ 
+"
+510,left_project,Region 2,Cagayan,3000000,True,True,True,Baggao Irrigation System: Construction of Canal Lining along Main Canal,"Start 17°58'5.24""N, 121°55'22.18""E
+End 17°58'5.83""N, 121°55'18.23""E
+Start 17°58'5.88""N, 121°55'18.01""E
+End  17°58'7.34""N"
+512,left_project,Region 2,Cagayan,3000000,True,True,True,"East Apayao Abulug Irrigation System: Construction of Canal Lining and 
+Canal Structures","Drainage Culvert: 18°22'14.55""N, 121°31'56.03""E                                                              Canalizatio"
+514,left_project,Region 2,Cagayan,3000000,True,True,True,"Visitacion Irrigation System: Construction of Canal Lining along Main Canal 
+and Lateral A","18°27'30.33""N, 122° 9'55.94""E"
+516,left_project,Region 2,Cagayan,3000000,True,True,True,"Baua River Irrigation System: Improvement  and Repair of Canal Lining and 
+Canal Structures","Start: 18°17'16.96"" N, 122°4'28.67"" E 
+
+End: 18°17'23.90"" N, 122°4'22.14'' E"
+518,left_project,Region 2,Cagayan,3000000,True,True,True,"Banurbur Creek Irrigation System: Improvement  and Repair of Canal Lining 
+and Canal Structures","Start: 18°14'57.73""N, 121°48'21.43""N
+
+End: 18°15'03.76""N, 121°48'26.52""E"
+520,left_project,Region 2,Cagayan,3500000,True,True,True,"Iguig Alcala Amulung Pump Irrigation System: Improvement and 
+Repair of Canal Lining and Canal Structures","Lining
+start: 17°53'02.4"" N, 121°42'17.5"" E
+end: 17°52'52.36"" N, 121°42'19.30"" E
+
+Structure
+17°52'52.54"" N, 121°42'18.26"
+522,left_project,Region 2,Cagayan,3000000,True,True,True,"Dummun River Irrigation System: Improvement  and Repair of Canal Lining and 
+Canal Structures","start  18° 2'6.27"" N, 121°44'10.57"" E  
+end  18° 2'4.94"" N, 121°44'2.81"" E
+start  18° 2'5.01"" N, 121°44'2.50"" E
+end  18°"
+524,left_project,Region 2,Cagayan,3000000,True,True,True,"Lower Chico River Irrigation System: Improvement  and Repair of Canal Lining 
+and Canal Structures","17° 41' 16.86"" N, 121° 26' 25.07"" E"
+526,left_project,Region 2,Cagayan,3000000,True,True,True,"Solana Pump Irrigation System: Improvement  and Repair of Canal Lining 
+and Canal Structures","(Start) 17° 40' 25.554"" N, 121° 39' 23.62068"" E
+(end) 17° 40' 26.6376"" N, 121° 39' 23.1732"" E"
+529,left_project,Region 2,Isabela,10000000,True,True,True,San Pablo-Cabagan IS: Improvement of Irrigation Facilities  at Main Canal,"Start:  17°25'35.31""N, 121°49'18.73""E
+End :  17°25'31.10""N, 121°49'13.58""E"
+531,left_project,Region 2,Isabela,10000000,True,True,True,Mallig River Irrigation System: Improvement of Irrigation Facilities at Lateral B,"Start:   17°13'50.60""N, 121°36'34.19""E
+End :  17°13'23.85""N, 121°36'41.82""E"
+535,left_project,MARIIS,Isabela,21500000,True,True,True,Baligatan-DD: Modernization and Improvement of Existing Irrigation System,"Pumping House - 16°49'12.0""N, 121°30'05.7""E 
+Main Stilling Pool - 16°49'13.4""N, 121°29'55.6""E"
+537,left_project,MARIIS,Isabela,21000000,True,True,True,"Baligatan DD: Restoration of Area thru Improvement of Irrigation Facility 
+(Construction of Concrete Canal Lining at Lateral 9 Sta. 3+391-3+724 L=333m)","Lateral 9
+1. Sta. 1+895.5
+Start - 16°43'23.1""N,121°27'55.9""E
+End - 16°43'21.5""N, 121°28'01.5""E
+2. Sta. 3+391
+Start - 16°"
+541,left_project,Region 3,Bataan,5000000,True,True,True,CLBRIS (Colo RIS): Canalization of Colo Main Canal,"Start: 14°52'45.22""N 120°26'53.11""E
+End:  14°51'17.58""N 120°26'52.37""E"
+543,left_project,Region 3,Bataan,5000000,True,True,True,Tangilad SRIS (Samal): Improvement of Canal System,"Start:  14°47'0.91""N 120°29'17.08""E
+End:  14°47'1.60""N 120°29'24.92""E"
+546,left_project,Region 3,Bulacan,6000000,True,True,True,"Angat-Maasim RIS: Rehabilitation of Canal System - Canalization - Lat. J-5-A-1 
+Sta. (0+000 to 0+500)","Start: 14°49'32.19""N, 120°51'32.01""E
+End: 14°49'18.89""N, 120°51'38.95""E"
+549,left_project,Region 3,Pampanga,200000000,True,True,True,PDRIS (Cong Dadong Dam): Improvement of Diversion Works and Embankment Formation upstream area of Cong Dadong Dam,"15°11'2.16""N 120°46'33.83""E"
+551,left_project,Region 3,Pampanga,200000000,True,True,True,"PDRIS (Virgen Dam): Repair and Rehabilitation of Virgen Dam and Improvement 
+of Irrigation Facilities","15° 8'4.49""N 120°51'24.04""E"
+554,left_project,Region 3,Tarlac,15000000,True,True,True,"Camiling RIS: Improvement of Canal System (Sta. 0+100-1+994.35), 
+Canal Structures  at Lateral H","Sta. 1+994.35 - 2+140
+Start:   15°41'38.80""N, 120°23'55.60""E
+End:   15°41'41.28""N, 120°23'58.51""E
+
+Sta. 2+527 - 2+600
+St"
+556,left_project,Region 3,Tarlac,5000000,True,True,True,"TASMORIS (Tarlac RIS): Improvement of Canal Structures at Lateral F Headgate 
+Sta. 0+000 (15°30'59.74""N, 120°36'7.40""E) (Repair of Headgate and Declogging 
+of Check)","15°30'59.74""N, 120°36'7.40""E"
+558,left_project,Region 3,Tarlac,6500000,True,True,True,"TASMORIS (Tarlac RIS): Repair of Steel Gates, Improvement of Canal System 
+at Sub-Lateral B3a Sta. 0+000 to Sta. 0+500","Start:  15°30'52.19""N, 120°42'41.02""E
+End:  15°30'58.67""N, 120°42'55.04""E"
+562,left_project,Region 4B,Occidental Mindoro,5000000,True,True,True,"Lumintao RIS: Construction of Canal Lining and Canal Structure from 
+Sta. 1+782 to Sta. 1+882","Start: 12° 30' 32.22"" N, 120° 56' 15.28"" E
+End:12° 30' 25.23"" N, 120° 56' 17.97"" E
+
+"
+564,left_project,Region 4B,Occidental Mindoro,9500000,True,True,True,"Caguray RIS: Construction of Canal Lining and Canal Structure from 
+Sta. 1+708 to Sta. 2+100 Lateral B1-A, and Sta. 3+279 to 3+479 B1-1","Lateral B1-1              
+start:12°17'42.76""N, 121°10'3.27""E
+end : 12°17'36.49""N, 121°10'1.79""E 
+                
+Later"
+566,left_project,Region 4B,Occidental Mindoro,5000000,True,True,True,"Pagbahan RIS: Construction of Canal Lining and Canal Structure from 
+Sta. 1+887 to Sta. 2+000 Lateral D1","Start: 13°6'39.84""N, 120°43'30.51""E 
+End: 13°6'29.08""N, 120°43'15.33""E"
+569,left_project,Region 4B,Oriental Mindoro,18000000,True,True,True,"Baco-Bucayao RIS: Proposed Concreting of Earth Canal (Sta. 3+753 - 4+540) 
+Lateral B2a & Proposed concreting of earth canal  (0+980 - 1+633) Lateral C3","LATERAL B2A START: 13°21'27.68""N, 121°13'15.28""E
+LATERAL B2A END: 13°21'48.98""N, 121°13'05.58""E
+
+LATERAL C1 START: 13°21"
+572,left_project,Region 4B,Romblon,5000000,True,True,True,Cantingas RIS: Construction of Canal Lining & Structures at Sta. 2+000 to 2+300,"EAST MC START: 12°18′32.63""N, 122°35′38.45""E
+EAST MC END: 12°18′32.13""N, 122°35′42.06""E
+
+WEST MC START: 12°19′16.03""N, 1"
+576,left_project,Region 5,Camarines Norte,10000000,True,True,True,"Matogdon RIS: Restoration of Lateral A (Sta 1+005-1+117); Improvement/Rehabilitation of Canal Structure and Canalization Works at 
+Sta. 0+005-0+390, 1+888-1+998.50 Lat. C, Sta. 1+420-1+646.50 Lat. C-1; 
+Installation of Diesel Engine Pump at the Tail End of Lateral A1c","LATERAL A START: 14° 9' 11.26"" N, 122° 50' 27.60"" E
+LATERAL A END:14° 9' 16.67"" N, 122° 50' 30.50"" E
+
+LATERAL C START : "
+579,left_project,Region 5,Camarines Sur,3500000,True,True,True,"Lower-Lalo RIS: Restoration of 5 Intake Gates and Forebay Intake Structure Fence 
+and Concrete Slab, RALCC A-3 Extension (Sta. 0+234 -0+650), Replacement of 
+Road Crossing at RALCCA-3 (Sta. 0+000 -0+006), Replacement of Road crossing 
+at RALCCA (Sta. 0+030 -0+050)","RALCC A-3 CANAL:
+START: 13° 23' 44.00"" N, 123° 27' 58.00"" E
+END:   13° 23' 46.00"" N, 123° 27' 54.00"" E
+RALCC A-3 ROAD CR"
+581,left_project,Region 5,Camarines Sur,3200000,True,True,True,"Lower-Lalo RIS: Restoration of Main Canal (5+982.80-6+022.80, 9+595.60-9+780.60) and Repair of Canal Lining (RAMC 16 Sta. 0+018.5-0+100.00)","MAIN CANAL:
+START: 13° 22' 27.10"" N, 123° 26' 46.57"" E
+END:   13° 22' 26.94"" N, 123° 26' 45.43"" E
+RALAT K-1:
+START: 13° "
+583,left_project,Region 5,Camarines Sur,4000000,True,True,True,"Lower-Lalo RIS: Restoration of Canal Lining at RAMC 16 (Sta. 0+018.5-0+586.5, 
+RAMC 16 A 0+067-0+308, RAMC 17 0+150-0+506, RAMC 17A 1+853.5-2+120, 
+RAMC 14-1 0+000-0+109.5, RAMC 15-A 0+886.2-0+994.5","RALAT-P3 HEAD GATE:
+START: 13°22'54.64""N, 123°22'48.37""E
+RALAT-P3 CANAL:
+START:  13°22'51.63""N, 123°22'46.32""E
+END:  13°"
+585,left_project,Region 5,Camarines Sur,19000000,True,True,True,"Barit RIS: Restoration of Canal Lining and Canal Structures (RAMC 27B, RALAT A2-13, RALAT A2-14) Sta. 0+000.00 -Sta. 0+500.00, RAMC 27A or Lateral I 
+Sta. 0+000.00 - 0+500.00","RAMC-27B:
+START: 13° 25' 54.96"" N, 123° 18' 45.58"" E
+END:   13° 25' 22.49"" N, 123° 18' 32.29"" E
+RAMC 27A:
+START: 13° 26'"
+588,left_project,Region 5,Albay,2800000,True,True,True,Cabilogan-San Juan RIS: Restoration of Sub-Lateral C-2-1 (Sta. 0+000 - 0+250)," 13°14'15.11""N, 123°29'42.41""E"
+592,left_project,Region 6,Aklan,5000000,True,True,True,"Panakuyan RIS: Restoration of Lateral K Canal and Canal Structures and 
+Provision of Gate","Lateral K Canal:
+Start:  11°48'45.37""N, 122° 6' 54.99""E
+End: 11°49'7.85""N, 122° 6' 55.46""E
+Steel Gate :
+11°41' 9.38""N, 1"
+595,left_project,Region 6,Iloilo,14000000,True,True,True,Jalaur RIS: Repair/ Rehabilitation (Concreting) of Canal @ Main Canal,"Start: 10°55'11.2""N 122°38'31.2""E
+End: 10°55'11.2""N 122°38'31.2""E"
+597,left_project,Region 6,Iloilo,6000000,True,True,True,Sibalom RIS: Repair/ Rehabilitation (Concreting) of Canal @ Main Canal,"Start: 10°43'31.5""N 122°24'08.0""E
+End: 10°43'27.4""N 122°24'07.0""E"
+600,left_project,Region 6,Negros Occidental,11500000,True,True,True,Bago RIS: Concreting of Bench Flume and Canal Structure,"Lat. H:   Start: 10°27'6.62""N, 122°52'20.64""E; End: 10°26'54.20""N, 122°52'7.50""E, 
+Sub-Lat- K:  Start: 10°26'25.60""N, 12"
+602,left_project,Region 6,Negros Occidental,6000000,True,True,True,Pangiplan RIS: Concreting of Bench Flume and Canal Structure @ Lateral D-1,"Start: 10° 10' 12.04""N, 122° 55' 26.29""E End: 10° 9' 14.36""N, 122° 56' 43.19""E"
+606,left_project,Region 7,Bohol,3000000,True,True,True,Bohol Integrated Irrigation System (Bayongan IS): Improvement of Concrete Canal Lining H-1 (0+000~0+728) to Restore Non-Operational Area of 3 hectares,"Start: 9°58'11.50""N, 124°25'34.03""E
+End: 9°58'0.50""N, 124°25'32.51""E"
+608,left_project,Region 7,Bohol,1500000,True,True,True,Bohol Integrated Irrigation System (Bayongan IS): Improvement of Concrete Canal Lining BMC-9 (0+685~0+985) to Restore Non-Operational Area of 2 hectares,"Start: 9°58'37.14""N, 124°23'24.60""E
+End: 9°58'41.83""N, 124°23'16.48""E"
+610,left_project,Region 7,Bohol,12000000,True,False,True,Ilaya SRIS: Improvement of Impounding Dam,"Check Dam 1 - 9°58'21.73'' N, 124°26'32.25'' E                            
+Check Dam 2 - 9°58'16.59'' N, 124°26'30.36'' "
+612,left_project,Region 7,Bohol,3000000,True,True,True,"Tugas-Can-Olin SRIS: Improvement of Canal Structures and Concrete Canal Lining
+Canalization (Lateral 13 Sta. 0+000 to Sta. 0+180, Lateral 14 Sta. 0+000 to 
+Sta. 0+650) Canal Structures (3 units)","Start:
+Lateral E-1 @MC-2
+- 9°48'5.13"" N, 124°29'46.37"" E 
+
+End:
+Lateral E-1 @MC-2
+- 9°47'54.48"" N, 124°30'1.94"" E"
+615,left_project,Region 7,Negros Oriental,23000000,True,True,True,"Bayawan NIS: Repair of Main Canal  (Sta. 1+350 - 1+780), Lateral A (Sta. 0+000 - 1+700), Lateral C  (Sta. 0+000 - 2+130), Lateral B  (Sta. 0+000 - 1+060)  and Construction of Protection Works at Main Canal","Main Canal: 
+    Start: 9°27'31.41""N, 122°48'30.99""E
+    End : 9°25'45.54""N 122°48'27.92""E
+Lateral A
+    Start: 9°23'46."
+619,left_project,Region 8,Eastern Samar,21250000,True,True,True,"Jicontol IS: Repair/Improvement of the Dilapidated Canal Lining along the 
+Trapezoidal Main, including the Removal and Replacement of Deteriorated CHB 
+Canal Lining along Lateral A"," Canals
+Main Canal
+    Start - 12° 3'15.89""N, 125°15'31.97""E
+    End - 12° 3'16.29""N, 125°15'33.59""E 
+    Start - 12° 3'"
+622,left_project,Region 8,Northern Samar,21250000,True,True,True,Catubig IS: Construction of Canal Lining and Appurtenant Structures along Catubig Right Main Canal (CRMC) Lateral 1 and Lateral 5," CRMC
+Start - 12° 20' 33.80"" N, 125° 3' 34.90"" E
+ End - 12° 20' 36.63"" N, 125° 3' 33.82"" E
+ Start - 12° 20' 36.88"" N, 12"
+626,left_project,Region 9,Zamboanga del Sur,15000000,True,True,True,"Salug RIS: Construction of a 50-meter Protection Dike along Salug Diut River for the Protection of the Lateral E Canal Lining serving 1,000 hectares","Start: 8° 3'45.76""N, 123°30'35.53""E
+End:   8° 3'45.62""N, 123°30'37.27""E"
+628,left_project,Region 9,Zamboanga del Sur,10000000,True,True,True,"Labangan RIS: Construction of Canal Lining at Lateral A3, Lateral A2","Lateral A2 (Canal Lining) 
+Start: 7°52'26.45""N, 123°28'39.88""E
+End:   7°52'20.92""N, 123°28'44.05""E
+
+Lateral A (Canal Lin"
+630,left_project,Region 9,Zamboanga del Sur,7500000,True,True,True,Dipolo RIS: Repair of Dipolo MC2 Siphon,"Start   8°10'20.59""N,  123°20'10.85""E
+End     8°10'15.51""N,  123°20'12.79""E"
+633,left_project,Region 9,Zamboanga Sibugay,10000000,True,True,True,Sibuguey Valley IS: Construction of Canalization at Lateral 7,"Start: 7° 46' 9.2604"" N, 122° 57' 44.1504"" E
+End: 7° 45' 49.122"" N, 122° 57' 39.1356"" E"
+637,left_project,Region 10,Lanao del Sur,30000000,True,True,True,Rugnan RIS: Construction of Lateral G-1 @ Sta. 0+000-1+200 and its Appurtenant Structures,"Start: 7° 53' 25.34""N, 124° 21' 02.98""E
+End: 7° 53' 48.47""N, 124° 20' 28.34""E"
+640,left_project,Region 10,Misamis Oriental,12500000,True,True,True,Balingasag RIS: Repair of Damaged Canal Lining along A 0-000-3+320,"Lateral A 
+Start 8° 47.016'N  124° 47.653'E
+End   8° 47.466'N   124° 47.464'
+
+Main Canal
+Start   8° 47.714'N  124° 47.63"
+644,left_project,Region 11,Davao del Norte,32500000,True,True,True,"Lasang RIS: Embankment of Protection Dike along Lateral G, Establishment of Pump Irrigation Project, Concreting of Existing Earth Canal at Lateral G Sta. 0+000-2+600","7° 22' 29.78"" N, 125° 42' 0.02"" E"
+647,left_project,Region 11,Davao Oriental,10000000,True,True,True,"Cateel IIS: Rehabilitation of approximately 1,000 linear meters of the Right Main Canal, including the remove and replace of 7 Canal Structures","Start: 7°43'55.0""N 126°26'58.0""E
+End: 7°43'39.6""N 126°27'00.1""E"
+651,left_project,Region 12,Cotabato,16500000,True,True,True,"Maridagao RIS: 1. Concreting of Canal along lateral E 0+000 - 0+700 (UMSA at DALFIA) 2. Desilting at Lateral Drainage from Pulangi River to Lateral A1 
+(BAGONABATI IA)","Turn-in L&R Sta. 0+600 (7° 6'29.20""N, 124°42'43.81""E)
+Turn-in L&R Sta. 0+820 (7° 6'33.46""N, 124°42'48.61""E)
+Turn-in L&R "
+654,left_project,Region 12,Maguindanao,3500000,True,True,True,Alip RIS: Improvement of Intake,"Latitude: 7° 7'30.47""N, 
+Longitudie: 124°49'56.96""E"
+656,left_project,Region 12,Maguindanao,3500000,True,True,True,Kabulnan RIS: Repair of 0.300-km Concrete Canal at Lateral RH-2 Sta. 5+086-5+386 and 1- unit Canal Structure,"Start:  6°52'3.63""N, 124°31'19.20""E
+End:   6°52'9.79""N, 124°31'27.25""E"
+659,left_project,Region 12,Sultan Kudarat,19000000,True,True,True,"Lambayong: 1. Construction of 1 km Canal Lining at Pasamic (Sta. 4+691 - 5+691) 
+2. Supply and Installation of Pasamic 3 - Units Sluice Gates
+3. Construction of 5 units Canal Structures and 6 Terminal Facilities","Latitude:   6°44'47.47""N
+Longitudie: 124°39'54.24""E"
+666,left_project,Region 2,Cagayan,35000000,True,True,True,Baggao Irrigation System: Improvement of Pared Intake Structure and Gates,"17°49'56.41""N, 121°56'4.59""E"
+668,left_project,Region 2,Cagayan,30000000,False,False,True,Visitacion Irrigation System: Retrofitting of VIS Dam,"18° 23' 46.53"", 122° 11' 57.64"""
+670,left_project,Region 2,Cagayan,5000000,True,True,True,"Dummun River Irrigation System: Dam Retrofitting and Strengthening, 
+Improvement of Intake Structure and Gates","18° 3'15.24""N, 121°49'55.36""E"
+672,left_project,Region 2,Cagayan,10000000,True,True,True,"Zinundungan River Irrigation System: Improvement of Tulong Intake Structure
+and Gates","18° 0'4.35""N, 121°27'37.12""E"
+674,left_project,Region 2,Cagayan,5000000,True,True,True,"East Apayao Abulug Irrigation System: Dam Retrofitting and Strengthening of 
+Gattu Dam (Sluice and Intake)","18°28'10.31""N, 121°17'45.95""E"
+676,left_project,Region 2,Cagayan,15000000,True,True,True,"Iguig Alcala Amulung Pump Irrigation System: Improvement of Amulung 
+Intake Pilot Channel","Settling Basin #1 
+start: 17°51'56.11""N, 121°42'32.77""E 
+end: 17°51'53.49""N, 121°42'30.36""E 
+
+Drainage Inlet 
+17°51'53.6"
+679,left_project,Region 2,Isabela,10000000,True,True,True,"Pasa SRIS: Supply, Delivery and Installation of Intermediate Monitoring System
+and Construction of Slope Protection","17°11'23.65""N, 121°58'19.60""E"
+681,left_project,Region 2,Isabela,10000000,True,True,True,"San Pablo-Cabagan IS: Supply, Delivery and Installation of Sluice Gates and Construction of Slope Protection","Turn Out Gates
+17°27'15.43'' N, 121°50'8.14'' E; 17°27'10.59'' N, 121°50'2.18'' E; 17°26'52.99'' N, 121°49'34.22'' E 17°"
+683,left_project,Region 2,Isabela,20000000,True,True,True,"Dabubu River Irrigation System: Supply, Delivery and Installation of Telemetry 
+and Automatic Weather Station and Construction of Slope Protection","16°24'55.92""N, 121°47'49.56""E"
+685,left_project,Region 2,Isabela,10000000,True,True,True,"Mallig River Irrigation System: Supply, Delivery and Installation of Telemetry and Automatic Weather Station at Casili Dam and Construction of Slope Protection","17° 14′ 13.64″ N, 121° 34′ 33.79″ E"
+688,left_project,Region 2,Nueva Vizcaya,10000000,True,True,True,NVBIS: Improvement of  Diversion Dam,"Start: 16°36'35.91""N, 121°12'44.59""E ;  End: 16°36'32.88""N, 121°12'45.85""E"
+690,left_project,Region 2,Nueva Vizcaya,15000000,True,True,True,Colocol INIS: Improvement of  Intake,"Intake: 16°28'27.79""N, 121° 8'17.60""E ;  Bench Flume: Start: 16°28'29.61""N , 121° 8'24.55""E
+End:   16°28'30.26""N , 121° "
+693,left_project,Region 2,Quirino,25000000,True,True,True,"Addalam River Irrigation System (ADRIS): Establishment of SMS Telemetered Rainfall/River Gauges and Sensors/Monitoring Equipment/Subscription, Supply 
+and Installation of CCTV, IP Radio/VHF/Steel Gates","16°27'55.66""N, 121°34'52.53""E"
+699,left_project,Region 2,ISABELA,25000000,True,True,True,Dicamay CIS: Rehabilitation of Dam and Construction of Slope Protection,"16°35'10.92""N, 121°54'42.42""E"
+701,left_project,Region 2,ISABELA,9000000,True,True,True,"Masipi West CIS: Replacement of Trash Rack at Intake Sta. 0+000; 
+Propose Steel Gate at Intake Sta. 0+000, and at Inlet of Combined Thresher Crossing and Headgate of Lateral A along Main Canal Sta. 0+436; 
+Construction of Pipeline at Sta. 0+236 - 0+284 along Main Canal; 
+Repair of RC Pipe of Siphon at Sta. 1+360 - 1+440 along Main Canal; 
+Construction of Canal Lining at Sta. 0+474 - 0+633, Sta. 0+658 - 0+845, 
+Sta. 0+858 - 0+996, Sta. 1+300 - 1+360, Sta. 1+680 -1+800 along Main Canal","Steel Gate: 17°22'50.6""N, 121°53'04.2""E
+
+Headgate Lateral B: 17°22'53.51""N, 121°52'45.91""E
+
+CL along MC: 
+Start: 17°22'5"
+703,left_project,Region 2,ISABELA,9000000,True,True,True,"Simanu CIS: Propose Steel Gate & Lifting Mechanism at Intake Sta. 0+000 
+Rehabilitation/Dredging & Clearing of Ogee Dam
+Construction of Structured Wall Pipe at Sta. 4+360.00 - 4+560.00 along Main Canal; Canal Lining at Sta. 4+580.00 - 4+797.00 and Sta. 4+800.00 - 5+092.50 along 
+Main Canal, Sta. 0+006.20 - 0+568.80 along Lateral A, and Sta. 0+005.00 - 0+690.00 along Lateral B; Canal Structures at various locations 
+(Road Crossing at Sta. 4+797.00 along Main Canal and Drainage Culvert at 
+Sta. 0+054.00 along Lateral A); and Canal Desilting","STEEL GATE & LIFTING MECHANISM: 17°30'23.93""N, 121°51'59.22""E
+
+DREDGING/CLEARING OF OGEE DAM: 17°30'24.4908""N, 121°51'58"
+706,left_project,Region 2,Nueva Vizcaya,10000000,True,True,True,Upper Decabacan CIS: Improvement of Diversion Dam,"Diversion Dam (16°34'23.03""N, 121°21'3.33""E)"
+708,left_project,Region 2,Nueva Vizcaya,15000000,True,True,True,Dapat CIS: Improvement of Slope Protection at Diversion Dam,"Start: 16°35'32.71""N, 121°12'16.28""E ;  End: 16°35'32.22""N, 121°12'11.29""E "
+711,left_project,Region 2,Quirino,10000000,True,True,True,San Francisco CIS: Retrofitting of Diversion Dam,"16°25'46.59""N, 121°38'28.99""E"
+713,left_project,Region 2,Quirino,10000000,True,True,True,Lower Nagbitin CIS: Retrofitting of Diversion Dam,"16°33'51.01""N, 121°27'18.97""E"
+718,left_project,Region 6,Aklan,85000000,True,True,True,"San Jose CIS: Construction of Slope Protection at upstream Rigth Side Portion and 
+Slope Protection at Down Stream of San Jose CIS Dam","San Jose CIS: Construction of Bank Protection 2 (upstream of Dam) at Sta. 0+000(11.727175, 122.174369)-0+150.
+Bank Prote"
+722,left_project,Region 6,Antique,12000000,True,True,True,Hamtic CIS: Retrofitting of Dam,"Existing Diversion  Dam (10° 42' 2.20"" N 121° 59' 48.99"" E)"
+724,left_project,Region 6,Antique,5000000,True,True,True,Lombuyan CIS: Retrofitting of Dam,"Existing Dam(11° 14' 21.90"" N 122° 6' 37.20"" E)"
+728,left_project,Region 6,ILOILO,5000000,True,True,True,Sto. Rosario I CIS: Repair of Canal Structures,"Start: 11°04'41.43""N 122°57'34.9""E
+End: 11°04'34.4""N 122°57'35.9""E"
+732,left_project,Region 6,NEGROS OCCIDENTAL,5000000,True,True,True,"MBCIIS (Binalawan): Repair of Steelgates, dam mechanization and enclosure of dam 
+mechanization area","Latitude:9° 48' 46.26"" N Longitude: 122° 43' 59.16"" E"
+737,left_project,Cordillera Administrative Region,Abra,11000000,True,True,True,Manabo CIS: Concreting of Service Road,"17°25'48.4""N 120°44'25.3""E"
+740,left_project,Cordillera Administrative Region,Apayao,15400000,True,True,True,Consuelo CIS: Concreting of Service Road,"Start: 18°12'47.40""N, 121°27'37.20""E
+End: 18°12'59.18""N, 121°28'16.81""E"
+743,left_project,Cordillera Administrative Region,Benguet,15500000,True,True,True,Nakidol Creek-Poblacion CIS: Concreting of the 0.410 KM Service Road and Protection Structure from the Poblacion Provincial Road leading to the diversion structure of the Nakidol Creek Poblacion CIS and Construction of culvert,"Start of proposed service road @ 16°43'18.36""N, 120°49'21.79""E and ends @ 16°43'08.09""N, 120°49'25.23""E.
+Protection work"
+746,left_project,Cordillera Administrative Region,Ifugao,6600000,True,True,True,Camandag CIS: Construction of Service Road,": 16°37'31.3""N, 121°2'41.99""E
+: 16°37'27.15""N, 121°2'40.89""E"
+749,left_project,Cordillera Administrative Region,Kalinga,21000000,True,True,True,Balong Norte CIS: Concreting of Service Road w/ protection works,"Start: 17°30′54.27″ N, 121°28′22.53″ E
+End: 17°30′53.89″ N, 121°28′24.73″ E
+"
+752,left_project,Cordillera Administrative Region,Mountain Province,15500000,False,False,True,Dodoan CIS: Road Opening and Construction of PCCP,"Sta. 0+000( 16° 50' 27.09'', 120° 52' 55.95''), Sta. 0+409( 16° 50' 32.24'', 120° 53' 5.13'', Sta. 0+615(16° 50' 35.60''"
+757,left_project,Region 1,Ilocos Sur,5000000,False,False,True,"Simabusa-Nagbayruangan CIS: Concreting of Access Road at Lateral B 
+Sta. 0+200 - 0+300","Start: 17° 47' 36.68''N, 120° 26' 9.40""E
+End: 17° 47' 51.79''N, 120° 25' 43.48""E"
+761,left_project,Region 2,ISABELA,5000000,True,True,True,"Casala Del Pilar CIS: Construction of Concrete Road at Sta. 1+720.00 - 2+000.00 
+along Casala Main Canal and Sta. 0+000.00 - 0+280.00 along 
+Del Pilar Main Canal","Casala
+Start: Lat: 16°52'47.90""N Long:122° 7'12.55""E
+End: Lat: 16°52'39.02""N Long:122° 7'14.54""E
+
+Del Pilar
+Start: Lat: "
+763,left_project,Region 2,ISABELA,5000000,True,True,True,"Masipi East CIS: Construction of Concrete Road at Sta. 0+000 - 0+600 
+along Main Canal","START: 17°23'49.83, 121°53'58.05""
+END: 17°23'52.42""N, 121°53'43.01""E"
+767,left_project,Region 2,Nueva Vizcaya,12000000,True,True,True,Matuno Sto. Domingo CIS: Construction of PCCP Service Road,"Start PCCP: 16°29'7.07""N, 121°10'1.60""E ; End PCCP: 16°29'18.07""N, 121°10'31.39""E  "
+775,left_project,Region 2,Quirino,3500000,True,True,True,"Ditabuan SPIS: Construction of Concrete Road at 
+(Station 0+000.00 - Station 0+550.00)","Start: 16°26'47.20""N, 121°41'7.52""E End: 16°26'37.48""N, 121°41'7.85""E"
+777,left_project,Region 2,Quirino,2600000,True,True,True,"Lower Nagbitin CIS: Construction of Concrete Road 
+(Station 0+000.00 - Station 0+400.00)","Start: 16°33'20.89""N, 121°27'29.70""E End: 16°33'27.25""N, 121°27'27.81""E"
+779,left_project,Region 2,Quirino,2600000,True,True,True,"Maria Clara CIS: Construction of Concrete Road 
+(Station 0+000.00 - Station 0+400.00)","Start: 16°36'16.64""N, 121°29'28.08""E End: 16°36'9.86""N, 121°29'26.79""E"
+781,left_project,Region 2,Quirino,2600000,True,True,True,"Mangandingay CIS: Construction of Concrete Road 
+(Station 0+000.00 - Station 0+400.00)","Start: 16°30'23.69""N, 121°32'28.08""E, End: 16°30'27.93""N, 121°32'30.22""E  
+Start: 16°30'53.87""N, 121°33'7.46""E, End: 16°"
+783,left_project,Region 2,Quirino,2000000,True,True,True,"Gabriela Silang CIS: Construction of Concrete Road 
+(Station 0+000.00 - Station 0+610.00)","Start: 16°36'6.29""N, 121°27'54.97""E, End:16°36'4.90""N, 121°28'0.06""E"
+787,left_project,Region 2,Quirino,1100000,True,True,True,"Dumanisi CIS: Construction of Concrete Road 
+(Station 0+000.00 - Station 0+170.00)","Start: 16°32'41.54""N, 121°26'40.93""E End: 16°32'38.33""N, 121°26'40.83""E"
+789,left_project,Region 2,Quirino,3600000,True,True,True,"Lower Villahermosa CIS: Construction of Concrete Road 
+(Station 0+000.00 - Station 0+550.00)","Start: 16°20'52.12""N, 121°40'33.42""E End: 16°20'55.52""N, 121°40'14.89""E"
+794,left_project,Region 3,AURORA,3000000,True,True,True,"Disolon CIS: Construction of Service Road along Brgy. Ditinigyan 
+(Sta. 0+000 - Sta. 0+300)","Start: Lat: 16°11'09.25""N Long:122° 01'10.49""E
+End: Lat: 16°11'09.25""N Long:122° 01'10.49""E"
+798,left_project,Region 3,BULACAN,7000000,True,True,True,Sta. Catalina CIS: Road Concreting (Sta. 0+360 to 0+660),"Start: 15° 6'1.12""N, 120°59'4.55""E
+End: 15° 5'52.40""N, 120°59'5.29""E"
+800,left_project,Region 3,BULACAN,7000000,True,True,True,Partida CIS: Road Concreting (Sta. 0+000 to 0+350),"Start: 15°11'12.70""N, 121° 0'58.89""E
+End: 15°11'6.16""N, 121° 1'6.97""E"
+802,left_project,Region 3,BULACAN,7000000,True,True,True,Sibul CIS: Road Concreting (Sta. 0+698 to 1+048),"Start: 15°10'8.79""N, 121°05'78.13 E
+End: 15°10'21.87""N, 121° 3'25.79""E"
+806,left_project,Region 3,NUEVA ECIJA,2000000,True,True,True,"Sta. Lucia Old CIS: Construction of Service Road along Brgy. Sta. Lucia Old 
+(Sta. 0+000 - Sta. 0+200)","Start : 15°28'47.15""N 120°46'18.55""E
+End: 15°28'46.23""N 120°46'13.40""E"
+808,left_project,Region 3,NUEVA ECIJA,2100000,True,True,True,"Cadaclan CIS: Construction of Service Road along Brgy. Cadaclan 
+(Sta. 0+000 - Sta. 0+210)","Start: 15°47'08.50""N 121°14'32.24""E
+End: 15°47'04.92""N 121°14'30.45""E"
+810,left_project,Region 3,NUEVA ECIJA,8000000,True,True,True,"Laur CIS: Construction of Service Road along Brgy. San Juan 
+(Sta. 0+000 - Sta. 0+800)","Start: 15°34'29.82""N 121°12'01.99""E
+End: 15°34'17.14""N 121°11'56.68""E"
+812,left_project,Region 3,NUEVA ECIJA,8000000,True,True,True,"Pulang Lupa SWIS: Construction of Service Road along Brgy. Rio Chico 
+(Sta. 0+000 - Sta. 0+800)","Start: 15°21'03.21""N 121°09'39.60""E
+End: 15°21'11.24""N 121°09'33.22""E"
+816,left_project,Region 3,PAMPANGA,5400000,True,True,True,San Miguel PIS: Improvement of Service Road (Along Main Canal),"Start:  14°59'21.27""N 120°47'16.83""E
+End: 14°59'27.88""N 120°47'37.27""E"
+818,left_project,Region 3,PAMPANGA,5000000,True,True,True,Caulaman CIS: Improvement of Service Road,"Start:14°55′39.84″ N 120°28′15.47″ E
+End: 14°55'25.32""N 120°28'23.22""E"
+820,left_project,Region 3,PAMPANGA,5000000,True,True,True,San Juan CIS: Improvement of Service Road,"Start: 15° 7'27.44""N 120°41'7.51""E
+End: 15° 7'25.07""N 120°41'12.32""E
+
+Start:   15° 7'24.86""N 120°41'13.24""E
+End:   15° 7"
+824,left_project,Region 3,TARLAC,6500000,True,True,True,Castillo CIS: Concreting of Service Road at Castillo CIS,"Start: 15°17'45.01""N, 120°46'31.72""E
+End:  15°18'1.19""N, 120°46'33.28""E"
+828,left_project,Region 3,ZAMBALES,14000000,True,True,True,Nibangon CIS: Improvement of Service Road (Main Canal Sta. 0+000 - 1+240),"Start: 14°54'19.80""N, 120°15'29.38""E
+End:  14°53'58.10""N, 120°15'6.22""E"
+830,left_project,Region 3,ZAMBALES,5000000,True,True,True,Tondo Alusiis CIS: Improvement of Service Road (Main Canal Sta. 0+000 - 0+857),"Start: 14°55'38.21""N, 120° 9'52.03""E
+End:  14°55'38.29""N, 120°10'2.00""E"
+835,left_project,Region 4A,BATANGAS,5000000,True,True,True,Santol CIS: Construction of Concrete Pavement,"Start: 13°56'19.77""N, 120°42'52.73""E  End:  13°56'19.30""N, 120°42'37.82""E  "
+840,left_project,Region 7,BOHOL,7500000,True,True,True,"Cagyo SIS: Repair and Improvements of Service Roads from Sta. 0+000 to 
+Sta. 0+460 leading to Danicop- Cahayag-Matin-ao Barangay Road","Start: 9°44'40.95"" N, 124°18'0.84"" E
+End: 9°44'40.17"" N, 124°17'54.47"" E"
+844,left_project,Region 7,SIQUIJOR,2500000,True,True,True,"Cang-atuyom CIS: Repair and Improvements of Service Roads from Sta. 0+000 to 
+Sta. 0+156.00 leading to barangay road","Start: 9°9'11.45"" N, 123°34'30.86"" E
+End: 9°9'16.67"" N, 123°34'31.66"" E"
+849,left_project,Region 11,Davao de Oro,4000000,False,False,True,"Cabidianan CIS: Concreting of Service Roads along Lateral B1 Sta. 0+000 to 
+Sta. 0+400 to provide easy access for the delivery of agricultural products","Start: 7°36'23''N, 126°0'26''E
+ End: 7°36'36''N, 126°0'24''E"
+851,left_project,Region 11,Davao de Oro,3000000,False,False,True,"Kidawa CIS: Concreting of Service Road at Main Canal of Tagmanok Dam from 
+Sta. 0+351 to Sta. 0+751 to provide easy access for the delivery of agricultural 
+products","Start: 7°54'51''N, 125°55'06''E
+ End: 7°54'46''N, 125°54'58''E"
+855,left_project,Region 11,Davao del Norte,2000000,True,True,True,Bunawan-Kipalili CIS: Road Concreting along Main Canal Sta. 0+000-0+155,"Start: 7° 40' 18.63"" N, 125° 45' 18.36"" E
+End: 7° 40' 17.45"" N, 125° 45' 14.85"" E"
+859,left_project,Region 11,Davao del Sur,2000000,True,True,True,"Lanuro CIS: Concreting of Service Road along main canal to provide easy access 
+for the delivery of agricultural products","Start: 6.721143°N, 125.260851°E
+End: 6.719495°N, 125.260633°E"
+861,left_project,Region 11,Davao del Sur,4000000,True,True,True,Miral SRIS: Concreting of Service Road along LMC2-Road 1 at Sta. 0+000.00 - 0+500 to provide easy access for the delivery of agricultural products,"Start: 6.763277°N, 125.219663°E
+End: 6.761653°N, 125.221954°E"
+865,left_project,Region 11,Davao Oriental,3000000,True,True,True,"Manorigao 1 CIS: Concreting of .13 kilometers Service Road from Sta. 0+000.00 to 
+Sta. 0+130.00 along Lateral B","Start: 7°25'47.0""N 126°32'17.0""E
+End: 7°25'43.5""N 126°32'05.1""E"
+870,left_project,Cordillera Administrative Region,Benguet,4500000,True,True,True,"Coog CIS: Repair of Diversion structure of Main Pipeline 01; Concreting of the 
+Canal Lining; Installation of HDPE Pipeline,  Construction of Canal Structures & 
+Terminal Facilities (reservoir tank)","16° 21' 24.05"" N, 120° 46' 12.66"" E
+16° 21' 17.42"" N, 120° 43' 12.43"" E
+16° 21' 17.84"" N, 120° 43' 15.60"" E"
+872,left_project,Cordillera Administrative Region,Benguet,4000000,True,True,True,Bedbed CIS: Repair of the Dilapidated Pipeline; Construction of Reservoir Tank,"16°53'22.12""N, 120°48'28.13""E"
+875,left_project,Cordillera Administrative Region,Mountain Province,3500000,True,False,True,Gayang CIS: Repair of Canal Structures and Installation of Pipeline,"17° 11' 54.70"", 121° 23' 28.98"""
+877,left_project,Cordillera Administrative Region,Mountain Province,2000000,True,True,True,Favarey CIS: Repair of Canal Lining and Canal Structures,"Sta.0+000 - Sta. 0+009 (HDPE Pipeline)                                     Start:  17° 9'57.23""N,121° 0'39.86""E         "
+879,left_project,Cordillera Administrative Region,Mountain Province,3000000,True,True,True,Natonin CIS: Repair of intake and Canal Lining with Canal Protection,"Sta. 0+000(17° 6' 49.20998"" N, 121° 17' 25.84"" E), Sta. 0+279( 17° 6' 47.55'',121° 17' 32.82'') , Sta. 0+297(17° 6' 40.7"
+891,left_project,Region 1,Ilocos Sur,4000000,True,True,True,Baybayabas CIS: Repair of Diversion Dam and Appurtenant Structures,"Diversion Dam Sluiceway: 17°15'31.70""N, 120°28'3.88""E
+
+MC Sta. 0+000-0+010: Start -   17°15'31.92""N, 120°28'3.36""E, End "
+903,left_project,Region 1,La Union,7000000,True,True,True,"Bucao CIS: Repair of Canal Lining w/ Cover @ Sta. 2+850 - 2+990.00, MC","START: 16°40'17.75""N, 120°24'46.77""E 
+ END: 16°40'18.38""N, 120°24'42.69""E"
+907,left_project,Region 1,PANGASINAN,5300000,True,True,True,Ngayaongaoan CIS: Repair of Canal Lining (Sta. 0+000 - 0+800),"Start: 16° 9'39.45""N 120°33'20.78""E
+End: 16° 9'24.81""N 120°33'23.16""E
+
+"
+930,left_project,Region 2,Nueva Vizcaya,5000000,True,True,True,Manamtam CIS: Improvement and Repair of Canal Lining & Canal Structures,"Sup. Intake: 16°23'41.48""N,121° 3'19.98""E ; Start Canal:  16°23'41.43""N, 121° 3'19.80""E ; End Canal:  16°23'37.61""N, 121"
+932,left_project,Region 2,Nueva Vizcaya,5000000,True,True,True,"Lamoy Ubbog CIS: Repair of Intake, Canal Lining (Sta. 0+000 - 1+370 MC) 
+& Canal Structures","Intake: 16°31'57.96""N, 121° 7'48.17""E ; 0+860 of MC2: 16°31'59.81""N, 121° 8'12.26""E ; 0+000 of Lat. B: 16°31'55.30""N, 12"
+946,left_project,Region 2,Quirino,3300000,True,True,True,"Dabobo CIS: Repair of Canal Lining along Lateral A at Station 0+000 - 0+525.00; 
+Repair of Canal Structures along Main Canal at Station 0+000.00 (Intake), along 
+Lateral A at Station 0+160.00 (Thr. Crossing), Station 0+330.00 (Thr. Crossing)","Start: 16°23'55.50""N, 121°48'43.76""E, End: 16°23'55.48""N, 121°48'43.44""E Canal Lining
+Start: 16°23'23.70""N, 121°48'57.68"
+948,left_project,Region 2,Quirino,3000000,True,True,True,"Villarose CIS: Repair of Canal Lining along Main Canal at Station 0+000.00 - 0+300.00; Construction of Canal Cover at Station 0+149.00 - 0+175.00, 
+Station 0+235.00, Station 1+400.00 - 1+518.00, Station 1+700.00 - 2+025.00; 
+Repair of Canal Structures at Station 0+030.80 (Spillway), Station 0+175.00 
+(Overhead Drainage), Station 0+235.00 (Overhead Drainage), Station 0+790.00 (Overhead Drainage); Desilting at Station 1+400.00 - 1+518.00, 
+Station 1+700.00 - 2+200.00","Start: 16°29'33.41""N, 121°28'41.20""E, End: 16°29'33.73""N, 121°28'44.28""E ( Canal Lining )
+Start: 16°29'44.25""N, 121°28'4"
+953,left_project,Region 3,Bataan,45000000,True,True,True,"Tanato CIS: Improvement of Canal System and Slope Protection Works 
+(Main Canal Sta. 1+000 to Sta. 1+700)"," Canal Lining
+Start:  14°38'33.64""N 120°28'29.59""E
+End: 14°38'19.45""N 120°28'34.12""E"
+955,left_project,Region 3,Bataan,30000000,True,True,True,"Manimas CIS: Improvement of Canal System and Slope Protection Works 
+(Lateral Canal Sta. 0+000 to Sta. 1+100)","Start:  14°39'29.07""N 120°29'15.19""E
+End:  14°39'19.82""N 120°29'27.30""E"
+957,left_project,Region 3,Bataan,10000000,True,True,True,"Duale-alangan: Improvement of Canal System 
+(Main Canal Sta. 0+310 to Sta. 1+110)","Start:14°32'45.79""N 120°34'44.91""E
+End:  14°32'55.07""N 120°35'3.93""E"
+959,left_project,Region 3,Bataan,15000000,True,True,True,"Magsaysay CIS (Tabon ng Bayan): Construction of Canal Lining 
+(Main Canal Sta. 0+310 to Sta. 1+110)","Start:  14°39'15.69""N 120°33'29.64""E
+End:  14°39'50.21""N 120°33'27.88""E"
+967,left_project,Region 3,Tarlac,120000000,True,True,True,San Martin CIS: Construction of Slope Protection and Improvement of Intake Structure including various facilities,"15°18'22.9""N, 120°40'19.9""E"
+978,left_project,Region 4A,Batangas,20000000,True,True,True,Matala CIS: Construction / Repair of Irrigation Structures and Canal System,"Start: 13°51'2.85""N, 121° 9'25.48""E End:  13°50'35.03""N, 121° 9'19.59""E"
+980,left_project,Region 4A,Batangas,20000000,True,True,True,San Ignacio CIS: Construction / Repair of Irrigation Structures and Canal System,"Start MC: 13°51'3.75""N 121°10'23.75""E, End MC:  13°50'54.61""N , 121°10'22.73""E Start Lat A.:  13°50'28.49""N, 121°10'26.8"
+982,left_project,Region 4A,Batangas,20000000,True,True,True,Quilo-Quilo CIS: Construction / Repair of Irrigation Structures and Canal System,"Start:  13°53'49.97""N, 121°13'36.14""E End:  13°53'38.09""N, 121°13'53.11""E"
+984,left_project,Region 4A,Batangas,20000000,True,True,True,Namuco CIS: Construction / Repair of Irrigation Structures and Canal System,"Start:  13°50'3.48""N, 121°12'34.03""E End:  13°49'55.58""N, 121°12'53.96""E"
+986,left_project,Region 4A,Batangas,20000000,True,True,True,Balimbing CIS: Construction / Repair of Irrigation Structures and Canal System,"Start:  13°51'25.75""N, 121°16'30.29"" End:  13°51'38.61""N, 121°16'57.89""E "
+988,left_project,Region 4A,Batangas,35000000,True,True,True,Lobo CIS: Construction / Repair of Irrigation Structures and Canal System,"Start:  13°39'24.87""N, 121°13'46.95""E End:  13°39'11.40""N, 121°13'18.76""E "
+990,left_project,Region 4A,Batangas,5000000,True,True,True,Malitlit CIS: Construction / Repair of Irrigation Structures and Canal System,"Start: 13°41'14.39""N, 121°17'47.22""E  End:  13°41'21.66""N, 121°17'32.15""E "
+992,left_project,Region 4A,Batangas,5000000,True,True,True,Apar CIS: Construction / Repair of Irrigation Structures and Canal System,"Start: 13°40'54.16""N, 121°19'40.04""E End:  13°41'12.54""N,  121°19'14.45""E"
+994,left_project,Region 4A,Batangas,5000000,True,True,True,Jaybanga CIS: Construction / Repair of Irrigation Structures and Canal System,"Start MC:  13°40'54.43""N, 121°17'15.61 End MC:  13°41'6.28""N, 121°17'15.92""E Start SFD-3:  13°41'11.24""N, 121°16'59.07""E"
+996,left_project,Region 4A,Batangas,20000000,True,True,True,Nagtaluntong CIS: Construction / Repair of Irrigation Structures and Canal System,"Intake Dam: 13°39'59.87""N, 121°14'57.77""E  Start MC:  13°39'59.89""N, 121°14'57.73""E End MC:  13°40'5.53""N,  121°14'48.27"
+1000,left_project,Region 4A,Quezon,20000000,True,True,True,Tinamnan CIS: Repair of Canal System," Main Canal #1
+start  14°6'39.25""N, 121°33'18.98""E
+end 14°6'38.04""N, 121°33'27.66""E
+Main Canal #2
+start 14°6'35.36""N, 12"
+1002,left_project,Region 4A,Quezon,20000000,True,True,True,Kulapi CIS: Repair of Canal System,"Main Canal 1
+start   14°6'21.93""N, 121°34'27.22""E
+end 14°6'32.81""N, 121°34'18.27""E
+MC 2
+START 14°6'18.02""N, 121°34'18.53"
+1004,left_project,Region 4A,Quezon,20000000,True,True,True,Ayuti CIS: Repair of Canal System,"MC
+start 14°7'1.58""N, 121°31'48.34""E
+end 14°7'24.08""N, 121°31'54.63""E"
+1006,left_project,Region 4A,Quezon,10000000,True,True,True,"Bislian Malaki CIS: Repair of Dam, Construction of Canal Lining and
+Provision of Pump","DAM 14°39'53.23""N, 121°57'43.05""E
+MC 
+start 14°39'53.23""N, 121°57'43.05""E
+end 14°39'32.63""N, 121°57'39.11""E"
+1008,left_project,Region 4A,Quezon,20000000,True,True,True,Angib CIS: Construction of Canal Lining and Repair of Dam,"dam 14°51'49.11""N, 121°57'38.89""E
+MC
+start 14°51'49.07""N, 121°57'39.05""E
+end 14°51'27.27""N, 121°57'55.26""E"
+1010,left_project,Region 4A,Quezon,10000000,True,True,True,Kawayan - Alitap CIS: Construction of Canal Lining,"MC
+start 14°7'31.41""N, 121°44'58.36""E
+end 14°7'49.32""N, 121°45'6.32""E"
+1015,left_project,Region 4B,Occidental Mindoro,3600000,True,True,True,Tanyag CIS: Construction of Canal Lining and Canal 0+000 to 0+030,"Start: 12°34'05.86""N, 121°01'17.60""E
+End: 12°34'05.43""N,  121°01'13.08""E"
+1019,left_project,Region 4B,Oriental Mindoro,5000000,True,True,True,Lapog CIS: Repair of Dam,"Start:  13°6'39.819""N, 121°22'26.888""E  
+End: 13°6'40.532""N, 121°22'25.917""E "
+1023,left_project,Region 4B,Palawan,6200000,True,True,True,"Tigman CIS: Construction of Elevated Flume, Canal Lining and Canal Structure at 
+Sta. 2+100.00- 2+900.00, Main Canal","SLOPE PROTECTION START: 9°22'26.52""N, 118°30'02.31""E
+SLOPE PROTECTION END:   9°22'25.11""N, 118°30'2.08""E
+MAIN CANAL STAR"
+1027,left_project,Region 4B,Romblon,1500000,True,True,True,"Pili Sur CIS: Improvement of Concrete Canal Lining and Structures at 
+Sta. 1+380 - 1+480","START MC :12°16'59.10""N,  122° 0'1.64""E
+END MC: 12°16'56.47""N, 122°0'1.07""E
+
+"
+1032,left_project,Region 5,Albay,15000000,True,True,True,"Cabangan CIS: Repair/rehabilitation of Slope Protection at Upstream, 
+Right side (Sta. 0+010.30-0+141.00)"," 13°16'37.46""N, 123°29'22.75""E"
+1034,left_project,Region 5,Albay,15000000,True,True,True,"Basud Magurang (HRISIA) CIS: Repair/Rehabilitation of Right Main Canal 
+(Sta. 0+514 - 1+323), Lateral A of Right Main Canal (Sta. 0+200 - 0+260) 
+and Left Main Canal (Sta. 0+146 - 0+350)","Start:  13°17'34.46""N, 123°30'49.03""E                                                                                   "
+1036,left_project,Region 5,Albay,20000000,True,True,True,"Centro Occidental CIS: Repair/Rehabilitation of Dam (Sta. 0+000.00) and 
+Canalization works at Main Canal (Sta. 1+506.8 -2+008)","Start:  13°17'31.50""N,123°28'52.23""E                                                                                    "
+1038,left_project,Region 5,Albay,15000000,True,True,True,"Buhay na Kudos CIS: Repair/Rehabilitation of Diversion Works (Falling Shutter Dam 
+at Sta. 0+000), Slope Protection works at Upstream, Left and Right Side of Dam, 
+and Canalization Works at Lateral A of Right Main Canal (Sta. 0+200 - 0+250)","Start:  13°17'29.61""N, 123°28'45.72""E                                                                               End:"
+1040,left_project,Region 5,Albay,15000000,True,True,True,"Nagas-Maramba CIS: Repair/Rehabilitation of Canal Structures & Canalization Works 
+at Main Canal (Sta. 0+259.7-0+362.50)","13° 6'19.44""N, 123°18'13.59""E"
+1042,left_project,Region 5,Albay,20000000,True,True,True,"Lower Talisay CIS: Repair/Rehabilitation of Diversion Works and Slope Protection 
+at downstream of Dam","Start:  13°16'19.33""N,123°26'4.33""E                                                                                  End"
+1052,left_project,Region 5,Sorsogon,50000000,True,True,True,"Cawayan CIS-BGTP: Rehabilitation of Diversion, Repair of 300 meters 
+Embankment Protection, and Repair/Rehabilitation of Damaged Canals, and 
+Concreting of Earth Canals","Diversion
+CL 12°59'48.9""N 123°57'33.1""E
+Embankment Protection at RMC
+Start 12°59'44.0""N 123°57'31.8""E
+End 12°59'41.1""N 1"
+1063,left_project,Region 6,Antique,4000000,True,True,True,Eguirendon CIS: Repair of Damage Benchflume and Collapsed Closed Conduit,"Start: 10°50'1.66""N 122°5'42.82""E,  End: 10°50'2.51""N 122°5'41.32""E Closed Conduit,     Start: 10°50'7.02""N 122°5'38.54"""
+1065,left_project,Region 6,Antique,4300000,True,True,True,"Igbarawan CIS: Repair of Collapsed Benchflume, Exposed Column Footing @ Inlet","Start: (10°58'41.37""N 122°1'53.03""E,  End: 10°58'39.16""N 122°1'49.91""E) Bench Flume 0+207-0+399.30 of Main Canal        "
+1069,left_project,Region 6,ILOILO,4000000,True,True,True,San Florentino CIS: Repair and Construction of Canal and Dam Structures,"Start: 11°08'37.2""N 122°48'55.3""E
+End: 11°08'38.4""N 122°48'58.4""E"
+1073,left_project,Region 6,Negros Occidental,4000000,True,True,True,"Natuyay CIS: Typhoon Tino: Construction of Dam, Slope Protection, Tepair of 
+Siphon and Construction","Dam (10° 28' 55.78"" N, 123° 11' 44.30"" E), Bench Flume (Sta 0+045 to 0+148.7) at Main Canal,  Start: 10° 28' 55.78"" N, 1"
+1078,left_project,Region 7,CEBU,8000000,True,True,True,"Lumpan CIS: Construction of 1 unit Sumptank, Solar Pumping System, 1 unit Intake, 
+and Repair of Pipeline A (0+000 - 0+500)","Sumptank: 9°41'59.74""N, 123°21'57.56""E 
+Intake: 9°41'59.71""N, 123°21'57.62""E
+Solar Pumping System: 9°41'59.87""N, 123°21'"
+1082,left_project,Region 7,Negros Oriental,1500000,True,True,True,Luan-luan CIS: Repair of Elevated Flume (Sta. 0+120 - 0+140),"9.099883° N, 123.062997°E"
+1084,left_project,Region 7,Negros Oriental,2000000,True,True,True,Kalumboyan CIS: Repair of Main Canal Cut and Cover (Sta. 0+060 - 0+180),"9.511730° N, 122.854360° E"
+1086,left_project,Region 7,Negros Oriental,1500000,True,True,True,Jimalalud CIS: Repair of Main Canal (Sta. 0+200 - 0+250),"Start: 10°02'16.9""N,123°05'58.10""E
+End:  10°02'16.96""N,123°05'58.71""E"
+1088,left_project,Region 7,Negros Oriental,100000,False,False,True,Calasgaan CIS: Repair of Intake,"Intake (9°32'30.6''N, 123°6'0.18''E)"
+1090,left_project,Region 7,Negros Oriental,700000,True,True,True,Cambaguio CIS: Replacement of Damage Pipes & Desilting of Dam,"Start: 9°20'05.5""N, 123°16'57.1""E
+End: 9°20'05.0785""N, 123°16'58.7518""E"
+1092,left_project,Region 7,Negros Oriental,1500000,True,True,True,"Budlasan CIS: Repair of Right Main Canal (Sta. 1+250 - 1+380, Sta. 1+520 - 1+670, 
+Sta. 1+800 - 1+930)","Start: 10°15'11.18""N 123°12'54.38""E
+End:  10°15'13.93""N 123°12'58.65""E"
+1094,left_project,Region 7,Negros Oriental,1000000,True,True,True,Elicia CIS: Repair of Main Canal (Sta. 0+120 - 0+220),"Start: 10°15'11.18""N 123°12'54.38""E
+End:  10°15'13.93""N 123°12'58.65""E"
+1099,left_project,Region 8,SAMAR,5800000,True,True,True,"Naga CIS: Repair/Improvement and Construction of Additional Pipeline 
+and Concrete Canal","Dam -  12° 4' 7.13"" N, 124° 39' 38.98"" E 
+LMC
+      Start - 12° 3' 57.42"" N, 124° 39' 30.18"" E
+      End - 12° 3' 55.44"""
+1103,left_project,Region 8,NORTHERN SAMAR,5500000,True,True,True,"Rosario CIS: Repair and Improvement of Existing Supplemental Dam and 
+Construction of Damaged CHB Canal","Dam -  12°30'15.86""N 124°25'30.65""E
+Main Canal 
+      Start -  12° 30' 17.53""N, 124° 25' 27.98""E
+      End - 12° 30' 19."
+1107,left_project,Region 8,BILIRAN,5000000,True,True,True,Biliran CIS: Repair/Improvement of Downstream Apron and Retaining Wall of Dam,"Retaining Wall of Dam - 11° 29' 0.44"" N, 124° 28' 24.51"" E"
+1114,left_project,Region 9,Zamboanga City,3000000,True,True,True,"San Isidro Bunguiao CIS: Proposed Construction and Repair of Canals and 
+Canal Structures","Diversion Works:   7° 6'35.45""N , 122°11'29.71""E
+Start:   7° 6'38.25""N , 122°11'27.82""E
+End:   7° 6'46.27""N, 122°11'37.3"
+1118,left_project,Region 9,Zamboanga del Norte,4000000,True,True,True,Upper Bobongan CIS: Rehabilitation of Diversion Works," Diversion Works (8° 4'5.20""N
+122°34'45.73""E)"
+1124,left_project,Region 9,Zamboanga del Sur,2000000,True,True,True,Limas CIS: Repair of Teruvian Intake,"Start: 7°49'39.76""N, 123°16'41.66""E
+End:  7°49'39.40""N, 123°16'41.12""E"
+1126,left_project,Region 9,Zamboanga del Sur,2000000,True,True,True,Dawa CIS: Repair of Pipeline at Main Canal 1 Sta. 4+305.98-4+703.41,"Start: 8°16'13.39""N, 123°33'37.85""E
+End:  8°16'13.22""N, 123°33'32.24""E"
+1128,left_project,Region 9,Zamboanga del Sur,1300000,True,True,True,Bag-ong Kahayag CIS: Repair of Canal Lining at Main Canal Sta. 0+000-0+120,"Start: 7°50'20.03""N, 123° 5'57.31""E
+End:  7°50'15.85""N, 123° 5'57.99""E"
+1132,left_project,Region 9,Zamboanga Sibugay,4000000,True,True,True,"Catituan CIS: Repair of Cut and Cover and Road Crossing at Main Canal 
+Construction of Canalization at Main Canal (Unlined 500m)","Cut & Cover: Start:7° 34' 44.13"" N, 123° 0' 24.3936"" E End:7° 34' 43.7988"" N, 123° 0' 30.5172"" E
+Road Crossing: Start:7°"
+1137,left_project,Region 10,Camiguin,40000000,True,True,True,"Kuguita Baylao Lumad CIS: Rehabilitation of Dam 0+000, 
+Construction of Canal Lining and Structures","9°14'19.88""N, 124°42'5.12""E"
+1139,left_project,Region 10,Camiguin,30000000,True,True,True,"Mahinog CIS: Repair of Dam Sta. 0+000, Desiltation and Provision of Steel Gates 
+and Repair of Canal Lining","9° 9'6.70""N, 124°47'19.54""E"
+1141,left_project,Region 10,Camiguin,10000000,True,True,True,Bugwak CIS: Repair of Diversion Dam at Sta. 0+000 and Repair of Canal Lining,"9°10'35.13""N, 124°46'46.98""E"
+1143,left_project,Region 10,Camiguin,20000000,True,True,True,Itom CIS: Repair of Dam and Construction of Canal Lining,"9°10'51.85""N, 124°42'22.17""E"
+1162,left_project,Region 11,Davao City,5000000,True,True,True,"Titugop SIS: Construction of 20-meter Spur Dike at Upstream Portion of the 
+Existing Diversion Dam","7.249219°N, 125.357422°E"
+1166,left_project,Region 11,Davao de Oro,2000000,True,True,True,"Nuevo Iloco CIS: Repair of Damaged Elevated Flume along Main Canal of Hijo Dam 
+from Station 1+450 to 1+556","7°26'13""N, 125°57'52""E"
+1170,left_project,Region 11,Davao del Norte,2000000,True,True,True,Upper Tuganay CIS: Canal Heightening at Main Canal Sta. 0+000-0+170,"Start: 7° 31' 14.34"" N, 125° 35' 52.75"" E
+End: 7° 31' 9.69"" N, 125° 36' 2.86"" E"
+1174,left_project,Region 11,Davao del Sur,2300000,True,True,True,"Dakinus CIS: Repair/Rehabilitation of Existing Dilapidated Canal at Sta. 0+661.00 
+to Sta. 0+671.00  along Main Canal","1. Start: 6.894186°N, 125.189567°E
+2. End: 6.892736°N, 125.188856°E
+3. Start: 6.892647°N, 125.188828°E
+4. End: 6.890783°"
+1178,left_project,Region 11,Davao Oriental,3000000,True,True,True,Cabuyawan CIS: Rehabilitation of the Canal and Installation of a Concrete Canal Cover from Sta. 0+000.00 to Sta. 0+200.00; Remove and Replace of the 2 Canal Structures; and Construction of Concrete Canal Lining at Lateral A,"Start: 7°40'24.9""N 126°32'46.6""E
+End: 7°40'21.5""N 126°32'55.7""E"
+1180,left_project,Region 11,Davao Oriental,2000000,True,True,True,Baclinan CIS: Rehabilitation of approximately 100 linear meters of the Main Canal and Construction of a Protection Dike along the Main Canal,"Start: 7°52'20.1""N 126°20'49.9""E
+End: 7°52'21.00""N, 126°20'56.00""E"
+1185,left_project,Region 12,COTABATO,4500000,True,True,True,Raradangan CIS: Construction of Canal Lining at Main Canal Sta. 0+340 - 0+420 and Lateral A Sta. 0+000 - 0+270,"Start:  7°26'23.06""N; 124°32'16.25""E
+End:   7°26'22.01""N;  124°32'16.46""E
+"
+1189,left_project,Region 12,MAGUINDANAO,3000000,True,True,True,Dinganen CIS: Concreting 0.54-km Earth Canal at Supplemental Canal Station  0 + 643.48 - 1+ 200 and 3-unit Canal Structures,"Start:  7°24'33.82""N; 124°24'24.80""E
+End:   7°24'25.21""N; 124°24'22.56""E"
+1195,left_project,Region 12,SOUTH COTABATO,5500000,True,True,True,"Lambusong CIS: Lateral A - Gardose area - 1,210 meters (remove and replace) 
+& Continuation of Canal Lining 400 meters (drainage), Flume - Lateral B - 
+500 meters (remove and replace), Terruvian dam - 536 meters HDPE","HDPE Pipe Start:  6°31'25.46""N,124°43'22.49""
+HDPE Pipe End:   6°31'20.98""N, 124°43'7.99""E"
+1199,left_project,Region 12,Sultan Kudarat,3300000,True,True,True,"Blingkong CIS: 3. Levelling of Canal Outlet to Palavilla CIS
+                     4. Remove and replace of Lateral Canal (L=300 m)","Intake:   6°34'15.39""N; 124°54'8.79""E
+
+Canal Lining: 
+Start:   6°34'16.18""N; 124°53'16.11""E
+End:    6°34'18.36""N; 124°53"
+1204,left_project,Region 13,DINAGAT ISLANDS,3000000,True,True,True,Dona Helene CIS: Repair of Canal,"Main Canal: 
+   Start: 10°2'7.83"" N, 125°36'54.56"" E
+   End: 10°2'15.25"" N, 125°36'50.58"" E
+Suplemental Canal:
+   Start:"
+1206,left_project,Region 13,DINAGAT ISLANDS,1300000,True,True,True,Bolodbolod CIS: Repair of Canal Structure and Canal,"Start: 10°12'26.53"" N, 125°33'1.74"" E
+End: 10°12'22.80"" N, 125°32'58.71"" E"
+1208,left_project,Region 13,DINAGAT ISLANDS,3000000,True,True,True,Diaz CIS: Repair of Canal and Repair of Protection Works at Siphon,"Siphon Protection:
+   Start: 10°18'20.44"" N, 125°36'15.48"" E
+   End: 10°18'19.75"" N, 125°36'16.72"" E
+Main Canal:
+   Star"
+1212,left_project,Region 13,SURIGAO DEL NORTE,4000000,True,True,True,Kamalig CIS: Repair of Lateral Canal,"Start: 10°0'27.16"" N, 126°4'3.95"" E
+End: 10°0'16.15"" N, 126°4'11.70"" E"
+1214,left_project,Region 13,SURIGAO DEL NORTE,5000000,True,True,True,Libertad CIS: Repair and Construction of Canal,"Main Canal:
+   Start: 9°59'9.44"" N, 126°3'23.23"" E
+   End: 9°58'48.17"" N, 126°3'21.01"" E
+Lateral A:
+   Start: 9°59'14.23"
+1222,left_project,Cordillera Administrative Region,Benguet,4000000,True,True,True,"Barangay Nawal CIS: Replacement the old and deteriorated ordinary pipeline into 
+HDPE pipe; Construction of Canal Lining","16° 33' 31.68"" N, 120° 46' 4.62"" E
+16° 33' 56.47"" N, 120° 46' 13.43"" E
+16° 33' 21.53"" N, 120° 46' 15.47"" E"
+1224,left_project,Cordillera Administrative Region,Benguet,4300000,True,True,True,Elengan CIS: Installation of Pipeline and Construction of Tower and Anchor for the Suspended Pipelines,"Start of proposed pipeline @ 16° 49' 58.44"" N, 120° 51' 41.35"" E and ends @ 16° 49' 38.39"" N, 120° 50' 41.25"" E
+Suspende"
+1227,left_project,Cordillera Administrative Region,Mountain Province,5300000,False,False,True,Agcuyo CIS: Restoration of Canal Lining,"MC1/MC2 Diversion dam:17°4'7.15'' N, 120°59'18.3'' E
+"
+1229,left_project,Cordillera Administrative Region,Mountain Province,3000000,True,True,True,Lichan Tumhar CIS: Restoration of Canal Lining,"Intake  @   17° 5'37.14""N, 121°14'43.71""E                        Suspended Pipeline                                     "
+1233,left_project,Region 1,Ilocos Sur,4000000,True,True,True,Lungog CIS: Repair of Diversion Dam and Appurtenant Structures,"Lateral A - Start:  17°27'40.02""N, 120°28'26.65""E, End:  17°27'41.59""N, 120°28'19.73""E"
+1236,left_project,Region 1,La Union,4000000,True,True,True,"Bued #1 CIS: Construction of Canal Lining and Slope Protection Works @ Sta. 0+760.00 - 0+820.00, MC","Canal Lining
+START: 16°14'13.75""N, 120°30'59.09""E 
+END: 16°14'13.47""N, 120°30'57.75""E
+Slope Protection
+START: 16°14'14.7"
+1240,left_project,Region 1,PANGASINAN,8600000,True,True,True,Estanza CIS: Repair of Canal Lining (Sta. 0+000 - 0+855),"Start:16°19'53.50""N 119°50'8.29""E
+End: 16°20'17.77""N   119°50'12.52""E
+         
+"
+1246,left_project,Region 2,Nueva Vizcaya,10000000,True,True,True,"Allay Nangcalapan CIS: Construction of Diversion Dam (Sta. 0+000) and 
+Canal Structures","Canal: 16°20'31.15""N, 120°59'21.75""E ; Prot. Works:  16°20'32.67""N, 120°59'23.33""E"
+1251,left_project,Region 2,Quirino,3600000,True,True,True,"South Balligui CIS: Improvement of HDPE Pipelines, and Construction of 
+Protection Works along HDPE Pipelines at Station 4+375.00 - Station 5+215.00","Start:16°21'2.38""N, 121°35'46.18""E, End:16°21'7.85""N, 121°35'51.47""E
+Start:16°21'15.96""N, 121°36'24.61""E, End: 16°21'16."
+1253,left_project,Region 2,Quirino,3000000,True,True,True,"Sangbay 1 CIS: Improvement of Canal Lining along MC at Station 0+155.00 - 0+160.00, 0+518.00 - 0+525.00, 2+392.00 - 2+692.00; Improvement of 
+Canal Structures along MC at Station 0+118.00 - 0+145.00 (Siphon), 1+762.00 - 1+789.00 (Road Crossing)","Start:16°14'54.33""N, 121°39'56.35""E, End: 16°15'1.19""N, 121°39'52.20""E
+Start: 16°15'1.27""N, 121°39'51.91""E, End: 16°15'0"
+1262,left_project,Region 3,BULACAN,3000000,True,True,True,Sapang Dayap: Improvement of Canal System (0+000 to 0+100),"Start: 15° 1'58.51""N, 121° 0'57.87""E
+End: 15° 2'0.48""N, 121° 1'0.52""E"
+1265,left_project,Region 3,NUEVA ECIJA,5000000,True,True,True,"Cordero CIS: Improvement of Diversion, and Protection Works","15°53'02.60""N,  120°55'13.84""E Diversion Structure
+15°53'03.34""N,  120°55'15.89""E Protection Works"
+1268,left_project,Region 3,PAMPANGA,4600000,True,True,True,Pasama CIS: Improvement Canal System,"Start:  15°15'32.08""N 120°39'8.48""E
+End: 15°15'34.67""N 120°39'23.66""E"
+1271,left_project,Region 3,ZAMBALES,4000000,True,True,True,"Lower Prenza CIS: Improvement of Canal System of Lower Prenza CIS 
+Sta. (0+000 - 0+300)","Start: 15°19'51.13""N, 120° 0'21.98""E
+End:  15°19'41.72""N, 120° 0'22.83""E"
+1275,left_project,Region 4A,LAGUNA,3100000,True,True,True,"Cavinti CIS: Rehabilitation of Existing Check Structure and Construction of 
+Concrete Canal Lining","Existing Check Structure:
+14°14'8.25""N, 121°32'29.61""E
+
+Sta. 1+480 - 1+505: 
+Start - 14°14'15.42""N, 121°31'57.50""E 
+End "
+1277,left_project,Region 4A,LAGUNA,5000000,True,True,True,Sumucab CIS: Construction of Concrete Canal Lining,"Main Canal 1: 
+Start - 14°12'6.43""N, 121°34'32.26""E
+End - 14°12'10.60""N, 121°34'9.83""E
+
+Main Canal 2:  
+Start - 14°12'12"
+1279,left_project,Region 4A,LAGUNA,3500000,True,True,True,"Sta. Isabel CIS: Rehabilitation of Existing Check Structure and 
+Construction of Concrete Canal Lining","Main Canal 1: 
+Start - 14°12'6.43""N, 121°34'32.26""E
+End - 14°12'10.60""N, 121°34'9.83""E
+
+Main Canal 2:  
+Start - 14°12'12"
+1282,left_project,Region 4A,RIZAL,5000000,True,True,True,Salang Matanda CIS: Construction of Concrete Canal Lining,"Lateral D:
+Start - 14°29'44.17""N 121°17'47.73""E
+End - 14°29'31.87""N 121°17'47.48""E
+
+DSFD #1:
+Start -  14°30'25.24""N, 121"
+1286,left_project,Region 4B,Occidental Mindoro,5600000,False,False,False,"Baluguhan CIS:  Re-installation of HDPE Pipe at Sta. 0+000 to Sta. 0+000 2+000 
+to Lateral A and Sta. 0+000  to 2+000",
+1289,left_project,Region 4B,Oriental Mindoro,5000000,True,True,True,"Tagumpay CIS: Construction of Canal Lining and its Appurtenant Structures 
+(Sta. 3+603.93 - 4+098 MC)","MC START:  13°11'36.11""N, 121° 9'21.36""E
+MC END:  13°11'51.63""N, 121° 9'14.75""E"
+1292,left_project,Region 4B,Palawan,6000000,True,True,True,"Sandoval CIS: Construction of Canal Lining and Elevated Flume at 
+Sta. 1+244.00- 1+280.00, Main Canal","Main Canal Start: 10°23'31.56"" N , 119°21'36"" E
+Main Canl End: 10°23'26.66"" N , 119°22'9.41"" E
+MFD#1 Start: 10°23'24.39"""
+1296,left_project,Region 5,ALBAY,2000000,True,True,True,SS MISAN CIS: Restoration of Diversion Works at Dam #1 (Sta. 0+000)," 13°15'24.57""N, 123°45'55.99""E"
+1298,left_project,Region 5,ALBAY,2000000,True,True,True,Cotmon CIS: Restoration of Main Canal (Sta. 0+310.10 - 0+610.00),"13° 6'42.06""N, 123°40'0.06""E"
+1303,left_project,Region 5,Catanduanes,4000000,True,True,True,"Baniaga CIS: Restoration of Steel Pipe Siphon at Main Canal 
+Sta. 0+815.00 - 0+827.00"," 13°37'6.17""N, 124°17'45.31""E"
+1306,left_project,Region 5,Masbate,2000000,True,True,True,JAMORAWON CIS: Restoration of Canal at Lateral A Sta. 0+415-0+615,"12°12'37.2""N 123°33'55.8""E"
+1308,left_project,Region 5,Masbate,2000000,True,True,True,"BURACAN CIS: Restoration of Irrigation Facilities, Concrete Canal Lining of 
+Earth Canal at Main Canal Sta. 5+172-5+372","12°06'45.2""N 123°50'02.6""E"
+1312,left_project,Region 5,Sorsogon,3600000,True,True,True,"PANDAN SWIS: Restoration of Canal Structures along Sta 2+939.00 - 2+977.50 
+of MC, Sta. 3+734.20-3+794.50 of MC, and Sta. 0+219.60 - 0+231.00 of MC","Sta 0+217.15-0+229.60 of Main Canal
+CL 12°54'19.7""N 123°48'26.3""E
+Sta 2+937.40 - 2+977.50 of Main Canal
+CL 12°53'54.5""N "
+1314,left_project,Region 5,Sorsogon,1000000,True,True,True,"PAWIC CIS: Restoration of Canal Lining at 0+713.50 - 0+723.00 of Lateral A, 
+and Sta 1+121.00 - 1+242.70 of Lateral A","Lateral A Sta 0+713.50 – 0+790.00
+Start 12°46'30.7""N 123°51'43.2""E
+End 12°46'30.7""N 123°51'43.2""E
+Lateral A Sta 1+121.00"
+1321,left_project,Region 6,Antique,5000000,True,True,True,"Bacalan -Alegre CIS: Restoration of Damaged Benchflume, Submerged Intake & wasteway, Silted Siphon & Bench Flume","Restoration of existing Dam (11° 32'21.85""N, 122° 6'46.43""E),  Mod. of exstg benchflume w/ rd crossing @ Sta. 0+190.20-0"
+1324,left_project,Region 6,ILOILO,5000000,True,True,True,Langca CIS: Restoration of Diversion Dam and Installation of PVC Pipe,"Start: 10°38'56.1""N 122°04'57.7""E
+End: 10°38'52.81""N 122°04'47.92""E"
+1327,left_project,Region 6,Negros Occidental,6600000,True,True,True,"Sipalay CIS: Replacement of Main Canal Siphon, Construction of Bench Flume 
+and Canal Structures","9° 45' 21.20"" N
+122° 27' 17.00"" E"
+1331,left_project,Region 7,CEBU,6000000,True,True,True,"Basak CIS: Repair of Pipelines, Solar Pumping System","Solar Pumping System: 9°31'35.50""N, 123°19'33.01""E
+Supply Pipe:
+Start: 9°31'34.73""N, 123°19'31.80""E
+End: 9°31'33.02""N, 1"
+1333,left_project,Region 7,CEBU,10000000,True,True,True,"Tindog CIS: Development of a New Source, Pipeline Repair (500m), Solar Pumping System, New Elevated Reservoir","Solar Pumping System: 11° 7'58.57""N, 124° 0'33.47""E
+New elevated Reservoir: 11°8'3.68""N, 124°0'23.41""E
+
+Phase 1 Supply P"
+1336,left_project,Region 7,SIQUIJOR,1600000,True,True,True,"Gabayan CIS: Improvement / Installation of Pipeline (Main Pipe from Reservoir #1 to Reservoir #2 @ Sta. 0+000 to 
+Sta. 0+200, Lateral 1 @ Reservoir #1 Sta. 0+000 to Sta. 0+400, Lateral 1 
+@ Reservoir #2 Sta. 0+000 to Sta. 0+300, Lateral 2 @ Reservoir #2 Sta. 0+000 
+to Sta. 0+300, Lateral 3 @ Reservoir #2 Sta. Sta. 0+000 to 0+400, Sub-lateral 1 
+@ Reservoir #2 Sta. 0+000 to Sta. 0+400 and Lateral 1 @ Reservoir #3 
+Sta. 0+000 to 0+500)","Check Dam (9°8'49.61"" N, 123°31'59.65"" E)
+Lateral C1
+- 9°8'19.03"" N, 123°31'59.7"" E
+Lateral C2
+- 9°8'13.09"" N, 123°31'57"
+1341,left_project,Region 8,NORTHERN SAMAR,3000000,True,True,True,Palanit CIS: Repair and Improvement of Canals and Structures," Main Cacnal
+     Start - 12° 19' 35.19"" N, 124° 20' 50.69"" E
+     End - 12° 19' 34.76"" N, 124° 20' 50.59"" E
+     Start "
+1343,left_project,Region 8,NORTHERN SAMAR,3000000,True,True,True,Capul CIS: Repair and Improvement of Canals and Structures,"Main Canal
+    Start - 12° 26' 42.205"" N, 124° 9' 13.30"" E
+    End - 12° 26' 52.25"" N, 124° 9' 16.59"" E"
+1347,left_project,Region 8,SAMAR,6000000,True,True,True,Basiao CIS: Contruction of Canal Lining and its Irrigation Structures," MC Extension
+      Start -11° 16' 21.50"" N, 125° 9' 43.64"" E
+      End - 11° 16' 14.27"" N, 125° 9' 27.41"" E
+ Lateral A
+"
+1351,left_project,Region 8,SOUTHERN LEYTE,4600000,True,True,True,Malibago-Esperanza CIS: Repair/Improvement of Diversion Works,"Dam -10° 22' 52.64"" N, 124° 55' 14.63"" E "
+1356,left_project,Region 9,Zamboanga City,3000000,True,True,True,Davuy CIS: Proposed Construction and Repair of Canals and Canal Structures,"Diversion Works:   7°20'58.13""N, 122°11'41.02""E
+
+Start:   7°20'52.24""N , 122°11'48.98""E
+End:    7°20'49.96""N, 122°11'51."
+1360,left_project,Region 9,Zamboanga del Norte,3000000,True,True,True,"San Pedro Gutayan CIS: Restoration and Construction of Canalization 
+(2 + 734.91 - 4 + 000) and Canal Structures","Start -     7°56'18.88""N, 122°56'4.76""E
+End -   7°56'43.70""N, 122°56'18.94""E"
+1364,left_project,Region 9,Zamboanga del Sur,2000000,True,True,True,Dagohoy CIS Extension: Repair of Damage Canal Lining,"Start:  7°45'21.42""N, 123°19'25.13""E
+End:   7°45'18.28""N, 123°19'18.09""E"
+1366,left_project,Region 9,Zamboanga del Sur,3600000,True,True,True,Baking CIS: Repair of Canal Lining,"Start: 7°52'29.03""N, 123°10'8.48""E
+End:   7°52'28.38""N, 123°10'9.29""E"
+1370,left_project,Region 9,Zamboanga Sibugay,3000000,True,True,True,Guilawa CIS: Installation of Steel Gates at Diversion Dam and Repair of Main Canal,"steel gates at diversion dam: 7° 40' 19.992"" N, 123° 1' 9.3972"" E
+Lat. B (Sta. 0+200-0+360): Start:7° 40' 3.54"" N, 123° "
+1372,left_project,Region 9,Zamboanga Sibugay,2000000,True,True,True,"La Dicha CIS: Construction of  Canalization and Canal Structures at Lateral B 
+(Sta. 0+000-0+033; 0+041-0+071;0+290-0+368)","Start:7° 40' 59.7468"" N, 123° 1' 0.534"" E End:7° 40' 56.4132"" N, 123° 0' 53.3808"" E"
+1377,left_project,Region 10,MISAMIS ORIENTAL,16600000,True,True,True,"Kidampas-Ampianga CIS: Construction of Damage Elevated Flume with Protection 
+Structure Dam Repair Sta 0+000, Canal Repair, and Desiltation of Dam","Kidampas
+Dam  8° 54.665'N 124° 50.791'E
+
+Repair of MC
+Start 8° 54.696'N   124° 50.790'E
+End 8° 54.676'N  124° 50.710'E"
+1382,left_project,Region 11,Davao de Oro,2000000,True,True,True,"Kidawa CIS: Repair of Damaged 200m Lined Canal along Main Canal of Tagmanok 
+Dam and Repair of Existing Drainage at Koo Creek","Main Canal
+Start: 7°54'45""N, 125°55'15""E
+End: 7°54'45""N, 125°55'14""E
+
+Start: 7°54'49""N, 125°54'58""E
+End: 7°54'43""N, 125°"
+1386,left_project,Region 11,Davao Oriental,7000000,True,True,True,"Buguis CIS: Rehabilitation of approximately 1,000 linear meters of Canal, 
+Rehabilitation of Canal Structures, and Construction of Upstream Protection 
+Works along the Right Bank of the Diversion Dam","Start: 7°43'44.0""N 126°27'32.0""E
+End: 7°43'44.3""N 126°27'35.4""E"
+1388,left_project,Region 11,Davao Oriental,7600000,True,True,True,"Cabasagan CIS: Rehabilitation of approximately 70 linear meters of Canal and 
+Construction of Downstream Protection Works along the Right Bank of the Diversion 
+Dam adjacent to the Main Canal","Start:7°50'19.6""N 126°21'23.1""E
+End: 7°50'20.0""N 126°21'25.0""E
+"
+1393,left_project,Region 12,SOUTH COTABATO,12000000,True,True,True,"Lamkot CIS: Continuation of Canal Lining of Right Main Canal, 130 meters 
+Canal Cover of Right Main Canal, Desilting/Repair of Diversion Dam, 
+Remove and Replace of Structure of Right Main Canal and Left Main Canal","Diversion works coordinates:   6°30'27.00""N; 124°45'3.86""E
+Canal lining coordinates:   6°30'13.05""N; 124°45'34.58""E"
+1397,left_project,Region 12,Sultan Kudarat,4600000,True,True,True,Busok CIS: 1. Repair of Main Canal Sta. 0+000 - Sta. 0+241,"Start:  6°26'40.8""N; 124°35'02.0""E
+End:    6°26'44.8""N; 124°35'04.6""E
+"
+1402,left_project,Region 13,SURIGAO DEL NORTE,6600000,True,True,True,Magallanes CIS: Repair of Canal Structures,"9°34'5.55"" N, 125°42'51.21"" E"
+1406,left_project,Region 13,SURIGAO DEL SUR,5000000,True,True,True,"Bayoyo-ay CIS: Repair of Canal Lining (Modification of Damaged Trapezoidal Canal 
+to Rectangular Canal Sta. 0+511.12 - 0+847.84)","Main Canal:
+   Start: 9°13'44.01"" N, 125°59'27.31"" E
+   End: 9°14'19.53"" N, 125°59'46.94"" E
+Lateral B:
+   Start: 9°13'46"
+1408,left_project,Region 13,SURIGAO DEL SUR,5000000,True,True,True,Tagbina CIS: Repair of Closed Conduit Sta. 4+328 - 4+480,"Start: 8°20'12.28"" N, 126°9'44.35"" E
+End: 8°20'12.86"" N, 126°9'59.48"" E"
+1414,left_project,Region 1,Ilocos Norte,150000000,True,True,True,"BONGA PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of Existing 
+Pump and Motors and Upgrading of Control System with Remote Monitoring System 
+and Electrical System","BP1 (18° 8'37.82""N, 120°38'22.13""E)                          
+BP2 (18°10'5.94""N, 120°36'46.76""E)                        "
+1418,left_project,Region 2,Cagayan,200000000,True,True,True,"SOLANA PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of Existing 
+Pump and Motors and Upgrading of Control System with Remote Monitoring System 
+and Electrical System","Stilling Pool Structure.: 17°35'51.40""N, 121°40'50.92""E"
+1420,left_project,Region 2,Cagayan,200000000,True,True,True,"IGUIG-AMULUNG PUMPING IRRIGATION SYSTEM: Repair/Rehabilitation/
+Replacement of Existing Pump and Motors and Upgrading of Control System with Remote Monitoring System and Electrical System","Amulung Pumping Station(17°51'56.8""N , 121°42'33.3""E)  and Replacement and modification of old pumps(2- units 160 hp Pum"
+1422,left_project,Region 2,Cagayan,200000000,True,True,True,"NASSIPING PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of 
+Existing Pump and Motors and Upgrading of Control System with Remote 
+Monitoring System and Electrical System","17°51'34.31""N, 121°20'10.69""E"
+1426,left_project,MARIIS,Isabela,400000000,True,True,True,"MARIIS PUMPING STATION NO. 1: Repair/Rehabilitation/Replacement of Existing 
+Pump and Motors and Upgrading of Control System with Remote Monitoring System 
+and Electrical System","16° 50' 26.16"" N, 121° 47' 14.24"" E"
+1430,left_project,Region 3,Pampanga,300000000,True,True,True,"GATIAWIN PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of 
+Existing Pump and Motors and Upgrading of Control System with Remote Monitoring 
+System and Electrical System","15° 9'53.02""N 120°44'51.56""E"
+1433,left_project,Region 3,Bulacan,150000000,True,True,True,"ANGAT-BUSTOS-PANDI (ANBUSPA) PUMP IRRIGATION SYSTEM: 
+Repair/Rehabilitation/Replacement of Existing Pump and Motors and Upgrading of 
+Control System with Remote Monitoring System and Electrical System","14°56'59.4""N 120°57'24.6""E"
+1437,left_project,Region 4A,Laguna,100000000,True,True,True,"DAMBO PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of 
+Existing Pump and Motors and Upgrading of Control System with Remote 
+Monitoring System and Electrical System","14°23'55.84""N, 121°24'32.65""E"
+1442,left_project,Region 4B,Occidental Mindoro,250000000,True,True,True,"TANGKALAN CPIS: Repair/Rehabilitation/Replacement of Existing Pump and 
+Motors and Upgrading of Control System with Remote Monitoring System and 
+Electrical System","13°17'22.65""N, 120°38'41.8""E"
+1446,left_project,Region 5,Camarines Sur,400000000,False,False,True,"LIBMANAN PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of 
+Existing Pump and Motors and Upgrading of Control System with Remote 
+Monitoring System and Electrical System","13°44’33.08”N, 122°59’27.04”E"
+1456,left_project,Region 13,Agusan del Norte,300000000,True,True,True,"AUPAGAN PUMPING STATION: Repair/Rehabilitation/Replacement of Existing 
+Pump and Motors and Upgrading of Control System with Remote Monitoring 
+System and Electrical System","8°52'17.81""N, 125°33'23.74""E"
+1458,left_project,Region 13,Agusan del Norte,250000000,True,True,True,"BIT-OS PUMPING STATION: Repair/Rehabilitation/Replacement of Existing Pump 
+and Motors and Upgrading of Control System with Remote Monitoring System and 
+Electrical System","8°53'8.69""N, 125°32'28.20""E"
+1461,left_project,Region 13,Agusan del Sur,100000000,True,True,True,"STA. JOSEFA PUMP IRRIGATION SYSTEM: Repair/Rehabilitation/Replacement of 
+Existing Pump and Motors and Upgrading of Control System with Remote 
+Monitoring System and Electrical System","7°58'5.72""N, 126° 2'51.74""E"
+1468,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,Dilan Neighborhood SPIP: Establishment of Solar-Powered Pump Irrigation Project with AI Monitoring System,"16°42'21.87""N, 121°11'31.76""E"
+1470,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,Purok 2 Salamague SPIP: Establishment of Solar-Powered Pump Irrigation Project with AI Monitoring System,"16°39'40.22""N, 121°14'16.96""E"
+1472,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,"Aurelia SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°40'22.645""N, 121°15'1.864""E"
+1474,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,"Olilicon SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°45'24.98""N, 121°14'1.32""E"
+1476,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,"Compra SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°39'35.141""N, 121°17'22.146""E"
+1478,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,"Matobato SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°39'48.61""N, 121°12'14.64""E"
+1480,left_project,Cordillera Administrative Region,Ifugao,10000000,True,True,True,"Caba SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°46'35.26""N, 121°9'9.40""E"
+1483,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"Santa Maria-Cabaggaoan SPIP: Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","18°13'40.74""N 121°20'50.22""E"
+1485,left_project,Cordillera Administrative Region,Apayao,20000000,True,True,True,"Emilia SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°14'34.66""N, 121°23'31.93""E"
+1487,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,San Mariano SPIP: Establishment of Solar-Powered Pump Irrigation Project with AI Monitoring System,"18°14'45.09""N, 121°21'10.52""E"
+1489,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"San Jose SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°13'56.34""N, 121°19'51.18""E"
+1491,left_project,Cordillera Administrative Region,Apayao,30000000,True,True,True,Talifugo CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project with AI Monitoring System,"17°49'41.71""N, 121°15'24.79""E
+17°49'42.29""N, 121°15'26.06""E
+17°49'42.96""N, 121°15'27.36""E"
+1493,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"Allig SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°10'13.54""N, 121°28'16.21""E"
+1495,left_project,Cordillera Administrative Region,Apayao,20000000,False,False,True,"Cuba SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°21'5.94""""N, 121°25'6.30""""E
+18°21'5.19""""N, 121°24'7.24""""E"
+1497,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"Sitio Culilimtao SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°57'32.90""N, 121°11'47.27""E"
+1499,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"San Isidro Norte SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°20'46.98""N, 121°22'21.91""E"
+1501,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"Rang-ay Ti Panay SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°16'59.07""N, 121°27'30.96""E"
+1503,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"Patayan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°8'53.39""N, 121°21'22.88""E"
+1505,left_project,Cordillera Administrative Region,Apayao,25950000,True,True,True,"Salvacion Maclit CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°15'1.39""N, 121°20'28.56""E"
+1507,left_project,Cordillera Administrative Region,Apayao,10000000,True,True,True,"Sitio Panawagan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","18°8'6.27""N, 121°26'7.97""E"
+1509,left_project,Cordillera Administrative Region,Apayao,20000000,False,False,True,"Guinaang CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°51'50.97""""N, 121°14'44.40""""E
+17°51'46.35""""N, 121°14'45.20""""E"
+1511,left_project,Cordillera Administrative Region,Apayao,20000000,True,True,True,"Ripang CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°48'5.72""N, 121°18'52.47""E"
+1514,left_project,Cordillera Administrative Region,Isabela,15000000,True,True,True,"Mangga Farmers SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°18'36.42""N, 121°37'31.32""E"
+1516,left_project,Cordillera Administrative Region,Isabela,15000000,True,True,True,"San Juan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°14'48.43""N,121°39'8.05""E "
+1518,left_project,Cordillera Administrative Region,Isabela,15000000,True,True,True,"Curiwet Banaba SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°16'39.89""N, 121°34'38.93""E"
+1520,left_project,Cordillera Administrative Region,Isabela,15000000,True,True,True,"Maleq Farmers SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°20'20.92""N, 121°33'29.35""E"
+1522,left_project,Cordillera Administrative Region,Isabela,15000000,True,True,True,"Maleq Farmers SPIP 2: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°19'39.16""N 121°33'30.21""E"
+1527,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Green Valley SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°30'29.83""N, 121°34'18.68""E"
+1529,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Kapayapaan Liwan West SPIP: : Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","17°28'59.51""N, 121°35'58.40""E"
+1531,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Liwan West SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°27'11.49""N, 121°36'11.80""E"
+1533,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"United Calaocan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°29'49.71""N, 121°36'18.93""E"
+1535,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Alibangbang Liwan West: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°28'51.56""N, 121°34'44.20""E"
+1537,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Lacnog SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°24'32.82""N 121°32'48.11""E "
+1539,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"MBF SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°24'53.93""N, 121°23'59.08""E"
+1541,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Malagnat Pinukpuk SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°38'19.51""N, 121°23'25.07""E"
+1543,left_project,Cordillera Administrative Region,Kalinga,10000000,True,True,True,"Pinococ SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°39'44.77""N, 121°26'9.74""E"
+1545,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Dugpa SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°30'36.21""N, 121°22'47.70""E"
+1547,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Cagwayan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°33'21.75""N, 121°26'33.35""E"
+1549,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Bawac SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°19'53.55""N, 121°21'31.06""E"
+1551,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Kilong Tubod SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°19'58.4""N,  121°22'28.59""E"
+1553,left_project,Cordillera Administrative Region,Kalinga,15000000,True,True,True,"Lay-asan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°17'1.23""N,  121°23'41.21""E"
+1555,left_project,Cordillera Administrative Region,Kalinga,10000000,True,True,True,"Pangol SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°16'36.91""N, 121°20'59.26""E"
+1559,left_project,Region 1,Ilocos Norte,60000000,True,True,True,"Buduan PCIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:    18°30'5.24""N 120°37'31.12""E
+Site 2:   18°29'39.15""N 120°38'30.06""E
+Site 3:   18°29'50.26""N 120°38'50.82""E
+Sit"
+1561,left_project,Region 1,Ilocos Norte,50000000,True,True,True,"Pulangi SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:   18°16'43.62""N 120°38'44.84""E
+Site 2:  18°16'17.43""N 120°38'3.88""E
+Site 3:   18°15'55.61""N 120°37'41.79""E
+Site "
+1563,left_project,Region 1,Ilocos Norte,45000000,True,True,True,"Sta. Elena SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:   18° 1'12.80""N  120°43'25.20""E
+Site 2:   18° 1'25.32""N 120°42'54.20""E
+Site 3:    18° 1'31.17""N 120°43'20.00""E
+S"
+1565,left_project,Region 1,Ilocos Norte,45000000,True,True,True,"Cabatuan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:  18° 2'2.59""N  120°42'16.11""E
+Site 2:    18° 2'14.99""N 120°42'34.36""E
+Site 3:    18° 2'29.48""N  120°41'50.75""E
+S"
+1567,left_project,Region 1,Ilocos Norte,45000000,True,True,True,"Ingunglo SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:  18° 0'19.64""N  120°44'4.88""E
+Site 2:  18° 0'14.54""N 120°43'50.78""E
+Site 3:   18° 0'11.71""N  120°43'34.59""E
+Site"
+1569,left_project,Region 1,Ilocos Norte,45000000,True,True,True,"Sangil SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:    18°14'56.69""N 120°35'19.04""E                                      
+Site 2:    18°14'42.60""N  120°35'37.87""E  "
+1571,left_project,Region 1,Ilocos Norte,45000000,True,True,True,"Tanap Avis Terruv SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:   18°30'34.87""N  120°39'39.58""E                                        
+Site 2:    18°30'51.87""N 120°39'55.71""E "
+1573,left_project,Region 1,Ilocos Norte,45000000,True,True,True,"Carusipan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1:  18°17'46.71""N   120°36'31.83""E                                        
+Site 2:   18°17'27.57""N 120°36'7.44""E   "
+1576,left_project,Region 1,Ilocos Sur,150000000,True,True,True,"Narvacan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°24'39.16""N 120°29'24.74""E"
+1578,left_project,Region 1,Ilocos Sur,75000000,True,True,True,"Balaweg-Mapisi CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°26'48.18""N 120°31'15.38""E"
+1580,left_project,Region 1,Ilocos Sur,75000000,True,True,True,"Sumayaat CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 5'30.66""N, 120°41'14.99""E"
+1583,left_project,Region 1,Pangasinan,60000000,False,False,True,"Maniana SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1 -15°56'56.69""""N, 120°10'40.19""""E
+Site 2-15°57'20.81""""N, 120°10'38.05""""E
+Site 3-15°57'24.27""""N, 120°10'34.24""""E
+Si"
+1585,left_project,Region 1,Pangasinan,60000000,True,True,True,"Canit SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1- 16°10’25.902""N, 120°33’10.578""E (GROUND)
+Site 2- 16°10’5.52”N, 120°32’52.926”E (SPRING)"
+1614,left_project,Region 2,Cagayan,20000000,True,True,True,"Capissayan Sur SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Barangay Ubong (17°35'41.0""N, 121°36'36.9""E)  and Barangay Sampaguita (17°40'10.0""N, 121°35'41.0""E)
+"
+1621,left_project,Region 2,Isabela,10000000,True,True,True,"Naganacan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 27' 41.1336""N, 121° 40' 35.3388""E"
+1623,left_project,Region 2,Isabela,15000000,True,True,True,"Maui SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 15' 8.37""N, 121° 45' 1.7208""E"
+1625,left_project,Region 2,Isabela,15000000,True,True,True,"Sunrise Farmers SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 22' 27.4908""N, 121° 44' 26.034""E"
+1627,left_project,Region 2,Isabela,15000000,True,True,True,"Aneg SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System"," 17°16'5.28""N , 121°43'40.99""E"
+1629,left_project,Region 2,Isabela,15000000,True,True,True,"Calinigan Sur SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°21'53.41""N, 121°44'25.92""E"
+1631,left_project,Region 2,Isabela,15000000,True,True,True,"Carmencita SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°14'39.86""N, 121°44'9.85""E"
+1633,left_project,Region 2,Isabela,15000000,True,True,True,"Manaring SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16° 56' 20.1408""N, 121° 53' 35.5344""E"
+1635,left_project,Region 2,Isabela,15000000,True,True,True,"Casalatan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°53'13.39""N, 121°52'29.20""E"
+1637,left_project,Region 2,Isabela,15000000,True,True,True,"Manaog SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°49'47.15""N , 121°50'23.10""E"
+1639,left_project,Region 2,Isabela,15000000,True,True,True,"Rang Ayan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°57'26.92""N, 121°53'49.25""E"
+1641,left_project,Region 2,Isabela,15000000,True,True,True,"San Juan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°17'12.3936""N, 121°47'4.5672""E"
+1643,left_project,Region 2,Isabela,15000000,True,True,True,"Santo Rosario SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 17' 2.436""N, 121° 43' 20.136""E"
+1645,left_project,Region 2,Isabela,15000000,True,True,True,"Villa Pereda SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 13' 10.9164""N, 121° 46' 43.986""E"
+1647,left_project,Region 2,Isabela,15000000,True,True,True,"Bubug SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 21' 49.7988""N, 121° 43' 6.7512""E"
+1649,left_project,Region 2,Isabela,15000000,True,True,True,"Gapal SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16° 51' 39.1608""N, 121° 50' 23.0604""E"
+1651,left_project,Region 2,Isabela,15000000,True,True,True,"Rizal SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°57'43.06""N , 121°55'28.80""E"
+1653,left_project,Region 2,Isabela,15000000,True,True,True,"Antagan 1st SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 17' 14.6472""N, 121° 55' 14.6388""E"
+1655,left_project,Region 2,Isabela,15000000,True,True,True,"San Juan, Ilagan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 13' 6.0708""N, 121° 52' 21.8784""E"
+1657,left_project,Region 2,Isabela,15000000,True,True,True,"San Antonio SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17° 16' 31.1268""N, 121° 47' 25.458""E"
+1659,left_project,Region 2,Isabela,15000000,True,True,True,"Bantug Lungkot SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°15'8.9928""N, 121°52'37.8984""E"
+1661,left_project,Region 2,Isabela,15000000,True,True,True,"Concepcion SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°15'8.9928""N, 121°52'37.8984""E"
+1663,left_project,Region 2,Isabela,15000000,True,True,True,"San Ramon SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°14'9.66""N , 121°33'42.57""E"
+1665,left_project,Region 2,Isabela,10000000,True,True,True,"SANMANVILFER SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°36'6.10""N, 121°38'0.16""E"
+1667,left_project,Region 2,Isabela,200000000,True,True,True,Lapogan CPIS: Conversion to Solar-Powered with AI Monitoring System,"17°12'21.4"" N 121°51'00.9"" E"
+1669,left_project,Region 2,Isabela,205000000,True,True,True,Alibad CPIP: Conversion to Solar-Powered with AI Monitoring System,"16°58'17.67"" N 122°3'13.55"" E"
+1678,left_project,Region 2,Quirino,10000000,True,True,True,"Ditabuan Balete SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°27'17.22""N, 121°40'15.71""E"
+1680,left_project,Region 2,Quirino,10000000,True,True,True,"Carndenas SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°33'17.51""N 121°32'20.14""E"""
+1682,left_project,Region 2,Quirino,10000000,True,True,True,"Villa Santiago SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°25'10.00""N, 121°37'54.00""E"""
+1684,left_project,Region 2,Quirino,10000000,True,True,True,"Villa Santiago SPIP 2: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°24'53.00""N, 121°37'39.00""E"
+1688,left_project,MARIIS,Isabela,30000000,True,True,True,"BRD Irrigators SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Del Pilar -16°51'05.4""N 121°43'13.5""E                                                                                   "
+1690,left_project,MARIIS,Isabela,40000000,True,True,True,"Sta. Luciana SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Buena Suerte -16°54'05.0""N 121°48'22.5""E                                                                                "
+1692,left_project,MARIIS,Isabela,10000000,True,True,True,"San Isidro SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°52'03.0""N 121°45'57.5""E"
+1694,left_project,MARIIS,Isabela,10000000,True,True,True,"CEE Lower Council SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°54'29.9""N 121°47'37.8""E"
+1696,left_project,MARIIS,Isabela,60000000,True,True,True,"CPPL PILOT SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Puroc - 16°58'45.2""N 121°42'56.3""E                                                                                   Con"
+1698,left_project,MARIIS,Isabela,10000000,True,True,True,"Dadap San Carlos SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°56'47.2""N 121°44'42.9""E"
+1700,left_project,MARIIS,Isabela,10000000,True,True,True,"DPT IA SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°54'50.1""N 121°47'47.9""E"
+1702,left_project,MARIIS,Isabela,10000000,True,True,True,"Faustino SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°52'40.4""N 121°46'32.0""E"
+1704,left_project,MARIIS,Isabela,10000000,True,True,True,"Gaddasan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°53'11.6""N 121°38'28.6""E"
+1706,left_project,MARIIS,Isabela,10000000,True,True,True,"Golden Grain SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°53'43.1""N 121°45'50.7""E"
+1708,left_project,MARIIS,Isabela,10000000,True,True,True,"Golden Hope SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°51'11.9""N 121°43'52.6""E"
+1710,left_project,MARIIS,Isabela,10000000,True,True,True,"Golden Fields SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°53'44.5""N 121°47'38.5""E"
+1712,left_project,MARIIS,Isabela,10000000,True,True,True,"Luzon SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°58'10.6""N 121°41'29.7""E"
+1714,left_project,MARIIS,Isabela,10000000,True,True,True,"M2N2 Liwanag SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°53'25.4""N 121°46'04.2""E"
+1716,left_project,MARIIS,Isabela,10000000,True,True,True,"Macanao Pilot SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°58'41.2""N 121°44'23.5""E"
+1718,left_project,MARIIS,Isabela,10000000,True,True,True,"Nagsil Pilot SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°52'04.8""N 121°44'09.1""E"
+1720,left_project,MARIIS,Isabela,60000000,True,True,True,"Ramon Ragsak SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1 - 16°48'53.4""N 121°45'59.0""E                                                       Site 2 - 16°48'56.7""N 121°46'1"
+1722,left_project,MARIIS,Isabela,10000000,True,True,True,"Reina Salvacion SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","17°00'14.1""N 121°49'40.7""E"
+1724,left_project,MARIIS,Isabela,10000000,True,True,True,"Salucag SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°55'20.4""N, 121°42'44.9""E"
+1726,left_project,MARIIS,Isabela,10000000,True,True,True,"San Francisco Pilot SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°51'17.9""N 121°42'21.6""E"
+1728,left_project,MARIIS,Isabela,30000000,True,True,True,"Timek-Ti Mannalon SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","Site 1 - 16°53'16.0""N 121°44'47.2""E                                                                           Site 2- 16"
+1730,left_project,MARIIS,Isabela,10000000,True,True,True,"Viga Region SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°50'25.3""N 121°46'20.0""E"
+1732,left_project,MARIIS,Isabela,50000000,True,True,True,Licaray PIS: Conversion to Solar-Powered with AI Monitoring System,"16°42'36.2""N 121°37'45.4""E"
+1734,left_project,MARIIS,Isabela,50000000,True,True,True,Quitbayag PIS: Conversion to Solar-Powered with AI Monitoring System,"16°44'27.4""N 121°38'12.1""E"
+1736,left_project,MARIIS,Isabela,50000000,True,True,True,Patanad PIS: Conversion to Solar-Powered with AI Monitoring System,"16°44'26.9""N 121°39'09.4""E"
+1738,left_project,MARIIS,Isabela,30000000,True,True,True,Ingud Norte PIS: Conversion to Solar-Powered with AI Monitoring System,"16°48'51.4""N 121°45'04.4""E"
+1740,left_project,MARIIS,Isabela,30000000,True,True,True,RM5: Conversion to Solar-Powered with AI Monitoring System,"16°59'29.7""N 121°49'45.4""E"
+1745,left_project,MARIIS,Quirino,50000000,True,True,True,Dumatata PIS: Conversion to Solar-Powered with AI Monitoring System,"16°33'46.8""N 121°35'32.9""E"
+1749,left_project,Region 3,Aurora,20000000,True,True,True,"Ibuna Planters SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°17'03.9""N 121°22'21.7""E"
+1751,left_project,Region 3,Aurora,15000000,True,True,True,"Mandiweng SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","16°25'17.63""N, 122°10'52.29""E"
+1754,left_project,Region 3,Bulacan,10000000,True,True,True,"MMMB SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°50'37.9""N 120°56'02.1""E"
+1756,left_project,Region 3,Bulacan,10000000,True,True,True,"Edilita Garcia Maronquillo SPIP: Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","14°59'09.3""N 120°59'31.6""E"
+1758,left_project,Region 3,Bulacan,15000000,True,True,True,"Kaypian SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°49'47.96""N, 121°3'18.25""E"
+1760,left_project,Region 3,Bulacan,15000000,True,True,True,"Cabago SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°55'20.82""N, 120°47'51.34""E"
+1762,left_project,Region 3,Bulacan,15000000,True,True,True,"Bunay SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°58'22.91""N, 120°57'7.08""E"
+1764,left_project,Region 3,Bulacan,15000000,True,True,True,"Maligaya SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°14'51.64""N, 121°1'49.89""E"
+1766,left_project,Region 3,Bulacan,15000000,True,True,True,"Abo-Baras SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°57'21.1""N, 121°04'22.2""E"
+1768,left_project,Region 3,Bulacan,15000000,True,True,True,"Abo-Ibayo SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°57'22.9""N 121°04'21.5""E"
+1771,left_project,Region 3,Nueva Ecija,20000000,True,True,True,"Macarse SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°24'40.49""N 120°45'33.49""E"
+1773,left_project,Region 3,Nueva Ecija,10000000,True,True,True,"Bakod Bayan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°27'55.47""N 121°02'35.64""E"
+1775,left_project,Region 3,Nueva Ecija,20000000,True,True,True,San Joseph PIS: Conversion to Solar-Powered with AI Monitoring System,"15°20'14.59""N, 121° 1'5.52""E"
+1777,left_project,Region 3,Nueva Ecija,20000000,True,True,True,"Rio Chico SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°20'54.3""N 121°08'04.5""E"
+1779,left_project,Region 3,Nueva Ecija,30000000,True,True,True,"Bonifacio SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°48'31.80""N, 120°45'13.61""E"
+1781,left_project,Region 3,Nueva Ecija,30000000,True,True,True,"Paitan Sur SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°48'46.63""N, 120°44'18.32""E"
+1783,left_project,Region 3,Nueva Ecija,30000000,True,True,True,"Colosboa SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°47'33.25""N, 120°43'21.97""E"
+1785,left_project,Region 3,Nueva Ecija,10000000,True,True,True,Macarse PIS (STW): Conversion to Solar-Powered with AI Monitoring System,"15°25'08.61""N 120°46'14.45""E"
+1787,left_project,Region 3,Nueva Ecija,15000000,True,True,True,Simimbaan SWIS: Conversion to Solar-Powered with AI Monitoring System,"15°49'56.17""N 120°42'14.69""E"
+1789,left_project,Region 3,Nueva Ecija,20000000,True,True,True,"Bibiclat CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°32'33.93""N 120°52'05.02""E"
+1791,left_project,Region 3,Nueva Ecija,30000000,True,True,True,Sabit PIP: Conversion to Solar-Powered with AI Monitoring System,"15°49'37.08""N 120°40'56.62""E"
+1793,left_project,Region 3,Nueva Ecija,10000000,True,True,True,Salagusog PIP: Conversion to Solar-Powered with AI Monitoring System,"15°48'42.12""N, 120°41'55.68""E"
+1795,left_project,Region 3,Nueva Ecija,15000000,True,True,True,Sitio Saranay PIP: Conversion to Solar-Powered with AI Monitoring System,"15°47'58.38""N,120°56'19.28""E"
+1797,left_project,Region 3,Nueva Ecija,15000000,True,True,True,Laur PIP: Conversion to Solar-Powered with AI Monitoring System,"15°34'54.0408''N, 121°9'30.9348''E"
+1799,left_project,Region 3,Nueva Ecija,20000000,True,True,True,"Macarse CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°25'10.53""N 120°45'52.53""E"
+1801,left_project,Region 3,Nueva Ecija,20000000,True,True,True,"Sitio Alurma SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°26'22.63""N, 121° 6'37.04""E"
+1803,left_project,Region 3,Nueva Ecija,10000000,True,True,True,"Bakod Bayan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°28'24.8""N, 121°2'20""E"
+1824,left_project,Region 3,Pampanga,10000000,True,True,True,"Sinipit Malaki SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°05'32.1""N 120°51'48.2""E"
+1826,left_project,Region 3,Pampanga,10000000,True,True,True,"Balanayaw-Calusa-Caballada SPIP : Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","15°05'22.1""N 120°51'26.3""E"
+1828,left_project,Region 3,Pampanga,15000000,True,True,True,"Cansinala SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14° 58' 48.95""N 120° 47' 51.46""E"
+1831,left_project,Region 3,Tarlac,15000000,True,True,True,"Lab CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°24'49.07""N, 120°29'35.16""E"
+1833,left_project,Region 3,Tarlac,15000000,True,True,True,"TASMORIS RIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°27'35.04""N, 120°44'27.38""E "
+1835,left_project,Region 3,Tarlac,15000000,True,True,True,"TARLAC GROUND WATER (PURA): Conversion to Solar-Powered 
+with AI Monitoring System","15°38'38.70""N, 120°40'20.34""E"
+1837,left_project,Region 3,Tarlac,15000000,True,True,True,"TARLAC GROUND WATER (CONCEPCION): Conversion to Solar-Powered 
+with AI Monitoring System","15°20'11.57""N, 120°41'14.85""E"
+1839,left_project,Region 3,Tarlac,15000000,True,True,True,"TARLAC GROUND WATER (VICTORIA): Conversion to Solar-Powered 
+with AI Monitoring System","15°37'3.62""N, 120°43'12.24""E"
+1841,left_project,Region 3,Tarlac,10000000,True,True,True,"TARLAC GROUND WATER (PANIQUI): Conversion to Solar-Powered 
+with AI Monitoring System","15°38'21.48""N, 120°33'27.00""E"
+1843,left_project,Region 3,Tarlac,10000000,True,True,True,"TARLAC GROUND WATER (LA PAZ): Conversion to Solar-Powered 
+with AI Monitoring System","15°29'12.90""N, 120°43'26.43""E"
+1845,left_project,Region 3,Tarlac,10000000,True,True,True,"TARLAC GROUND WATER (MONCADA): Conversion to Solar-Powered 
+with AI Monitoring System","15°43'20.48""N, 120°34'47.14""E"
+1847,left_project,Region 3,Tarlac,10000000,False,False,True,"TARLAC GROUND WATER (RAMOS): Conversion to Solar-Powered 
+with AI Monitoring System","15°40'56.78""""N, 120°38'35.24""""E"
+1849,left_project,Region 3,Tarlac,10000000,True,True,True,"TARLAC GROUND WATER (ANAO): Conversion to Solar-Powered 
+with AI Monitoring System","15°42'21.14""N, 120°38'16.33""E"
+1852,left_project,Region 3,Zambales,10000000,True,True,True,"Balaybay SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°54'2.78""N, 120°11'49.25""E"
+1854,left_project,Region 3,Zambales,10000000,True,True,True,"Guring-Guro SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°6'43.02""N, 120°4'2.93""E"
+1858,left_project,UPRIIS,Nueva Ecija,30000000,True,True,True,"PRIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°36'0.25""N, 121° 0'22.78""E"
+1860,left_project,UPRIIS,Nueva Ecija,30000000,True,True,True,"PRIS SPIP II: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°36'8.80""N, 121° 4'14.19""E"
+1862,left_project,UPRIIS,Nueva Ecija,30000000,True,True,True,"PBRIS EXTN SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°23'57.3""N 120°51'01.5""E"
+1864,left_project,UPRIIS,Nueva Ecija,30000000,True,True,True,"PBRIS EXTN SPIP II: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°24'09.5""N 120°51'48.5""E"
+1866,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Bigkis Patubigan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°11'25.0""N 120°58'15.0""E"
+1868,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Buga Sapang SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°11'03.5""N 120°57'48.4""E"
+1870,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Kadaluyan-Pag-Asa SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°10'50.3""N 120°56'00.5""E"
+1872,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Hacienda Kab SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°13'31.4""N 120°49'46.6""E"
+1874,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Sanitab SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°16'28.2""N 120°55'09.7""E"
+1876,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Garlang Anyatam SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°06'12.3""N 120°56'15.3""E"
+1878,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Galas Malayantoc SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°10'09.3""N 120°56'56.6""E"
+1880,left_project,UPRIIS,Nueva Ecija,10000000,True,True,True,"Bantog SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","15°12'21.6""N 120°56'06.2""E"
+1882,left_project,UPRIIS,Nueva Ecija,45000000,True,True,True,"PBRIS EXTN SPIP III: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°25'59.0""N 120°49'16.7""E"
+1884,left_project,UPRIIS,Nueva Ecija,45000000,True,True,True,"PBRIS EXTN SPIP IV: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°21'02.4""N 120°52'15.0""E"
+1886,left_project,UPRIIS,Nueva Ecija,45000000,True,True,True,"PBRIS EXTN SPIP V: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°26'22.0""N 120°45'27.2""E"
+1888,left_project,UPRIIS,Nueva Ecija,20000000,True,True,True,"PRIS SDC SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°43'34.9176''N, 121°0'5.3496''E"
+1890,left_project,UPRIIS,Nueva Ecija,20000000,True,True,True,"PRIS SDC SPIP II: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°43'36.1956''N, 121°0'1.9944''E"
+1892,left_project,UPRIIS,Nueva Ecija,25000000,False,False,True,"PRIS SDC SPIP III: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","
+15°43'36.26''N, 121°0'7.48''E"
+1944,left_project,Region 4A,Batangas,15000000,True,True,True,"Sitio Panagsagan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14° 9' 55.908""""N, 120° 39' 30.24""""E"""
+1959,left_project,Region 4A,Cavite,15000000,True,True,True,"Sitio Kalaanan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°11'16.57""N, 120°46'14.43""E"
+1962,left_project,Region 4A,Laguna,10000000,True,True,True,"Purok 3 San Benito SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14º12'22.37""N, 121º18'53.54""E"
+1964,left_project,Region 4A,Laguna,15000000,True,True,True,"Sta. Cruz RIS: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°11'46.19""N, 121°22'18.94""E"
+1966,left_project,Region 4A,Laguna,10000000,True,True,True,"Sta. Cruz RIS - Pila Area: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°15'09.3""N 121°21'07.7""E"
+1968,left_project,Region 4A,Laguna,15000000,True,True,True,"Sta. Cruz RIS - Pila Area: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°14′18.4″N, 121°21′41.3″E"
+1972,left_project,Region 4A,Quezon,15000000,True,True,True,"Barangay Bislian Munti SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°38'36.34""N, 121°56'50.15""E"
+1974,left_project,Region 4A,Quezon,15000000,True,True,True,"Barangay Camohaguin SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°54'49.22""N, 122° 9'34.78""E"
+1976,left_project,Region 4A,Quezon,15000000,True,True,True,"Barangay Mabunga SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°18'28.97""N 122°35'59.48""E"
+1978,left_project,Region 4A,Quezon,15000000,True,True,True,"Barangay Talaan Aplaya SPIP: Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","13°53'58.86""N, 121°33'35.18""E"
+1987,left_project,Region 4A,Rizal,15000000,True,True,True,"Sitio Lamuan Brgy. Quisao SPIP: Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","14°24'57.52""N 121°20'28.52""E"
+1989,left_project,Region 4A,Rizal,15000000,True,True,True,"Maybancal SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°32'10.04""N 121°14'33.18""E"
+1991,left_project,Region 4A,Rizal,15000000,True,True,True,"Pulong Munti, San Pedro SPIP: Establishment of Solar-Powered Pump Irrigation 
+Project with AI Monitoring System","14°29'56.92""N 121°14'21.00""E"
+1993,left_project,Region 4A,Rizal,15000000,True,True,True,"San Lorenzo CIS SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","14°29'09.83""N 121°17'48.21""E"
+1997,left_project,Region 4B,Marinduque,10000000,True,True,True,"Sta. Cruz SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°28'7""N, 122°2'59""E"
+2000,left_project,Region 4B,Occidental Mindoro,10000000,True,True,True,"Bantay Oksi SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°25'56.98""N, 121°2'14.38""E"
+2002,left_project,Region 4B,Occidental Mindoro,50000000,True,True,True,"Lubang Island SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","1. 13°50'41.50""N, 120°06'56.58""E
+2. 13°51'02.61""N, 120°06'32.52""E
+3. 13°48'49.02""N, 120°05'54.08""E
+4. 13°51'31.78""N, 120"
+2005,left_project,Region 4B,Oriental Mindoro,10000000,True,True,True,"Bulalacao SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°21'41""N, 121°19'41""E"
+2007,left_project,Region 4B,Oriental Mindoro,20000000,True,True,True,"San Teodoro SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°23'36.924""N, 121°2'56.136""E"
+2009,left_project,Region 4B,Oriental Mindoro,20000000,True,True,True,"Calapan City SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°23'30.534""N  121°7'52.026""E
+13°23'39.264""N 121°8'31.116""E"
+2011,left_project,Region 4B,Oriental Mindoro,20000000,True,True,True,"Calapan City SPIP 2: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°22'31.944""N 121°14'11.064""E"
+2013,left_project,Region 4B,Oriental Mindoro,20000000,True,True,True,"Pola SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°6'16.79""N, 121°24'42.9""E"
+2015,left_project,Region 4B,Oriental Mindoro,10000000,True,True,True,"Naujan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°14'47.52""N, 121°19'20.51""E"
+2017,left_project,Region 4B,Oriental Mindoro,20000000,True,True,True,"Naujan SPIP 2: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°17'20.33592""N, 121°9'55.01326""E"
+2019,left_project,Region 4B,Oriental Mindoro,10000000,True,True,True,"Naujan SPIP 3: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°14'32.8""N, 121°15'06.8""E"
+2021,left_project,Region 4B,Oriental Mindoro,20000000,True,True,True,"Naujan SPIP 4: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°17'31.032""N, 121°10'40.986""E"
+2023,left_project,Region 4B,Oriental Mindoro,10000000,True,True,True,"Roxas SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°36'42""N, 121°29'42""E"
+2025,left_project,Region 4B,Oriental Mindoro,10000000,True,True,True,"Bulalacao SPIP 2: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°22'53.90""N, 121°23'31.30""E"
+2028,left_project,Region 4B,Palawan,10000000,True,True,True,"Capinaan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","8°33'8.624""N, 117°15′58.736""E"
+2030,left_project,Region 4B,Palawan,10000000,True,True,True,"Araywan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","9°11'15.9""N, 118°09'59.1""E"
+2032,left_project,Region 4B,Palawan,10000000,True,True,True,"Malis SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","8°41'23.8""N, 117°41'25.9""E"
+2034,left_project,Region 4B,Palawan,10000000,True,True,True,"Labog SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","9°3'55.969""N, 118°3'28.167""E"
+2037,left_project,Region 4B,Romblon,10000000,True,True,True,"Looc SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°17'7.44""N, 121°58'9.24""E"
+2039,left_project,Region 4B,Romblon,10000000,True,True,True,"Odiongan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°21'46.85""N, 122°0'5.65""E"
+2043,left_project,Region 5,Camarines Sur,30000000,True,True,True,"RIIS-RIDA SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°28'49.5""N, 123°16'56.15""E"
+2045,left_project,Region 5,Camarines Sur,15000000,True,True,True,"Bagadion SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°38'29.2""N 123°02'54.9""E"
+2047,left_project,Region 5,Camarines Sur,15000000,True,True,True,"Catalotoan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°32'44.2""N 123°27'54.0""E"
+2049,left_project,Region 5,Camarines Sur,15000000,True,True,True,"HARBFA SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","13°30′24.34″N, 123°10′56.14″E"
+2051,left_project,Region 5,Camarines Sur,245000000,True,True,True,Libmanan PIS: Conversion to Solar-Powered with AI Monitoring System,"13°44'33.08""N, 122°59'27.04""E"
+2054,left_project,Region 5,Masbate,15000000,True,True,True,"Cawayan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°04'25.30""N 123°45'38.92""E"
+2056,left_project,Region 5,Masbate,15000000,True,True,True,"Nabongsoran SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°22'35.7456""N, 123°22'54.7896""E"
+2058,left_project,Region 5,Masbate,30000000,True,True,True,"Pulanduta SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","11°55'18.26""N 123°9'30.36""E
+11°55'43.99""N 123°9'21.81""E"
+2061,left_project,Region 5,Sorsogon,15000000,True,True,True,"Butag SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°38'10.6""N 123°56'25.7""E"
+2063,left_project,Region 5,Sorsogon,15000000,True,True,True,"Lumbang SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°56'20.5""N 123°38'21.8""E"
+2065,left_project,Region 5,Sorsogon,15000000,True,True,True,"Burabod SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°55'49.8""N 123°47'00.6""E"
+2067,left_project,Region 5,Sorsogon,30000000,True,True,True,"Dinapa SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°54'11.5""N 123°47'15.6""E"
+2069,left_project,Region 5,Sorsogon,30000000,True,True,True,"Tiris SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°57'10.1""N 124°07'43.0""E"
+2071,left_project,Region 5,Sorsogon,15000000,True,True,True,"San Roque Malbog SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°57'35.9""N 123°46'53.9""E"
+2075,left_project,Region 6,Aklan,10000000,True,True,True,"Agcawilan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","11°40'26.00""N, 122°18'12.40""E"
+2077,left_project,Region 6,Aklan,10000000,True,True,True,"Sitio Dalipe SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","11°41'40.4""N, 122°17'29.1""E"
+2080,left_project,Region 6,Antique,15000000,True,True,True,"Barusbus CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","11°46'02.30""N 121°55'50.36""E"
+2082,left_project,Region 6,Antique,10000000,True,True,True,"Flores SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","11°22'46.14""N 122°06'40.95""E"
+2084,left_project,Region 6,Antique,10000000,True,True,True,"Maradiona SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°51'55.14""N, 121°58'17.40""E"
+2086,left_project,Region 6,Antique,10000000,True,True,True,"Tipulan Dam SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°47'5.76""N, 122°1'19.98""E"
+2089,left_project,Region 6,Iloilo,15000000,True,True,True,"Tuburan - Aganan RIS: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°43'17.09""N, 122°29'14.81""E"
+2091,left_project,Region 6,Iloilo,15000000,True,True,True,"Dalid SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","11°06'31.1""N 122°32'22.5""E"
+2093,left_project,Region 6,Iloilo,15000000,True,True,True,"Sitio Paradise SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","11° 8'41.40""N, 122°49'44.31""E"
+2095,left_project,Region 6,Iloilo,15000000,True,True,True,"Langca SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°38'49.27""N, 122° 4'52.12""E"
+2098,left_project,Region 6,Negros Occidental,30000000,True,True,True,"Sumacawe Murcia SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°33'35.08""N, 123°0'45.06""E"
+2100,left_project,Region 6,Negros Occidental,10000000,True,True,True,"Matanguilon SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","9°50'29.20""N, 122°53'10.19""E"
+2102,left_project,Region 6,Negros Occidental,10000000,True,True,True,"Alangilan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°40'3.52""N, 123°6'3.38""E"
+2104,left_project,Region 6,Negros Occidental,10000000,True,True,True,"Sitio Lantawan SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°42'2.22""N, 123°9'21.48""E"
+2106,left_project,Region 6,Negros Occidental,15000000,True,True,True,"Sitio Lantawan 2 SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","10°42'10.11""N, 123°9'24.97""E"
+2110,left_project,Region 7,Bohol,15000000,True,True,True,"Malinao IS Katipunan Area SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°53'21.35""N, 124°21'17.64""E"
+2112,left_project,Region 7,Bohol,15000000,True,True,True,"Mabini-Cayacay SRIP Cabidian Area SPIP: Establishment of Solar Pump Irrigation 
+Project with AI Monitoring System","9°53'1.01""N, 124°28'56.26""E"
+2114,left_project,Region 7,Bohol,15000000,True,True,True,"Mabini-Cayacay SRIP Cayacay Area SPIP: Establishment of Solar Pump Irrigation 
+Project with AI Monitoring System","9°53'21.17""N, 124°28'51.64""E"
+2117,left_project,Region 7,Cebu,15000000,True,True,True,"Lingatong SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°38'46.58""N, 123°25'22.03""E"
+2119,left_project,Region 7,Cebu,15000000,True,True,True,"Cansalo-ay SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°36'25.36""N, 123°24'14.52""E"
+2121,left_project,Region 7,Cebu,14000000,True,True,True,"Kampoot SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°46'6.02""N, 123°53'30.25""E"
+2123,left_project,Region 7,Cebu,20000000,True,True,True,"Sibago SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°15'32.37""N, 123°39'24.52""E"
+2125,left_project,Region 7,Cebu,15000000,True,True,True,"Calmante SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°39'12.14""N, 124°29'28.36""E"
+2127,left_project,Region 7,Cebu,15000000,True,True,True,"Daan Secante SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°39'43.80""N, 124°29'15.28""E"
+2129,left_project,Region 7,Cebu,18000000,True,True,True,"Moabog SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10° 44'21.60""N, 124°31'16.80""E"
+2131,left_project,Region 7,Cebu,15000000,True,True,True,"Candulawan SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10° 17'11.79""N, 123°49'29.92""E"
+2133,left_project,Region 7,Cebu,20000000,True,True,True,"Napo SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°5'22.47""N, 123°35'56.29""E"
+2135,left_project,Region 7,Cebu,20000000,True,True,True,"Siningbahan SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°57'49.66""N, 123°32'55.68""E"
+2137,left_project,Region 7,Cebu,20000000,True,True,True,"Cambigong SPIP Extension: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°32'27.74""N, 123°19'26.36""E"
+2139,left_project,Region 7,Cebu,15000000,True,True,True,"Alegria SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°41'22.19""N, 123°50'26.21""E"
+2141,left_project,Region 7,Cebu,20000000,True,True,True,"Nug-as III SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°43'25.84""N, 123°26'58.31""E"
+2143,left_project,Region 7,Cebu,20000000,True,True,True,"Camburoy SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°29'5.82""N, 123°20'38.91""E"
+2145,left_project,Region 7,Cebu,30000000,True,True,True,"Jumangpas SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°30'40.00""N, 123°20'14.00""E"
+2147,left_project,Region 7,Cebu,15000000,True,True,True,"Can-abujon SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°58'49.98""N, 123°27'38.08""E"
+2149,left_project,Region 7,Cebu,20000000,True,True,True,"Cabungahan SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°12'21.16""N, 123°43'22.67""E"
+2151,left_project,Region 7,Cebu,15000000,True,True,True,"Kulansihan SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°43'5.41""N, 123°22'16.52""E"
+2153,left_project,Region 7,Cebu,15000000,True,True,True,"Bitoon SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","11°13'38.03""N, 124°0'32.70""E"
+2155,left_project,Region 7,Cebu,10000000,True,True,True,"Laum Tabay CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°01'34.11""N, 123°24'58.48""E"
+2157,left_project,Region 7,Cebu,15000000,True,True,True,"Tindog CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","11°7'21.18""N, 124°0'6.63""E"
+2159,left_project,Region 7,Cebu,10000000,True,True,True,"Anislag CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°43'51.32""N, 123°23'14.25""E"
+2161,left_project,Region 7,Cebu,15000000,True,True,True,"Nangka SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°41'15.28""N 123°25'33.58""E"
+2163,left_project,Region 7,Cebu,16000000,True,True,True,"Cerdeña SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","9°40'36.53""N, 123°24'16.34""E"
+2165,left_project,Region 7,Cebu,12000000,True,True,True,"Tubod-Dugoan SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°1'28.12""N, 123°30'52.68""E"
+2167,left_project,Region 7,Cebu,20000000,True,True,True,"Upper Sudlon II CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°23'9.95""N, 123°47'9.70""E"
+2169,left_project,Region 7,Cebu,20000000,True,True,True,"Sudlon I CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","10°21'39.10""N 123°46'55.09""E"
+2173,left_project,Region 8,Northern Samar,200000000,True,True,True,"Catubig PIS: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","12°26'55.94""N 125°02'28.69""E"
+2180,left_project,Region 9,Zamboanga Del Sur,30000000,True,True,True,"SAN ISIDRO SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°29'16.3""N, 123°19'53.1""E
+"
+2182,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"REGLA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°44'6.27""N, 123°20'53.09""E
+
+"
+2184,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"LACIRA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°50'27.91""N, 123°16'49.75""E
+"
+2186,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"BOGWAC CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°43'26.04""N, 123°18'6.68""E
+"
+2188,left_project,Region 9,Zamboanga Del Sur,10000000,True,True,True,"BUBURAY PUROK 8 SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°29'56.17""N, 123°21'38.98""E
+"
+2190,left_project,Region 9,Zamboanga Del Sur,10000000,True,True,True,"BUBURAY PUROK 1 SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°30'22.65""N, 123°22'4.72""E
+"
+2192,left_project,Region 9,Zamboanga Del Sur,10000000,True,True,True,"BUBURAY PUROK 10 SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°30'19.68""N, 123°21'39.77""E
+"
+2194,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"BALANAGAN DIMATALING SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°29'35.36""N, 123°20'38.79""E
+"
+2196,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"SEKABADA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°45'34.11""N, 123°18'45.04""E
+"
+2198,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"MALA A TIGUHA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°43'10.68""N, 123°12'7.06""E
+"
+2200,left_project,Region 9,Zamboanga Del Sur,20000000,True,True,True,"DAGUM TIGUHA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°42'42.51""N, 123°12'54.13""E
+"
+2207,left_project,Region 10,Misamis Occidental,10000000,True,False,True,"BALMS SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°37'25.36""""N, 123°38'49.85""""E"""
+2209,left_project,Region 10,Misamis Occidental,10000000,True,False,True,"CASUSAN SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°24'5.22""""N, 123°49'37.63""""E"""
+2211,left_project,Region 10,Misamis Occidental,10000000,True,False,True,"CKLP SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°35'1.92""""N, 123°44'26.51""""E"""
+2213,left_project,Region 10,Misamis Occidental,10000000,True,True,True,"MOHON SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°22'15.55""N, 123°50'6.55""E"
+2215,left_project,Region 10,Misamis Occidental,10000000,True,True,True,"MISOM SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°37'25.26""N, 123°38'35.04""E"
+2218,left_project,Region 10,Misamis Oriental,100000000,True,False,True,"KIBUNGSOD, CABANTIAN, CABUBUHAN, CALIN-UBAN, LILO & BINALBALAN SPIP: 
+Establishment of Ten (10) Units of Solar Pump Irrigation Project 
+with AI Monitoring System","1. 9° 0'26.98""""N, 125°10'42.50""""E   
+2. 8°59'43.10""""N, 125°13'0.48""""E    
+3. 9° 0'50.23""""N, 125°12'10.12""""E   
+4. 8°59'5"
+2221,left_project,Region 10,Lanao del Sur,35000000,True,True,True,"KAPAI SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°05'30.51""N,124°22'54.52""E 8°05'34.35""N, 124°23'10.41""E"
+2226,left_project,Region 10,Bukidnon,15000000,True,False,True,"Nabag-oc SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°58'12.74""""N 125°11'22.31""""E"""
+2235,left_project,Region 11,Davao de Oro,10000000,True,True,True,"BASAK SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°38'21""N, 126°01'06''E"
+2237,left_project,Region 11,Davao de Oro,10000000,True,True,True,"BATUTU RIVER SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°40'50.14""N, 126°3'59.52""E"
+2239,left_project,Region 11,Davao de Oro,10000000,True,True,True,"BAWANI SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°31'59.58""N, 125°58'18.23""E"
+2241,left_project,Region 11,Davao de Oro,10000000,True,True,True,"NUEVO ILOCO SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°52'56""N, 125°54'47""E"
+2243,left_project,Region 11,Davao de Oro,10000000,True,True,True,"SAN MIGUEL AGUIBAWA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°39'1.51""N, 126°08'4.29""E"
+2245,left_project,Region 11,Davao de Oro,10000000,True,True,True,"SAN MIGUEL UPPER TINGALE SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°36'33.48""N, 126°5'33.77""E"
+2247,left_project,Region 11,Davao de Oro,10000000,True,True,True,"UPPER TINGALE-SAN MIGUEL SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°40'43.45""N, 126°2'36.46""E"
+2252,left_project,Region 11,Davao Oriental,10000000,True,False,True,"ALEGRIA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°45'30.0""""N 126°27'43.4""""E"""
+2254,left_project,Region 11,Davao Oriental,10000000,True,True,True,"LUPON BANAYBANAY SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°59'03.8""N 126°00'18.5""E"
+2256,left_project,Region 11,Davao Oriental,10000000,True,True,True,"TIBALAWAN SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°54'47.9""N 125°59'52.2""E."
+2258,left_project,Region 11,Davao Oriental,10000000,True,True,True,"TAYTAYAN CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°43'55.84""N 126°25'55.65""E."
+2261,left_project,Region 11,Davao del Norte,10000000,True,True,True,"SAN MIGUEL SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°29'00.34""N, 125°41'32.04""E"
+2263,left_project,Region 11,Davao del Norte,10000000,True,True,True,"TALOMO SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°31'18""N, 125°42'46""E"
+2265,left_project,Region 11,Davao del Norte,10000000,True,True,True,"MINTAO BACALI SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°26'56.29""N, 125°40'20.60""E"
+2267,left_project,Region 11,Davao del Norte,10000000,True,True,True,"SAN MIGUEL DUJALI SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","7°26'56.90""N, 125°39'55.00""E"
+2270,left_project,Region 11,Davao del Sur,10000000,True,True,True,"MABUNGA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6° 44' 10.74""N, 125° 20' 9.17""E"
+2272,left_project,Region 11,Davao del Sur,10000000,True,True,True,"NEW SILAY SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°42'42.2""N, 125°13'26.5""E"
+2274,left_project,Region 11,Davao del Sur,10000000,True,True,True,"SAN JOSE SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°42'45.3""N, 125°15'00.9""E"
+2276,left_project,Region 11,Davao del Sur,10000000,True,True,True,"CEBUZA CIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°41'21.0""N, 125°13'05.0""E"
+2278,left_project,Region 11,Davao del Sur,10000000,True,True,True,"MAL RIS: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°40'19.97""N, 125°12'22.76""E"
+2282,left_project,Region 12,Maguindanao del Sur,10000000,True,False,True,"KAYAKAYA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°50'58.98""""N, 124°33'27.81""""E"""
+2284,left_project,Region 12,Maguindanao del Sur,50000000,True,True,True,"Liong SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Site 1: 7°02'21.5158""""N, 124°28'25.1918""""E        
+Site 2: 7°02'27.0154""""N, 124°28'33.4919""""E        
+Site 3: 7°02'17.11"
+2286,left_project,Region 12,Maguindanao del Sur,50000000,True,True,True,"Kalipapa SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Barangay Kalipapa
+Site 1: 7°04'10.7742""""N, 124°27'11.4467""""E
+Site 2: 7°04'02.9467""""N, 124°27'12.5500""""E
+Site 3: 7°03'53."
+2289,left_project,Region 12,South Cotabato,10000000,True,False,True,"San Felipe - Calalima SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°32'8.78""""N, 124°48'22.08""""E"""
+2291,left_project,Region 12,South Cotabato,10000000,True,True,True,"BUAYAN SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°12'40.1""N 125°13'10.3""""E"""
+2294,left_project,Region 12,Sarangani,10000000,True,True,True,"MINDUPOK SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°05'44.7""N 124°25'21.6""""E"""
+2297,left_project,Region 12,Sultan Kudarat,40000000,True,True,True,"MALINGON SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°40'53.62""""N, 124°46'30.48""""E
+6°40'52.88""N, 124°46'20.46""""E"""
+2299,left_project,Region 12,Sultan Kudarat,10000000,True,True,True,"Sampao SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°37'19.4""N 124°37'34.2""""E"""
+2301,left_project,Region 12,Sultan Kudarat,10000000,True,False,True,"SIGAYAN SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","6°50'28.77""""N, 124°35'9.47""""E"""
+2305,left_project,Region 13,Agusan del Sur,20000000,True,True,True,"AGUSAN SUR MAGKASAMA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°33'06.6""N, 125°50'19.7""E "
+2307,left_project,Region 13,Agusan del Sur,20000000,True,True,True,"GUADALUPE SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Site 1- 8°35'4.43""N, 125°41'39.19""E 
+Site 2- 8°35'4.67""N, 125°41'49.41""E "
+2309,left_project,Region 13,Agusan del Sur,100000000,True,True,True,"AZPETIA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Site 1- 8°38'13.2""N 125°56'49.6""E
+Site 2 -8°38'11.7""N 125°56'58.7""E
+Site 3- 8°38'15.0""N 125°56'59.8""E
+Site 4- 8°37'60.0"""
+2311,left_project,Region 13,Agusan del Sur,15000000,True,True,True,"ODMAS SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8°37'35.17""N, 125°44'43.59""E"
+2313,left_project,Region 13,Agusan del Sur,30000000,True,True,True,"BAYUGAN ORGANIC SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Site 1- 8°45'19.60""N, 125°44'35.49""E
+Site 2- 8°45'19.60""N, 125°44'28.03""E"
+2315,left_project,Region 13,Agusan del Sur,15000000,False,False,True,"LATERAL J-SIMULAO SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8˚8'16.66""N, 126˚0'13.90""E"
+2317,left_project,Region 13,Agusan del Sur,40000000,True,True,True,"Buenasuerte Gibong SPIP: Establishment of Solar-Powered Pump Irrigation Project 
+with AI Monitoring System","8°24'59.18""N 125°56'20.20""E"
+2320,left_project,Region 13,Surigao del Sur,20000000,False,False,True,PALASAO SPIP: Establishment of Solar Pump Irrigation Project with AI Monitoring System,"Site 1- 9˚17'19.73""N, 125˚58' 45.90""E 
+Site 2- 9˚17'34.38""N, 125˚59'17.74""E"
+2322,left_project,Region 13,Surigao del Sur,20000000,True,True,True,"PARMATICA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Site 1- 9˚19' 54.39""N, 125˚57'31.26""E 
+Site 2- 9°19'22.22""N, 125°57'20.59""E"
+2324,left_project,Region 13,Surigao del Sur,50000000,False,False,True,"TISIBONPA SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","Site 1- 9˚ 18' 26.80""N, 125˚ 56' 0.22""E
+Site 2- 9˚ 18' 52.89""N, 125˚ 56' 0.57""E"
+2326,left_project,Region 13,Surigao del Sur,50000000,False,False,True,"TARUSAN PCIS: Establishment of Solar Pump Irrigation Project
+with AI Monitoring System","8˚20' 41.96""N, 126˚17' 47.71""E"
+2328,left_project,Region 13,Surigao del Sur,50000000,False,False,True,"BITOON SPIP: Establishment of Solar Pump Irrigation Project 
+with AI Monitoring System","8˚22'22.22""N, 126˚19'26.14""E"
+2343,left_project,Cordillera Administrative Region,Benguet,5000000,True,True,True,"Taya SIP: Procurement/Delivery/Installation of Pipelines and Construction of Canal 
+& Terminal Structures","16° 30' 56.45"" N, 120°  29' 32.95"" E
+16° 31' 42.95"" N, 120°  29' 21.32"" E"
+2345,left_project,Cordillera Administrative Region,Benguet,3700000,True,True,True,Alang Bayoyo SIP: Procurement/Delivery/Installation of Pipelines; Construction of Pumphose and Installation of Pumpset and Construction of Terminal Structures,"Proposed intake, pumphouse, & start of pipeline 01 & 02 @ 16°  46' 2.70"" N, 120°  52' 24.36"" E, end of pipeline 01 @ 16°"
+2348,left_project,Cordillera Administrative Region,Mountain Province,8700000,True,True,True,"Nongob -Fanayan SIP: Construction of Intake, Canal Structures and Canal Lining",Sta.0+000-Sta.0+003(HDPE Pipeline)                                                                                      
+2352,left_project,Region 2,Batanes,4000000,True,True,True,"Basco SIP: Construction of 1 Unit Rain Collector, HDPE Pipe Lining, 
+Painting Works and Waterproofing (Phase 2)","20°25'52.81""N,  121°58'1.98""E"
+2355,left_project,Region 2,Nueva Vizcaya,6000000,True,True,True,"Mapalyao SIP: Phase 2: Construction of Supplemental Diversion Works, 
+Canalization Work (Sta. 4+298 - Sta. 6+110 MC & Lateral canals), Canal Structures, 
+Cable Pipelines and Proc. & Instal. of HDPE Pipelines (Sta. 4+750 - Sta. 4+980 MC)","Lat A
+START : 16°28'9.58""N, 121°15'12.20""E
+END :  16°28'18.28""N, 121°15'16.79""E
+Lat B
+START : 16°28'24.20""N, 121°15'21.0"
+2358,left_project,Region 2,Quirino,6600000,True,True,True,"Ditabuan River - San Ramon SIP: Construction of Intake, Pump House, Canal Lining and Canal Structures; Furnishing and Installation of Solar Panels","16°26'51.45""N, 121°40'53.41""E"
+2362,left_project,Region 3,Nueva Ecija,9600000,True,True,True,Columbitin SWIP: Construction of Small Water Impounding Project,"15°49'04.97""N 120°43'09.25""E"
+2365,left_project,Region 3,Zambales,7000000,True,True,True,"Siminublan CIP: Construction of Diversion Works and Canal System 
+Brgy. Siminublan, San Narciso, Zambales","14°59'22.34""N, 120° 7'26.48""E"
+2369,left_project,Region 4A,Quezon,16600000,True,True,True,Tayabas SIP: Construction of Diversion Works and Canal System,"DW 1- 14°04'0.42""N, 121°35'41.27""E
+MC 1
+start 14°04'0.42""N, 121°35'41.27""E
+end 14°03'55.03""N, 121°35'41.51""E
+DW 2- 14°03"
+2373,left_project,Region 4B,Occidental Mindoro,6600000,True,True,True,"MAMARA SIP: Construction of Canal Lining and Canal Structures from 0+000 to 
+Sta. 0+500","Start: 13°22'05.93""N, 120°38'19.99""E
+End:13°22'05.71""N, 120°38'29.56""E"
+2376,left_project,Region 4B,Palawan,10000000,True,True,True,"Ransang SIP: Construction of Canal Lining and Canal Structures at 
+Sta. 0+000.00-0+600.00, Main Canal","Dam Tower: 8°51'53.28""N,117°34'14.17""E
+
+Main Canal Start: 8°51'52.09""N,117°34'13.60""E
+Main Canal End: 8°51'53.82""N,117°3"
+2380,left_project,Region 5,Camarines Sur,2000000,True,True,True,Sigamot CIP: Construction of Checkgate (Sta. 0+000.00) - (Phase 2),"13°42′26.57″ N, 122° 59′12.95″ E"
+2383,left_project,Region 5,Albay,1300000,True,True,True,"San Fernando-San Andres SIP: Construction of Canal Structures and 
+Canalization Works at Main Canal (0+000 - 0+150)","Start:   13°15'55.18""N,  123°46'43.15""E                                                                                 "
+2385,left_project,Region 5,Albay,1300000,True,True,True,"Matnog-Alcala SIP: Construction of Canal Structures and Canalization Works at 
+Main Canal (0+000 - 0+150)","13°10'54.04""N, 123°42'25.93""E"
+2390,left_project,Region 5,Masbate,12000000,True,True,True,"CALPI SIP: Improvement of Existing Brush Dam, Construction of Canal Structures 
+and Canalization Works at Sta. 0+000 - 1+390 of Main Canal","12°56'51.6""N, 123°07'00.5""E"
+2394,left_project,Region 6,Negros Occidental,6600000,True,True,True,Palala Daku CIP: Construction of Canal and Canal Structures,"Start: 10.665514°, 123.332004° End: 10.675003°, 123.336433°"
+2397,left_project,Region 6,Iloilo,10000000,True,True,True,Balunos CIP: Construction of Diversion Works and Canal Structures,"Start: 11°01'43.7""N 122°43'25.9""E
+End: 11°01'44""N 122°43'28.3""E"
+2402,left_project,Region 7,Negros Oriental,700000,True,True,True,"Cangabo SIP: Construction of Canal & Canal Structures (For Completion) 
+(Sta. 1+035 - 1+152)","Start: 10°04'49.19""N 123°12'16.93""E
+End  : 10°04'47.38""N 123°12'20.92""E"
+2404,left_project,Region 7,Negros Oriental,4000000,True,True,True,Samac-Abis SIP: Construction of Canal & Canal Structures (Sta. 0+114 - 0+820),"Start: 9°45'9.36""N, 122°57'52.38""E
+"
+2406,left_project,Region 7,Negros Oriental,4000000,True,True,True,Owacan-Pacuan SIP: Construction Canal & Canal Structures (Sta. 0+440 - 1+190)," Start: 10° 1'29.09""N, 123° 6'1.08""E
+ End: 10°1'10.16""N, °5'40.03""E
+"
+2409,left_project,Region 7,Siquijor,7900000,True,True,True,"Habangan-Lower Cang-apa SIP: Construction of Diversion Works, Canal Structures 
+and Concrete Canal Lining
+Check Dam - 1 unit & Intake - 2 units
+Canalization (MC at  Sta.0+000 to Sta.0+060, MC-1 at Sta.0+000 to Sta.0+240, 
+Lateral A at MC-1 Sta.0+000 to Sta.0+240, Lateral B at MC-1 Sta.0+000 to 
+Sta.0+240, MC-2 Sta.0+000 to Sta.0+258, Sta.0+270 to Sta.0+500, Sta.0+512 
+to Sta.0+523, Sta.0+534 to Sta.0+640, Sta.0+660 to Sta.0+700 and Lateral A1 
+at MC-2 Sta.0+000 to Sta.0+100)
+Canal Structures (Turn-out - 2 units, Stilling  Basin - 3 units, Turn-in - 1 unit, 
+Road Crossing - 1 unit, Cut & Cover - 1 unit and Concrete Elevated Flume from Sta.0+258 to Sta.0+270,  Sta.0+523 to Sta.0+534)","Diversion Works: 9°11'16.15"" N, 123°36'35.64"" E
+
+Start: 9°11'16.15"" N, 123°36'35.64"" E
+End: 9°11'9.85"" N, 123°36'42.3"" E"
+2413,left_project,Region 8,Northern Leyte,3600000,True,True,True,Langit CIP: Improvement of Canal System,"Start - 11° 13' 14.624"" N, 124° 54' 5.93"" E
+End -   11° 13' 18.98"" N, 124° 54' 9.220"" E"
+2415,left_project,Region 8,Northern Leyte,4000000,True,True,True,Burabod-Anibongon CIP: Construction/Improvement of Canal System,"Start - 11° 11' 16.21"" N, 124° 43' 30.14"" E
+End - 11° 11' 22.38"" N, 124° 43' 33.22"" E"
+2417,left_project,Region 8,Northern Leyte,9000000,True,True,True,Tabion CIP: Protection Works of Cut & Cover (Sta. 0+000 - 0+200),"Start - 11° 19' 8.23"" N, 124° 32' 17.37"" E
+End - 11° 19' 13.56"" N, 124° 32' 13.556"" E"
+2421,left_project,Region 9,Zamboanga Sibugay,10000000,True,True,True,"Candiis SIP: Construction of Diversion Structure, Canalization and Canal Structures","Diversion: 7°37'47.67""N, 123° 0'59.06""E
+Closed Conduit: Start:7° 37' 46.9596"" N, 123° 0' 59.4072"" E End:7° 37' 46.3476"" "
+2424,left_project,Region 9,Zamboanga Del Sur,6600000,True,True,True,"Moradje-Ebarle SIP: Continuation of the Construction of Canal Lining and 
+Canal Structures","Start: 8°14'42.48""N, 123°32'52.85""E
+End:  8°14'42.04""N, 123°32'30.33""E"
+2428,left_project,Region 10,Bukidnon,16600000,True,True,True,Baguic-ican SIP: Construction of Irrigation Facilities,"7°50'15.12""N 124°52'19.38""E"
+2432,left_project,Region 11,Davao City,10000000,True,True,True,"Bantol PIP: Provision of one (1) unit 10 hp Solar Powered Pump Irrigation Systems 
+& HDPE Appurtenant  Irrigation Facilities to efficiently irrigate approximately 
+10 hectares of service area","Pump: 7.307463°N, 125.337803°E
+Start: 7.307469°N, 125.337792°E
+End: 7.306896°N, 125.336241°E
+"
+2435,left_project,Region 11,Davao Occidental,6600000,True,True,True,Kapliko Creek - North Lamidan CIP: Construction of Diversion Dam and its Appurtenances,"Start: 6.120608°N, 125.612703°E
+End: 6.117647°N, 125.630014°E"
+2441,left_project,Region 2,Cagayan,5000000,True,True,True,Magapit Pump Irrigation System: Construction of Canal Lining and Canal Structures,"Start 18°18'2.44"" N, 121°46'20.82"" E
+End  18°18'3.62"" N, 121°47'18.00"" E
+
+Start 18°17'56.66"" N, 121°47'16.23"" E
+End 18°1"
+2443,left_project,Region 2,Cagayan,5000000,True,True,True,"Zinundungan River Irrigation System: Construction of Canal Lining and 
+Canal Structures","start 18° 6'13.17""N, 121°33'5.87""E                                                                                      "
+2446,left_project,Region 2,Nueva Vizcaya,20000000,True,True,True,NVBIS: Construction of Canal Lining & Canal Structures,"SOLAR:  16°37'32.92""N, 121°15'41.66""E
+LINING: START :  16°37'33.29""N, 121°15'41.57""E
+END :  16°38'17.84""N, 121°15'53.17"""
+2449,left_project,Region 2,Quirino,20000000,True,True,True,"Addalam River Irrigation System (ADRIS): Construction of Canal Lining and 
+Canal Structures along J Extension","Start: 16°29'49.41""N, 121°39'12.63""E End: 16°30'29.59""N, 121°39'46.94""E
+16°29'50.50""N 121°39'15.99""E
+16°29'49.15""N 121°3"
+2453,left_project,MARIIS,Isabela,30000000,True,True,True,"Magat-RIS: Construction of Canal Extension and Appurtenant Structures at RM3 Extension (620 meters), including the Provision and Installation of 1 Unit 
+Modernized Submersible Pumping System","Site Location 1: 17°00'36.00""N, 121°46'17.32""E
+Site Location 2: 17°00'34.40""N, 121°46' 17.17""E"
+2455,left_project,MARIIS,Isabela,10000000,True,True,True,"Magat-RIS: Construction of Canal Extension and Appurtenant Structures 
+at Burgos, Isabela","Site Location:  17°4'33.06""N, 121°44'8.79""E"
+2457,left_project,MARIIS,Isabela,10000000,True,True,True,"Magat-RIS: Construction of Canal Extension and Appurtenant Structures 
+at Quirino, Isabela","Site Location: 17°9'7.59""N, 121°45'52.27""E"
+2461,left_project,Region 5,Camarines Sur,40000000,True,True,True,"Cagaycay RIS: Construction of Palale Checkgate (Sta. 0+000.00), 
+Main Canal (Sta. 0+000.00 - 1+000.00), and other Appurtenant Structures; Supply/Delivery/Installation/Testing/Commissioning of 2-units 
+Solar Powered Pump, Engine, and Accessories and other Appurtenant Structures","CHECKGATE:  13°42'28.80""N, 123°31'37.37""E
+MAIN CANAL:
+START:  13°42'28.98""N, 123°31'37.13""E
+END: 13°42'40.23""N, 123°32'0"
+2463,left_project,Region 5,Camarines Sur,10000000,True,True,True,"Cagaycay RIS: Construction of Diversion Works (Sta. 0+000.00), Main Canal 
+(Sta. 0+000.00 - 0+755.00), and other Appurtenant Structures","Cagaycay RIS: Construction of Diversion Works (Sta. 0+000.00) Lat: 13°42'41.16""N, Long: 123°29'16.28""E , Canal and Canal"
+2467,left_project,Region 12,Maguindanao,25000000,True,True,True,"Alip RIS: Construction of Check Gate (Sedada),  1.175-km Canal Lining at 
+Sta. 0+000 - 1+175 and 4-unit Canal Structures","Latitude:  6°47'0.17""N
+Longitude: 124°50'26.06""E"
+2469,left_project,Region 12,Maguindanao,25000000,True,True,True,"Kabulnan RIS: Construction of stream check, 1.5 km Canal Lining at 
+Sta. 0+000-1+500 and 5 unit Canal Structures","Latitude:    6°50'45.79""N
+Longitude: 124°34'8.50""E"
+785,right_only,Region 2,Quirino,2000000,True,True,True,Luttuad CIS: Improvement of Service Road at Sta. 0+000.00 - Sta. 0+165.10. ,"Start: 16°35'5.24""N, 121°31'30.09""E, End: 16°34'59.97""N, 121°31'30.65""E"
+1616,right_only,Region 2,Cagayan,500000000,True,True,True,"Mamil Pump Irrigation Project: CONSTRUCTION OF REMAINING WORKS FOR INTAKE STRUCTURE, PUMPHOUSE  at 17°34'28.791""N, 121°4","PUMPHOUSE  at 17°34'28.791""N, 121°44'47.919""E; SWITCHING STATION at 17° 33' 06.061""N, 121° 40' 50.398""E"
+1618,right_only,Region 2,Cagayan,200000000,True,True,True,"CATUGAN PUMP IRRIGATION PROJECT: CONSTRUCTION OF INTAKE STRUCTURE AND PUMPHOUSE 18° 07' 47.589""N, E121° 39' 46.718""E","PUMPHOUSE 18° 07' 47.589""N, 121° 39' 46.718""E"
+1671,right_only,Region 2,Isabela,200000000,True,True,True,Santa Maria Pump Irrigation Project: Construction of Irrigation Facilities (Lateral A Sta. 6+440 to Sta. 7+744 and Later,"17°28'20.70""N, 121°44'58.14""E "

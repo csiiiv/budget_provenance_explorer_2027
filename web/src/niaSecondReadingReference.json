@@ -1,0 +1,71 @@
+{
+  "page": "https://budget.bettergov.ph/senate/2027/nia",
+  "summarySource": "https://budget-assets.bettergov.ph/senate/2027/r2/nia/summary.json",
+  "builtAt": "2026-12-09T12:03:15Z",
+  "annexSha256": "3cfe5b62d52c6a2a211b2f04620589c33963fa75cfbf460d486ca21a8dd8ce16",
+  "status": {
+    "cut": { "count": 149, "nep_php": 16500000, "house_php": 5759000000, "senate_php": 0 },
+    "reduced": { "count": 3, "nep_php": 4000000, "house_php": 34000000, "senate_php": 22000000 },
+    "raised": { "count": 8, "nep_php": 1414000000, "house_php": 784000000, "senate_php": 1830500000 },
+    "added": { "count": 109, "nep_php": 0, "house_php": 0, "senate_php": 3886100000 },
+    "restored": { "count": 9, "nep_php": 792276000, "house_php": 0, "senate_php": 792276000 },
+    "renamed": { "count": 657, "nep_php": 9967205000, "house_php": 11374405000, "senate_php": 11374405000 },
+    "unchanged": { "count": 11, "nep_php": 45900000, "house_php": 47900000, "senate_php": 47900000 },
+    "nep_only": { "count": 176, "nep_php": 5358300000, "house_php": 0, "senate_php": 0 }
+  },
+  "agencyStatement": {
+    "verifiedAt": "2026-12-09",
+    "summary": "NIA (Dec 2026): the Senate introduced six new projects (3 NIS at comrep totaling ₱150M; 3 pump irrigation at 2nd reading totaling ₱205M), restored the NEP by removing GAB increases, and reflected non-editorial description revisions as equal increase/decrease entries of ₱4,323,555,000 with no net budgetary effect; a pre-second-reading correction/realignment moved ±₱150M.",
+    "claims": [
+      {
+        "id": "sixNewProjects",
+        "claim": "Six new projects: 3 NIS at comrep (₱150M) + 3 pump irrigation at 2nd reading (₱205M)",
+        "verdict": "verified",
+        "evidence": "2R − NEP = ₱355,000,000, split exactly: NIS +₱150M, Pump +₱205M, all other sub-programs ±0"
+      },
+      {
+        "id": "nis150",
+        "claim": "3 NIS projects totaling ₱150M added in comrep",
+        "verdict": "verified",
+        "rows": [
+          "senate_a3:p13:r204",
+          "senate_a3:p13:r205",
+          "senate_a3:p13:r206"
+        ],
+        "amountPhp": 150000000
+      },
+      {
+        "id": "pump205",
+        "claim": "3 pump irrigation projects totaling ₱205M added in 2nd reading",
+        "verdict": "verified",
+        "rows": [
+          "senate_second_reading_a4:p48:r990",
+          "senate_second_reading_a4:p48:r991",
+          "senate_second_reading_a4:p60:r1221"
+        ],
+        "amountPhp": 205000000,
+        "evidence": "Gross 2R additions of ₱275M across 10 rows minus ₱70M committee-report drops (5 swapped SPIP lines) net to ₱205M"
+      },
+      {
+        "id": "equalIncDec",
+        "claim": "Equal increases and decreases of ₱4,323,555,000 each, no net budgetary effect",
+        "verdict": "verified",
+        "amountPhp": 4323555000,
+        "evidence": "Annex decrease column ₱10,066,055,000 − GAB-introduced removals ₱5,742,500,000 = ₱4,323,555,000; 341 same-amount rows print both inc and dec (₱4,270,055,000 each side), plus reduced/raised partials and NEP-origin removals"
+      },
+      {
+        "id": "realignment150",
+        "claim": "Pre-2nd-reading correction and realignment with impact of ±₱150M",
+        "verdict": "verified",
+        "amountPhp": 150000000,
+        "evidence": "CR → 2R printed column deltas: increase +₱355,000,000 (₱205M new SPIP + ₱150M realigned in), decrease −₱150,000,000 (realigned out)"
+      },
+      {
+        "id": "nepRestoration",
+        "claim": "Senate restored the NEP version by removing GAB increases including GAB-introduced projects",
+        "verdict": "verified",
+        "evidence": "145 GAB-introduced House lines (₱5,742,500,000) removed; 108 NEP-linked insertions worth ₱4,311,376,000 restored at Senate; 672 chains unchanged NEP = GAB = 2R (₱11,460.8M)"
+      }
+    ]
+  }
+}

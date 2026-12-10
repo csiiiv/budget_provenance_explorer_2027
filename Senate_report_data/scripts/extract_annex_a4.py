@@ -8,12 +8,14 @@ context, same FAP fund-row handling — wrapped in our snapshot envelope with
 per-row provenance (pdf page, HB page citation, x0, top) and stripped
 coordinate lines kept separately.
 
+Use --second-reading for DPWH Annex A-5.
 Output: Senate_report_data/data/derived/senate_annex_a4_dpwh.json
         (project rows plus heading rows with their printed subtotals —
         the annex's own roll-up evidence, per the provenance chaining guide)
 """
 from __future__ import annotations
 
+import argparse
 from collections import defaultdict
 import hashlib
 import json
@@ -63,15 +65,15 @@ def visual_lines(words, tol=3.0):
     return lines
 
 
-def page_words(page, gap=0.8):
+def page_words(page, rev_x, amt_x, gap=0.8):
     ws = page.extract_words(keep_blank_chars=False, use_text_flow=False,
                             x_tolerance=1.5)
     out = []
     for ln in visual_lines(ws):
         for w in ln['words']:
             if out and -1.5 < w['x0'] - out[-1]['x1'] < gap \
-                    and not (out[-1]['x0'] < REV_X <= w['x0'] + 1) \
-                    and not (out[-1]['x0'] < AMT_X <= w['x0'] + 1):
+                    and not (out[-1]['x0'] < rev_x <= w['x0'] + 1) \
+                    and not (out[-1]['x0'] < amt_x <= w['x0'] + 1):
                 p = out[-1]
                 p['text'] += w['text']
                 p['x1'] = w['x1']
@@ -112,30 +114,39 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
-def main() -> int:
-    pdf = pdfplumber.open(PDF)
+def main(second_reading=False) -> int:
+    pdf_path = (ROOT / 'senate_2nd_reading' / "Annex A-5. Details of DPWH's Programs and Projects.pdf"
+                if second_reading else PDF)
+    out_path = (ROOT / 'web/public/data/dpwh-senate-second-reading.json' if second_reading else OUT)
+    prefix = 'senate_second_reading_a5' if second_reading else 'senate_a4'
+    rev_x, amt_x, project_x = (292.5, 435, 112) if second_reading else (REV_X, AMT_X, PROJECT_X)
+    pdf = pdfplumber.open(pdf_path)
     items = []
     hb_page = None
     for pi, page in enumerate(pdf.pages):
-        words = page_words(page)
-        cols = columns(words)
-        body = [w for w in words if w['top'] > 33]
+        words = page_words(page, rev_x, amt_x)
+        cols = ({'gab': 502, 'inc': 557, 'dec': 613, 'net': 677, 'sv': 756}
+                if second_reading else columns(words))
+        body = [w for w in words if w['top'] > (55 if second_reading else 33)]
         foot = [w for w in body if w['text'] == 'Page' and w['top'] > page.height - 40]
         if foot:
             body = [w for w in body if w['top'] < foot[0]['top'] - 2]
         for ln in visual_lines(body):
+            if second_reading and ln['top'] > page.height - 35 and re.fullmatch(
+                    r'\d+ OF \d+', ' '.join(w['text'] for w in ln['words']), re.I):
+                continue
             pref = None
             hb, rev, amts = [], [], {}
             for w in ln['words']:
-                if w['x1'] < 41 and re.match(r"^\d{1,4}$", w['text']):
+                if w['x1'] < (52 if second_reading else 41) and re.match(r"^\d{1,4}$", w['text']):
                     pref = int(w['text'])
                     continue
-                if w['x0'] >= AMT_X:
+                if w['x0'] >= amt_x:
                     a = amount(w['text'])
                     if a is not None:
                         amts[min(COLS, key=lambda k: abs(cols[k] - w['x1']))] = a
                         continue
-                (rev if w['x0'] >= REV_X else hb).append(w)
+                (rev if w['x0'] >= rev_x else hb).append(w)
             if pref is not None:
                 hb_page = pref
             if amts and not hb and items and all(not v for v in amts.values()):
@@ -157,6 +168,8 @@ def main() -> int:
                 if rev:
                     it['rev'].append(" ".join(w['text'] for w in rev))
 
+        page.close()
+
     FUND = ("GOP", "GOP Counterpart", "Loan Proceeds", "Grant Proceeds")
     for i, it in enumerate(items):
         it['fund_of'] = None
@@ -166,7 +179,7 @@ def main() -> int:
                 j -= 1
             head = items[j]
             hx = head['hb_x0'] if head['hb_x0'] is not None else head['x0']
-            if j >= 0 and hx is not None and hx < PROJECT_X and not re.search(r"office$", join(head['hb']), re.I):
+            if j >= 0 and hx is not None and hx < project_x and not re.search(r"office$", join(head['hb']), re.I):
                 it['fund_of'] = j
                 head['fap_project'] = True
             else:
@@ -174,15 +187,27 @@ def main() -> int:
 
     stack = []
     projects, headings = [], []
-    for it in items:
+    for index, it in enumerate(items):
         name = join(it['hb'])
         rev = join(it['rev'])
         x0 = it['hb_x0'] if it['hb_x0'] is not None else it['x0']
-        is_project = (x0 is not None and x0 >= PROJECT_X or not it['hb']) \
+        next_x = items[index + 1]['x0'] if index + 1 < len(items) else None
+        support_leaf = (
+            second_reading and x0 is not None and 105 <= x0 < project_x
+            and re.match(r'^[a-z]\. ', name) and heading_kind(name, x0) == 'program'
+            and (next_x is None or next_x < rev_x and next_x <= x0 + 0.5)
+        )
+        is_project = (x0 is not None and x0 >= project_x or not it['hb'] or support_leaf) \
             and it['fund_of'] is None and not it.get('fund_total') \
             or it.get('fap_project')
         if it.get('fund_total') or it['fund_of'] is not None:
             continue  # funds tracked in aggregate only
+        if second_reading:
+            gab, inc, dec, net, sv = (it[key] or 0 for key in COLS)
+            if inc + dec != net or gab + net != sv:
+                raise ValueError(f'A-5 amounts do not reconcile on page {it["pdf_page"]}, y={it["top"]}')
+            if it['sv'] is None and gab > 0 and gab + net == 0:
+                it['sv'] = 0
         if is_project:
             if it.get('fap_project'):
                 name_clean = re.sub(r"^[a-z]\.\s*", "", name, flags=re.I)
@@ -191,7 +216,7 @@ def main() -> int:
             else:
                 name_clean = name
             projects.append({
-                'id': f'senate_a4:p{it["pdf_page"]}:r{round(it["top"])}',
+                'id': f'{prefix}:p{it["pdf_page"]}:r{round(it["top"])}',
                 'hb_page_cited': it['hb_page'],
                 'pdf_page': it['pdf_page'],
                 'office': next((s['name'] for s in reversed(stack) if s['kind'] == 'office'), None),
@@ -224,14 +249,18 @@ def main() -> int:
     out = {
         'schema_version': 1,
         'program': 'dpwh',
-        'role': 'senate_committee_report_annex',
-        'label': 'Senate CR Annex A-4 — DPWH changes to House Vol I-C (FY2027)',
+        'role': 'senate_second_reading_annex' if second_reading else 'senate_committee_report_annex',
+        'label': ('Senate second reading Annex A-5 — DPWH changes to House Vol I-C (FY2027)'
+                  if second_reading else 'Senate CR Annex A-4 — DPWH changes to House Vol I-C (FY2027)'),
         'note': 'Independent extraction from the born-digital PDF; adapted '
+                'from bettergovph/ai-budget parse_annex_a4.py (MIT), with '
+                'layout-specific column geometry, plus per-row provenance and coordinate split.'
+                if second_reading else 'Independent extraction from the born-digital PDF; adapted '
                 'from bettergovph/ai-budget parse_annex_a4.py (MIT), same '
                 'column geometry, plus per-row provenance and coordinate split.',
         'metadata': {
-            'source_pdf': str(PDF.relative_to(ROOT)),
-            'source_pdf_sha256': sha256(PDF),
+            'source_pdf': str(pdf_path.relative_to(ROOT)),
+            'source_pdf_sha256': sha256(pdf_path),
             'pdf_pages': len(pdf.pages),
             'extractor': 'Senate_report_data/scripts/extract_annex_a4.py',
             'borrowed_from': 'bettergovph/ai-budget@main scripts/senate-cr/parse_annex_a4.py',
@@ -297,13 +326,15 @@ def main() -> int:
                   'that print before their region heading — ambiguous stamping, '
                   'kept visible rather than forced.'),
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
-    print(f"{OUT.name}: {out['summary']}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
+    print(f"{out_path.name}: {out['summary']}")
     print(f"roll-up check: {len(verified)} verified subtotal instances, "
           f"{len(exceptions)} exceptions recorded")
     return 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--second-reading', action='store_true')
+    sys.exit(main(parser.parse_args().second_reading))

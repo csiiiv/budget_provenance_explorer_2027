@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { BASEMAPS, DEFAULT_BASEMAP } from './mapBasemaps.mjs'
+import { BASEMAPS, DEFAULT_BASEMAP, prepareBasemaps } from './mapBasemaps.mjs'
 import { formatMapPoint } from './NiaCoordinateMap.jsx'
 import './FmrMapCanvas.css'
 
@@ -62,12 +62,12 @@ export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSele
         ])
         if (!active) return
         lib.setWorkerUrl(workerUrl)
+        prepareBasemaps(lib)
         const bounds = new lib.LngLatBounds()
         for (const point of points) bounds.extend([point.longitude, point.latitude])
         map = new lib.Map({
           container: container.current,
           style: BASEMAPS[basemapRef.current].style,
-          maxZoom: BASEMAPS[basemapRef.current].maxZoom,
           bounds,
           fitBoundsOptions: { padding: 44, maxZoom: 15 },
           renderWorldCopies: false,
@@ -124,7 +124,6 @@ export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSele
     setBasemap(next)
     if (mapRef.current) {
       setStatus('loading')
-      mapRef.current.stop().setMaxZoom(BASEMAPS[next].maxZoom)
       mapRef.current.setStyle(BASEMAPS[next].style, { diff: false })
     }
   }

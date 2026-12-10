@@ -9,13 +9,24 @@ __pycache__/
 
 # --- 8.2G source drop: NOT committed (rebuildable from the PBC Drive) ---
 # Brackets must be escaped (\[ \]) or git treats them as glob char classes.
+# The drive_manifest.json files record the upstream tree (paths, ids, sizes,
+# last-modified) and ARE committed: refresh with scripts/nia_pbc_drive.py.
+# pow_review_drive_folders.json maps package paths to Drive folder ids for the
+# document-coverage UIs (also committed; refresh with --folders).
 NIA_DATA/\[POW\ FOR\ REVIEW\]\ PROGRAM\ OF\ WORKS\ AND\ PICTURES/
+!NIA_DATA/pow_review_drive_manifest.json
+!NIA_DATA/pow_review_drive_folders.json
+NIA_DATA/PBC_REQUIREMENTS/
+!NIA_DATA/pbc_requirements_drive_manifest.json
 
 # --- No-LFS policy: exclude every file over 20M ---
 # 2.2G validation-report PDF drop — NOT committed; matched via filename and
 # first-page fields into web/public/data/fmr-docs.json
 # (data_formalization/scripts/export_fmr_docs.py).
-DA_FMR_DATA/VALIDATION_REPORTS/
+# drive_manifest.json is committed (records upstream state for
+# scripts/fmr_validation_reports_drive.py).
+DA_FMR_DATA/VALIDATION_REPORTS/*
+!DA_FMR_DATA/VALIDATION_REPORTS/drive_manifest.json
 
 # Large source PDFs / workbooks (72M OCR PDF, 80M ledger, HB bills) —
 # re-acquire from upstream (House, DBM, PBC Drive) or regenerate via the

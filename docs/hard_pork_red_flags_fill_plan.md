@@ -59,6 +59,14 @@ The funding overview retains the full source budget totals. A flag total can cov
 
 Use the same attribution as the [FMR document explorer](https://budget-provenance-2027.simple-systems.dev/FMR_docs.html). The source files are the [report index](../web/public/data/fmr-docs.json) and the [project ledger](../web/public/data/fmr/projects.json).
 
+> **Refresh note (5 December 2026):** the validation-report drop was re-synced
+> from [Drive](https://drive.google.com/drive/folders/1Eb3kenL0043lDgHdEy6yyzs0YwmMC4m_?usp=sharing)
+> (`scripts/fmr_validation_reports_drive.py --download`): the index grew from
+> 700 to 854 reports (upstream added ~142 files, and a case-sensitive
+> `*.pdf` glob previously skipped 53 `.PDF` files). The counts below are the
+> 27 November snapshot; recompute the flag tables when the Overview is
+> regenerated.
+
 The Overview uses the per-project coverage view labeled [FMR chains](https://budget-provenance-2027.simple-systems.dev/FMR_docs.html?view=coverage&alloc=all_senate). Each project chain is the counting unit and can have several reports. In the Senate-funded scope, 778 of 1,297 chains qualify, including 612 with NEP funding and 542 with House funding. Of the 778, 618 have attributed reports (595 strong and 23 weak), 106 have candidates for review, and 54 have no candidate. The Overview's coverage summary and flag tables derive from these project rows.
 
 Apply the report index's default score floor. A report candidate is attributed when it has an exact title match, or it is the report's first-ranked candidate with an existing strong or weak grade. A chain with at least one attributed verification or validation report counts yellow under the user's FMR-specific instruction. A chain with candidates awaiting attribution stays in the matching queue. A chain with no candidates counts red within this inventory. Reports do not need a text layer.

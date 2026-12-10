@@ -17,16 +17,19 @@ npm --prefix web run dev
 | Program | Local URL | Evidence and matching |
 | --- | --- | --- |
 | Explorers home | http://localhost:5180/ | Landing page for the three program explorers |
-| FMR overview | http://localhost:5180/FMR.html | Landing page for all five FMR analysis tools |
+| FMR overview | http://localhost:5180/FMR.html | Landing page for the FMR analysis tools |
 | FMR provenance | http://localhost:5180/FMR-provenance.html | [Budget-chain & suite notes](docs/fmr_budget_chain_web.md) · [Matching edge cases](docs/fmr_budget_chain_edge_cases.md) |
+| FMR budget change summary | http://localhost:5180/FMR-summary.html | [Summary notes](docs/fmr_budget_change_summary.md) · House → Senate second reading with BetterGov and DA corroboration |
 | FMR titles | http://localhost:5180/FMR-titles.html | Side-by-side titles across NEP · House · DA drafts · Senate |
 | FMR coordinate coverage | http://localhost:5180/FMR-coordinates.html | Funding vs. coordinate evidence, regional gaps, and CSV export |
 | FMR map | http://localhost:5180/FMR_map.html | Funded road endpoints and stage-to-stage coordinate revisions on an interactive map |
 | FMR validation reports | http://localhost:5180/FMR_docs.html | DA ANNEX C validation reports cross-checked against FMR chains |
-| NIA overview | http://localhost:5180/nia.html | Landing page for all five NIA analysis tools |
+| NIA overview | http://localhost:5180/nia.html | Landing page for the NIA analysis tools |
 | NIA provenance | http://localhost:5180/nia-provenance.html | [Explorer notes](docs/nia_provenance_explorer.md) · [Workbook review evidence](docs/nia_review_data_sources.md) |
+| NIA budget change summary | http://localhost:5180/nia-summary.html | [Summary notes](docs/nia_budget_change_summary.md) · House → Senate second reading with BetterGov and NIA corroboration |
 | NIA titles | http://localhost:5180/nia-titles.html | Side-by-side titles across NEP · House · workbooks · Senate |
 | NIA document coverage | http://localhost:5180/nia-documents.html | Workbook-level POW/picture coverage, regional breakdowns, package matching, CSV exports |
+| NIA second-reading documents | http://localhost:5180/nia-second-reading-documents.html | Funded Annex A-4 rows with POW/picture flags transferred through hearing-workbook IDs |
 | NIA coordinate coverage | http://localhost:5180/nia-coordinates.html | Senate funding vs. coordinate evidence, exceptions, regional breakdown and CSV |
 | NIA map | http://localhost:5180/nia_map.html | Workbook site coordinates on an interactive map |
 | DPWH | http://localhost:5180/dpwh.html | [Explorer notes](docs/dpwh_provenance_explorer.md) |
@@ -44,7 +47,7 @@ Build the explorer pages and About page with `npm --prefix web run build`. Serve
 Pushes to `main` that touch `web/` (or the deploy workflow) build `web/dist/`
 and publish it via GitHub Pages. After the first successful run, the site is
 at `https://csiiiv.github.io/budget_provenance_explorer_2027/` (landing hub,
-`FMR.html`, `nia.html`, `nia-provenance.html`, `nia-titles.html`, `nia-documents.html`, `nia-coordinates.html`, `nia_map.html`, `dpwh.html`). The Vite `base`
+`FMR.html`, `nia.html`, `nia-provenance.html`, `nia-titles.html`, `nia-documents.html`, `nia-second-reading-documents.html`, `nia-coordinates.html`, `nia_map.html`, `dpwh.html`). The Vite `base`
 is `./` so asset paths work under the project-pages subpath.
 
 ## Regenerate explorer data
@@ -87,9 +90,11 @@ back to filename-only matching for image-only scans).
 - `Senate_report_data/`, `NIA_DATA/`, `DA_FMR_DATA/`, the House and NEP PDF
   folders, and `dpwh_HGAB_REVIEW_SET/` hold source documents and supporting
   evidence. `PSGC2LEG/` supplies the FMR locality lookup.
+- The [DPWH, NIA and FMR document flag methodology](docs/infrastructure_document_flag_methodology.md) explains the red, orange, yellow and green assessments, source attribution, and snapshot timing.
 - The [build guide](docs/provenance_explorer_build_guide.md),
-  [chaining guide](docs/provenance_chaining_considerations.md), and
-  [UI/UX guide](docs/provenance_explorer_ui_ux.md) describe shared conventions.
+  [chaining guide](docs/provenance_chaining_considerations.md),
+  [UI/UX guide](docs/provenance_explorer_ui_ux.md), and
+  [Drive drops guide](docs/drive_drops.md) describe shared conventions.
 
 ### Not in git (no LFS)
 
@@ -100,11 +105,37 @@ gitignored rather than stored with Git LFS:
   Program of Works drop. Its inventory and project attribution live in
   `analysis-nia/data/program_of_works/pow_review_availability.json`; the
   upstream folder is the
-  [PBC Google Drive](https://drive.google.com/drive/u/0/folders/1orH0hcmtfTuYRz4qdOBXwcYhIKk1Yt-m).
+  [PBC Google Drive](https://drive.google.com/drive/u/0/folders/1orH0hcmtfTuYRz4qdOBXwcYhIKk1Yt-m)
+  ([POW FOR REVIEW subfolder](https://drive.google.com/drive/u/0/folders/1g7d3hQXSGi7nbnNMPLIAxtUE77A8u0NA)).
+- `DA_FMR_DATA/VALIDATION_REPORTS/` — the 2.2G DA validation-report drop.
+  Its inventory lives in `web/public/data/fmr-docs.json`; the upstream
+  folder is
+  [REVISED NEP 2027 - VALIDATION REPORTS](https://drive.google.com/drive/folders/1Eb3kenL0043lDgHdEy6yyzs0YwmMC4m_?usp=sharing).
 - House bill PDFs, the 72M OCR'd NEP volume, the DPWH review-set CSVs, the
   80M DPWH ledger, and a handful of >20M derived JSON/CSV bundles — see
   `.gitignore` for the full list; each is re-acquirable upstream or
   regenerable with the exporters in this repo.
+
+### Refresh Drive drops
+
+The support-document drops are public Drive folders and can be re-acquired
+and checked for updates without authentication. From the repository root:
+
+```sh
+python3 scripts/fmr_validation_reports_drive.py --manifest   # FMR validation reports
+python3 scripts/fmr_validation_reports_drive.py --reconcile
+python3 scripts/nia_pbc_drive.py --drop pow --manifest       # NIA POW FOR REVIEW
+python3 scripts/nia_pbc_drive.py --drop pow --folders        # package Drive-folder map for coverage UIs
+python3 scripts/nia_pbc_drive.py --drop pbc --manifest       # NIA PBC parent folder
+python3 scripts/nia_pbc_drive.py --drop pow --reconcile
+```
+
+Each script records the upstream tree (paths, Drive ids, sizes,
+last-modified) into a deterministic JSON manifest next to the local mirror,
+compares it against the mirror (exact path → normalized basename →
+alphanumeric key, with fuzzy pairs suggested for review), and can download
+new or changed files with `--download`. The DPWH amendment workbooks have
+their own Drive downloader under `update_oo2_dpwh/oo2/scripts/`.
 
 The standalone build starts from retained snapshots. Upstream extraction
 and ledger maintenance scripts are included for reference. Historical

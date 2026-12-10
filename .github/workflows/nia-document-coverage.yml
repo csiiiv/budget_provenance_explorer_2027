@@ -14,10 +14,10 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: node --test web/tests/niaCoverage.test.mjs web/tests/niaCoordinateCoverage.test.mjs
+      - run: node --test web/tests/niaCoverage.test.mjs web/tests/niaCoordinateCoverage.test.mjs web/tests/niaSecondReadingCoverage.test.mjs web/tests/niaPackageFiles.test.mjs
       - run: npm --prefix web ci
       - run: npm --prefix web run build
-      - run: test -s web/dist/data/nia-document-coverage.json && test -s web/dist/nia-documents.html
+      - run: test -s web/dist/data/nia-document-coverage.json && test -s web/dist/nia-documents.html && test -s web/dist/nia-second-reading-documents.html
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

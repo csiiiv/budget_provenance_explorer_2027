@@ -8,6 +8,9 @@ import { SiteNav, dpwhPages } from './SiteHeader.jsx'
 // three program hubs share one visual language: intro, tool cards, methodology note.
 const icons = {
   provenance: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M6.5 10v7a1 1 0 0 0 1 1H14"/></>,
+  'foreign-assisted': <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18"/></>,
+  summary: <><path d="M4 4h16v16H4zM4 9h16M9 9v11M14 9v11"/></>,
+  titles: <><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 8h3m-3 4h3m6-4h3m-3 4h3"/></>,
   findings: <><path d="M4 19h16M7 16V9m5 7V5m5 11v-5"/><path d="M6 4h4l1 2h7"/></>,
   'lump-sum': <><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/></>,
   'oo1-documents': <><path d="M8 3H4v18h16V7l-4-4H8m8 0v4h4M8 11h8m-8 4h8"/></>,

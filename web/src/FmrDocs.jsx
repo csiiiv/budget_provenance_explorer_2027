@@ -4,6 +4,7 @@ import { PageHeader } from './SiteHeader.jsx'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
 import Detail from './Detail.jsx'
 import { useLedger } from './lib.jsx'
+import { attachSecondReading } from './fmrSecondReading.mjs'
 import './styles.css'
 import './niaCoverage.css'
 import './fmrDocs.css'
@@ -13,6 +14,21 @@ const money = v => v == null ? '—' : '₱' + v.toLocaleString('en-PH', { maxim
 const shortMoney = v => v == null ? '—' : '₱' + (v / 1e9).toLocaleString('en-PH', { maximumFractionDigits: 2 }) + 'B'
 const pct = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : '—'
 const gradeColor = { strong: 'var(--senate)', weak: 'var(--nep)', review: 'var(--house)', unmatched: 'var(--cut)' }
+const driveFileUrl = (driveId) => driveId
+  ? `https://drive.google.com/file/d/${driveId}/view`
+  : null
+
+function ReportSourceLinks({ path, driveId, title, docKey = path && `fmr-val/${path}` }) {
+  const drive = driveFileUrl(driveId)
+  return <div className="coverage-note fmrdocs-source-links">
+    {docKey && <PdfPageLink docKey={docKey} page={1} title={title}>{path} · Preview PDF</PdfPageLink>}
+    {!docKey && path && <span>{path}</span>}
+    {drive && <>
+      {' · '}
+      <a href={drive} target="_blank" rel="noopener noreferrer">Open on Drive ↗</a>
+    </>}
+  </div>
+}
 const grades = [
   ['strong', 'Strong match'], ['weak', 'Weak match'], ['review', 'Review candidates'],
   ['unmatched', 'No qualifying candidate'],
@@ -126,6 +142,9 @@ function MatchContext({ match }) {
   const details = [
     `title ${match.title_score}`,
     `region ${evidence.region}`,
+    evidence.modifier_only
+      ? `same location · work-type ${evidence.report_work_type} → ${evidence.project_work_type}`
+      : null,
     evidence.locality,
     evidence.amount === 'agrees' ? `cost matches ${evidence.amount_stages.join(', ')}`
       : evidence.amount === 'differs' ? 'cost differs' : null,
@@ -138,9 +157,8 @@ function ReportRow({ r, onOpenProject }) {
   return <tr>
     <td><strong>{r.title}</strong>
       {r.ocr_title && r.ocr_title !== r.title && <div className="coverage-note">OCR: {r.ocr_title}</div>}
-      <div className="coverage-note">
-        <PdfPageLink docKey={`fmr-val/${r.path}`} page={1} title={r.title}>{r.path} · Preview PDF</PdfPageLink>
-      </div>
+      {r.work_type && <div className="coverage-note">Work type: {r.work_type}</div>}
+      <ReportSourceLinks path={r.path} driveId={r.drive_id} title={r.title} />
     </td>
     <td>{r.region_folder}{r.province_folder ? <><br/>{r.province_folder}</> : ''}</td>
     <td>{n(r.pages)}</td>
@@ -154,6 +172,7 @@ function ReportRow({ r, onOpenProject }) {
       {r.candidates.slice(1).map(c => <p key={c.project_id}><button type="button" className="linkish" onClick={() => onOpenProject(c.project_id)}>{c.project_id}</button> · {c.grade} · {c.score}<br/>
         <small>{c.title}</small><br/><MatchContext match={c} /></p>)}
     </details> : '—'}</td>
+    <td>{r.drive_last_modified ? <small>{String(r.drive_last_modified).split(',').slice(1).join(',').trim() || r.drive_last_modified}</small> : '—'}</td>
   </tr>
 }
 
@@ -167,8 +186,9 @@ function ProjectRow({ c, onOpenProject }) {
     <td><span style={{ color: gradeColor[c.evidence === 'top' ? c.best.grade : c.evidence] }}>● {chainEvidenceLabels[c.evidence]}</span></td>
     <td>{c.reports.length > 0 ? <details><summary>{c.reports.length} report{c.reports.length > 1 ? 's' : ''}{c.shared && ' · Shared match'}</summary>
       {c.reports.map(x => <div key={x.report_id}>
-        <strong><PdfPageLink docKey={`fmr-val/${x.path}`} page={1} title={x.title}>{x.title}</PdfPageLink></strong><br/>
-        <small>{x.path}</small><br/>{x.grade} · score {x.score}<br/><MatchContext match={x} />
+        <strong><PdfPageLink docKey={`fmr-val/${x.path}`} page={1} title={x.title}>{x.title}</PdfPageLink></strong>
+        <ReportSourceLinks path={x.path} driveId={x.drive_id} title={x.title} docKey={null} />
+        {x.grade} · score {x.score}<br/><MatchContext match={x} />
         {x.otherChains.length > 0 && <details>
           <summary>Shared match · {x.otherChains.length + 1} chains</summary>
           <ul>{x.otherChains.map(other => <li key={other.project_id}>
@@ -185,8 +205,26 @@ function Dashboard({ data, byId, onOpenProject }) {
   const { summary, by_region: byRegion, reports: allReports, coverage } = data
   const initialParams = useMemo(() => new URLSearchParams(window.location.search), [])
   const scoreFloor = data.min_score ?? 0.4
+  // Candidate cutoff: raises the bar for top-match / grade attribution.
   const [minScore, setMinScore] = useState(() => initialParams.get('min_score') || '')
   const threshold = Math.min(1, Math.max(scoreFloor, Number(minScore) || scoreFloor))
+  // Display-only score band: hides rows whose attributed score falls outside
+  // the range. Does not change candidates, top matches, or grades.
+  // score_min/score_max are canonical; max_score is kept as a short alias.
+  const [filterMin, setFilterMin] = useState(
+    () => initialParams.get('score_min') || '')
+  const [filterMax, setFilterMax] = useState(
+    () => initialParams.get('score_max') || initialParams.get('max_score') || '')
+  const clampScore = (raw, fallback) => {
+    if (raw === '' || raw == null) return fallback
+    const n = Number(raw)
+    return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : fallback
+  }
+  let filterLo = clampScore(filterMin, 0)
+  let filterHi = clampScore(filterMax, 1)
+  if (filterLo > filterHi) [filterLo, filterHi] = [filterHi, filterLo]
+  const scoreFilterActive = filterLo > 0 || filterHi < 1
+  const inScoreBand = (score) => score != null && score >= filterLo && score <= filterHi
   const reports = useMemo(() => allReports.map(report => {
     const candidates = report.candidates.filter(candidate => candidate.score >= threshold)
     const match = candidates[0] ?? null
@@ -201,6 +239,7 @@ function Dashboard({ data, byId, onOpenProject }) {
           && ['strong', 'weak'].includes(report.match_grade))
         entries.push({
           report_id: report.id, title: report.title, path: report.path,
+          drive_id: report.drive_id,
           score: candidate.score, grade: attributed ? candidate.grade : 'review',
           amount_agrees: candidate.amount_agrees,
           title_score: candidate.title_score, evidence: candidate.evidence,
@@ -243,10 +282,12 @@ function Dashboard({ data, byId, onOpenProject }) {
     if (query.trim()) params.set('q', query.trim())
     if (sharedOnly) params.set('shared', '1')
     if (threshold !== scoreFloor) params.set('min_score', String(threshold))
+    if (filterLo > 0) params.set('score_min', String(filterLo))
+    if (filterHi < 1) params.set('score_max', String(filterHi))
     const qs = params.toString()
     const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash
     window.history.replaceState(null, '', nextUrl)
-  }, [view, region, grade, textOnly, alloc, query, sharedOnly, threshold, scoreFloor])
+  }, [view, region, grade, textOnly, alloc, query, sharedOnly, threshold, scoreFloor, filterLo, filterHi])
 
   const reportMatchesAlloc = (r, key) => !key || (r.match ? matchesAlloc(key, byId.get(r.match.project_id), r.match) : false)
   const chainMatchesAlloc = (c, key) => matchesAlloc(key, byId.get(c.project_id), c)
@@ -255,12 +296,16 @@ function Dashboard({ data, byId, onOpenProject }) {
     (!sharedOnly || r.candidates.length > 1) &&
     (!region || r.region_folder === region) &&
     (!textOnly || (textOnly === 'text' ? r.has_text : !r.has_text)) &&
-    [r.title, r.ocr_title, r.match?.title, r.path].join(' ').toLowerCase().includes(query.trim().toLowerCase())), [reports, grade, region, textOnly, query, sharedOnly])
+    (!scoreFilterActive || inScoreBand(r.match?.score)) &&
+    [r.title, r.ocr_title, r.match?.title, r.path].join(' ').toLowerCase().includes(query.trim().toLowerCase())),
+  [reports, grade, region, textOnly, query, sharedOnly, scoreFilterActive, filterLo, filterHi])
 
   const baseCoverage = useMemo(() => chainEvidence.filter(c => (!grade || c.evidence === grade || (c.supported && c.best?.grade === grade)) &&
     (!sharedOnly || c.shared) &&
     (!region || regionName(c.region) === (byRegion[region]?.region ?? region)) &&
-    [c.title, c.project_id, ...c.reports.flatMap(report => [report.title, report.path])].join(' ').toLowerCase().includes(query.trim().toLowerCase())), [chainEvidence, grade, region, byRegion, query, sharedOnly])
+    (!scoreFilterActive || inScoreBand(c.best?.score)) &&
+    [c.title, c.project_id, ...c.reports.flatMap(report => [report.title, report.path])].join(' ').toLowerCase().includes(query.trim().toLowerCase())),
+  [chainEvidence, grade, region, byRegion, query, sharedOnly, scoreFilterActive, filterLo, filterHi])
 
   const allocCounts = useMemo(() => {
     const counts = Object.fromEntries(ALLOC_SOURCES.map(([k]) => [k, 0]))
@@ -364,8 +409,20 @@ function Dashboard({ data, byId, onOpenProject }) {
     }
   }, [matchedReports, matchedCoverage, byId, alloc])
 
+  const clearScoreFilter = () => { setFilterMin(''); setFilterMax(''); setPage(1) }
+  const clearAllFilters = () => {
+    setGrade(''); setRegion(''); setTextOnly(''); setAlloc(''); setQuery('')
+    setSharedOnly(false); setMinScore(''); clearScoreFilter()
+  }
   const activeFilters = [
-    threshold !== scoreFloor && { key: 'min_score', label: `Minimum score ${threshold}`, clear: () => change(setMinScore)('') },
+    threshold !== scoreFloor && {
+      key: 'min_score', label: `Candidate cutoff ${threshold}`,
+      clear: () => change(setMinScore)(''),
+    },
+    scoreFilterActive && {
+      key: 'score_filter', label: `Shown score ${filterLo}–${filterHi}`,
+      clear: clearScoreFilter,
+    },
     sharedOnly && { key: 'shared', label: 'Shared matches', clear: () => change(setSharedOnly)(false) },
     region && { key: 'region', label: `Region: ${region}`, clear: () => change(setRegion)('') },
     grade && { key: 'grade', label: (view === 'coverage' ? chainEvidenceLabels[grade] : null)
@@ -382,10 +439,16 @@ function Dashboard({ data, byId, onOpenProject }) {
   const change = setter => value => { setter(value); setPage(1) }
 
   const reportCsv = [['report_id', r => r.id], ['filename_title', r => r.title],
-    ['ocr_title', r => r.ocr_title], ['region_folder', r => r.region_folder], ['province_folder', r => r.province_folder],
+    ['ocr_title', r => r.ocr_title], ['work_type', r => r.work_type],
+    ['region_folder', r => r.region_folder], ['province_folder', r => r.province_folder],
     ['pages', r => r.pages], ['has_text', r => r.has_text], ['report_amount_php', r => r.amount], ['length_km', r => r.length_km],
     ['grade', r => r.match_grade], ['matched_project_id', r => r.match?.project_id], ['matched_title', r => r.match?.title],
     ['score', r => r.match?.score], ['amount_agrees', r => r.match?.amount_agrees], ['path', r => r.path],
+    ['drive_id', r => r.drive_id],
+    ['drive_url', r => driveFileUrl(r.drive_id)],
+    ['drive_last_modified', r => r.drive_last_modified],
+    ['modifier_only', r => r.match?.evidence?.modifier_only],
+    ['project_work_type', r => r.match?.evidence?.project_work_type],
     ['title_score', r => r.match?.title_score], ['locality', r => r.match?.evidence?.locality],
     ['amount_stages', r => r.match?.evidence?.amount_stages?.join(' | ')],
     ['endpoint_distance_m', r => r.match?.evidence?.endpoint_distance_m],
@@ -393,11 +456,13 @@ function Dashboard({ data, byId, onOpenProject }) {
   const coverageCsv = [['project_id', c => c.project_id], ['title', c => c.title], ['region', c => c.region], ['type', c => c.type],
     ['house_m', c => c.house_m], ['nep_m', c => c.nep_m], ['supported', c => c.supported], ['evidence', c => c.evidence],
     ['best_report', c => c.best?.report_id], ['best_report_title', c => c.best?.title], ['best_report_path', c => c.best?.path],
+    ['best_drive_url', c => driveFileUrl(c.best?.drive_id)],
     ['best_score', c => c.best?.score], ['best_grade', c => c.best?.grade],
     ['title_score', c => c.best?.title_score], ['locality', c => c.best?.evidence?.locality],
     ['amount_stages', c => c.best?.evidence?.amount_stages?.join(' | ')],
     ['endpoint_distance_m', c => c.best?.evidence?.endpoint_distance_m],
     ['second_report', c => c.second?.report_id], ['second_report_title', c => c.second?.title], ['second_report_path', c => c.second?.path],
+    ['second_drive_url', c => driveFileUrl(c.second?.drive_id)],
     ['second_score', c => c.second?.score], ['second_grade', c => c.second?.grade],
     ['second_title_score', c => c.second?.title_score], ['second_locality', c => c.second?.evidence?.locality],
     ['second_amount_stages', c => c.second?.evidence?.amount_stages?.join(' | ')],
@@ -419,10 +484,26 @@ function Dashboard({ data, byId, onOpenProject }) {
             {Object.keys(byRegion).map(f => <option key={f} value={f}>{f} → {byRegion[f].region}</option>)}
           </select>
         </label>
-        <label className="coverage-filter">Minimum match score
+        <label className="coverage-filter">Candidate score cutoff
           <input type="number" min={scoreFloor} max="1" step="0.001" placeholder={String(scoreFloor)}
+            title="Raises the bar for top-match assignment and grade. Does not merely hide rows."
             value={minScore} onChange={e => change(setMinScore)(e.target.value)}
             onBlur={() => { if (minScore) setMinScore(String(threshold)) }} />
+        </label>
+        <label className="coverage-filter">Shown score
+          <span className="coverage-score-range">
+            <input type="number" min="0" max="1" step="0.01" inputMode="decimal"
+              aria-label="Minimum shown score" placeholder="0.0"
+              title="Display filter only — does not change top matches or grades."
+              value={filterMin} onChange={e => change(setFilterMin)(e.target.value)}
+              onBlur={() => { if (filterMin !== '') setFilterMin(String(filterLo)) }} />
+            <span aria-hidden="true">to</span>
+            <input type="number" min="0" max="1" step="0.01" inputMode="decimal"
+              aria-label="Maximum shown score" placeholder="1.0"
+              title="Display filter only — does not change top matches or grades."
+              value={filterMax} onChange={e => change(setFilterMax)(e.target.value)}
+              onBlur={() => { if (filterMax !== '') setFilterMax(String(filterHi)) }} />
+          </span>
         </label>
         {view === 'reports' && <label className="coverage-filter">Match grade
           <select value={grade} onChange={e => change(setGrade)(e.target.value)}>
@@ -451,11 +532,12 @@ function Dashboard({ data, byId, onOpenProject }) {
             ))}
           </select>
         </label>
-        <button className="chip" onClick={() => { setGrade(''); setRegion(''); setTextOnly(''); setAlloc(''); setQuery(''); setSharedOnly(false); setMinScore(''); setPage(1) }}>Clear filters</button>
+        <button className="chip" onClick={clearAllFilters}>Clear filters</button>
       </div>
       <p className="coverage-note">Source drop: {data.source}. {n(summary.reports)} PDF validation reports matched against {n(summary.chains)} FMR budget chains by
         title and available supporting evidence within each region. {n(summary.with_text)} reports have a PDF text layer; {n(summary.image_only)} are
-        image-only scans scored using filenames and folders.</p>
+        image-only scans scored using filenames and folders. Candidate score cutoff changes which chain is the top match; shown score only hides rows (inventory scores start at {scoreFloor}).{' '}
+        <a href={data.source_drive_url} target="_blank" rel="noopener noreferrer">Open upstream Drive folder ↗</a></p>
     </section>
     {activeFilters.length > 0 && (
       <div className="fmrdocs-scope" role="status">
@@ -466,7 +548,7 @@ function Dashboard({ data, byId, onOpenProject }) {
             <button type="button" aria-label={`Remove ${f.label}`} onClick={f.clear}>×</button>
           </span>
         ))}
-        <button type="button" className="linkish" onClick={() => { setGrade(''); setRegion(''); setTextOnly(''); setAlloc(''); setQuery(''); setPage(1) }}>Reset all</button>
+        <button type="button" className="linkish" onClick={clearAllFilters}>Reset all</button>
       </div>
     )}
     <div className="kpirow fmrdocs-kpis">
@@ -563,7 +645,7 @@ function Dashboard({ data, byId, onOpenProject }) {
       <div className="tablewrap coverage-record-table">
         {view === 'reports' ? <table><thead><tr>
           <th scope="col">Report (filename title)</th><th scope="col">Region</th><th scope="col">Pages</th>
-          <th scope="col">Reported cost</th><th scope="col">Length (km)</th><th scope="col">Best match</th><th scope="col">Other candidates</th>
+          <th scope="col">Reported cost</th><th scope="col">Length (km)</th><th scope="col">Best match</th><th scope="col">Other candidates</th><th scope="col">Drive last modified</th>
         </tr></thead><tbody>{visible.map(r => <ReportRow key={r.id} r={r} onOpenProject={onOpenProject}/>)}</tbody></table>
         : <table><thead><tr>
           <th scope="col">FMR chain</th><th scope="col">Region / type</th><th scope="col">Amount</th>
@@ -593,8 +675,12 @@ function App() {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const ledger = useLedger()
+  const projects = useMemo(
+    () => (ledger ? attachSecondReading(ledger, { includeOrphans: false }) : []),
+    [ledger],
+  )
   const [selection, setSelection] = useState(null)
-  const byId = useMemo(() => new Map((ledger?.projects ?? []).map((p) => [p.id, p])), [ledger])
+  const byId = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects])
   const selectedProject = selection ? byId.get(selection.id) : null
   useEffect(() => {
     fetch(new URL('data/fmr-docs.json', window.location.href))
@@ -608,7 +694,7 @@ function App() {
       : data ? <Dashboard data={data} byId={byId} onOpenProject={(id) => setSelection({ id })}/>
       : <main role="status">Loading validation-report cross-check…</main>}
     {selectedProject && <Detail key={`${selection.id}:${selection.stage || ''}`} rec={selectedProject}
-      initialStage={selection.stage} projects={ledger?.projects ?? []}
+      initialStage={selection.stage} projects={projects}
       onClose={() => setSelection(null)}
       onJump={(id, stage) => { if (byId.has(id)) setSelection({ id, stage }) }} />}
   </>

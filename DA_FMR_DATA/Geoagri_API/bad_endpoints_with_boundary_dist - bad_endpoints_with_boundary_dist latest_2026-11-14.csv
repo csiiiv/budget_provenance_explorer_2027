@@ -1,0 +1,64 @@
+amount,source,ctrl,nep_id,role,point_id,lon,lat,verdict,psgc_where,bad_reason,title_locality,nep_title,nov12_submitted_title,,,nov12_to_cell,nov12_from_cell,title_muni_matched,title_prov_matched,inside_title_muni,dist_to_title_muni_boundary_m,dist_outside_title_muni_m,containing_muni_matched,containing_prov_matched,inside_containing_muni,dist_to_containing_muni_boundary_m
+30000000,both,CAR-0009,nep_fmr:p7:r9,end,nep_fmr:p7:r9:point2,121.535195,17.584018,DISAGREE,"Tuao, Cagayan / Brgy. San Vicente",cross-LGU / wrong-location endpoint,"Kinama, Rizal, Kalinga","Construction of Sitio Alangyan, Brgy. Kinama FMR, Brgy. Kinama, Rizal, Kalinga","Construction of Sitio Alangyan, Brgy. Kinama FMR, Brgy. Kinama, Rizal, Kalinga
+START: 17.568255, 121.532579
+END: 17.584018, 121.535195","Construction of Brgy. San Pedro to Brgy. Kinama FMR, Brgy. San Pedro, Rizal, Kalinga
+START: 17.568255, 121.532579
+END: 17.584018, 121.535195",,RETAIN,"Construction of Sitio Alangyan, Brgy. Kinama FMR, Brgy. Kinama, Rizal, Kalinga
+START: 17.568255, 121.532579
+END: 17.584018, 121.535195",Rizal,Kalinga,FALSE,6.5,6.5,Tuao,Cagayan,TRUE,6.5
+30000000,both,CAR-0009,nep_fmr:p7:r9,start,nep_fmr:p7:r9:point1,121.532579,17.568255,AGREE_MUNI_BRGY_DIFFERS,"Rizal, Kalinga / Brgy. San Pedro","municipality OK, barangay differs","Kinama, Rizal, Kalinga","Construction of Sitio Alangyan, Brgy. Kinama FMR, Brgy. Kinama, Rizal, Kalinga","Construction of Sitio Alangyan, Brgy. Kinama FMR, Brgy. Kinama, Rizal, Kalinga
+START: 17.568255, 121.532579
+END: 17.584018, 121.535195",,,RETAIN,"Construction of Sitio Alangyan, Brgy. Kinama FMR, Brgy. Kinama, Rizal, Kalinga
+START: 17.568255, 121.532579
+END: 17.584018, 121.535195",Rizal,Kalinga,TRUE,1743.8,0,Rizal,Kalinga,TRUE,1743.8
+30000000,both,R10-0005,nep_fmr:p40:r17,end,nep_fmr:p40:r17:point2,124.49795,8.24222778,DISAGREE,City of Iligan / Brgy. Rogongon,cross-LGU / wrong-location endpoint,"Construction of Brgy. Tignapoloan FMR Phase II, Cagayan de Oro City","Construction of Brgy. Tignapoloan FMR Phase II, Brgy. Tignapoloan, Cagayan de Oro City","Construction of Brgy. Tignapoloan FMR, Brgy. Tignapoloan, Cagayan de Oro City 
+END: 8.24222778, 124.49795000","Construction of Brgy. Tignapoloan to Brgy. Rogongon FMR, Brgy. Tignapoloan, Cagayan de Oro City 
+START: 8.23844722, 124.50956944
+END: 8.24222778, 124.49795000",,RETAIN,"Construction of Brgy. Tignapoloan FMR Phase II, Brgy. Tignapoloan, Cagayan de Oro City
+START: 8.23844722, 124.50956944
+END: 8.24222778, 124.49795000",City of Cagayan De Oro,nan,FALSE,803.5,803.5,City of Iligan,nan,TRUE,803.5
+30000000,both,R11-0002,nep_fmr:p42:r4,end,nep_fmr:p42:r4:point2,125.827509,7.70397988,DISAGREE,"Asuncion, Davao del Norte / Brgy. Sonlon","DISAGREE vs title (Laak, Davao de Oro)","Naga, Laak, Davao de Oro","Construction of Brgy. Naga FMR, Brgy. Naga, Laak, Davao de Oro","Construction of Brgy. Naga,FMR, Brgy. Naga, Laak, Davao de Oro
+START: 7.74849452436791, 125.840136398945
+END: 7.70397987982827, 125.827509015218","Construction of Brgy. Naga, Laak to Brgy. Sonlon FMR, Brgy. Naga, Laak, Davao de Oro
+START: 7.74849452436791, 125.840136398945
+END: 7.70397987982827, 125.827509015218",,RETAIN,"Construction of Brgy. Naga FMR, Brgy. Naga, Laak, Davao de Oro
+START: 7.74849452436791, 125.840136398945
+END: 7.70397987982827, 125.827509015218",Laak,Davao de Oro,FALSE,414.6,414.6,Asuncion,Davao del Norte,TRUE,414.6
+16000000,nep,R3-0099,nep_fmr:p19:r14,end,nep_fmr:p19:r14:point2,120.714043,15.617073,DISAGREE,"Victoria, Tarlac / Brgy. Canarem",cross-LGU / wrong-location endpoint,"Balingog West, Guimba, Nueva Ecija","Construction of Brgy. Balingog West FMR, Brgy. Balingog West, Guimba, Nueva Ecija","Construction of Brgy. Balingog West FMR, Brgy. Balingog West, Guimba, Nueva Ecija
+START: 15.618842, 120.722151
+END: 15.617073, 120.714043","Construction of Brgy. Balingog West to Brgy. Canarem FMR, Brgy. Balingog West, Guimba, Nueva Ecija
+START: 15.618842, 120.722151
+END: 15.617073, 120.714043",,RETAIN,"Construction of Brgy. Balingog West FMR, Brgy. Balingog West, Guimba, Nueva Ecija
+START: 15.618842, 120.722151
+END: 15.617073, 120.714043",Guimba,Nueva Ecija,FALSE,83.6,83.6,Victoria,Tarlac,TRUE,83.6
+16000000,nep,R3-0099,nep_fmr:p19:r14,start,nep_fmr:p19:r14:point1,120.722151,15.618842,DISAGREE,"Victoria, Tarlac / Brgy. Calibungan",cross-LGU / wrong-location endpoint,"Balingog West, Guimba, Nueva Ecija","Construction of Brgy. Balingog West FMR, Brgy. Balingog West, Guimba, Nueva Ecija","Construction of Brgy. Balingog West to Brgy. Canarem FMR, Brgy. Balingog West, Guimba, Nueva Ecija
+START: 15.618842, 120.722151
+END: 15.617073, 120.714043",,,RETAIN,"Construction of Brgy. Balingog West FMR, Brgy. Balingog West, Guimba, Nueva Ecija
+START: 15.618842, 120.722151
+END: 15.617073, 120.714043",Guimba,Nueva Ecija,FALSE,25.9,25.9,Victoria,Tarlac,TRUE,25.9
+15000000,both,CAR-0004,nep_fmr:p7:r4,end,nep_fmr:p7:r4:point2,120.467512,16.48384,DISAGREE,"Burgos, La Union / Brgy. Libtong",cross-LGU / wrong-location endpoint,"Poblacion, Sablan, Benguet","Construction of Alimang, Brgy. Poblacion FMR, Brgy. Poblacion, Sablan, Benguet","Construction of Alimang, Brgy. Poblacion FMR, Brgy. Poblacion, Sablan, Benguet
+START: 16.488837, 120.46936
+END: 16.48384, 120.467512","Construction of Alimang, Brgy. Poblacion to Brgy. Libtong FMR, Brgy. Poblacion, Sablan, Benguet
+START: 16.488837, 120.46936
+END: 16.48384, 120.467512",,RETAIN,"Construction of Alimang, Brgy. Poblacion FMR, Brgy. Poblacion, Sablan, Benguet
+START: 16.488837, 120.46936
+END: 16.48384, 120.467512",Sablan,Benguet,FALSE,378.5,378.5,Burgos,La Union,TRUE,250.3
+15000000,both,CAR-0004,nep_fmr:p7:r4,start,nep_fmr:p7:r4:point1,120.46936,16.488837,DISAGREE,"Burgos, La Union / Brgy. Libtong",cross-LGU / wrong-location endpoint,"Poblacion, Sablan, Benguet","Construction of Alimang, Brgy. Poblacion FMR, Brgy. Poblacion, Sablan, Benguet","Construction of Alimang, Brgy. Poblacion FMR, Brgy. Poblacion, Sablan, Benguet
+START: 16.488837, 120.46936
+END: 16.48384, 120.467512",,,RETAIN,"Construction of Alimang, Brgy. Poblacion FMR, Brgy. Poblacion, Sablan, Benguet
+START: 16.488837, 120.46936
+END: 16.48384, 120.467512",Sablan,Benguet,FALSE,159.4,159.4,Burgos,La Union,TRUE,159.4
+15000000,nep,R1-0004,nep_fmr:p1:r8,end,nep_fmr:p1:r8:point2,120.4835533,17.822475,DISAGREE,"Cabugao, Ilocos Sur / Brgy. Nagsantaan",off-municipality endpoint (Cabugao vs Sinait),"Baracbac, Sinait, Tiocos Sur","Construction of Brgy. Zapat-Brgy. Baracbac FMR, Brgy. Zapat and Brgy. Baracbac, Sinait, Tiocos Sur","Construction of Brgy. Zapat-Brgy. Baracbac FMR, Brgy. Zapat and Brgy. Baracbac, Sinait, Ilocos Sur
+ START: 17.827154,120.480996
+ END: 17.822475,120.4835533","Construction of Brgy. Zapat to Brgy. Nagsantaan FMR, Brgy. Zapat, Sinait, Ilocos Sur
+START: 17.827154, 120.480996
+END: 17.822475, 120.4835533",,RETAIN,"Construction of Brgy. Zapat - Brgy. Baracbac FMR, Brgy. Zapat and Brgy. Baracbac, Sinait, Ilocos Sur
+START: 17.827154, 120.480996
+END: 17.822475, 120.4835533",Sinait,Ilocos Sur,FALSE,362.1,362.1,Cabugao,Ilocos Sur,TRUE,362.1
+15000000,both,R10-0021,nep_fmr:p41:r17,end,nep_fmr:p41:r17:point2,124.5573111,8.15493333,DISAGREE,City of Iligan / Brgy. Rogongon,cross-LGU / wrong-location endpoint,"Construction of Brgy. Besigan FMR, Cagayan de Oro City","Construction of Brgy. Besigan FMR, Brgy. Besigan, Cagayan de Oro City","Construction of Brgy. Besigan FMR, Brgy. Besigan, Cagayan de Oro City
+START: 8.16151111, 124.56180833
+END: 8.15493333, 124.55731111","Construction of Brgy. Besigan FMR, Brgy. Besigan, Cagayan de Oro City
+START: 8.16151111, 124.56180833
+END: 8.15493333, 124.55731111",The start coordiantes is still within Besigan,RETAIN,"Construction of Brgy. Besigan FMR, Brgy. Besigan, Cagayan de Oro City
+START: 8.16151111, 124.56180833
+END: 8.15493333, 124.55731111",City of Cagayan De Oro,nan,FALSE,651.5,651.5,City of Iligan,nan,TRUE,584.1

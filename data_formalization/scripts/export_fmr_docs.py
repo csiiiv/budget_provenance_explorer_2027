@@ -8,8 +8,12 @@ project chains by region and normalized title similarity. The output bundle is s
 web/public/data/fmr-docs.json for the FMR_docs.html page.
 
 Matching is filename/OCR-title based and evidence-graded: strong, weak,
-review or unmatched. A missing match is not proof that a report or chain is
-missing; it only means no qualifying title match was found in this drop.
+review or unmatched. Work-type modifiers (Construction / Concreting /
+Improvement / …) are inventoried and stripped before scoring: when only the
+modifier differs and the remaining locality tokens match, the pair is an
+exact/strong match. Location identity is the primary signal. A missing match
+is not proof that a report or chain is missing; it only means no qualifying
+title match was found in this drop.
 
 Usage:
     python3 data_formalization/scripts/export_fmr_docs.py
@@ -33,6 +37,8 @@ except ImportError:  # pragma: no cover - extraction degrades gracefully
 
 REPO = Path(__file__).resolve().parents[2]
 DROP = REPO / 'DA_FMR_DATA' / 'VALIDATION_REPORTS' / 'REVISED NEP 2027 - VALIDATION REPORTS'
+DRIVE_URL = 'https://drive.google.com/drive/folders/1Eb3kenL0043lDgHdEy6yyzs0YwmMC4m_?usp=sharing'
+DRIVE_MANIFEST = REPO / 'DA_FMR_DATA' / 'VALIDATION_REPORTS' / 'drive_manifest.json'
 PROJECTS = REPO / 'web' / 'public' / 'data' / 'fmr' / 'projects.json'
 OUT = REPO / 'web' / 'public' / 'data' / 'fmr-docs.json'
 
@@ -53,12 +59,37 @@ TRAILING_META_RE = re.compile(
 )
 DISTRICT_FOLDER_RE = re.compile(r'^(?:district\s*\d+|\d+(?:st|nd|rd|th)\s+district)$', re.I)
 
+# Work-type modifiers that describe *how* the road work is labeled, not
+# *where*. Canonical forms are stripped from title tokens before scoring so
+# Construction↔Concreting (and the rarer Improvement / Rehab / Upgrade /
+# Paving / Widening / Repair swaps) with the same locality count as an
+# exact/strong match. Aliases collapse abbreviations and gerunds.
+WORK_TYPE_MODIFIERS = {
+    'construction': ('construction', 'constructing', 'construct', 'con'),
+    'concreting': ('concreting', 'concrete', 'conc'),
+    'rehabilitation': ('rehabilitation', 'rehabilitating', 'rehab'),
+    'improvement': ('improvement', 'improving', 'improve'),
+    'upgrading': ('upgrading', 'upgrade'),
+    'reconstruction': ('reconstruction', 'reconstructing', 'reconstruct'),
+    'paving': ('paving', 'pave'),
+    'widening': ('widening', 'widen'),
+    'repair': ('repair', 'repairing'),
+}
+WORK_TYPE_ALIAS = {
+    alias: canonical
+    for canonical, aliases in WORK_TYPE_MODIFIERS.items()
+    for alias in aliases
+}
+# Longest-first so "reconstruction" wins over "construction" substrings when
+# scanning a leading phrase for extract_work_type.
+WORK_TYPE_ALIAS_TOKENS = tuple(sorted(WORK_TYPE_ALIAS, key=len, reverse=True))
+
 STOPWORDS = {
     'the', 'of', 'and', 'to', 'brgy', 'brgys', 'brggy', 'sitio', 'purok', 'prk', 'fmr',
     'road', 'farm', 'to', 'market', 'phase', 'i', 'ii', 'iii', 'iv', 'v',
-    'construction', 'concreting', 'rehabilitation', 'improvement', 'con', 'conc',
     'project', 'new', 'street', 'st', 'sto', 'nino', 'city', 'province',
-    'municipality', 'barangay', 'reconstruction', 'upgrading',
+    'municipality', 'barangay',
+    *WORK_TYPE_ALIAS,  # every modifier alias is ignored for locality matching
 }
 
 TITLE_JUNK_RE = re.compile(r'[^a-z0-9]+')
@@ -78,6 +109,12 @@ def norm_title(text: str) -> str:
 
 
 def tokens(text: str) -> list[str]:
+    """Locality tokens only — work-type modifiers are STOPWORDS and drop out.
+
+    So "Concreting of Brgy. X FMR, Y" and "Construction of Brgy. X FMR, Y"
+    produce the same token list. That is intentional: location identity is
+    the match signal; the modifier is recorded separately via extract_work_type.
+    """
     normalized = re.sub(r'\bleading to\b', 'to', norm_title(text))
     normalized = re.sub(r'\bsanta\b', 'sta', normalized)
     return [t for t in normalized.split() if t and t not in STOPWORDS]
@@ -86,6 +123,38 @@ def tokens(text: str) -> list[str]:
 def title_forms(text: str) -> tuple[tuple[str, ...], set[str]]:
     words = tuple(dict.fromkeys(tokens(text)))
     return words, set(words)
+
+
+def extract_work_type(text: str) -> str | None:
+    """Leading work-type modifier(s) from a title, as a canonical label.
+
+    Returns a single canonical form (`construction`, `concreting`, …), a
+    `+`-joined compound when the title opens with two modifiers
+    (`concreting+rehabilitation`), or None when no recognized modifier leads.
+    """
+    words = norm_title(text).split()
+    found: list[str] = []
+    i = 0
+    while i < len(words) and len(found) < 2:
+        word = words[i]
+        if word in WORK_TYPE_ALIAS:
+            found.append(WORK_TYPE_ALIAS[word])
+            i += 1
+            # skip glue tokens between compound modifiers
+            while i < len(words) and words[i] in {'and', 'or', 'of', 'the', 'with'}:
+                i += 1
+            continue
+        if found:
+            break  # already captured a leading modifier; stop at first locality word
+        break
+    if not found:
+        return None
+    # Preserve order, drop duplicate canonicals (Construction&Construction)
+    seen: list[str] = []
+    for item in found:
+        if item not in seen:
+            seen.append(item)
+    return '+'.join(seen)
 
 
 def clean_title_source(text: str) -> str:
@@ -111,6 +180,25 @@ def extract_page1(path: Path) -> str:
             return (pdf.pages[0].extract_text() or '')[:MAX_PAGE_BYTES]
     except Exception:
         return ''
+
+
+def drive_dates() -> dict[str, dict]:
+    """Join the Drive manifest on drop-relative path for per-file dates.
+
+    Returns {drop_rel_path: {'drive_last_modified': …, 'drive_bytes': …,
+    'drive_id': …}}. Local-only files (no manifest row) simply miss.
+    """
+    if not DRIVE_MANIFEST.is_file():
+        return {}
+    manifest = json.loads(DRIVE_MANIFEST.read_text())
+    return {
+        row['path']: {
+            'drive_last_modified': row.get('last_modified'),
+            'drive_bytes': row.get('bytes'),
+            'drive_id': row.get('drive_id'),
+        }
+        for row in manifest.get('files', [])
+    }
 
 
 COST_RE = re.compile(
@@ -349,7 +437,12 @@ def main() -> int:
         by_region.setdefault(p['_region'], []).append(p)
 
     reports = []
-    for pdf in sorted(DROP.rglob('*.pdf')):
+    # Case-insensitive PDF glob: the drop contains .pdf and .PDF extensions
+    # (53 files used to be skipped by the case-sensitive pattern).
+    pdfs = sorted(p for p in DROP.rglob('*')
+                  if p.is_file() and p.suffix.casefold() == '.pdf')
+    drive_meta = drive_dates()
+    for pdf in pdfs:
         rel = pdf.relative_to(REPO).as_posix()
         rel_parts = pdf.relative_to(DROP).parts
         region_folder = rel_parts[0].strip().upper()
@@ -358,6 +451,7 @@ def main() -> int:
         title = filename_title(pdf)
         text = extract_page1(pdf)
         fields = parse_fields(text)
+        drop_rel = pdf.relative_to(DROP).as_posix()
         report = {
             'id': 'vr:' + hashlib.sha1(rel.encode()).hexdigest()[:10],
             'title': title,
@@ -368,6 +462,9 @@ def main() -> int:
             'sha256': None,
             'path': rel,
         }
+        if (meta := drive_meta.get(drop_rel)) is not None:
+            report['drive_last_modified'] = meta['drive_last_modified']
+            report['drive_id'] = meta['drive_id']
         if pdfplumber is not None:
             try:
                 with pdfplumber.open(pdf) as doc:
@@ -390,6 +487,13 @@ def main() -> int:
             title_candidates.append(clean_title_source(parent_folder))
         title_sources = [text for text in title_candidates if text]
         report_titles = [title_forms(text) for text in title_sources]
+        # Prefer OCR project name for work-type when present; else filename.
+        report_work = next(
+            (wt for src in title_sources if (wt := extract_work_type(src))),
+            None,
+        )
+        if report_work:
+            report['work_type'] = report_work
         locality = report_locality(title_sources, province, provinces, known_places)
         start, end = ph_point(fields.get('start')), ph_point(fields.get('end'))
         endpoints = (start, end) if start and end else None
@@ -398,6 +502,9 @@ def main() -> int:
         candidates = []
         pool = by_region.get(REGION_TO_ROMAN.get(region_folder), [])
         for p in pool:
+            # Token equality after stripping modifiers = location match.
+            # Construction↔Concreting (etc.) with the same barangay/municipality
+            # tokens therefore counts as exact/strong.
             exact = any(query and query == alias for query, _ in report_titles
                         for alias, _ in p['_titles'])
             name_score = 1.0 if exact else max((
@@ -407,6 +514,12 @@ def main() -> int:
             if not name_score:
                 continue
             evidence, boost, penalty = contextual_evidence(p, fields.get('amount'), locality, endpoints)
+            project_work = extract_work_type(p['_latest_title'])
+            if exact and report_work and project_work and report_work != project_work:
+                # Same locality tokens; only the work-type verb differs.
+                evidence = {**evidence, 'modifier_only': True,
+                            'report_work_type': report_work,
+                            'project_work_type': project_work}
             score = name_score * (1 - penalty) + (1 - name_score) * boost
             if score < args.min_score:
                 continue
@@ -494,19 +607,35 @@ def main() -> int:
             'supported_chains': region_supported,
         }
 
+    modifier_only = sum(
+        1 for r in reports
+        if (r.get('match') or {}).get('evidence', {}).get('modifier_only')
+    )
     bundle = {
         'schema_version': 1,
         'min_score': args.min_score,
         'source': 'DA_FMR_DATA/VALIDATION_REPORTS/REVISED NEP 2027 - VALIDATION REPORTS',
+        'source_drive_url': DRIVE_URL,
         'note': 'Validation-report inventory and filename/OCR-title matching against the FMR '
-                'budget chains. Grades are evidence levels, not certified identity. '
-                'A missing match is not proof that a report or chain does not exist.',
-        'generated_note': 'Regenerate with data_formalization/scripts/export_fmr_docs.py',
+                'budget chains. Work-type modifiers (Construction, Concreting, Improvement, '
+                'Rehabilitation, Upgrading, Reconstruction, Paving, Widening, Repair, and '
+                'aliases) are stripped before scoring: when only the modifier differs and '
+                'locality tokens match, the pair is exact/strong (evidence.modifier_only). '
+                'Location identity is the primary signal. Grades are evidence levels, not '
+                'certified identity. A missing match is not proof that a report or chain '
+                'does not exist.',
+        'generated_note': 'Regenerate with data_formalization/scripts/export_fmr_docs.py; '
+                          'refresh the local mirror with scripts/fmr_validation_reports_drive.py',
+        'work_type_modifiers': {
+            canonical: list(aliases)
+            for canonical, aliases in WORK_TYPE_MODIFIERS.items()
+        },
         'summary': {
             'reports': len(reports),
             'with_text': sum(1 for r in reports if r['has_text']),
             'image_only': sum(1 for r in reports if not r['has_text']),
             'strong': strong, 'weak': weak, 'review': review, 'unmatched': unmatched,
+            'modifier_only_matches': modifier_only,
             'chains': len(projects),
             'supported_chains': supported_projects,
         },
@@ -520,6 +649,7 @@ def main() -> int:
     print(f'fmr-docs bundle written: {OUT}')
     print(f"  {s['reports']} reports ({s['with_text']} with text, {s['image_only']} image-only)")
     print(f"  matches: strong={s['strong']} weak={s['weak']} review={s['review']} unmatched={s['unmatched']}")
+    print(f"  modifier-only (same location, different work-type verb): {s['modifier_only_matches']}")
     print(f"  chains: {s['chains']} total, {s['supported_chains']} with report evidence")
     return 0
 

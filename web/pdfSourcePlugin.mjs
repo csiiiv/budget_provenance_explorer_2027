@@ -1,11 +1,19 @@
 import { createReadStream, existsSync, statSync } from 'node:fs'
-import { resolve, sep } from 'node:path'
+import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const VAL_REPORTS_ROOT = resolve(
   REPO_ROOT,
   'DA_FMR_DATA/VALIDATION_REPORTS/REVISED NEP 2027 - VALIDATION REPORTS',
+)
+const NIA_POW_ROOT = resolve(
+  REPO_ROOT,
+  'NIA_DATA/[POW FOR REVIEW] PROGRAM OF WORKS AND PICTURES',
+)
+const NIA_POW_INITIAL_ROOT = resolve(
+  REPO_ROOT,
+  'NIA_DATA/PBC_REQUIREMENTS/PEOPLE_S BUDGET COALITION REQUIREMENTS/PROGRAM OF WORKS AND PICTURES (ONGOING UPLOADING)',
 )
 
 // Map logical document keys used by the UI to local PDF files in the repo.
@@ -37,6 +45,25 @@ const DOC_FILES = {
   'senate-summary': resolve(SENATE_PDF_ROOT, 'General Summary of Committee Report No. __ on House Bill No. 10858 (FY 2027 GAB).pdf'),
 }
 
+const MIME = {
+  '.pdf': 'application/pdf',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.jpe': 'image/jpeg',
+  '.jfif': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.tif': 'image/tiff',
+  '.tiff': 'image/tiff',
+  '.gif': 'image/gif',
+}
+
+function resolveUnder(root, rel) {
+  const candidate = resolve(root, rel)
+  if (!candidate.startsWith(root + sep) && candidate !== root) return null
+  return existsSync(candidate) ? candidate : null
+}
+
 function resolveDocPath(rawKey) {
   const key = decodeURIComponent(rawKey)
   if (Object.hasOwn(DOC_FILES, key)) return DOC_FILES[key]
@@ -49,10 +76,20 @@ function resolveDocPath(rawKey) {
       }
     }
   }
+  if (key.startsWith('nia-pow/')) {
+    return resolveUnder(NIA_POW_ROOT, key.slice('nia-pow/'.length))
+  }
+  if (key.startsWith('nia-pow-initial/')) {
+    return resolveUnder(NIA_POW_INITIAL_ROOT, key.slice('nia-pow-initial/'.length))
+  }
   return null
 }
 
-function servePdfWithRanges(req, res, next) {
+function contentTypeFor(filePath) {
+  return MIME[extname(filePath).toLowerCase()] || 'application/octet-stream'
+}
+
+function serveFileWithRanges(req, res, next) {
   const urlPath = (req.url || '').split('?')[0]
   const prefix = '/pdf-source/'
   if (!urlPath.startsWith(prefix)) return next()
@@ -67,7 +104,7 @@ function servePdfWithRanges(req, res, next) {
 
   const stat = statSync(filePath)
   const total = stat.size
-  res.setHeader('Content-Type', 'application/pdf')
+  res.setHeader('Content-Type', contentTypeFor(filePath))
   res.setHeader('Accept-Ranges', 'bytes')
   res.setHeader('Cache-Control', 'public, max-age=3600')
 
@@ -107,16 +144,16 @@ function servePdfWithRanges(req, res, next) {
   createReadStream(filePath).pipe(res)
 }
 
-// Serves local source PDFs under /pdf-source/<key> with HTTP Range (206)
-// support so PDF.js only fetches the byte ranges for the requested page.
+// Serves local source PDFs (and NIA package images) under /pdf-source/<key>
+// with HTTP Range (206) support so PDF.js only fetches the active page.
 export default function pdfSourcePlugin() {
   return {
     name: 'pdf-source-range-server',
     configureServer(server) {
-      server.middlewares.use(servePdfWithRanges)
+      server.middlewares.use(serveFileWithRanges)
     },
     configurePreviewServer(server) {
-      server.middlewares.use(servePdfWithRanges)
+      server.middlewares.use(serveFileWithRanges)
     },
   }
 }

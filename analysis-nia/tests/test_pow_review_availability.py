@@ -124,6 +124,23 @@ class TestPowReviewAvailability(unittest.TestCase):
         self.assertNotIn('50M - SPIP', names)
         self.assertIn('EGPIPSOLAR-ASINGAN SPIP-5M', names)
 
+    def test_batch_establishment_folder_splits_to_child_spips(self):
+        """Category/batch folders with several project children must not merge
+        every sibling into one attributed package (Emilia previously got 64)."""
+        paths = {p['path'] for p in self.ds['packages']}
+        self.assertNotIn(
+            'CAR [FOR REVIEW]/APAYAO IMO/ESTABLISHMENT OF PUMP IRRIGATION PROJECT',
+            paths)
+        emilia = next(
+            p for p in self.ds['packages']
+            if p['path'].endswith('/EMILIA SPIP'))
+        self.assertEqual(emilia['doc_count'], 6)
+        self.assertEqual(emilia['match_strength'], 'strong')
+        self.assertEqual(emilia['best_match']['senate_id'], 'sen:r1485')
+        row = next(r for r in self.ds['coverage'] if r['senate_id'] == 'sen:r1485')
+        self.assertEqual(row['doc_count'], 6)
+        self.assertTrue(row['title'].startswith('Emilia SPIP'))
+
 
 if __name__ == '__main__':
     unittest.main()

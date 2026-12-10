@@ -1,9 +1,10 @@
 # FMR Budget Explorer — Architecture, Multi-Page Suite & Provenance Chain
 
-Updated 27 November 2026. This document covers how the Farm-to-Market Roads
+Updated 10 December 2026. This document covers how the Farm-to-Market Roads
 (FMR) explorer evolved from a single-page dashboard into a multi-page analysis
 suite adopting the NIA landing-hub pattern, along with its data pipeline,
-evidence drawer, PDF preview integration, and map filtering rules.
+evidence drawer, PDF preview integration, map filtering rules, and the House
+to Senate second-reading budget-change summary.
 
 ---
 
@@ -39,12 +40,15 @@ model:
 
 | # | Route | Entry module | Purpose |
 |---|---|---|---|
-| Hub | `FMR.html` | `src/FmrLanding.jsx` | Program overview and numbered cards linking to all five analysis tools |
+| Hub | `FMR.html` | `src/FmrLanding.jsx` | Program overview and numbered cards linking to the analysis tools |
 | 01 | `FMR-provenance.html` | `src/main.jsx` → `src/App.jsx` | Full budget-chain dashboard: KPIs, filterable project table, Sankey money flow (`Flow.jsx`), regional bars (`Regions.jsx`), municipality grouping (`Localities.jsx`), and stage detail drawer (`Detail.jsx`) |
-| 02 | `FMR-titles.html` | `src/FmrTitles.jsx` → `src/App.jsx` (`mode="titles"`) | Side-by-side title comparison across Base title, NEP, House, DA Nov 5, DA Nov 12, and Senate stages, with stage amounts, source refs, and title-diff filtering |
+| 02 | `FMR-titles.html` | `src/FmrTitles.jsx` → `src/App.jsx` (`mode="titles"`) | Side-by-side title comparison across Base title, NEP, House, DA Nov 5, DA Nov 12, Senate committee report and Senate second reading, with SCR→2R notes and House→2R status chips |
 | 03 | `FMR-coordinates.html` | `src/FmrCoordinates.jsx` + `src/fmrCoordinateCoverage.mjs` | Cross-tabulates House funding against coordinate evidence classes (`usable`, `unparsed`, `title`, `none`), highlights funded records lacking usable GPS points, breaks down gaps by region, and exports filtered CSVs |
 | 04 | `FMR_map.html` | `src/FmrMap.jsx` + `src/FmrMapCanvas.jsx` | Interactive MapLibre GL geographic view (satellite/street basemaps) plotting stage-colored START/END/Section endpoints, dashed revision arrows (≥ 50 m moves), and an integrated `Detail` drawer |
-| 05 | `FMR_docs.html` | `src/FmrDocs.jsx` | Cross-checks FMR budget chains against the retained DA ANNEX C validation reports (`web/public/data/fmr-docs.json`), with match grades (`strong`, `weak`, `review`, `unmatched`), allocation-source filters, regional coverage, CSV export, and inline PDF previews |
+| 05 | `FMR-summary.html` | `src/FmrSummary.jsx` | House → Senate second-reading budget-change summary with BetterGov corroboration and DA worksheet verification |
+| 06 | `FMR-senate-second-reading.html` | `src/FmrSenateSecondReading.jsx` | SCR vs second-reading regional controls and printed Annex A-1 project browse |
+| 07 | `FMR-second-reading-validation.html` | `src/FmrSecondReadingValidation.jsx` | Annex A-1 second-reading rows with top-matching DA ANNEX C validation-report Drive links |
+| 08 | `FMR_docs.html` | `src/FmrDocs.jsx` | Cross-checks FMR budget chains against the retained DA ANNEX C validation reports (`web/public/data/fmr-docs.json`), with match grades (`strong`, `weak`, `review`, `unmatched`), allocation-source filters, regional coverage, CSV export, and inline PDF previews |
 
 ---
 
@@ -280,3 +284,164 @@ defining the NIA view.
 - Should grouping-panel churn weight actions by peso delta rather than
   raw counts (₱ realigned vs ₱ cut)? The columns exist (`senate_m`,
   `senate_from_m`) but the sort is count-based.
+
+## Senate second reading
+
+Open `web/FMR-senate-second-reading.html` through the FMR hub or the FMR navigation.
+The stage compares Senate Committee Report (SCR) and second-reading totals
+nationally and by region, using the printed controls from both annex snapshots.
+The project table presents the second-reading Annex A-1 in source order. That
+annex compares the House bill with the Senate version headed “For Third Reading.”
+Project-level comparisons between Senate versions require a separate matching pass.
+
+Regenerate the stage from the repository root using the existing Senate extractor.
+
+```sh
+python3 Senate_report_data/scripts/extract_annex_projects.py fmr-second-reading
+```
+
+The extractor writes `web/public/data/fmr/senate-second-reading.json` with the
+source hash, PDF pages, titles, coordinates and amounts. It checks row arithmetic
+and reconciles the four printed amount columns against national and regional
+totals before writing the snapshot.
+
+The title comparison links the two printed annexes before attaching their rows
+to the existing FMR chains. It prioritizes unique shared House entries, then
+matches Senate rows by title, endpoints or route and locality. An insertion
+between the same House cut and the same following row can identify a
+replacement in the same position. The interface labels those separately
+because the replacement can be a different road. Each funded annex row appears
+once in the comparison.
+
+The audited comparison links 1,353 of 1,355 SCR rows to 1,353 of 1,363
+second-reading rows directly or by replacement position. Seven links are
+replacement positions following the same House cut. An additional second-reading
+insertion restores a road whose shared House row still prints zero in both annexes.
+The two unlinked SCR entries total ₱55 million. The nine unlinked second-reading
+entries total ₱200 million. The ₱145 million difference plus the ₱15 million
+restoration reconciles the ₱160 million Senate stage increase. Link status alone
+does not establish whether an unlinked row is a new or removed road.
+
+### Earlier-stage candidate review
+
+The ten initially unlinked second-reading projects were checked against the NEP,
+House FMR schedule, both DA draft versions (before and proposed descriptions),
+and the SCR, using road names, localities and endpoint proximity.
+
+- **Banaba Cerca–Banaba Lejos, Indang, Cavite.** The same road and endpoint pair
+  appears in NEP `nep_fmr:p23:r3` at ₱15 million, House `ib:p691:r12` at ₱30
+  million, both DA drafts under `R4A-0020` with a proposed zero amount, and the
+  SCR at zero (Annex A-1 page 66). The second-reading annex still prints the cut
+  on page 78 and restores ₱15 million on page 97. The title comparison shows
+  the funded restoration once.
+- **Cambuayon, Bacuag, Surigao del Norte.** Nearby earlier roads in Pautao and
+  Pungtod have different named scopes. The SCR’s ₱40 million Pautao–Pungtod
+  entry on page 148 is a possible budget substitution, given the shared
+  municipality and amount. The SCR’s ₱20 million Cam-boayon entry names
+  Gigaquit and remains funded separately at second reading. None of these is
+  sufficient evidence to link Cambuayon as the same road.
+- **Eight other rows.** The review found no persuasive earlier-stage candidate
+  for Madarang, Kinmarin, Calangcuasan, Moises Garcia Street, Bocboc,
+  Plaridel–Apoc-Apoc, Poblacion (Kadingilan), or Magamay–Ditah.
+
+## House to Senate second-reading summary
+
+Open `web/FMR-summary.html` from the FMR hub or section navigation. The page
+mirrors the NIA and DPWH budget-change summaries: House HB 10858 → Senate
+second-reading Annex A-1, with BetterGov category corroboration and a DA
+worksheet verification block.
+
+### What the page shows
+
+- **KPI strip.** Printed House bill, Senate Committee Report (SCR), Senate
+  second reading, change from SCR, and funded / cut project counts. The
+  printed annex total is ₱19,628,100,000 → ₱16,160,000,000 (−₱3,468,100,000,
+  −17.7%), with SCR → second reading +₱160,000,000.
+- **Status table.** BetterGov-style categories (Removed, Reduced, Raised, New
+  Senate project, Restored from the NEP, Renamed, Listed unchanged, Untouched,
+  NEP only). Each row links local record counts into `FMR-titles.html` through
+  the `house_second_reading` facet and shows BetterGov counts when the pinned
+  reference matches the local Annex A-1 SHA-256. Columns cover House, SCR,
+  Senate, vs House, vs SCR, linked NEP, and vs NEP. Compact pesos are the
+  default; hover for exact figures.
+- **Regional totals as printed.** Region headings from Annex A-1 with SCR
+  controls from the committee-report snapshot, vs House / vs SCR, and a
+  national footer that reconciles to the printed grand total.
+- **Coverage callout.** Explains why the status-table House sum is lower than
+  the printed regional House total (~₱3.41B): mostly 158 cut-to-zero annex rows
+  that never attach to a local chain (House roads dropped before or at the
+  Senate stages and left unpaired), plus NEP-only proposals that never gained
+  a House or Senate line.
+- **Agency statement verification.** Checks the Department of Agriculture’s
+  December 2026 response against raw Annex A-1 buckets and the three-way net
+  (−₱3.468B on DA, BetterGov/PBC, and the local extraction).
+
+### Implementation
+
+| Piece | Location |
+|---|---|
+| Page shell | `web/FMR-summary.html` → `web/src/FmrSummary.jsx` |
+| Classify / summarize | `classifyFmrSecondReading`, `summarizeFmrSecondReading`, `summarizeFmrAnnexRows` in `web/src/fmrSecondReading.mjs` |
+| Titles facet | `fmrSecondReadingFacet` (`house_second_reading`) wired through `withTitleFields` in `web/src/App.jsx` |
+| Shared summary styles | `web/src/budgetSummary.css` (also used by NIA and DPWH summaries) |
+| Pinned BetterGov reference | `web/src/fmrSecondReadingReference.json` |
+| Annex snapshot | `web/public/data/fmr/senate-second-reading.json` |
+| Hub / nav entry | `fmrPages` in `web/src/SiteHeader.jsx` (index `05`) |
+
+Second-reading attachment reuses `attachSecondReading(..., { includeOrphans: true })`.
+The annex stage payload now carries `gab_php`, `sv_php`, `hb_title`, and
+`senate_title` so the summary classifier does not need a second annex lookup.
+A funded zero-House row counts as **restored** when the annex linker sets
+`restored` or the chain type is `nep_only`; otherwise it counts as **added**.
+
+Regenerate the annex snapshot from the repository root:
+
+```sh
+python3 Senate_report_data/scripts/extract_annex_projects.py fmr-second-reading
+```
+
+### Corroboration with BetterGov
+
+The reference file pins
+[BetterGov’s FMR second-reading summary](https://budget-assets.bettergov.ph/senate/2027/r2/fmr/summary.json)
+(`built_at` 2026-12-09) against the local Annex A-1 SHA-256. Printed House and
+Senate pesos agree to the peso. Category counts differ by linking rules:
+
+| Status | Local (linked) | BetterGov | Notes |
+|---|---:|---:|---|
+| Removed | 419 | 402 | Local keeps more cut rows as classified removals |
+| Reduced | 2 | 11 | Local follows printed annex amount changes |
+| Raised | 3 | 16 | Same; BetterGov folds more realignments into amount-change buckets |
+| New Senate project | 321 | 153 | Same funded-insertion pool, different new vs restored split |
+| Restored from the NEP | 78 | 71 | Local `nep_only` chains funded at second reading |
+| Renamed | 133 | 281 | Title-comparison sensitivity / grouping |
+| Listed, unchanged | 249 | 254 | |
+| NEP only | 17 | 24 | Unmatched NEP proposals |
+
+Senate and SCR category totals still reconcile to the printed
+₱16,160,000,000 and +₱160,000,000 SCR→2R change. The status footer’s House
+sum (~₱16.21B) is lower than the printed ₱19.63B because it only covers linked
+chains; the regional footer uses the printed controls.
+
+### DA worksheet verification
+
+DA confirmed the same printed totals (GAB ₱19.628B / 964 House-baseline projects
+→ Senate ₱16.160B / 786 funded, −₱3.468B / −17.7%). Their worksheet counts
+diverge from BetterGov because of a stricter same-project rule: name, barangay
+and coordinates must match (or a documented spelling correction). Any other
+change counts as deleted + new (~197 projects). That inflates both removed and
+new relative to BetterGov while preserving the same net.
+
+Raw Annex A-1 buckets used for the verification table:
+
+| Bucket | Count | House | Senate |
+|---|---:|---:|---:|
+| Cut to zero | 577 | ₱12,000.2M | ₱0 |
+| Reduced | 2 | ₱70M | ₱32M |
+| Raised | 3 | ₱45.8M | ₱70.8M (+₱25M) |
+| Same amount | 382 | ₱7,512.15M | ₱7,512.15M |
+| Insertion | 399 | ₱0 | ₱8,545.1M |
+
+DA’s raised (3, +₱25M) and reduced (2) claims match these raw rows exactly.
+Their higher removed / new counts and lower same-budget count are the rename
+rule applied on top of this annex.

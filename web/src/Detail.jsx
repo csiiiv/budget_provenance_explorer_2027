@@ -2,10 +2,12 @@ import { useState } from 'react'
 import Trail from './AnnexTrail.jsx'
 import StageRail from './StageRail.jsx'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
+import secondReadingPdf from '../../senate_2nd_reading/Annex A-1. DA- Details of Farm-to-Market Roads.pdf?url'
 import {
-  Chip, coordsDiffer, fmtCoords, fmtM, nepHouseChips, houseSenateChips, actionLabel,
+  Chip, coordsDiffer, fmtCoords, fmtBudget, fmtM, nepHouseChips, houseSenateChips, actionLabel,
   reasonLabel, statusLabel, titlesDiffer, typeLabel, typeShort,
 } from './lib.jsx'
+import { committeeEntry } from './fmrSecondReading.mjs'
 
 function explainRec(rec) {
   if (rec.type === 'senate_insertion' && rec.replaces) {
@@ -359,7 +361,7 @@ export function Downloads({ program }) {
 
 export default function Detail({ rec, initialStage, projects, onClose, onJump, titleDetails }) {
   const [selected, setSelected] = useState(initialStage ??
-    (rec.type === 'senate_insertion' ? 'senate' : rec.type === 'da_only' ? 'da12' : rec.nep ? 'nep' : 'house'))
+    (rec.type === 'senate_second_reading' ? 'secondReading' : rec.type === 'senate_insertion' ? 'senate' : rec.type === 'da_only' ? 'da12' : rec.nep ? 'nep' : 'house'))
   const stage = (title, color, body, missing) => (
     <div className={'stage' + (missing ? ' missing' : '')} key={title}>
       <h4 style={{ color: missing ? undefined : color }}>{title}</h4>{body}
@@ -381,6 +383,10 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
   }
   const effSenateAmt = rec.senate?.status === 'realigned' && rec.restated_by
     ? rec.restated_by.sv_m : rec.senate?.sv_m
+  const scr = committeeEntry(rec)
+  const scrTitle = rec.stageTitles?.senate ?? scr.title
+  const scrAmount = rec.stageAmounts?.senate
+    ?? (scr.amount != null ? Math.round(scr.amount * 1e6) : null)
 
   return (
     <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose} titleDetails={titleDetails}>
@@ -463,6 +469,33 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
 
       </>}
       {(selected === 'da5' || selected === 'da12') && <DaDraft rec={rec} vintage={selected} />}
+
+      {selected === 'secondReading' && rec.secondReading && stage(
+        'Senate second reading — Annex A-1 (For Third Reading)', 'var(--senate)',
+        <>
+          <FieldDiff label="Project title (SCR → second reading)"
+            from={titlesDiffer(scrTitle, rec.secondReading.title) ? scrTitle : null}
+            to={rec.secondReading.title} />
+          <DetailTable label="Amounts" pairs={[
+            ['SCR (committee report)', scrAmount == null ? null : fmtBudget(scrAmount, '₱')],
+            ['Second reading', fmtBudget(rec.secondReading.amount, '₱')],
+          ]} />
+          <DetailTable label="Match evidence" pairs={[
+            ['Basis', rec.secondReading.basis ?? 'No confirmed SCR project link'],
+            ['Replacement after shared House cut', rec.secondReading.replacement ? 'yes' : null],
+            ['Funding restored after SCR cut', rec.secondReading.restored ? 'yes' : null],
+            ['Duplicated SCR row', rec.secondReading.ambiguous ? 'yes — the House bill printed this project twice; this link uses the first identical annex row' : null],
+            ['Description revised between readings', rec.secondReading.revised ? 'yes — same region and amounts, edited title text' : null],
+          ]} />
+          <DetailTable label="Source reference" pairs={[
+            ['Annex row', rec.secondReading.id],
+            ['PDF page', rec.secondReading.page != null
+              ? <a href={`${secondReadingPdf}#page=${rec.secondReading.page}`} target="_blank" rel="noreferrer">
+                  p. {rec.secondReading.page} · Open PDF
+                </a>
+              : null],
+          ]} />
+        </>)}
 
       {selected === 'senate' && <>
       <div className="callout">

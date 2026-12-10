@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOAGRI FMR Proposals — National Explorer</title>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+  :root { --bg:#101418; --panel:#181d24; --line:#2a323c; --text:#e8ecf1;
+          --dim:#9aa7b4; --accent:#4da3ff; --ok:#39c98e; --warn:#ffb454; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; gap:16px; align-items:baseline; padding:10px 16px;
+           border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0; font-weight:600; }
+  header h1 small { color:var(--dim); font-weight:400; }
+  #stats { color:var(--dim); font-size:12px; }
+  #layout { display:flex; height:calc(100vh - 44px); }
+  #side { width:340px; min-width:260px; border-right:1px solid var(--line);
+          display:flex; flex-direction:column; background:var(--panel); }
+  #filters { padding:10px 12px; border-bottom:1px solid var(--line); display:grid;
+             gap:8px; grid-template-columns:1fr 1fr; }
+  #filters label { font-size:11px; color:var(--dim); display:block; margin-bottom:2px; }
+  #filters select, #filters input { width:100%; background:#0d1117; color:var(--text);
+      border:1px solid var(--line); border-radius:6px; padding:5px 7px; font-size:12px; }
+  #filters .full { grid-column:1 / -1; }
+  #filters .checks { display:flex; gap:12px; align-items:center; font-size:12px; color:var(--dim); flex-wrap:wrap; }
+  #filters .checks label { margin:0; color:inherit; display:flex; gap:4px; align-items:center; }
+  #list { flex:1; overflow:auto; }
+  .row { padding:8px 12px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .row:hover { background:#1f2630; }
+  .row.sel { background:#22303f; box-shadow:inset 3px 0 0 var(--accent); }
+  .row .name { font-weight:500; margin-bottom:2px; }
+  .row .loc { color:var(--dim); font-size:11px; }
+  .row .meta { display:flex; gap:8px; margin-top:3px; font-size:11px; flex-wrap:wrap; }
+  .badge { padding:1px 6px; border-radius:8px; font-size:10px; border:1px solid var(--line); }
+  .badge.mtb { color:var(--ok); border-color:var(--ok); }
+  .badge.cf { color:var(--bad); border-color:var(--bad); }
+  .badge.ev { color:var(--warn); border-color:var(--warn); }
+  .badge.v2.confirmed { color:#39c98e; border-color:#39c98e; }
+  .badge.v2.spatial { color:#4da3ff; border-color:#4da3ff; }
+  .badge.v2.possible { color:var(--warn); border-color:var(--warn); }
+  #detail { border-top:1px solid var(--line); padding:12px; max-height:40%; overflow:auto;
+            display:none; }
+  #detail h3 { margin:0 0 6px; font-size:13px; }
+  #detail table { width:100%; border-collapse:collapse; font-size:12px; }
+  #detail td { padding:3px 0; vertical-align:top; }
+  #detail td:first-child { color:var(--dim); width:110px; }
+  #detail .actions { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  button { background:#0d1117; color:var(--text); border:1px solid var(--line);
+           border-radius:6px; padding:5px 10px; font-size:12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  #map { flex:1; position:relative; }
+  #zoomHint { position:absolute; left:12px; bottom:28px; z-index:2;
+              background:rgba(16,20,24,.85); color:var(--dim); font-size:11px;
+              padding:4px 8px; border-radius:6px; border:1px solid var(--line);
+              pointer-events:none; }
+  .maplibregl-popup-content { background:var(--panel); color:var(--text); font-size:12px;
+      border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .maplibregl-popup-tip { border-top-color:var(--panel); }
+  #loading { position:absolute; inset:0; display:flex; align-items:center;
+      justify-content:center; background:rgba(16,20,24,.85); z-index:10;
+      color:var(--dim); font-size:14px; flex-direction:column; gap:10px; }
+  #loading .bar { width:220px; height:3px; background:var(--line); border-radius:2px; overflow:hidden; }
+  #loading .bar i { display:block; height:100%; width:40%; background:var(--accent);
+      animation:slide 1s infinite; }
+  @keyframes slide { from{transform:translateX(-100%)} to{transform:translateX(350%)} }
+  .hint { color:var(--dim); font-size:11px; padding:6px 12px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>GEOAGRI FMR Proposals <small>· national explorer · LGU FMR PROPOSALS_11062026</small></h1>
+  <div id="stats">loading…</div>
+</header>
+<div id="layout">
+  <div id="side">
+    <div id="filters">
+      <div><label>Region</label><select id="fRegion"><option value="">All</option></select></div>
+      <div><label>Province</label><select id="fProv"><option value="">All</option></select></div>
+      <div><label>v2 match verdict</label><select id="fVerdict">
+        <option value="">All</option>
+        <option value="confirmed">confirmed</option>
+        <option value="spatial">spatial (geometry rescue)</option>
+        <option value="possible">possible</option>
+      </select></div>
+      <div class="full"><label>Search road / municipality / barangay</label>
+        <input id="fText" placeholder="e.g. tubburan, concreting…"></div>
+      <div class="full checks">
+        <label><input type="checkbox" id="fMtb"> budget-matched only</label>
+        <label><input type="checkbox" id="fClean" checked> hide cost outliers</label>
+        <label><input type="checkbox" id="fEval"> EVALUATED only</label>
+        <label><input type="checkbox" id="fEnds" checked> title start/end</label>
+      </div>
+    </div>
+    <div id="list"></div>
+    <div id="detail"></div>
+    <div class="hint">zoom ≥ 8 for alignments · purple/pink = title START/END · green=confirmed blue=spatial amber=possible (v2) · ?id= deep-links</div>
+  </div>
+  <div id="map">
+    <div id="zoomHint">zoom in to see alignments</div>
+  </div>
+  <div id="loading"><div>loading national index…</div><div class="bar"><i></i></div></div>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const fmtP = v => v == null ? '—' : '₱' + (v >= 1e9 ? (v/1e9).toFixed(2)+'B'
+                     : v >= 1e6 ? (v/1e6).toFixed(1)+'M' : v.toLocaleString());
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- map ----------
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+  center: [122.5, 12.5], zoom: 5.5,
+  maxZoom: 16,
+});
+globalThis.map = map;
+map.addControl(new maplibregl.NavigationControl(), 'top-right');
+map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+
+// ---------- state ----------
+let INDEX = null;
+globalThis.INDEX = null;          // exposed for console/debug
+let V2 = null;                    // geoagri_id -> { v, rows[] } (v2 matcher)
+let byId = new Map();
+let view = [];
+let viewIds = new Set();          // fast filter for tile features
+let sel = null;
+const tileCache = new Map();      // "z/x/y" -> FeatureCollection
+const inflight = new Map();
+let tileGen = 0;
+let tileTimer = null;
+
+const TILE_MIN_Z = 8;             // start showing alignments
+const TILE_DETAIL_Z = 9;          // switch to denser tiles
+
+function lng2tile(lng, z) { return Math.floor((lng + 180) / 360 * 2 ** z); }
+function lat2tile(lat, z) {
+  const r = lat * Math.PI / 180;
+  return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z);
+}
+function tileLevel(zoom) {
+  if (zoom < TILE_MIN_Z) return null;
+  return zoom >= TILE_DETAIL_Z ? 9 : 8;
+}
+
+// ---------- load index ----------
+Promise.all([
+  fetch('explorer/index.json').then(r => r.json()),
+  fetch('explorer/v2_matches.json').then(r => r.json()).catch(() => ({})),
+]).then(([ix, v2]) => {
+  V2 = v2;
+  globalThis.V2 = V2;
+  INDEX = ix.proposals;
+  globalThis.INDEX = INDEX;
+  byId = new Map(INDEX.map(p => [p.id, p]));
+  const md = ix.metadata;
+  const nV2 = V2 ? Object.keys(V2).length : 0;
+  $('stats').textContent =
+    `${md.proposals.toLocaleString()} proposals · ${(md.length_km_clean/1000).toFixed(1)}k km · ` +
+    `${fmtP(md.cost_total_clean)} clean ask · ${nV2.toLocaleString()} v2-matched · ` +
+    `${md.cost_flagged.toLocaleString()} cost outliers`;
+  for (const r of [...new Set(INDEX.map(p => p.r).filter(Boolean))].sort())
+    $('fRegion').add(new Option(r, r));
+  for (const p of [...new Set(INDEX.map(p => p.p).filter(Boolean))].sort())
+    $('fProv').add(new Option(p, p));
+  $('loading').remove();
+  applyFilters();
+  scheduleTiles();
+  // Deep-link: ?id=<geoagri_id> selects + zooms once the map is ready
+  const bootId = readUrlId();
+  if (bootId != null) {
+    const go = () => select(bootId, { zoom: true, fromUrl: true });
+    if (map.isStyleLoaded()) go();
+    else map.once('load', go);
+  }
+}).catch(e => { $('loading').firstChild.textContent = 'failed to load index: ' + e; });
+
+// ---------- URL deep-links (?id=7519) ----------
+function readUrlId() {
+  const q = new URLSearchParams(location.search);
+  const raw = q.get('id');
+  if (raw == null || raw === '') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
+function writeUrlId(id, { replace = true } = {}) {
+  const url = new URL(location.href);
+  if (id == null) url.searchParams.delete('id');
+  else url.searchParams.set('id', String(id));
+  const next = url.pathname + url.search + url.hash;
+  if (replace) history.replaceState({ id }, '', next);
+  else history.pushState({ id }, '', next);
+}
+
+window.addEventListener('popstate', () => {
+  const id = readUrlId();
+  if (id == null) {
+    sel = null;
+    $('detail').style.display = 'none';
+    if (map.getSource('sel-line')) map.getSource('sel-line').setData({ type: 'FeatureCollection', features: [] });
+    if (map.getSource('sel-ends')) {
+      map.getSource('sel-ends').setData({ type: 'FeatureCollection', features: [] });
+      map.getSource('sel-chord').setData({ type: 'FeatureCollection', features: [] });
+    }
+    renderList();
+    return;
+  }
+  select(id, { zoom: true, fromUrl: true });
+});
+
+function zoomToProject(p) {
+  if (!p) return;
+  if (p.ss && p.ee) {
+    const b = new maplibregl.LngLatBounds(p.ss, p.ee);
+    if (p.c) b.extend(p.c);
+    map.fitBounds(b, { padding: 80, maxZoom: 15, duration: 600 });
+  } else if (p.c) {
+    map.easeTo({ center: p.c, zoom: Math.max(map.getZoom(), 12), duration: 600 });
+  }
+  scheduleTiles();
+}
+
+// ---------- filters ----------
+function applyFilters() {
+  const rg = $('fRegion').value, pv = $('fProv').value, tx = $('fText').value.trim().toLowerCase();
+  const mtb = $('fMtb').checked, clean = $('fClean').checked, ev = $('fEval').checked;
+  const vd = $('fVerdict').value;
+  view = INDEX.filter(p =>
+    (!rg || p.r === rg) && (!pv || p.p === pv) &&
+    (!mtb || p.mtb) && (!clean || !p.cf) && (!ev || p.st === 'EVALUATED') &&
+    (!vd || (V2 && V2[String(p.id)]?.v === vd)) &&
+    (!tx || (p.n||'').toLowerCase().includes(tx) || (p.m||'').toLowerCase().includes(tx)
+         || (p.b||'').toLowerCase().includes(tx)));
+  viewIds = new Set(view.map(p => p.id));
+  renderList();
+  renderPoints();
+  renderTitleEndpoints();
+  rebuildLinesFromCache();   // re-filter already-fetched tiles
+}
+['fRegion','fProv','fVerdict'].forEach(id => $(id).addEventListener('change', applyFilters));
+$('fText').addEventListener('input', applyFilters);
+['fMtb','fClean','fEval','fEnds'].forEach(id => $(id).addEventListener('change', applyFilters));
+
+// ---------- list ----------
+function renderList() {
+  const cap = 400;
+  const rows = view.slice(0, cap).map(p => {
+    const v2 = V2 && V2[String(p.id)];
+    const vb = v2 ? `<span class="badge v2 ${v2.v}">${v2.v}${v2.rows.length > 1 ? ' ×' + v2.rows.length : ''}</span>` : '';
+    return `
+    <div class="row ${sel && sel.id===p.id ? 'sel':''}" data-id="${p.id}">
+      <div class="name">${esc(p.n || '(unnamed)')}</div>
+      <div class="loc">${esc(p.b || '')} · ${esc(p.m || '')}, ${esc(p.p || '')}</div>
+      <div class="meta">
+        ${vb}
+        ${p.mtb ? '<span class="badge mtb">budget-matched</span>' : ''}
+        ${p.cf ? `<span class="badge cf">${p.cf.replace(/_/g,' ')}</span>` : ''}
+        ${p.st === 'EVALUATED' ? '<span class="badge ev">evaluated</span>' : ''}
+        <span>${p.cost != null ? fmtP(p.cost) : ''}${p.len != null ? ' · ' + p.len.toFixed(1) + ' km' : ''}</span>
+      </div>
+    </div>`;
+  }).join('');
+  $('list').innerHTML = rows +
+    (view.length > cap ? `<div class="hint">${(view.length-cap).toLocaleString()} more rows — refine filters</div>` : '');
+  for (const el of $('list').querySelectorAll('.row'))
+    el.addEventListener('click', () => select(+el.dataset.id));
+}
+
+// ---------- points (overview at low zoom) ----------
+function renderPoints() {
+  const data = { type: 'FeatureCollection', features: view.map(p => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: p.c },
+    properties: { id: p.id, mtb: !!p.mtb, cf: !!p.cf, v2v: V2 ? (V2[String(p.id)]?.v || null) : null },
+  })) };
+  const src = map.getSource('pts');
+  if (src) { src.setData(data); return; }
+  if (!map.isStyleLoaded()) return;
+  map.addSource('pts', { type: 'geojson', data,
+    cluster: true, clusterRadius: 14, clusterMaxZoom: 9 });
+  map.addLayer({ id: 'pts-c', type: 'circle', source: 'pts',
+    filter: ['has', 'point_count'],
+    paint: { 'circle-color': '#2a323c', 'circle-stroke-width': 1.5,
+             'circle-stroke-color': '#8fa3b8',
+             'circle-radius': ['step', ['get','point_count'], 4, 10, 6, 50, 9, 200, 12] } });
+  map.addLayer({ id: 'pts', type: 'circle', source: 'pts',
+    filter: ['!', ['has', 'point_count']],
+    paint: { 'circle-color': ['case',
+                                        ['==', ['get','v2v'], 'confirmed'], '#39c98e',
+                                        ['==', ['get','v2v'], 'spatial'], '#4da3ff',
+                                        ['==', ['get','v2v'], 'possible'], '#ffb454',
+                                        ['get','mtb'], '#2e7d5b',
+                                        ['get','cf'], '#ff6b6b', '#4da3ff'],
+             'circle-radius': 3.5, 'circle-stroke-width': .6,
+             'circle-stroke-color': '#0d1117',
+             'circle-opacity': ['interpolate', ['linear'], ['zoom'],
+                                TILE_MIN_Z - 0.5, 1, TILE_MIN_Z + 0.5, 0.15] } });
+  map.on('click', 'pts', e => select(e.features[0].properties.id));
+  map.on('mouseenter', 'pts', () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', 'pts', () => map.getCanvas().style.cursor = '');
+  map.on('click', 'pts-c', e => {
+    const c = map.queryRenderedFeatures(e.point, {layers:['pts-c']})[0];
+    if (c) map.easeTo({ center: c.geometry.coordinates, zoom: map.getZoom() + 2 });
+  });
+}
+
+// ---------- title-parsed START/END for budget-matched proposals ----------
+function ensureTitleLayers() {
+  if (!map.isStyleLoaded() || map.getSource('title-ends')) return;
+  const empty = { type: 'FeatureCollection', features: [] };
+  map.addSource('title-chords', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'title-chords', type: 'line', source: 'title-chords',
+    paint: { 'line-color': '#c084fc', 'line-width': 1.2, 'line-dasharray': [2, 2],
+             'line-opacity': 0.7 } });
+  map.addSource('title-ends', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'title-ends', type: 'circle', source: 'title-ends',
+    paint: {
+      'circle-radius': 5,
+      'circle-color': ['case', ['==', ['get','role'], 'start'], '#a78bfa', '#f472b6'],
+      'circle-stroke-width': 1.5,
+      'circle-stroke-color': '#0d1117',
+    } });
+  map.addSource('sel-chord', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'sel-chord', type: 'line', source: 'sel-chord',
+    paint: { 'line-color': '#e9d5ff', 'line-width': 2.5, 'line-dasharray': [2, 1] } });
+  map.addSource('sel-ends', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'sel-ends', type: 'circle', source: 'sel-ends',
+    paint: {
+      'circle-radius': 7,
+      'circle-color': ['case', ['==', ['get','role'], 'start'], '#7c3aed', '#db2777'],
+      'circle-stroke-width': 2,
+      'circle-stroke-color': '#fff',
+    } });
+  map.on('click', 'title-ends', e => select(e.features[0].properties.id));
+  map.on('click', 'title-chords', e => select(e.features[0].properties.id));
+  map.on('mouseenter', 'title-ends', () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', 'title-ends', () => map.getCanvas().style.cursor = '');
+}
+
+function renderTitleEndpoints() {
+  // isStyleLoaded() can flicker false during filter-driven setData; if the
+  // sources already exist we can update them regardless.
+  if (!map.getSource('title-ends')) {
+    if (!map.isStyleLoaded()) return;
+    ensureTitleLayers();
+  }
+  const show = $('fEnds').checked;
+  const base = (view && view.length) ? view : (INDEX || []);
+  const matched = show ? base.filter(p => p.ss && p.ee) : [];
+  const points = { type: 'FeatureCollection', features: matched.flatMap(p => [
+    { type: 'Feature', geometry: { type: 'Point', coordinates: p.ss },
+      properties: { id: p.id, role: 'start', src: p.esrc || 'nep' } },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: p.ee },
+      properties: { id: p.id, role: 'end', src: p.esrc || 'nep' } },
+  ]) };
+  const chords = { type: 'FeatureCollection', features: matched.map(p => ({
+    type: 'Feature',
+    geometry: { type: 'LineString', coordinates: [p.ss, p.ee] },
+    properties: { id: p.id },
+  })) };
+  map.getSource('title-ends').setData(points);
+  map.getSource('title-chords').setData(chords);
+}
+
+// ---------- tile loading ----------
+function ensureLineLayers() {
+  if (!map.getSource('lines')) {
+    map.addSource('lines', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'lines', type: 'line', source: 'lines',
+      paint: { 'line-color': ['case',
+                               ['get','mtb'], '#39c98e',
+                               ['!=', ['get','cf'], null], '#ff6b6b',
+                               '#4da3ff'],
+               'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.2, 12, 2.4],
+               'line-opacity': 0.85 } });
+    map.on('click', 'lines', e => {
+      if (e.features?.[0]) select(e.features[0].properties.id);
+    });
+    map.on('mouseenter', 'lines', () => map.getCanvas().style.cursor = 'pointer');
+    map.on('mouseleave', 'lines', () => map.getCanvas().style.cursor = '');
+  }
+  if (!map.getSource('sel-line')) {
+    map.addSource('sel-line', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  }
+  // Casing + fill so the selected GEOAGRI path reads clearly over other lines
+  if (!map.getLayer('sel-line-casing')) {
+    map.addLayer({ id: 'sel-line-casing', type: 'line', source: 'sel-line',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': '#1a1208', 'line-width': 7, 'line-opacity': 0.85 } });
+  }
+  if (!map.getLayer('sel-line')) {
+    map.addLayer({ id: 'sel-line', type: 'line', source: 'sel-line',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': '#ffb454', 'line-width': 4 } });
+  }
+  // Keep highlight above viewport lines (title markers may still sit on top)
+  try { map.moveLayer('sel-line-casing'); map.moveLayer('sel-line'); } catch {}
+}
+
+const sliceCache = new Map();  // province slug -> geojson (full-res alignments)
+
+function provSlug(name) {
+  return String(name || 'unknown').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'unknown';
+}
+
+async function sliceFor(province) {
+  const slug = provSlug(province);
+  if (sliceCache.has(slug)) return sliceCache.get(slug);
+  const res = await fetch(`explorer/slices/${slug}.geojson`);
+  if (!res.ok) throw Error(`slice ${slug}: HTTP ${res.status}`);
+  const gj = await res.json();
+  sliceCache.set(slug, gj);
+  return gj;
+}
+
+function findSelectedFeatureInTiles(id) {
+  for (const gj of tileCache.values()) {
+    const feat = gj.features.find(f => f.properties.id === id);
+    if (feat) return feat;
+  }
+  // Also check the currently rendered lines source
+  const lines = map.getSource('lines')?._data?.features;
+  if (lines) {
+    const feat = lines.find(f => f.properties.id === id);
+    if (feat) return feat;
+  }
+  return null;
+}
+
+function setSelectedLine(feat) {
+  ensureLineLayers();
+  map.getSource('sel-line').setData({
+    type: 'FeatureCollection',
+    features: feat ? [feat] : [],
+  });
+}
+
+/** Keep / refresh the orange highlight for the current selection. */
+async function highlightSelectedPath() {
+  if (!sel) { setSelectedLine(null); return; }
+  let feat = findSelectedFeatureInTiles(sel.id);
+  if (feat) { setSelectedLine(feat); return; }
+  // Fallback: province full-res slice (works even before viewport tiles load)
+  if (!sel.p) { setSelectedLine(null); return; }
+  try {
+    const gj = await sliceFor(sel.p);
+    // Ignore stale responses if selection changed mid-fetch
+    if (!sel || !gj) return;
+    feat = gj.features.find(f => f.properties.id === sel.id);
+    setSelectedLine(feat || null);
+  } catch {
+    setSelectedLine(null);
+  }
+}
+
+function viewportTiles(z) {
+  const b = map.getBounds();
+  const x0 = Math.max(0, lng2tile(b.getWest(), z));
+  const x1 = Math.min(2 ** z - 1, lng2tile(b.getEast(), z));
+  const y0 = Math.max(0, lat2tile(b.getNorth(), z));
+  const y1 = Math.min(2 ** z - 1, lat2tile(b.getSouth(), z));
+  const out = [];
+  for (let x = x0; x <= x1; x++)
+    for (let y = y0; y <= y1; y++)
+      out.push({ z, x, y, key: `${z}/${x}/${y}` });
+  return out;
+}
+
+async function fetchTile(key) {
+  if (tileCache.has(key)) return tileCache.get(key);
+  if (inflight.has(key)) return inflight.get(key);
+  const p = fetch(`explorer/tiles/${key}.geojson`)
+    .then(r => r.ok ? r.json() : { type: 'FeatureCollection', features: [] })
+    .then(gj => { tileCache.set(key, gj); inflight.delete(key); return gj; })
+    .catch(() => { inflight.delete(key); return { type: 'FeatureCollection', features: [] }; });
+  inflight.set(key, p);
+  return p;
+}
+
+function rebuildLinesFromCache() {
+  if (!map.getSource('lines')) return;
+  const z = tileLevel(map.getZoom());
+  if (z == null) {
+    map.getSource('lines').setData({ type: 'FeatureCollection', features: [] });
+    return;
+  }
+  const keys = viewportTiles(z).map(t => t.key);
+  const seen = new Set();
+  const features = [];
+  for (const key of keys) {
+    const gj = tileCache.get(key);
+    if (!gj) continue;
+    for (const f of gj.features) {
+      const id = f.properties.id;
+      if (seen.has(id) || !viewIds.has(id)) continue;
+      seen.add(id);
+      features.push(f);
+    }
+  }
+  map.getSource('lines').setData({ type: 'FeatureCollection', features });
+  $('zoomHint').textContent =
+    `z${z} · ${features.length.toLocaleString()} alignments in view · ${keys.filter(k => tileCache.has(k)).length}/${keys.length} tiles`;
+  // Re-apply selection highlight once tiles for this viewport are in
+  if (sel) highlightSelectedPath();
+}
+
+async function loadViewportTiles() {
+  ensureLineLayers();
+  const z = tileLevel(map.getZoom());
+  const hint = $('zoomHint');
+  if (z == null) {
+    map.getSource('lines')?.setData({ type: 'FeatureCollection', features: [] });
+    hint.textContent = 'zoom ≥ 8 to see alignments';
+    return;
+  }
+  const tiles = viewportTiles(z);
+  // hard cap: never request more than 36 tiles at once (pathological zoom-out)
+  const capped = tiles.slice(0, 36);
+  hint.textContent = `loading ${capped.length} tiles at z${z}…`;
+  const gen = ++tileGen;
+  await Promise.all(capped.map(t => fetchTile(t.key)));
+  if (gen !== tileGen) return;  // a newer pan superseded us
+  rebuildLinesFromCache();
+  // LRU prune: keep ~80 tiles
+  if (tileCache.size > 80) {
+    const keep = new Set(capped.map(t => t.key));
+    for (const k of [...tileCache.keys()]) {
+      if (tileCache.size <= 60) break;
+      if (!keep.has(k)) tileCache.delete(k);
+    }
+  }
+}
+
+function scheduleTiles() {
+  clearTimeout(tileTimer);
+  tileTimer = setTimeout(loadViewportTiles, 120);
+}
+
+map.on('load', () => {
+  ensureLineLayers();
+  ensureTitleLayers();
+  if (INDEX) { renderPoints(); renderTitleEndpoints(); }
+  scheduleTiles();
+});
+map.on('moveend', scheduleTiles);
+map.on('zoomend', scheduleTiles);
+
+// ---------- selection ----------
+function select(id, { zoom = false, fromUrl = false } = {}) {
+  const p = byId.get(+id);
+  if (!p) return;
+  sel = p;
+  if (!fromUrl) writeUrlId(p.id);
+  renderList();
+  const hasEnds = !!(p.ss && p.ee);
+  const fmtLL = c => `${Number(c[1]).toFixed(6)}, ${Number(c[0]).toFixed(6)}`;  // lat, lng (title style)
+  const shareUrl = (() => {
+    const u = new URL(location.href);
+    u.searchParams.set('id', String(p.id));
+    return u.href;
+  })();
+  $('detail').style.display = 'block';
+  const v2e = V2 && V2[String(p.id)];
+  const v2rows = v2e ? v2e.rows.slice(0, 4).map(x => `
+      <tr><td>${x.s} link</td><td>${esc(x.b)}${x.amt != null ? ' · ' + fmtP(x.amt) : ''}<br>
+        <span style="color:var(--dim)">${esc((x.t||'').slice(0,72))}${(x.t||'').length > 72 ? '…' : ''}</span><br>
+        ${x.ds != null ? `<span style="color:var(--dim)">endpoints ${x.ds == null ? '—' : x.ds.toLocaleString()}m / ${x.de == null ? '—' : x.de.toLocaleString()}m off · title sim ${x.ts ?? '—'}</span>` : `<span style="color:var(--dim)">no endpoint check (text/locality only)</span>`}
+      </td></tr>`).join('') : '';
+  const v2badge = v2e ? `<span class="badge v2 ${v2e.v}">${v2e.v}</span>` : '';
+  $('detail').innerHTML = `<h3>${esc(p.n || '(unnamed)')} ${v2badge}</h3>
+    <table>
+      <tr><td>GEOAGRI id</td><td>${p.id} · ${esc(p.r || '')}</td></tr>
+      <tr><td>Location</td><td>${esc(p.b || '—')}, ${esc(p.m || '—')}, ${esc(p.p || '—')}</td></tr>
+      <tr><td>Status</td><td>${esc(p.st || '—')}</td></tr>
+      <tr><td>Length (est.)</td><td>${p.len != null ? p.len.toFixed(2) + ' km' : '—'}</td></tr>
+      <tr><td>Cost (est.)</td><td>${fmtP(p.cost)}${p.cf ? ' <span class="badge cf">flagged</span>' : ''}</td></tr>
+      <tr><td>₱/m</td><td>${p.cost && p.len ? fmtP(p.cost / (p.len * 1000)) + '/m' : '—'}</td></tr>
+      <tr><td>Width</td><td>${p.w != null ? p.w + ' m' : '—'}</td></tr>
+      ${hasEnds ? `
+      <tr><td>Title start</td><td><code>${fmtLL(p.ss)}</code> <span class="badge" style="color:#a78bfa;border-color:#a78bfa">START</span></td></tr>
+      <tr><td>Title end</td><td><code>${fmtLL(p.ee)}</code> <span class="badge" style="color:#f472b6;border-color:#f472b6">END</span></td></tr>
+      ` : ''}
+      ${v2rows}
+    </table>
+    <div class="actions">
+      <button id="bZoom">zoom to</button>
+      <button id="bCopy">copy link</button>
+    </div>
+    <div id="copyNote" class="hint" style="border:none;padding:4px 0 0"></div>`;
+  $('bZoom').onclick = () => zoomToProject(p);
+  $('bCopy').onclick = async () => {
+    const note = $('copyNote');
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      note.textContent = 'link copied';
+    } catch {
+      note.textContent = shareUrl;
+    }
+  };
+
+  ensureLineLayers();
+  renderTitleEndpoints();  // ensure layers exist before writing sel-*
+  highlightSelectedPath(); // orange GEOAGRI path (tiles now, or province slice)
+
+  // highlight title START/END + dashed chord
+  if (hasEnds && map.getSource('sel-ends')) {
+    map.getSource('sel-ends').setData({ type: 'FeatureCollection', features: [
+      { type: 'Feature', geometry: { type: 'Point', coordinates: p.ss }, properties: { role: 'start' } },
+      { type: 'Feature', geometry: { type: 'Point', coordinates: p.ee }, properties: { role: 'end' } },
+    ] });
+    map.getSource('sel-chord').setData({ type: 'FeatureCollection', features: [
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [p.ss, p.ee] }, properties: {} },
+    ] });
+  } else if (map.getSource('sel-ends')) {
+    map.getSource('sel-ends').setData({ type: 'FeatureCollection', features: [] });
+    map.getSource('sel-chord').setData({ type: 'FeatureCollection', features: [] });
+  }
+
+  if (zoom) zoomToProject(p);
+  else highlightSelectedPath(); // refresh after any incidental pan from click
+}
+
+globalThis.applyFilters = applyFilters;
+globalThis.renderTitleEndpoints = renderTitleEndpoints;
+</script>
+</body>
+</html>

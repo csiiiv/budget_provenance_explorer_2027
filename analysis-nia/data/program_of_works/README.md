@@ -6,7 +6,8 @@ Two PBC drops are inventoried and matched to the Senate workbook:
    smaller drop. Artifact: `pow_availability.json` (built by
    `extract_pow_availability.py`).
 2. **[POW FOR REVIEW] PROGRAM OF WORKS AND PICTURES** — the larger "FOR
-   REVIEW" drop (1,583 files; 910 PDFs; shipped under `NIA_DATA/`). Artifact:
+   REVIEW" drop (1,960 upstream files fully mirrored as of 5 December 2026;
+   1,436 PDFs; shipped under `NIA_DATA/`). Artifact:
    `pow_review_availability.json` (built by
    `extract_pow_review_availability.py`).
 
@@ -15,7 +16,26 @@ system / amount) against Senate workbook submission titles — triage
 candidates, not certified identity.
 
 **Upstream (Drive):** [PEOPLE'S BUDGET COALITION REQUIREMENTS](https://drive.google.com/drive/u/0/folders/1orH0hcmtfTuYRz4qdOBXwcYhIKk1Yt-m)  
+**Upstream [POW FOR REVIEW] subfolder:** [\[POW FOR REVIEW\] PROGRAM OF WORKS AND PICTURES](https://drive.google.com/drive/u/0/folders/1g7d3hQXSGi7nbnNMPLIAxtUE77A8u0NA)  
 **Method note:** [POW_AVAILABILITY_FINDINGS.md](../../POW_AVAILABILITY_FINDINGS.md)
+
+## Refresh the mirror from Drive
+
+The upstream drops are public Drive folders. Record the upstream state,
+reconcile it against the local mirror, and download new or changed files with
+`scripts/nia_pbc_drive.py` (from the repository root):
+
+```bash
+python3 scripts/nia_pbc_drive.py --drop pow --manifest    # record upstream tree
+python3 scripts/nia_pbc_drive.py --drop pow --reconcile  # compare with the mirror
+python3 scripts/nia_pbc_drive.py --drop pow --download   # fetch new/changed files
+```
+
+`--drop pbc` targets the parent PBC folder (FGIS, NIMP, RIMP, RDC
+endorsements, …). Manifests are written next to the mirrors under `NIA_DATA/`
+and are deterministic. Reconciliation matches files by exact path, then by
+normalized basename, then by alphanumeric key; fuzzy pairs (similarity ≥ 0.92)
+are listed as review suggestions only.
 
 ## [POW FOR REVIEW] drop — layout handled
 

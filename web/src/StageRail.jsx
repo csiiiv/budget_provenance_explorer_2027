@@ -1,4 +1,5 @@
-import { actionColor, actionLabel, coordsDiffer, titlesDiffer, senateOutcome, senateOutcomeLabels } from './lib.jsx'
+import { actionColor, actionLabel, coordsDiffer, titlesDiffer, senateOutcome, senateOutcomeLabels, fmtBudget } from './lib.jsx'
+import { committeeEntry, senateTitlesDiffer } from './fmrSecondReading.mjs'
 
 function ReviewMarks({ reviews = [], original = false, agency = 'DA' }) {
   const fixed = reviews.some((review) => review.status.startsWith('FIXED'))
@@ -72,12 +73,41 @@ export default function StageRail({ project, onSelect, selected, onlyStage }) {
     ['Senate', senateOutcome(project), null, false, senateNotes],
   ]
 
-  return <BudgetStageRail stages={stages} ids={['nep', 'house', 'da5', 'da12', 'senate']}
+  const ids = ['nep', 'house', 'da5', 'da12', 'senate']
+  if (project.secondReading) {
+    // stageAmounts / stageTitleChanges exist on the titles page; provenance
+    // falls back to the SCR committee entry attached by withSecondReading.
+    const scr = committeeEntry(project)
+    const prior = project.stageAmounts?.senate
+      ?? (scr.amount != null ? Math.round(scr.amount * 1e6) : null)
+    const current = project.secondReading.amount
+    const delta = prior == null || current == null ? null : current - prior
+    const titleChanged = project.stageTitleChanges?.secondReading
+      ?? senateTitlesDiffer(scr.title, project.secondReading.title)
+    const notes = [
+      project.secondReading.restored && 'Funding restored after SCR cut',
+      project.secondReading.replacement && (project.secondReading.revised
+        ? 'Description revised between readings'
+        : 'Replacement after shared House cut'),
+      project.secondReading.ambiguous && 'Duplicated SCR row',
+      titleChanged && (project.secondReading.replacement ? 'Title differs' : 'Title revised'),
+      delta != null && delta !== 0 && `${delta > 0 ? '+' : ''}${fmtBudget(delta, '₱')} from SCR`,
+    ].filter(Boolean)
+    const status = prior == null && !scr.title ? 'No SCR link'
+      : notes.length ? 'Changed from SCR' : 'Same title and amount'
+    stages.push(['Senate second reading', status, null, false, [
+      ...notes,
+      ...(project.stageNotes?.scr_second_reading ?? []),
+    ]])
+    ids.push('secondReading')
+  }
+
+  return <BudgetStageRail stages={stages} ids={ids}
     onSelect={onSelect} selected={selected} onlyStage={onlyStage} />
 }
 
 export function BudgetStageRail({ stages, ids, onSelect, selected, agency, onlyStage, labels = actionLabel }) {
-  const colors = ['var(--nep)', 'var(--house)', '#b27be2', '#b27be2', 'var(--senate)']
+  const colors = ['var(--nep)', 'var(--house)', '#b27be2', '#b27be2', 'var(--senate)', 'var(--senate)']
   return (
     <div className={selected ? 'stage-statuses drawer-rail' : onlyStage ? 'stage-statuses title-stage' : 'stage-statuses'}
       aria-label={onlyStage ? undefined : 'Budget stages'}>

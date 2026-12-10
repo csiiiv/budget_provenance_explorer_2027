@@ -2,7 +2,7 @@
  "program": "fmr",
  "generated_at": "2026-11-22T23:32:14+0800",
  "ledger_sha256": "469fa3d359fc6fde4d0168a41fcb0979bec164452e9972fc8fb5d7023ac3a347",
- "records": 1451,
+ "records": 1448,
  "validation_runs": [
   {
    "subject": "import/senate_bettergov_2027",
@@ -92,7 +92,7 @@
    "nep": 704,
    "house": 964,
    "senate_rows": 1355,
-   "nep_only": 98,
+   "nep_only": 95,
    "senate_insertion": 315,
    "da_only": 80
   },
@@ -100,24 +100,24 @@
    "nep_house": {
     "carried": 609,
     "house_insertion": 355,
-    "reinstated": 81,
+    "reinstated": 78,
     "dropped": 17
    },
    "house_da": {
     "new": 236,
     "retain": 287,
     "dropped": 139,
-    "no_da": 368,
+    "no_da": 365,
     "modified": 165,
     "list_revision": 91
    },
    "house_senate": {
-    "realigned": 155,
+    "realigned": 158,
     "renamed": 382,
-    "cut": 422,
+    "cut": 419,
     "raised": 3,
     "reduced": 2,
-    "reinstated": 81,
+    "reinstated": 78,
     "left_at_nep": 17,
     "inserted": 309
    }
@@ -125,16 +125,16 @@
   "house_insertion_m": 5969.0,
   "house_annex_matches": 964,
   "senate_status": {
-   "realigned": 155,
+   "realigned": 158,
    "renamed": 382,
-   "cut": 422,
+   "cut": 419,
    "raised": 3,
    "reduced": 2
   },
   "replaces_links": 154,
-  "realigned_house": 155,
-  "true_cuts": 422,
-  "reinstated_nep": 81
+  "realigned_house": 158,
+  "true_cuts": 419,
+  "reinstated_nep": 78
  },
  "stage_changes": {
   "nep_house": {

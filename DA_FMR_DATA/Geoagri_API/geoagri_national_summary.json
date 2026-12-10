@@ -1,0 +1,163 @@
+{
+ "metadata": {
+  "built_at": "2026-11-13 13:56",
+  "source": "LGU FMR PROPOSALS_11062026 (17-region GEOAGRI shapefile export)",
+  "parquet": "/home/temp/_CODE/DPWH_NEP_API/DA_FMR_DATA/geoagri_national_pq",
+  "proposals_total": 37741,
+  "cost_flag_counts": {
+   "cost_outlier_low": 125,
+   "cost_outlier_high": 52,
+   "unit_cost_outlier_low": 19
+  },
+  "cost_total_clean": 1242216273903.9153,
+  "length_km_clean": 76293.39600000001,
+  "nep_rows": 704,
+  "nep_matched": 319,
+  "nep_matched_strong": 178,
+  "nep_matched_possible": 141,
+  "nep_matched_amount_strong": 3880200000.0,
+  "nep_matched_amount_all_tiers": 7350512500.0,
+  "hgab_only_rows": 408,
+  "hgab_only_matched": 152,
+  "geoagri_ids_matched_to_budget": 803,
+  "thresholds": {
+   "strong": 1.4,
+   "possible": 1.15,
+   "simplify_tolerance_deg": 5e-05,
+   "cost_bounds": [
+    100000.0,
+    5000000000.0
+   ],
+   "unit_cost_bounds": [
+    100000.0,
+    500000000.0
+   ],
+   "max_verts_per_part": 400
+  },
+  "geometry_flags": {
+   "suspect": 16442,
+   "valid": 21217,
+   "invalid": 82
+  },
+  "geometry_reasons": {
+   "parts_capped": 16442,
+   "outside_ph_bbox": 81,
+   "collapsed_geometry": 1
+  },
+  "features_emitted": 75318
+ },
+ "regions": [
+  {
+   "region": "Bangsamoro Autonomous Region of Muslim Mindanao (BARMM)",
+   "proposals": 36,
+   "cost_outliers": 0,
+   "cost_total_clean": 1226970477.0,
+   "length_km_clean": 80.17000000000002
+  },
+  {
+   "region": "Bicol Region (Region V)",
+   "proposals": 1708,
+   "cost_outliers": 4,
+   "cost_total_clean": 71464885907.0,
+   "length_km_clean": 4006.3600000000006
+  },
+  {
+   "region": "CALABARZON (Region IV-A)",
+   "proposals": 3628,
+   "cost_outliers": 16,
+   "cost_total_clean": 74090880183.19,
+   "length_km_clean": 5179.32
+  },
+  {
+   "region": "Cagayan Valley (Region II)",
+   "proposals": 4366,
+   "cost_outliers": 16,
+   "cost_total_clean": 127527052611.87,
+   "length_km_clean": 8826.279999999999
+  },
+  {
+   "region": "Caraga (Region XIII)",
+   "proposals": 2115,
+   "cost_outliers": 4,
+   "cost_total_clean": 110929287433.39,
+   "length_km_clean": 5548.03
+  },
+  {
+   "region": "Central Luzon (Region III)",
+   "proposals": 2696,
+   "cost_outliers": 6,
+   "cost_total_clean": 56907940594.0,
+   "length_km_clean": 3829.2000000000003
+  },
+  {
+   "region": "Central Visayas (Region VII)",
+   "proposals": 2864,
+   "cost_outliers": 10,
+   "cost_total_clean": 85672753520.5,
+   "length_km_clean": 4819.475
+  },
+  {
+   "region": "Cordillera Administrative Region (CAR)",
+   "proposals": 3060,
+   "cost_outliers": 28,
+   "cost_total_clean": 133451660468.46,
+   "length_km_clean": 7144.18
+  },
+  {
+   "region": "Davao Region (Region XI)",
+   "proposals": 2579,
+   "cost_outliers": 3,
+   "cost_total_clean": 109330456338.65,
+   "length_km_clean": 6826.900000000001
+  },
+  {
+   "region": "Eastern Visayas (Region VIII)",
+   "proposals": 1415,
+   "cost_outliers": 2,
+   "cost_total_clean": 51726505434.83501,
+   "length_km_clean": 3113.1900000000005
+  },
+  {
+   "region": "Ilocos Region (Region I)",
+   "proposals": 2383,
+   "cost_outliers": 6,
+   "cost_total_clean": 45943664712.323,
+   "length_km_clean": 2840.9
+  },
+  {
+   "region": "MIMAROPA (Region IV-B)",
+   "proposals": 1956,
+   "cost_outliers": 2,
+   "cost_total_clean": 62891605341.0,
+   "length_km_clean": 3834.7
+  },
+  {
+   "region": "Northern Mindanao (Region X)",
+   "proposals": 2500,
+   "cost_outliers": 85,
+   "cost_total_clean": 86332744570.0,
+   "length_km_clean": 5378.01
+  },
+  {
+   "region": "SOCCSKSARGEN (Region XII)",
+   "proposals": 2950,
+   "cost_outliers": 6,
+   "cost_total_clean": 122116158527.59,
+   "length_km_clean": 8254.97
+  },
+  {
+   "region": "Western Visayas (Region VI)",
+   "proposals": 2423,
+   "cost_outliers": 7,
+   "cost_total_clean": 61957673765.66,
+   "length_km_clean": 3879.911
+  },
+  {
+   "region": "Zamboanga Peninsula (Region IX)",
+   "proposals": 1062,
+   "cost_outliers": 1,
+   "cost_total_clean": 40646034018.447266,
+   "length_km_clean": 2731.8
+  }
+ ]
+}

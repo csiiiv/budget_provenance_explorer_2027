@@ -3,6 +3,8 @@
 .coverage-main .kpi .note {color:var(--dim)}
 .coverage-filter {display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
 .coverage-filter select {max-width:min(420px,85vw)}
+.coverage-score-range {display:flex;align-items:center;gap:6px}
+.coverage-score-range input[type="number"] {width:5.5rem;min-width:0}
 .coverage-main .filters {align-items:end}
 .coverage-main .filters input[type=search] {min-width:min(260px,100%);max-width:100%}
 .coverage-note {color:var(--dim);font-size:12px;overflow-wrap:anywhere}
@@ -23,5 +25,9 @@
 .coverage-record-table td:last-child {min-width:170px;max-width:340px;overflow-wrap:anywhere}
 .coverage-record-table summary {cursor:pointer;color:var(--nep)}
 .coverage-main button:disabled {opacity:.4;cursor:default}
+.nia-package-files {margin-top:8px}
+.nia-package-file-list {margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.nia-package-file-list li {overflow-wrap:anywhere}
+.nia-package-file-list .pdf-page-link {text-align:left;white-space:normal}
 @media(max-width:1100px){.coverage-groups{grid-template-columns:1fr}}
 @media(max-width:600px){.coverage-main{padding:12px}.coverage-main .kpirow{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-main .kpi .val{font-size:17px}.coverage-main .panel{padding:12px}}

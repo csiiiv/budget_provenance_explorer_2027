@@ -1,0 +1,351 @@
+{
+  "page": "https://budget.bettergov.ph/senate/2027/dpwh",
+  "summarySource": "https://budget-assets.bettergov.ph/senate/2027/r2/dpwh/summary.json",
+  "projectsSource": "https://budget-assets.bettergov.ph/senate/2027/compare/dpwh/projects.parquet",
+  "projectsSha256": "7e257bff1882ed71d4a08052086cbe93631ee47bdf26ecd6b46826dcea1b925b",
+  "builtAt": "2026-12-09T12:03:15Z",
+  "annexSha256": "746d86a1eb9be52e9bbb093a6709a7b92539a69430df5189fba56cf376af85a3",
+  "status": {
+    "cut": {
+      "count": 3540,
+      "nep_php": 28269613750,
+      "house_php": 107213886750,
+      "senate_php": 0
+    },
+    "reduced": {
+      "count": 4,
+      "nep_php": 12814382000,
+      "house_php": 7339382000,
+      "senate_php": 4824382000
+    },
+    "raised": {
+      "count": 23,
+      "nep_php": 105285807000,
+      "house_php": 38015735000,
+      "senate_php": 66730573000
+    },
+    "added": {
+      "count": 1066,
+      "nep_php": 0,
+      "house_php": 0,
+      "senate_php": 51508452540
+    },
+    "restored": {
+      "count": 23,
+      "nep_php": 5700000000,
+      "house_php": 0,
+      "senate_php": 5430000000
+    },
+    "renamed": {
+      "count": 5288,
+      "nep_php": 134375637250,
+      "house_php": 133710452250,
+      "senate_php": 133710452250
+    },
+    "unchanged": {
+      "count": 38,
+      "nep_php": 866500000,
+      "house_php": 873899000,
+      "senate_php": 873899000
+    },
+    "untouched": {
+      "count": 7379,
+      "nep_php": 215641905000,
+      "house_php": 299922306000,
+      "senate_php": 299922306000
+    },
+    "nep_only": {
+      "count": 1318,
+      "nep_php": 69970229000,
+      "house_php": 0,
+      "senate_php": 0
+    }
+  },
+  "reviewedHouseLinks": [
+    {
+      "chainId": "hb:ic:c0191",
+      "annexId": "senate_second_reading_a5:p7:r289",
+      "referenceId": "house-reading:96",
+      "housePage": 119,
+      "annexPage": 7,
+      "houseAmount": 26000000,
+      "senateAmount": 0,
+      "scrChainId": "senate_a4:p1:r348",
+      "scrPage": 1,
+      "scrAmount": 0
+    },
+    {
+      "chainId": "hb:ic:c12199",
+      "annexId": "senate_second_reading_a5:p177:r437",
+      "referenceId": "house-reading:10245",
+      "housePage": 628,
+      "annexPage": 177,
+      "houseAmount": 20000000,
+      "senateAmount": 0,
+      "scrChainId": "senate_a4:p116:r313",
+      "scrPage": 116,
+      "scrAmount": 0
+    },
+    {
+      "chainId": "hb:ic:c12405",
+      "annexId": "senate_second_reading_a5:p182:r301",
+      "referenceId": "house-reading:12440",
+      "housePage": 638,
+      "annexPage": 182,
+      "houseAmount": 66000000,
+      "senateAmount": 0
+    },
+    {
+      "chainId": "hb:ic:c12406",
+      "annexId": "senate_second_reading_a5:p183:r63",
+      "referenceId": "house-reading:12441",
+      "housePage": 639,
+      "annexPage": 183,
+      "houseAmount": 54000000,
+      "senateAmount": 0
+    },
+    {
+      "chainId": "hb:ic:c3485",
+      "annexId": "senate_second_reading_a5:p26:r374",
+      "referenceId": "house-reading:2535",
+      "housePage": 249,
+      "annexPage": 26,
+      "houseAmount": 15000000,
+      "senateAmount": 0
+    },
+    {
+      "chainId": "hb:ic:c7709",
+      "annexId": "senate_second_reading_a5:p83:r80",
+      "referenceId": "house-reading:8453",
+      "housePage": 424,
+      "annexPage": 83,
+      "houseAmount": 100000000,
+      "senateAmount": 0,
+      "scrChainId": "senate_a4:p52:r353",
+      "scrPage": 52,
+      "scrAmount": 0
+    }
+  ],
+  "houseGroups": [
+    {
+      "houseIds": [
+        "hb:ic:c9946",
+        "hb:ic:c9947"
+      ],
+      "annexIds": [
+        "senate_second_reading_a5:p129:r290",
+        "senate_second_reading_a5:p129:r302"
+      ],
+      "referenceId": "house-reading:8092"
+    }
+  ],
+  "restorations": [
+    {
+      "annexId": "senate_second_reading_a5:p179:r179",
+      "annexAmount": 300000000,
+      "annexPage": 179,
+      "nepId": "p681:r4",
+      "nepAmount": 150000000,
+      "nepPage": 681,
+      "referenceId": "senate-r2-dpwh-16971"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p205:r197",
+      "annexAmount": 20000000,
+      "annexPage": 205,
+      "nepId": "p581:r8",
+      "nepAmount": 10000000,
+      "nepPage": 581,
+      "referenceId": "senate-r2-dpwh-17068"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p210:r342",
+      "annexAmount": 5000000,
+      "annexPage": 210,
+      "nepId": "p587:r16",
+      "nepAmount": 5000000,
+      "nepPage": 587,
+      "referenceId": "senate-r2-dpwh-17072"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r210",
+      "annexAmount": 100000000,
+      "annexPage": 22,
+      "nepId": "p285:r3",
+      "nepAmount": 200000000,
+      "nepPage": 285,
+      "referenceId": "senate-r2-dpwh-16389"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r239",
+      "annexAmount": 200000000,
+      "annexPage": 22,
+      "nepId": "p449:r22",
+      "nepAmount": 300000000,
+      "nepPage": 449,
+      "referenceId": "senate-r2-dpwh-16390"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r262",
+      "annexAmount": 150000000,
+      "annexPage": 22,
+      "nepId": "p285:r13",
+      "nepAmount": 300000000,
+      "nepPage": 285,
+      "referenceId": "senate-r2-dpwh-16391"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r291",
+      "annexAmount": 200000000,
+      "annexPage": 22,
+      "nepId": "p286:r0",
+      "nepAmount": 200000000,
+      "nepPage": 286,
+      "referenceId": "senate-r2-dpwh-16392"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r314",
+      "annexAmount": 300000000,
+      "annexPage": 22,
+      "nepId": "p286:r13",
+      "nepAmount": 300000000,
+      "nepPage": 286,
+      "referenceId": "senate-r2-dpwh-16393"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r337",
+      "annexAmount": 300000000,
+      "annexPage": 22,
+      "nepId": "p286:r14",
+      "nepAmount": 300000000,
+      "nepPage": 286,
+      "referenceId": "senate-r2-dpwh-16394"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p22:r360",
+      "annexAmount": 100000000,
+      "annexPage": 22,
+      "nepId": "p287:r2",
+      "nepAmount": 200000000,
+      "nepPage": 287,
+      "referenceId": "senate-r2-dpwh-16395"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p24:r501",
+      "annexAmount": 300000000,
+      "annexPage": 24,
+      "nepId": "p299:r0",
+      "nepAmount": 300000000,
+      "nepPage": 299,
+      "referenceId": "senate-r2-dpwh-16404"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p24:r524",
+      "annexAmount": 300000000,
+      "annexPage": 24,
+      "nepId": "p299:r3",
+      "nepAmount": 300000000,
+      "nepPage": 299,
+      "referenceId": "senate-r2-dpwh-16405"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p25:r63",
+      "annexAmount": 250000000,
+      "annexPage": 25,
+      "nepId": "p300:r19",
+      "nepAmount": 250000000,
+      "nepPage": 300,
+      "referenceId": "senate-r2-dpwh-16406"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p289:r494",
+      "annexAmount": 30000000,
+      "annexPage": 289,
+      "nepId": "p671:r10",
+      "nepAmount": 10000000,
+      "nepPage": 671,
+      "referenceId": "senate-r2-dpwh-17353"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p36:r376",
+      "annexAmount": 275000000,
+      "annexPage": 36,
+      "nepId": "p355:r14",
+      "nepAmount": 275000000,
+      "nepPage": 355,
+      "referenceId": "senate-r2-dpwh-16457"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p40:r494",
+      "annexAmount": 400000000,
+      "annexPage": 40,
+      "nepId": "p363:r23",
+      "nepAmount": 400000000,
+      "nepPage": 363,
+      "referenceId": "senate-r2-dpwh-16458"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p91:r341",
+      "annexAmount": 300000000,
+      "annexPage": 91,
+      "nepId": "p449:r16",
+      "nepAmount": 300000000,
+      "nepPage": 449,
+      "referenceId": "senate-r2-dpwh-16590"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p91:r358",
+      "annexAmount": 300000000,
+      "annexPage": 91,
+      "nepId": "p450:r2",
+      "nepAmount": 300000000,
+      "nepPage": 450,
+      "referenceId": "senate-r2-dpwh-16591"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p91:r439",
+      "annexAmount": 200000000,
+      "annexPage": 91,
+      "nepId": "p450:r16",
+      "nepAmount": 200000000,
+      "nepPage": 450,
+      "referenceId": "senate-r2-dpwh-16595"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p92:r127",
+      "annexAmount": 300000000,
+      "annexPage": 92,
+      "nepId": "p451:r18",
+      "nepAmount": 300000000,
+      "nepPage": 451,
+      "referenceId": "senate-r2-dpwh-16603"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p93:r63",
+      "annexAmount": 350000000,
+      "annexPage": 93,
+      "nepId": "p299:r17",
+      "nepAmount": 350000000,
+      "nepPage": 299,
+      "referenceId": "senate-r2-dpwh-16611"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p93:r92",
+      "annexAmount": 350000000,
+      "annexPage": 93,
+      "nepId": "p299:r18",
+      "nepAmount": 350000000,
+      "nepPage": 299,
+      "referenceId": "senate-r2-dpwh-16612"
+    },
+    {
+      "annexId": "senate_second_reading_a5:p94:r347",
+      "annexAmount": 400000000,
+      "annexPage": 94,
+      "nepId": "p454:r15",
+      "nepAmount": 400000000,
+      "nepPage": 454,
+      "referenceId": "senate-r2-dpwh-16621"
+    }
+  ]
+}

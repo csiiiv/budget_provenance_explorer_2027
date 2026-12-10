@@ -1269,39 +1269,6 @@
   "total_links": 2
  },
  {
-  "key": "pampanga|San Simon",
-  "province": "pampanga",
-  "municipality": "San Simon",
-  "region": "III",
-  "region_label": "Region III - CENTRAL LUZON",
-  "chains": 3,
-  "nep_m": 100.0,
-  "house_m": 30.0,
-  "senate_m": 50.0,
-  "senate_from_m": 30.0,
-  "status": {
-   "cut": 2,
-   "reinstated": 1
-  },
-  "actions": {
-   "nep_house": {
-    "house_insertion": 1,
-    "carried": 1,
-    "reinstated": 1
-   },
-   "house_da": {
-    "no_da": 2,
-    "retain": 1
-   },
-   "house_senate": {
-    "cut": 2,
-    "reinstated": 1
-   }
-  },
-  "churn": 3,
-  "total_links": 1
- },
- {
   "key": "nueva ecija|Sto. Domingo",
   "province": "nueva ecija",
   "municipality": "Sto. Domingo",
@@ -2582,6 +2549,38 @@
   "total_links": 0
  },
  {
+  "key": "pampanga|San Simon",
+  "province": "pampanga",
+  "municipality": "San Simon",
+  "region": "III",
+  "region_label": "Region III - CENTRAL LUZON",
+  "chains": 2,
+  "nep_m": 50.0,
+  "house_m": 30.0,
+  "senate_m": 50.0,
+  "senate_from_m": 30.0,
+  "status": {
+   "cut": 1,
+   "realigned": 1
+  },
+  "actions": {
+   "nep_house": {
+    "house_insertion": 1,
+    "carried": 1
+   },
+   "house_da": {
+    "no_da": 1,
+    "retain": 1
+   },
+   "house_senate": {
+    "cut": 1,
+    "realigned": 1
+   }
+  },
+  "churn": 2,
+  "total_links": 1
+ },
+ {
   "key": "nueva ecija|Nampicuan",
   "province": "nueva ecija",
   "municipality": "Nampicuan",
@@ -2837,39 +2836,6 @@
   },
   "churn": 2,
   "total_links": 2
- },
- {
-  "key": "quezon|Perez",
-  "province": "quezon",
-  "municipality": "Perez",
-  "region": "IVA",
-  "region_label": "Region IVA - CALABARZON",
-  "chains": 3,
-  "nep_m": 60.0,
-  "house_m": 30.0,
-  "senate_m": 30.0,
-  "senate_from_m": 30.0,
-  "status": {
-   "cut": 1,
-   "reinstated": 1
-  },
-  "actions": {
-   "nep_house": {
-    "carried": 1,
-    "reinstated": 1
-   },
-   "house_da": {
-    "dropped": 1,
-    "no_da": 1,
-    "list_revision": 1
-   },
-   "house_senate": {
-    "cut": 1,
-    "reinstated": 1
-   }
-  },
-  "churn": 2,
-  "total_links": 1
  },
  {
   "key": "quezon|Mauban",
@@ -3446,38 +3412,6 @@
   },
   "churn": 2,
   "total_links": 2
- },
- {
-  "key": "leyte|Matalom",
-  "province": "leyte",
-  "municipality": "Matalom",
-  "region": "VIII",
-  "region_label": "Region VIII - EASTERN VISAYAS",
-  "chains": 2,
-  "nep_m": 30.0,
-  "house_m": 15.0,
-  "senate_m": 15.0,
-  "senate_from_m": 15.0,
-  "status": {
-   "cut": 1,
-   "reinstated": 1
-  },
-  "actions": {
-   "nep_house": {
-    "carried": 1,
-    "reinstated": 1
-   },
-   "house_da": {
-    "retain": 1,
-    "no_da": 1
-   },
-   "house_senate": {
-    "cut": 1,
-    "reinstated": 1
-   }
-  },
-  "churn": 2,
-  "total_links": 1
  },
  {
   "key": "zamboanga del norte|Polanco",
@@ -5601,6 +5535,35 @@
   },
   "churn": 1,
   "total_links": 0
+ },
+ {
+  "key": "quezon|Perez",
+  "province": "quezon",
+  "municipality": "Perez",
+  "region": "IVA",
+  "region_label": "Region IVA - CALABARZON",
+  "chains": 2,
+  "nep_m": 30.0,
+  "house_m": 30.0,
+  "senate_m": 30.0,
+  "senate_from_m": 30.0,
+  "status": {
+   "realigned": 1
+  },
+  "actions": {
+   "nep_house": {
+    "carried": 1
+   },
+   "house_da": {
+    "dropped": 1,
+    "list_revision": 1
+   },
+   "house_senate": {
+    "realigned": 1
+   }
+  },
+  "churn": 1,
+  "total_links": 1
  },
  {
   "key": "quezon|Burdeos",
@@ -7902,6 +7865,34 @@
   },
   "churn": 1,
   "total_links": 0
+ },
+ {
+  "key": "leyte|Matalom",
+  "province": "leyte",
+  "municipality": "Matalom",
+  "region": "VIII",
+  "region_label": "Region VIII - EASTERN VISAYAS",
+  "chains": 1,
+  "nep_m": 15.0,
+  "house_m": 15.0,
+  "senate_m": 15.0,
+  "senate_from_m": 15.0,
+  "status": {
+   "realigned": 1
+  },
+  "actions": {
+   "nep_house": {
+    "carried": 1
+   },
+   "house_da": {
+    "retain": 1
+   },
+   "house_senate": {
+    "realigned": 1
+   }
+  },
+  "churn": 1,
+  "total_links": 1
  },
  {
   "key": "biliran|Naval",

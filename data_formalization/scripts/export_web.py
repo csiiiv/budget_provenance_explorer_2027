@@ -399,19 +399,51 @@ def export_fmr() -> dict:
             target['senate'] = sen
             target['restated_by'] = None
         else:
-            records.append({
-                'id': nid, 'type': 'nep_only',
-                'region': np.get('region_key'),
-                'region_label': region_label.get(np.get('region_key')),
-                'title': np['title'],
-                'nep': {'id': nid, 'title': np['title'],
-                        'amount_m': php(np.get('amount_php')),
-                        'page': np.get('source', {}).get('pdf_page'),
-                        'coords': coords_raw_list(np),
-                        'flags': flags_of(np)},
-                'house_m': None, 'senate': sen, 'da5': None, 'da12': None,
-                'replaces': None,
-            })
+            # NEP already claimed by a House hub (used_nep). Prefer attaching
+            # the reinstatement onto that hub instead of inventing a duplicate
+            # nep_only row that shares the same NEP id (Concepcion / San Simon
+            # and two sibling cases: House cut + separate Annex A-1 reinstate).
+            house_targets = [
+                r for r in records
+                if r.get('type') == 'house' and (r.get('nep') or {}).get('id') == nid
+            ]
+            house = house_targets[0] if len(house_targets) == 1 else None
+            cut = (house.get('senate') or {}) if house else {}
+            if (house and not house.get('restated_by')
+                    and cut.get('status') == 'cut' and cut.get('id')):
+                cut_row = a1.get(cut['id'], {})
+                reason = realign_reason(cut_row, row) if cut_row else 'reinstates'
+                if reason == 'restatement':
+                    reason = 'reinstates'
+                cut.update(status='realigned', sv_m=php(row.get('sv_php')),
+                           source_status='cut', source_sv_m=0)
+                house['restated_by'] = {
+                    'id': sid,
+                    'title': row.get('senate_title') or np.get('title'),
+                    'sv_m': php(row.get('sv_php')),
+                    'page': row.get('pdf_page'),
+                    'reason': reason,
+                    'from_coords': cut.get('hb_coords') or cut.get('senate_coords'),
+                    'to_coords': coords_of(row, 'senate') or coords_raw_list(np),
+                    'cut_id': cut['id'],
+                    'match': 'reinstates',
+                }
+            elif house and not house.get('senate') and not house.get('restated_by'):
+                house['senate'] = sen
+            else:
+                records.append({
+                    'id': nid, 'type': 'nep_only',
+                    'region': np.get('region_key'),
+                    'region_label': region_label.get(np.get('region_key')),
+                    'title': np['title'],
+                    'nep': {'id': nid, 'title': np['title'],
+                            'amount_m': php(np.get('amount_php')),
+                            'page': np.get('source', {}).get('pdf_page'),
+                            'coords': coords_raw_list(np),
+                            'flags': flags_of(np)},
+                    'house_m': None, 'senate': sen, 'da5': None, 'da12': None,
+                    'replaces': None,
+                })
         used_senate.add(sid)
 
     # senate insertions (+ replaces chain)

@@ -7,8 +7,17 @@ import { fmtBudget, fmtM } from './lib.jsx'
 import { BudgetStageRail } from './StageRail.jsx'
 import NiaCoordinateMap, { formatMapPoint, workbookMapPoints, submissionMapPoints } from './NiaCoordinateMap.jsx'
 import './styles.css'
+import './budgetSummary.css'
 import { PageHeader, SiteNav } from './SiteHeader.jsx'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
+import {
+  attachNiaSecondReading, classifyNiaSecondReading, summarizeNiaSecondReading,
+  scrTotalsByPathIndex, niaSecondReadingCategories, niaSecondReadingFacet,
+} from './niaSecondReading.mjs'
+import betterGovReference from './niaSecondReadingReference.json'
+import { senateTitlesDiffer } from './fmrSecondReading.mjs'
+import { SECOND_READING_OPTIONS, secondReadingNotes } from './secondReadingNotes.mjs'
+import secondReadingPdf from '../../senate_2nd_reading/Annex A-4 Details of NIA Irrigation Projects.pdf?url'
 
 const stages = [
   ['nep', 'NEP'], ['house', 'House'], ['oct10', 'NIA Oct 10'],
@@ -20,19 +29,22 @@ const TITLE_COMPARE = [
   { key: 'house', label: 'House title' },
   { key: 'oct10', label: 'NIA Oct 10' },
   { key: 'nov13', label: 'NIA Nov 13' },
-  { key: 'senate', label: 'Senate title' },
+  { key: 'senate', label: 'Senate Committee Report title' },
+  { key: 'secondReading', label: 'Senate second-reading title' },
 ]
 const amount = (value) => fmtBudget(value, '₱')
-const record = (row, stage) => row[stage] ?? row.agency[stage]
+const record = (row, stage) => row[stage] ?? row.agency?.[stage]
 function stageTitles(row) {
   const oct = row.workbook?.length === 1 ? row.workbook[0] : null
   const nov = row.november_review?.length === 1 ? row.november_review[0] : null
+  const second = row.secondReading
   return {
     nep: row.nep ? row.reconciliation?.full_nep_title || row.nep.title : null,
     house: row.reconciliation?.full_house_title || row.house?.title || null,
     oct10: row.nia_submission_only?.oct10?.submission_title || oct?.submission_label || oct?.label || record(row, 'oct10')?.title || null,
     nov13: row.nia_submission_only?.nov13?.submission_title || nov?.submission_title || nov?.title_nov13 || record(row, 'nov13')?.title || null,
     senate: row.senate?.senate_title || row.senate?.hb_title || null,
+    secondReading: second?.title || second?.senate_title || second?.hb_title || null,
   }
 }
 
@@ -49,7 +61,7 @@ function titleDiffOf(titles) {
 // title prefers the latest stage that printed one.
 function baseTitleOf(titles) {
   const heading = (text) => (text || '').split(/[:;]/)[0].replace(/\s+/g, ' ').trim()
-  for (const key of ['senate', 'nov13', 'oct10', 'house', 'nep']) {
+  for (const key of ['secondReading', 'senate', 'nov13', 'oct10', 'house', 'nep']) {
     const value = heading(titles[key])
     if (value) return { value, varies: baseTitleVaries(titles, value) }
   }
@@ -65,7 +77,7 @@ function baseTitleVaries(titles, chosen) {
 // present, otherwise the annex's House column), then earlier stages.
 const title = (row) => {
   const titles = stageTitles(row)
-  return titles.senate || titles.nov13 || titles.oct10 || titles.house || titles.nep
+  return titles.secondReading || titles.senate || titles.nov13 || titles.oct10 || titles.house || titles.nep
 }
 const regionKeyOf = (value) => value?.toUpperCase()
   .replace(/^REGION (IV-A|IV-B|IV)\b/, (_, roman) => `REGION ${{ 'IV-A': '4A', 'IV-B': '4B', IV: '4' }[roman]}`)
@@ -86,10 +98,15 @@ const stageActions = [
   { key: 'nov13', label: 'NIA Oct 10 → Nov 13' },
   { key: 'house_senate', label: 'House → Senate' },
 ]
+const titleStageActions = [...stageActions, {
+  key: 'scr_second_reading', label: 'SCR → Senate second reading',
+  options: SECOND_READING_OPTIONS,
+}, niaSecondReadingFacet]
 const typeOptions = [
   ['house', 'House project'], ['nep_only', 'NEP without House link'],
   ['senate_restoration', 'NEP funding restored by Senate'],
   ['senate_insertion', 'Senate insertion'], ['agency_only', 'Agency without NEP/House link'],
+  ['second_reading_only', 'Unlinked second-reading row'],
 ]
 const reviewOptions = [
   ['', 'Any review status'], ['flagged', 'Flagged in review'],
@@ -165,11 +182,12 @@ function AgencyAmount({ project: { raw } }) {
 // Per-stage allocation shown under each title cell in the comparison view.
 // NEP/House use the chain records; NIA stages use the workbook HGAB amount
 // (the submission amount when the row is submission-only); Senate uses sv_php.
-const TITLE_STAGES = ['nep', 'house', 'oct10', 'nov13', 'senate']
+const TITLE_STAGES = ['nep', 'house', 'oct10', 'nov13', 'senate', 'secondReading']
 function stageAmount(row, key) {
   if (key === 'nep') return row.nep?.amount_php ?? null
   if (key === 'house') return row.house?.amount_php ?? null
   if (key === 'senate') return row.senate?.sv_php ?? null
+  if (key === 'secondReading') return row.secondReading?.sv_php ?? row.secondReading?.sv ?? null
   if (row.nia_submission_only?.[key]) return row.nia_submission_only[key].submission_amount_php ?? null
   return workbookAmount(row, key, 'hgab')
 }
@@ -190,6 +208,10 @@ function stageRef(row, key) {
   if (key === 'senate') {
     const { pdf_page, row_index } = row.senate ?? {}
     return pdf_page != null && row_index != null ? `Senate-A3-p${pdf_page}-r${row_index}` : null
+  }
+  if (key === 'secondReading') {
+    const page = row.secondReading?.pdf_page ?? row.secondReading?.page
+    return page != null ? `Second reading Annex A-4 · p. ${page}` : null
   }
   const submission = row.nia_submission_only?.[key]
   if (submission) return `NIA-${key === 'oct10' ? 'Oct-10' : 'Nov-13'}-R${submission.row}`
@@ -302,7 +324,11 @@ function stageChanges(row) {
 
 function Rail({ project, onSelect, selected, onlyStage }) {
   const { raw, actions, changes } = project
-  return <BudgetStageRail ids={stages.map(([key]) => key)} agency="NIA" onlyStage={onlyStage}
+  const second = raw.secondReading || project.secondReading
+  const ids = stages.map(([key]) => key)
+  if (second) ids.push('secondReading')
+  if (onlyStage === 'secondReading' && !second) return null
+  return <BudgetStageRail ids={ids} agency="NIA" onlyStage={onlyStage}
     stages={[
       ['NEP', raw.nep ? 'Proposed' : null],
       ['House', raw.senate_restoration ? 'No House funding' : actions.nep_house, null, false, changes.house],
@@ -310,6 +336,11 @@ function Rail({ project, onSelect, selected, onlyStage }) {
       ['NIA Nov 13', actions.nov13, raw.findings?.map((f) => ({ status: f.status_nov13, warning: f.flag_category === stationOnlyFlag })), false, changes.nov13],
       ['Senate', raw.senate ? actions.house_senate : null,
         null, false, changes.senate],
+      ...(second ? [['Senate second reading',
+        project.stageNotes?.scr_second_reading?.includes('Same title and amount from SCR')
+          ? 'Same from SCR'
+          : (project.stageNotes?.scr_second_reading?.[0] || (second.basis ? 'Changed from SCR' : 'No SCR link')),
+        null, false, project.stageNotes?.scr_second_reading ?? []]] : []),
     ]} onSelect={onSelect} selected={selected} />
 }
 
@@ -334,8 +365,10 @@ function adapt(row) {
   const findings = row.findings ?? []
   const fixes = findings.filter((f) => f.status_nov13 === 'FIXED')
   const changes = stageChanges(row)
-  const regionKey = regionKeyOf(region(row))
-  const province = (row.house?.province || row.nep?.province || row.senate?.path?.at(-1))?.toUpperCase()
+  const second = row.secondReading
+  const regionKey = regionKeyOf(region(row) || second?.path?.at(-2) || second?.path?.at(-1))
+  const province = (row.house?.province || row.nep?.province || row.senate?.path?.at(-1)
+    || second?.path?.at(-1))?.toUpperCase()
   const municipality = regionKey && province && province !== regionKey ? province : null
   const docs = supportingDocsOf(row)
   const actions = {
@@ -347,24 +380,52 @@ function adapt(row) {
     house_senate: senateAction(row.senate, row.senate_restoration),
   }
   const titles = stageTitles(row)
+  const amounts = Object.fromEntries(TITLE_STAGES.map((key) => [key, stageAmount(row, key)]))
+  const titleChanged = senateTitlesDiffer(titles.senate, titles.secondReading)
+  const scrSecondReading = secondReadingNotes({
+    scrTitle: titles.senate,
+    secondTitle: titles.secondReading,
+    scrAmount: amounts.senate,
+    secondAmount: amounts.secondReading,
+    houseTitle: titles.house,
+    houseAmount: amounts.house,
+    houseCutAtScr: amounts.house > 0 && amounts.senate === 0,
+    restoredNep: second?.restored || row.senate_restoration != null,
+    insertionReplaced: second?.replacement,
+  })
   const baseTitle = baseTitleOf(titles)
   return {
     id: row.id, raw: row, title: title(row), stageTitles: titles, titleDiff: titleDiffOf(titles),
     baseTitle: baseTitle.value, baseTitleVaries: baseTitle.varies,
     region: regionKey, municipality, province: regionKey, actions, changes,
-    stageAmounts: Object.fromEntries(TITLE_STAGES.map((key) => [key, stageAmount(row, key)])),
+    stageAmounts: amounts,
     stageRefs: Object.fromEntries(TITLE_STAGES.map((key) => [key, stageRef(row, key)])),
+    stageTitleChanges: { secondReading: titleChanged },
+    stageNotes: { nep_house: changes.house, oct10: changes.oct10,
+      nov13: changes.nov13, house_senate: changes.senate,
+      scr_second_reading: scrSecondReading,
+      house_second_reading: [classifyNiaSecondReading(row)].flatMap(key => key
+        ? [niaSecondReadingCategories.find(({ key: k }) => k === key).label] : []) },
     baselineTitleRefs: { nep: baselineTitleRef(row, 'nep'), house: baselineTitleRef(row, 'house') },
     coordinateCoverage: coordinateCoverage(row.november_review),
     coordinatePoints: [...workbookMapPoints(row.workbook), ...submissionMapPoints(row.nia_submission_only)],
     supportingDocs: docs,
-    stageNotes: { nep_house: changes.house, oct10: changes.oct10,
-      nov13: changes.nov13, house_senate: changes.senate },
+    secondReading: second && {
+      id: second.id,
+      title: titles.secondReading,
+      amount: amounts.secondReading,
+      page: second.pdf_page ?? second.page,
+      basis: second.basis,
+      replacement: second.replacement,
+      restored: second.restored,
+    },
     type: row.senate_restoration ? 'senate_restoration'
-      : row.house ? 'house' : row.nep ? 'nep_only' : row.senate ? 'senate_insertion' : 'agency_only',
+      : row.house ? 'house' : row.nep ? 'nep_only' : row.senate ? 'senate_insertion'
+        : second ? 'second_reading_only' : 'agency_only',
     nep: row.nep && { amount_m: row.nep.amount_php / 1e6 },
     house_m: row.house ? row.house.amount_php / 1e6 : null,
     senate: row.senate && {
+      id: row.senate.id,
       sv_m: row.senate.sv_php / 1e6,
       status: { 'Cut to zero': 'cut', 'Revised description': 'renamed',
         Increase: 'raised', Decrease: 'reduced' }[actions.house_senate] ?? 'restated',
@@ -372,6 +433,7 @@ function adapt(row) {
     searchText: [
       row.id, regionKey, row.house?.province, row.house?.subprogram_key, row.nep?.subprogram_key,
       ...Object.values(titles), row.reconciliation?.note, row.senate_reverse_review?.note, ...(row.senate?.path ?? []),
+      second?.id, ...(second?.path ?? []),
       ...stages.flatMap(([key]) => {
         const r = record(row, key)
         return [r?.id, r?.title, ...(r?.candidate_nep_ids ?? [])]
@@ -397,7 +459,476 @@ function adapt(row) {
 
 const stageColors = {
   nep: 'var(--nep)', house: 'var(--house)', oct10: 'var(--da)',
-  nov13: 'var(--da)', senate: 'var(--senate)',
+  nov13: 'var(--da)', senate: 'var(--senate)', secondReading: 'var(--senate)',
+}
+
+// House → Senate second-reading summary tab, mirroring the DPWH Budget
+// Change Summary (DpwhHouseSecondReadingSummary.jsx). The printed Annex A-4
+// grand total anchors the table; per-category rows classify the NIA ledger
+// chains with the shared second-reading linker, and the pinned BetterGov
+// reference column appears when the annex sha matches.
+const niaCurrency = { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }
+const niaPesos = new Intl.NumberFormat('en-PH', niaCurrency)
+const niaCount = value => value.toLocaleString('en-PH')
+// Compact pesos for the summary table: two decimals in billions, one in millions.
+// Exact figures stay on the hero strip and in each cell's title attribute.
+const niaCompact = value => {
+  if (value == null) return '—'
+  const abs = Math.abs(value)
+  const sign = value < 0 ? '-' : ''
+  if (abs >= 1e9) {
+    return sign + '₱' + (abs / 1e9).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'B'
+  }
+  if (abs >= 1e6) {
+    return sign + '₱' + (abs / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'M'
+  }
+  return niaPesos.format(value)
+}
+const niaSignedCompact = value => {
+  if (value == null) return '—'
+  if (value === 0) return '₱0'
+  return (value > 0 ? '+' : '') + niaCompact(value)
+}
+const niaDeltaClass = value => (value > 0 ? 'up' : value < 0 ? 'down' : 'flat')
+const niaRecordsLink = label => './nia-titles.html?' + new URLSearchParams({
+  [niaSecondReadingFacet.key]: label,
+})
+
+function niaWithResidual(inc, dec, net) {
+  if (net == null) return { inc: null, dec: null, net: null }
+  const residual = net - ((inc || 0) + (dec || 0))
+  return {
+    inc: (inc || 0) + (residual > 0 ? residual : 0),
+    dec: (dec || 0) + (residual < 0 ? residual : 0),
+    net,
+  }
+}
+
+function niaScrChangeByCategory(chains) {
+  const totals = new Map()
+  for (const chain of chains) {
+    const category = chain.secondReading?.path?.[3] ?? chain.senate?.path?.[3]
+    if (!category) continue
+    const scr = chain.senate?.sv_php
+    const senate = chain.secondReading?.sv_php
+    if (scr == null || senate == null) continue
+    const current = totals.get(category) ?? { inc: 0, dec: 0 }
+    const change = senate - scr
+    if (change > 0) current.inc += change
+    else if (change < 0) current.dec += change
+    totals.set(category, current)
+  }
+  return totals
+}
+
+function NiaChangeCells({ change, group }) {
+  const shade = group === 'scr' ? 'col-vs-scr' : 'col-vs-house'
+  if (!change || change.net == null) {
+    return <>
+      <td className={`num ${shade}`}>—</td>
+      <td className={`num ${shade}`}>—</td>
+      <td className={`num ${shade}`}>—</td>
+    </>
+  }
+  return <>
+    <td className={`num summary-delta ${shade} ${niaDeltaClass(change.inc)}`}
+      title={niaPesos.format(change.inc)}>{niaSignedCompact(change.inc)}</td>
+    <td className={`num summary-delta ${shade} ${niaDeltaClass(change.dec)}`}
+      title={niaPesos.format(change.dec)}>{niaSignedCompact(change.dec)}</td>
+    <td className={`num summary-delta ${shade} ${niaDeltaClass(change.net)}`}
+      title={niaPesos.format(change.net)}>{niaSignedCompact(change.net)}</td>
+  </>
+}
+
+function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
+  const totals = summarizeNiaSecondReading(chains)
+  const grand = annex.rows.find(row => row.kind === 'heading' && row.level === 0)
+  const net = grand.sv - grand.gab
+  const scrNational = annex.committee_report?.national?.amount_php
+  const reference = annex.metadata.source_pdf_sha256 === betterGovReference.annexSha256
+    ? betterGovReference : null
+  const projectRows = annex.rows.filter(row => row.kind === 'project')
+  const funded = projectRows.filter(row => (row.sv || 0) > 0)
+  const cutRows = projectRows.filter(row => (row.gab || 0) > 0 && row.sv === 0)
+  // L3 activity headings are the printed category groups under each sub-program.
+  const categoryHeadings = annex.rows.filter(row => row.kind === 'heading' && row.level === 3)
+  const scrByCategory = scrTotalsByPathIndex(annex.committee_report?.rows, 3)
+  const scrChanges = niaScrChangeByCategory(chains)
+  const classified = Object.values(totals).reduce((sum, t) => sum + t.count, 0)
+  // Chains still funded in the committee report without a second-reading link
+  const scrFunded = chains.filter(chain => !chain.secondReading && chain.senate
+    && (chain.senate.sv_php ?? 0) > 0)
+  // Annex cut rows the ledger does not own (duplicated House prints)
+  const unlinkedCuts = cutRows.length - totals.cut.count
+  const statusGrand = Object.values(totals).reduce((sum, total) => ({
+    count: sum.count + total.count,
+    house: sum.house + total.house,
+    scr: sum.scr + total.scr,
+    withScr: sum.withScr + total.withScr,
+    senate: sum.senate + total.senate,
+    nep: sum.nep + total.nep,
+    withNep: sum.withNep + total.withNep,
+    nepDelta: sum.nepDelta + total.nepDelta,
+  }), { count: 0, house: 0, scr: 0, withScr: 0, senate: 0, nep: 0, withNep: 0, nepDelta: 0 })
+  const categoryGrand = {
+    house: categoryHeadings.reduce((sum, row) => sum + (row.gab || 0), 0),
+    senate: categoryHeadings.reduce((sum, row) => sum + (row.sv || 0), 0),
+    scr: scrNational ?? null,
+    vsHouse: {
+      inc: categoryHeadings.reduce((sum, row) => sum + (row.inc || 0), 0),
+      dec: categoryHeadings.reduce((sum, row) => sum + (row.dec || 0), 0),
+      net: categoryHeadings.reduce((sum, row) => sum + ((row.net ?? (row.sv || 0) - (row.gab || 0))), 0),
+    },
+  }
+  const categoryLinkedScr = categoryHeadings.reduce((sum, row) => {
+    const raw = scrChanges.get(row.hb_title)
+    sum.inc += raw?.inc || 0
+    sum.dec += raw?.dec || 0
+    return sum
+  }, { inc: 0, dec: 0 })
+  categoryGrand.vsScr = niaWithResidual(
+    categoryLinkedScr.inc,
+    categoryLinkedScr.dec,
+    categoryGrand.scr == null ? null : categoryGrand.senate - categoryGrand.scr,
+  )
+  const bgGrand = reference
+    ? Object.values(reference.status).reduce((sum, total) => sum + total.count, 0)
+    : null
+  const categoryGroups = []
+  for (const row of categoryHeadings) {
+    const program = row.path?.[1] || 'Program'
+    const current = categoryGroups.at(-1)
+    if (!current || current.program !== program) {
+      categoryGroups.push({ program, rows: [row] })
+    } else {
+      current.rows.push(row)
+    }
+  }
+
+  return <div className="budget-summary">
+    <PageHeader program="nia" section="summary" title="NIA Budget Change Summary"
+      sub="House HB 10858 → Senate second reading · FY 2027 Annex A-4 Irrigation Projects" />
+    <main>
+      <section className="panel">
+        <h2>House to Senate second reading</h2>
+        <p className="summary-lead">
+          Printed Annex A-4 project total{' '}
+          <strong>{niaPesos.format(grand.gab)} → {niaPesos.format(grand.sv)}</strong>
+          {' '}({niaSignedCompact(net)}).
+          {' '}<a href={`${sourcePdf}#page=${grand.pdf_page}`} target="_blank" rel="noreferrer">Open Annex A-4, page {grand.pdf_page}</a>
+        </p>
+        <div className="kpirow summary-kpis">
+          <div className="kpi">
+            <div className="lab">House bill</div>
+            <div className="val" style={{ color: 'var(--house)' }}>{niaPesos.format(grand.gab)}</div>
+            <div className="note">{niaCompact(grand.gab)} printed in Annex A-4</div>
+          </div>
+          <div className="kpi">
+            <div className="lab">Senate Committee Report</div>
+            <div className="val" style={{ color: 'var(--senate)' }}>
+              {scrNational == null ? '—' : niaPesos.format(scrNational)}
+            </div>
+            <div className="note">
+              {scrNational == null ? 'SCR total unavailable' : `${niaCompact(scrNational)} SCR Annex A-3`}
+            </div>
+          </div>
+          <div className="kpi">
+            <div className="lab">Senate second reading</div>
+            <div className="val" style={{ color: 'var(--senate)' }}>{niaPesos.format(grand.sv)}</div>
+            <div className="note">{niaCompact(grand.sv)} after second reading</div>
+          </div>
+          <div className="kpi">
+            <div className="lab">Change from SCR</div>
+            <div className={`val ${scrNational == null ? 'flat' : niaDeltaClass(grand.sv - scrNational)}`}>
+              {scrNational == null ? '—'
+                : (grand.sv - scrNational > 0 ? '+' : '') + niaPesos.format(grand.sv - scrNational)}
+            </div>
+            <div className="note">
+              {scrNational == null ? '—' : `${niaSignedCompact(grand.sv - scrNational)} vs committee report`}
+            </div>
+          </div>
+          <div className="kpi">
+            <div className="lab">Funded projects</div>
+            <div className="val">{niaCount(funded.length)}</div>
+            <div className="note">{niaCount(cutRows.length)} cut to zero</div>
+          </div>
+        </div>
+        <div className="tablewrap summary-table" tabIndex={0} role="region" aria-label="House to Senate second-reading summary">
+          <table>
+            <thead><tr>
+              <th scope="col">Status</th>
+              <th scope="col">Records</th>
+              <th scope="col">House bill</th>
+              <th scope="col">SCR</th>
+              <th scope="col">Senate</th>
+              <th scope="col">vs House</th>
+              <th scope="col">vs SCR</th>
+              <th scope="col">Linked NEP</th>
+              <th scope="col">vs NEP</th>
+            </tr></thead>
+            <tbody>{niaSecondReadingCategories.map(({ key, label, rule, tone }) => {
+              const total = totals[key]
+              const external = reference?.status[key]
+              const houseDelta = total.senate - total.house
+              return <tr key={key}>
+                <td className="status">
+                  <div className="summary-status">
+                    <span className={`st st-${tone}`}>{label}</span>
+                    <span className="summary-rule">{rule}</span>
+                  </div>
+                </td>
+                <td className="num">
+                  <div className="summary-count-pair">
+                    <a href={niaRecordsLink(label)} aria-label={`View records for ${label.toLowerCase()}`}>
+                      {niaCount(total.count)}
+                    </a>
+                    {reference && <small>{external
+                      ? <a href={`${reference.page}?view=projects&sv=${key}`}
+                          target="_blank" rel="noreferrer"
+                          aria-label={`BetterGov records for ${label.toLowerCase()}`}>
+                          BetterGov {niaCount(external.count)}
+                        </a>
+                      : 'BetterGov —'}</small>}
+                  </div>
+                </td>
+                <td className="num" title={niaPesos.format(total.house)}>{niaCompact(total.house)}</td>
+                <td className="num" title={total.withScr ? niaPesos.format(total.scr) : undefined}>
+                  {total.withScr ? niaCompact(total.scr) : '—'}
+                  {total.withScr > 0 && total.withScr < total.count && <>
+                    <br /><small>{niaCount(total.withScr)} linked</small>
+                  </>}
+                </td>
+                <td className="num" title={niaPesos.format(total.senate)}>{niaCompact(total.senate)}</td>
+                <td className={`num summary-delta ${niaDeltaClass(houseDelta)}`}
+                  title={niaPesos.format(houseDelta)}>{niaSignedCompact(houseDelta)}</td>
+                <td className={`num summary-delta ${total.withScr ? niaDeltaClass(total.senate - total.scr) : 'flat'}`}
+                  title={total.withScr ? niaPesos.format(total.senate - total.scr) : undefined}>
+                  {total.withScr ? niaSignedCompact(total.senate - total.scr) : '—'}
+                </td>
+                <td className="num" title={total.withNep ? niaPesos.format(total.nep) : undefined}>
+                  {total.withNep ? niaCompact(total.nep) : '—'}
+                  {total.withNep > 0 && total.withNep < total.count && <>
+                    <br /><small>{niaCount(total.withNep)} linked</small>
+                  </>}
+                </td>
+                <td className={`num summary-delta ${total.withNep ? niaDeltaClass(total.nepDelta) : 'flat'}`}
+                  title={total.withNep ? niaPesos.format(total.nepDelta) : undefined}>
+                  {total.withNep ? niaSignedCompact(total.nepDelta) : '—'}
+                </td>
+              </tr>
+            })}</tbody>
+            <tfoot>
+              <tr className="summary-total">
+                <th scope="row">Total</th>
+                <td className="num">
+                  <div className="summary-count-pair">
+                    <strong>{niaCount(statusGrand.count)}</strong>
+                    {bgGrand != null && <small>BetterGov {niaCount(bgGrand)}</small>}
+                  </div>
+                </td>
+                <td className="num" title={niaPesos.format(statusGrand.house)}>{niaCompact(statusGrand.house)}</td>
+                <td className="num" title={statusGrand.withScr ? niaPesos.format(statusGrand.scr) : undefined}>
+                  {statusGrand.withScr ? niaCompact(statusGrand.scr) : '—'}
+                  {statusGrand.withScr > 0 && statusGrand.withScr < statusGrand.count && <>
+                    <br /><small>{niaCount(statusGrand.withScr)} linked</small>
+                  </>}
+                </td>
+                <td className="num" title={niaPesos.format(statusGrand.senate)}>{niaCompact(statusGrand.senate)}</td>
+                <td className={`num summary-delta ${niaDeltaClass(statusGrand.senate - statusGrand.house)}`}
+                  title={niaPesos.format(statusGrand.senate - statusGrand.house)}>
+                  {niaSignedCompact(statusGrand.senate - statusGrand.house)}
+                </td>
+                <td className={`num summary-delta ${statusGrand.withScr ? niaDeltaClass(statusGrand.senate - statusGrand.scr) : 'flat'}`}
+                  title={statusGrand.withScr ? niaPesos.format(statusGrand.senate - statusGrand.scr) : undefined}>
+                  {statusGrand.withScr ? niaSignedCompact(statusGrand.senate - statusGrand.scr) : '—'}
+                </td>
+                <td className="num" title={statusGrand.withNep ? niaPesos.format(statusGrand.nep) : undefined}>
+                  {statusGrand.withNep ? niaCompact(statusGrand.nep) : '—'}
+                  {statusGrand.withNep > 0 && statusGrand.withNep < statusGrand.count && <>
+                    <br /><small>{niaCount(statusGrand.withNep)} linked</small>
+                  </>}
+                </td>
+                <td className={`num summary-delta ${statusGrand.withNep ? niaDeltaClass(statusGrand.nepDelta) : 'flat'}`}
+                  title={statusGrand.withNep ? niaPesos.format(statusGrand.nepDelta) : undefined}>
+                  {statusGrand.withNep ? niaSignedCompact(statusGrand.nepDelta) : '—'}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p className="summary-footnote">Hover any amount for the exact peso figure. SCR and NEP pesos cover rows with a linked committee-report or NEP amount.</p>
+      </section>
+
+      <section className="panel">
+        <h2>Program totals as printed</h2>
+        <div className="tablewrap summary-table" tabIndex={0} role="region" aria-label="Program totals as printed">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" rowSpan={2}>Category</th>
+                <th scope="col" className="num" rowSpan={2}>House bill</th>
+                <th scope="col" className="num" rowSpan={2}>SCR</th>
+                <th scope="col" className="num" rowSpan={2}>Senate</th>
+                <th scope="col" className="change-group-label col-vs-house" colSpan={3}>vs House</th>
+                <th scope="col" className="change-group-label col-vs-scr" colSpan={3}>vs SCR</th>
+                <th scope="col" className="num" rowSpan={2}>PDF page</th>
+              </tr>
+              <tr>
+                <th scope="col" className="num col-vs-house">Increase</th>
+                <th scope="col" className="num col-vs-house">Decrease</th>
+                <th scope="col" className="num col-vs-house">Net</th>
+                <th scope="col" className="num col-vs-scr">Increase</th>
+                <th scope="col" className="num col-vs-scr">Decrease</th>
+                <th scope="col" className="num col-vs-scr">Net</th>
+              </tr>
+            </thead>
+            <tbody>{categoryGroups.flatMap(({ program, rows }) => [
+              <tr className="summary-group" key={`program:${program}`}>
+                <th scope="colgroup" colSpan={11}>{program}</th>
+              </tr>,
+              ...rows.map(row => {
+                const scr = scrByCategory.get(row.hb_title)
+                const linked = scrChanges.get(row.hb_title)
+                const vsHouse = {
+                  inc: row.inc || 0,
+                  dec: row.dec || 0,
+                  net: row.net ?? (row.sv || 0) - (row.gab || 0),
+                }
+                const vsScr = niaWithResidual(
+                  linked?.inc || 0,
+                  linked?.dec || 0,
+                  scr == null ? null : row.sv - scr,
+                )
+                return <tr key={row.id}>
+                  <td>
+                    <div className="summary-status">
+                      <span>{row.hb_title}</span>
+                      {row.path?.[2] && <span className="summary-rule">{row.path[2]}</span>}
+                    </div>
+                  </td>
+                  <td className="num" title={niaPesos.format(row.gab)}>{niaCompact(row.gab)}</td>
+                  <td className="num" title={scr == null ? undefined : niaPesos.format(scr)}>
+                    {scr == null ? '—' : niaCompact(scr)}
+                  </td>
+                  <td className="num" title={niaPesos.format(row.sv)}>{niaCompact(row.sv)}</td>
+                  <NiaChangeCells change={vsHouse} group="house" />
+                  <NiaChangeCells change={vsScr} group="scr" />
+                  <td><a href={`${sourcePdf}#page=${row.pdf_page}`} target="_blank" rel="noreferrer"
+                    aria-label={`Open Annex A-4 page ${row.pdf_page}`}>{row.pdf_page}</a></td>
+                </tr>
+              }),
+            ])}</tbody>
+            <tfoot>
+              <tr className="summary-total">
+                <th scope="row">National total</th>
+                <td className="num" title={niaPesos.format(categoryGrand.house)}>{niaCompact(categoryGrand.house)}</td>
+                <td className="num" title={categoryGrand.scr == null ? undefined : niaPesos.format(categoryGrand.scr)}>
+                  {categoryGrand.scr == null ? '—' : niaCompact(categoryGrand.scr)}
+                </td>
+                <td className="num" title={niaPesos.format(categoryGrand.senate)}>{niaCompact(categoryGrand.senate)}</td>
+                <NiaChangeCells change={categoryGrand.vsHouse} group="house" />
+                <NiaChangeCells change={categoryGrand.vsScr} group="scr" />
+                <td><a href={`${sourcePdf}#page=${grand.pdf_page}`} target="_blank" rel="noreferrer"
+                  aria-label={`Open Annex A-4 page ${grand.pdf_page}`}>{grand.pdf_page}</a></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p className="summary-footnote">vs House Increase / Decrease / Net are the printed Annex A-4 columns.
+          vs SCR Net is Senate − SCR; its Increase / Decrease come from linked SCR→2R project changes.</p>
+      </section>
+
+      <section className="panel">
+        <h2>Coverage and corroboration</h2>
+        <div className="coverage-grid">
+          <div className="kpi">
+            <div className="lab">Annex rows</div>
+            <div className="val">{niaCount(projectRows.length)}</div>
+            <div className="note">{niaCount(funded.length)} funded</div>
+          </div>
+          <div className="kpi">
+            <div className="lab">Local chains</div>
+            <div className="val">{niaCount(chains.length)}</div>
+            <div className="note">{niaCount(classified)} classified</div>
+          </div>
+          <div className="kpi">
+            <div className="lab">Duplicate cuts</div>
+            <div className="val">{niaCount(unlinkedCuts)}</div>
+            <div className="note">printed twice, linked once</div>
+          </div>
+          <div className="kpi">
+            <div className="lab">SCR orphans</div>
+            <div className="val">{niaCount(scrFunded.length)}</div>
+            <div className="note">funded SCR, no A-4 link</div>
+          </div>
+        </div>
+        {reference && <p>The published reference reads the same Annex A-4 PDF (built {betterGovReference.builtAt.slice(0, 10)})
+          and agrees with the printed project-annex total to the peso. Matched categories agree within counting choices
+          {' '}(removed {niaCount(totals.cut.count)} vs {niaCount(reference.status.cut.count)},
+          renamed {niaCount(totals.renamed.count)} vs {niaCount(reference.status.renamed.count)}).
+          {' '}<a href={reference.page} target="_blank" rel="noreferrer">BetterGov NIA second-reading comparison</a>
+        </p>}
+      </section>
+
+      {reference && <section className="panel">
+        <h2>Why the counts differ</h2>
+        <p>The local ledger pairs NIA workbooks with the Senate committee report before linking the second-reading
+          {' '}annex, so restorations found through the committee report count as restored here ({niaCount(totals.restored.count)}) while the
+          {' '}reference resolves fewer NEP matches ({niaCount(reference.status.restored.count)}); the difference stays inside the
+          {' '}{niaCount(totals.added.count + totals.restored.count)} funded insertions. Renamed and unchanged counts also differ by the
+          {' '}title-comparison rule: the local rule normalizes separators and case only, while the reference additionally links rows by
+          {' '}station and coordinates.</p>
+      </section>}
+      {reference?.agencyStatement && <NiaAgencyStatementVerification annex={annex} />}
+    </main>
+  </div>
+}
+
+function NiaAgencyStatementVerification({ annex }) {
+  const statement = betterGovReference.agencyStatement
+  const grand = annex.rows.find(row => row.kind === 'heading' && row.level === 0)
+  const M = value => (value / 1e6).toLocaleString('en-PH', { maximumFractionDigits: 1 }) + 'M'
+  const claim = key => statement.claims.find(c => c.id === key)
+  return <section className="panel">
+    <h2>Agency statement verification</h2>
+    <p>NIA’s December 2026 explanation of the Senate-side changes was checked row by row against the
+      annexes. Every peso-level claim reconciles:</p>
+    <div className="tablewrap" tabIndex={0} role="region" aria-label="NIA statement claims">
+      <table>
+        <thead><tr>
+          <th scope="col">Claim</th><th scope="col">Stated</th><th scope="col">In the annexes</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Six new projects</td>
+            <td>3 NIS ₱150M + 3 pump ₱205M</td>
+            <td>2nd reading − NEP = {M(grand.sv - 17598181000)}, split NIS +{M(150000000)} / pump +{M(205000000)}</td>
+          </tr>
+          <tr>
+            <td>NEP restoration mechanism</td>
+            <td>Remove GAB increases, reinstate NEP</td>
+            <td>145 GAB lines (₱5,742.5M) removed; 108 NEP lines (₱4,311.4M) reinserted; 672 chains stay at NEP</td>
+          </tr>
+          <tr>
+            <td>Equal increase/decrease entries</td>
+            <td>₱4,323,555,000, no net effect</td>
+            <td>Decrease column ₱10,066.055M − GAB removals ₱5,742.5M = ₱4,323.555M; 341 rows print both columns</td>
+          </tr>
+          <tr>
+            <td>Pre-2nd-reading realignment</td>
+            <td>±₱150M</td>
+            <td>CR → 2R column deltas: +{M(355000000)} increase / −{M(150000000)} decrease</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The three committee-report NIS additions — Matanda River (canal lining and protection works) and
+      Vargas (Bankud) River (protection works), each ₱50M in Region 4A–Cavite — total {M(claim('nis150').amountPhp)};
+      the three 2nd-reading pump additions are City of Ilagan Clustered SPIP (₱100M), Santa Maria SPIP (₱100M),
+      and Balantang SPIP (₱5M) for {M(claim('pump205').amountPhp)}. NIA’s “replacement projects within the same
+      barangay or municipality” appear as the swapped SPIP lines (₱70M dropped ≈ ₱70M reinserted) and
+      Luttuad CIS (₱2M, Quirino) standing in for cut CIS road projects.</p>
+  </section>
 }
 
 function coordinates(points) {
@@ -498,7 +1029,9 @@ function SupportingDocsEvidence({ docs }) {
 function Evidence({ rec, initialStage, sources, onClose, onJump, projects, titleDetails }) {
   const row = rec.raw
   const [selected, setSelected] = useState(initialStage ??
-    (row.nep ? 'nep' : row.house ? 'house' : row.senate ? 'senate' : row.agency.nov13 ? 'nov13' : 'oct10'))
+    (rec.type === 'second_reading_only' ? 'secondReading'
+      : row.nep ? 'nep' : row.house ? 'house' : row.senate ? 'senate'
+        : row.agency?.nov13 ? 'nov13' : 'oct10'))
 
   const agencyStage = selected === 'oct10' || selected === 'nov13'
   const reverseReview = row.senate_reverse_review
@@ -511,13 +1044,40 @@ function Evidence({ rec, initialStage, sources, onClose, onJump, projects, title
 
   const linkedProject = (id) => projects.find((p) => p.id !== rec.id &&
     (p.raw.nep?.id === id || p.raw.house?.id === id))
+  const second = row.secondReading || rec.secondReading
 
   return <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose}
     Rail={Rail} typeLabel={typeLabels[rec.type]} titleDetails={titleDetails}>
+    {selected === 'secondReading' && second && <section className="stage">
+      <h4 style={{ color: 'var(--senate)' }}>Senate second reading — Annex A-4</h4>
+      <FieldDiff label="Project title (SCR → second reading)"
+        from={senateTitlesDiffer(rec.stageTitles?.senate, rec.stageTitles?.secondReading)
+          ? rec.stageTitles?.senate : null}
+        to={rec.stageTitles?.secondReading} />
+      <DetailTable label="Amounts" pairs={[
+        ['SCR (committee report)', amount(rec.stageAmounts?.senate)],
+        ['Second reading', amount(rec.stageAmounts?.secondReading)],
+      ]} />
+      <DetailTable label="Match evidence" pairs={[
+        ['Basis', second.basis ?? 'No confirmed SCR project link'],
+        ['Replacement after shared House cut', second.replacement ? 'yes' : null],
+        ['Funding restored after SCR cut', second.restored ? 'yes' : null],
+        ['Duplicated SCR row', second.ambiguous ? 'yes — the House bill printed this project twice; this link uses the first identical Annex A-3 row' : null],
+        ['Description revised between readings', second.revised ? 'yes — same region and amounts, edited title text' : null],
+      ]} />
+      <DetailTable label="Annex A-4 source" pairs={[
+        ['Annex row', second.id],
+        ['PDF page', second.pdf_page != null || second.page != null
+          ? <a href={`${secondReadingPdf}#page=${second.pdf_page ?? second.page}`}
+              target="_blank" rel="noreferrer">
+              p. {second.pdf_page ?? second.page} · Open PDF
+            </a>
+          : null],
+      ]} />
+    </section>}
     {row.comparison?.method && <div className="callout">
       <div className="kind">NEP and House comparison</div>
-      <DetailTable label="Source details" pairs={[['method', humanize(row.comparison.method)],
-        ['strict result', humanize(row.comparison.strict_status)]]} />
+      <DetailTable label="Source details" pairs={[['method', humanize(row.comparison.method)],        ['strict result', humanize(row.comparison.strict_status)]]} />
     </div>}
     <SupportingDocsEvidence docs={rec.supportingDocs} />
     {row.senate_restoration && <div className="callout">
@@ -765,20 +1325,37 @@ const TITLE_DIFF_OPTIONS = [
   ['single', 'Only one stage has a title'],
 ]
 
-function App({ mode = 'explorer' } = {}) {
+export default function App({ mode = 'explorer' } = {}) {
   const compare = mode === 'titles'
+  const summary = mode === 'summary'
   const [bundle, setBundle] = useState(null)
   const [mapProject, setMapProject] = useState(null)
   const [error, setError] = useState('')
   useEffect(() => {
-    fetch(new URL('data/nia.json', window.location.href)).then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const load = async (path) => {
+      const response = await fetch(new URL(path, window.location.href))
+      if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`)
       return response.json()
-    }).then(setBundle).catch((err) => setError(err.message))
+    }
+    Promise.all([
+      load('data/nia.json'),
+      load('data/nia/senate-second-reading.json').catch(() => null),
+    ]).then(([ledger, annex]) => setBundle({ ...ledger, annex }))
+      .catch((err) => setError(err.message))
   }, [])
 
-  const projects = useMemo(() => (bundle?.chains ?? []).map(adapt), [bundle])
+  const projects = useMemo(() => {
+    if (!bundle) return []
+    const rows = bundle.annex
+      ? attachNiaSecondReading(bundle.chains, bundle.annex, { includeOrphans: compare })
+      : bundle.chains
+    return rows.map(adapt)
+  }, [bundle, compare])
   const geography = useMemo(() => aggregate(projects), [projects])
+  const hasSecondReading = Boolean(bundle?.annex?.committee_report?.rows)
+  const reference = hasSecondReading &&
+    bundle.annex.metadata.source_pdf_sha256 === betterGovReference.annexSha256
+    ? betterGovReference : null
   const config = useMemo(() => {
     const options = (field, names, any) => [
       ['', any],
@@ -787,13 +1364,17 @@ function App({ mode = 'explorer' } = {}) {
         .map((key) => [key, names[key] ?? humanize(key)]),
     ]
     return {
-      stages: stageActions, typeOptions, typeLabels, grouping,
+      stages: compare && hasSecondReading ? titleStageActions : stageActions,
+      typeOptions: compare
+        ? typeOptions
+        : typeOptions.filter(([type]) => type !== 'second_reading_only'),
+      typeLabels, grouping,
       comparisonOptions: [], senateOptions: [], reviewOptions, coverageOptions, stationOnlyWarning: true,
       searchPlaceholder: 'search title or id… (Abra River, senate_a3:p1:r6)',
       agencyHeading: 'NIA', AgencyAmount, Rail,
       SupportingDocsCell,
       Coordinates: ({ project }) => {
-        const [first, ...rest] = project.coordinatePoints
+        const [first, ...rest] = project.coordinatePoints ?? []
         if (!first) return <span aria-label="No linked workbook coordinates">—</span>
         return <>
           <small>{formatMapPoint(first)}{rest.length ? ` +${rest.length}` : ''}</small>
@@ -812,15 +1393,23 @@ function App({ mode = 'explorer' } = {}) {
         explorerOnly: true,
         explorerEager: true,
         infiniteScroll: true,
-        compareTitles: TITLE_COMPARE,
+        compareTitles: hasSecondReading
+          ? TITLE_COMPARE
+          : TITLE_COMPARE.filter(({ key }) => key !== 'secondReading'),
         titleDiffOptions: TITLE_DIFF_OPTIONS,
         explorerHeading: 'Title comparison',
       } : {}),
     }
-  }, [bundle, compare])
+  }, [bundle, compare, hasSecondReading])
 
   if (error) return <><SiteNav current="nia" /><p role="alert">Unable to load the NIA export ({error}).</p></>
   if (!bundle) return <><SiteNav current="nia" /><div className="loading" role="status">Loading NIA records…</div></>
+
+  if (summary) return bundle.annex
+    ? <NiaHouseSecondReadingSummary annex={bundle.annex}
+      chains={attachNiaSecondReading(bundle.chains, bundle.annex, { includeOrphans: true })}
+      sourcePdf={secondReadingPdf} />
+    : <><SiteNav current="nia" /><p role="alert">The second-reading annex data could not be loaded.</p></>
 
   const totals = Object.fromEntries(Object.entries(bundle.totals).map(([stage, data]) =>
     [`${stage}_m`, data.amount_php / 1e6]))
@@ -831,8 +1420,12 @@ function App({ mode = 'explorer' } = {}) {
     matched: projects.filter((p) => p.type === 'house' && p.senate).length,
     titleChanged: projects.filter((p) => p.titleDiff === 'changed').length,
     withDocs: projects.filter((p) => p.supportingDocs).length,
+    secondReading: projects.filter((p) => p.secondReading).length,
+    secondReadingChanged: projects.filter((p) =>
+      p.stageNotes?.scr_second_reading?.includes('Title or amount changed')).length,
   }
   const delta = (bundle.totals.senate.amount_php - bundle.totals.house.amount_php) / 1e6
+  const secondReadingSv = bundle.annex?.summary?.sv_total_php
   return <><ProvenancePage data={{ projects, ...geography, manifest: { totals: { ...totals, counts } } }}
     config={config}
     header={<PageHeader program="nia" section={compare ? 'titles' : 'provenance'}
@@ -840,9 +1433,9 @@ function App({ mode = 'explorer' } = {}) {
           ? 'NIA Title Comparison — FY2027 stages'
           : 'NIA Provenance Explorer — FY2027 budget chain'}
         sub={compare
-          ? 'Side-by-side titles across NEP · House · NIA workbooks · Senate Annex A-3'
-          : 'NEP · House HB 10858 · NIA workbooks · Senate Annex A-3'}
-        badges={[`${bundle.totals.nep.rows} NEP · ${bundle.totals.house.rows} House · ${bundle.totals.senate.rows} Senate rows`]}
+          ? 'Side-by-side titles across NEP · House · NIA workbooks · Senate Annex A-3 · second reading A-4'
+          : 'NEP · House HB 10858 · NIA workbooks · Senate Annex A-3 · second reading A-4'}
+        badges={[`${bundle.totals.nep.rows} NEP · ${bundle.totals.house.rows} House · ${bundle.totals.senate.rows} Senate rows${hasSecondReading ? ` · ${bundle.annex.summary.projects} second-reading` : ''}`]}
         actions={<Downloads program="nia" />} />}
     footer={`NIA ledger ${bundle.inputs['data_formalization/data/ledger/nia.jsonl'].slice(0, 8)} · ${projects.length.toLocaleString()} chain records`}>
     <div className="kpirow">
@@ -850,22 +1443,35 @@ function App({ mode = 'explorer' } = {}) {
         <Kpi lab="Chains" val={projects.length.toLocaleString()} note="all NIA explorer records" />
         <Kpi lab="Title differs" val={counts.titleChanged.toLocaleString()}
           note="linked stages disagree on the project title" />
+        <Kpi lab="SCR → 2nd reading" val={counts.secondReadingChanged.toLocaleString()}
+          note={`${counts.secondReading} chains with Annex A-4 link`} />
         <Kpi lab="House ↔ Senate" val={`${counts.matched}/${bundle.totals.house.rows}`}
           note="House projects linked to Annex A-3" />
-        <Kpi lab="Supporting docs" val={counts.withDocs.toLocaleString()}
-          note="chains with [POW FOR REVIEW] packages attributed" />
       </> : <>
         <Kpi lab="NEP proposal" val={{ v: fmtM(totals.nep_m), color: 'var(--nep)' }} note={`${bundle.totals.nep.rows} projects`} />
         <Kpi lab="House bill" val={{ v: fmtM(totals.house_m), color: 'var(--house)' }} note={`${bundle.totals.house.rows} projects`} />
         <Kpi lab="Senate committee" val={{ v: fmtM(totals.senate_m), color: 'var(--senate)' }}
           note={`${counts.cuts} cuts to zero · ${counts.senate_restoration} NEP restorations · ${counts.senate_insertion} insertions`} />
+        {hasSecondReading && <Kpi lab="Senate second reading" val={{ v: fmtM(secondReadingSv / 1e6), color: 'var(--senate)' }}
+          note={`${counts.secondReading} linked Annex A-4 rows`} />}
         <Kpi lab="Senate vs House" val={{ v: `${delta < 0 ? '−' : delta > 0 ? '+' : ''}${fmtM(Math.abs(delta))}`,
           color: delta < 0 ? 'var(--cut)' : delta > 0 ? 'var(--raised)' : 'var(--text)' }} />
-        <Kpi lab="NIA workbook links" val={`${bundle.agency_totals.nov13.linked}/${bundle.agency_totals.nov13.leaves}`}
-          note="November 13 numeric leaves linked to NEP" />
         <Kpi lab="Match audit" val={`${counts.matched}/${bundle.totals.house.rows}`} note="House projects linked to Annex A-3" />
       </>}
     </div>
+    {!compare && reference && <div className="callout">
+      <div className="kind">Crosschecked with the published Senate comparison</div>
+      <p>The BetterGov Senate NIA page reads the same Annex A-4 PDF (built {new Date(reference.builtAt).toISOString().slice(0, 10)})
+        and agrees to the peso on every printed total: House {fmtBudget(17999305000, '₱')},
+        second reading {fmtBudget(17953181000, '₱')} (−46.1M), NEP {fmtBudget(17598181000, '₱')},
+        and the 16 region columns. Status counts also agree: 149 removed, 3 reduced, 8 raised, 109 new Senate projects.
+        Two counting choices differ, both explained in the reference notes: their 657 renamed + 11 unchanged vs our 658 + 10
+        (the Malatgao RIS row differs only by hyphen spacing), and NEP attribution — they link NEP amounts through House
+        bill ids and keep 9 NEP restorations and 176 NEP-only rows, while our chains also pair 108 NEP rows to Senate
+        insertions through NIA's reviewed workbook reconciliation.{' '}
+        <a href={reference.page} target="_blank" rel="noreferrer">BetterGov NIA Senate comparison</a>
+      </p>
+    </div>}
   </ProvenancePage>
     {mapProject && <NiaCoordinateMap project={mapProject} onClose={() => setMapProject(null)} />}
   </>
@@ -874,7 +1480,7 @@ function App({ mode = 'explorer' } = {}) {
 export {
   adapt, aggregate, AgencyAmount, Rail, Evidence, stageActions, typeOptions, typeLabels,
   grouping, reviewOptions, coverageOptions, flagCategories, flagCategoryGroups, fixCategories,
-  humanize, stationOnlyFlag, SupportingDocsCell, SupportingDocsEvidence,
+  humanize, stationOnlyFlag, SupportingDocsCell, SupportingDocsEvidence, NiaHouseSecondReadingSummary,
 }
 
 export function NiaExplorerApp({ mode = 'explorer' } = {}) {

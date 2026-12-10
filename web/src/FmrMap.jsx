@@ -5,6 +5,7 @@ import { stageCoordinatePoints, isZeroFunded } from './fmrCoordinateCoverage.mjs
 import Detail from './Detail.jsx'
 import { GoogleMapsLink, formatMapPoint } from './NiaCoordinateMap.jsx'
 import { useLedger } from './lib.jsx'
+import { attachSecondReading } from './fmrSecondReading.mjs'
 import './styles.css'
 import './niaSection.css'
 import './NiaCoordinateMap.css'
@@ -13,6 +14,10 @@ import { PageHeader } from './SiteHeader.jsx'
 
 function FmrMapPage() {
   const data = useLedger()
+  const projects = useMemo(
+    () => (data ? attachSecondReading(data, { includeOrphans: false }) : []),
+    [data],
+  )
   const [selection, setSelection] = useState(null)
   const [activeStages, setActiveStages] = useState(() => new Set(STAGE_ORDER))
   const [showArrows, setShowArrows] = useState(true)
@@ -25,7 +30,7 @@ function FmrMapPage() {
     }))
   }, [])
 
-  const byId = useMemo(() => new Map((data?.projects ?? []).map((p) => [p.id, p])), [data])
+  const byId = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects])
 
   // Stage-tagged endpoint points + revision arrows (only where a role's
   // location actually moved >= REVISION_MIN_METERS between stages).
@@ -36,7 +41,7 @@ function FmrMapPage() {
     const arcs = []
     let count = 0
     let hidden = 0
-    for (const project of data?.projects ?? []) {
+    for (const project of projects) {
       const stagePoints = stageCoordinatePoints(project)
       if (!stagePoints.length) continue
       if (isZeroFunded(project)) { hidden++; continue }
@@ -68,7 +73,7 @@ function FmrMapPage() {
       }
     }
     return { points: pts, arrows: arcs, projectCount: count, revisionCount: arcs.length, hiddenZeroFunded: hidden }
-  }, [data])
+  }, [projects])
 
   const toggleStage = (stage) => {
     setActiveStages((current) => {
@@ -119,7 +124,7 @@ function FmrMapPage() {
         : <p>No parsed endpoint coordinates are available.</p>}
     </main>
     {selectedProject && <Detail key={`${selection.id}:${selection.stage || ''}`} rec={selectedProject}
-      initialStage={selection.stage} projects={data?.projects ?? []}
+      initialStage={selection.stage} projects={projects}
       titleDetails={selection.point && <div className="drawer-current-point">
         <span>Current point: {formatMapPoint(selection.point)}</span>{' '}
         <GoogleMapsLink point={selection.point} />

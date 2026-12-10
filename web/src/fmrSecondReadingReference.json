@@ -1,0 +1,119 @@
+{
+  "page": "https://budget.bettergov.ph/senate/2027/fmr",
+  "summarySource": "https://budget-assets.bettergov.ph/senate/2027/r2/fmr/summary.json",
+  "builtAt": "2026-12-09T12:03:15Z",
+  "annexSha256": "ae0813692feaf1168a8b24f74f2c13d236b27dce1c2525b55eed3ac8bc539321",
+  "house_php": 19628100000,
+  "senate_php": 16160000000,
+  "change_php": -3468100000,
+  "nep_php": 16000000000,
+  "status": {
+    "cut": {
+      "count": 402,
+      "nep_php": 2559687500,
+      "house_php": 8222380000,
+      "senate_php": 0
+    },
+    "reduced": {
+      "count": 11,
+      "nep_php": 206500000,
+      "house_php": 316812500,
+      "senate_php": 172375000
+    },
+    "raised": {
+      "count": 16,
+      "nep_php": 218007500,
+      "house_php": 268807500,
+      "senate_php": 525758000
+    },
+    "added": {
+      "count": 153,
+      "nep_php": 0,
+      "house_php": 0,
+      "senate_php": 3131275000
+    },
+    "restored": {
+      "count": 71,
+      "nep_php": 1472117500,
+      "house_php": 0,
+      "senate_php": 1510492000
+    },
+    "renamed": {
+      "count": 281,
+      "nep_php": 5971900000,
+      "house_php": 6042100000,
+      "senate_php": 6042100000
+    },
+    "unchanged": {
+      "count": 254,
+      "nep_php": 4748000000,
+      "house_php": 4778000000,
+      "senate_php": 4778000000
+    },
+    "nep_only": {
+      "count": 24,
+      "nep_php": 823787500,
+      "house_php": 0,
+      "senate_php": 0
+    }
+  },
+  "agencyStatement": {
+    "verifiedAt": "2026-12-09",
+    "source": "Department of Agriculture response to PBC/BetterGov FMR second-reading comparison",
+    "summary": "DA confirmed the printed totals (GAB \u20b119.628B / 964 projects \u2192 Senate \u20b116.160B / 786 projects, \u2212\u20b13.468B / \u221217.7%) and attributed count gaps vs PBC to a stricter same-project rule: name, barangay and coordinates must match (or a documented spelling correction). Any other change is counted as deleted + new (~197 projects).",
+    "claims": [
+      {
+        "id": "totals",
+        "claim": "GAB \u20b119.628B (964) \u2192 Senate \u20b116.160B (786), \u2212\u20b13.468B (\u221217.7%)",
+        "verdict": "verified",
+        "housePhp": 19628100000,
+        "senatePhp": 16160000000,
+        "houseProjects": 964,
+        "senateProjects": 786,
+        "evidence": "Annex A-1 printed grand total and funded/baseline project counts match to the peso"
+      },
+      {
+        "id": "raised",
+        "claim": "Raised: 3 projects, +\u20b125M",
+        "verdict": "verified",
+        "count": 3,
+        "deltaPhp": 25000000,
+        "evidence": "Raw annex rows with House>0 and Senate>House: 3 rows, Senate\u2212House = \u20b125,000,000"
+      },
+      {
+        "id": "reduced",
+        "claim": "Reduced: 2 projects (inside removed-or-reduced bucket)",
+        "verdict": "verified",
+        "count": 2,
+        "deltaPhp": -38000000,
+        "evidence": "Raw annex rows with 0<Senate<House: 2 rows, net \u2212\u20b138,000,000"
+      },
+      {
+        "id": "cutRaw",
+        "claim": "Removed (raw annex cut-to-zero): 577 projects, \u2212\u20b112,000.2M",
+        "verdict": "verified",
+        "count": 577,
+        "housePhp": 12000200000,
+        "evidence": "DA's removed-or-reduced 601 (2 reduced) folds rename-as-delete under their same-project rule on top of these 577 printed cuts"
+      },
+      {
+        "id": "insertions",
+        "claim": "New Senate projects 347 (+\u20b17.33B) and NEP restored 74 (+\u20b11.65B)",
+        "verdict": "reconciled",
+        "evidence": "Raw annex insertions = 399 (\u20b18,545.1M). DA splits that pool into new vs NEP-restored under their workbook linking; PBC/BetterGov splits the same printed funded insertions as 153 new + 71 restored"
+      },
+      {
+        "id": "sameBudget",
+        "claim": "Same budget: 360 projects, \u20b17.08B",
+        "verdict": "reconciled",
+        "evidence": "Raw annex same-amount rows = 382 (\u20b17,512.15M). DA's 360 excludes keepers they still treat as changed; PBC same-budget 535 = renamed 281 + unchanged 254"
+      },
+      {
+        "id": "renameRule",
+        "claim": "Count gaps come from ~197 renamed projects counted as deleted+new",
+        "verdict": "verified",
+        "evidence": "PBC removed+new exceed DA's counterpart pesos by ~\u20b14.1B each and cancel; net \u2212\u20b13.468B agrees on all three worksheets"
+      }
+    ]
+  }
+}

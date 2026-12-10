@@ -143,3 +143,34 @@ writers) under `web/public/data/export/<program>/`:
 Conventions: amounts are integer pesos, explicit zero prints `0`, missing
 stays empty. Files are deterministic given the same inputs and reconcile
 with the browser bundles at build time.
+
+## House to Senate second-reading summary
+
+Open `web/nia-summary.html` from the NIA hub or section navigation. The page
+mirrors the FMR and DPWH budget-change summaries: House HB 10858 → Senate
+second-reading Annex A-4, with BetterGov category corroboration and NIA
+agency-statement verification.
+
+Printed controls are ₱17,999,305,000 → ₱17,953,181,000 (−₱46,124,000), with
+SCR at ₱17,748,181,000 (+₱205,000,000 into second reading). The status table
+uses the shared BetterGov vocabulary (Removed, Reduced, Raised, New,
+Restored, Renamed, Listed unchanged, Untouched, NEP only) and includes SCR /
+vs SCR columns. Local record counts deep-link into `nia-titles.html` through
+the `house_second_reading` facet. Program totals list the printed level-3
+activity categories (House / SCR / Senate / deltas / PDF page).
+
+Classification lives in `web/src/niaSecondReading.mjs`
+(`attachNiaSecondReading`, `classifyNiaSecondReading`,
+`summarizeNiaSecondReading`). The pinned BetterGov reference is
+`web/src/niaSecondReadingReference.json`. Shared summary styles are in
+`web/src/budgetSummary.css`.
+
+Printed pesos match BetterGov. Category counts differ mainly because the
+local ledger pairs NEP restorations through the Senate committee report
+(104 restored vs BetterGov’s 9) inside the same 118 funded insertions, and
+because title comparison rules differ slightly on renamed vs unchanged.
+Two duplicate House cut prints explain Removed 147 vs 149.
+
+Operator-facing totals, the BetterGov count table, agency-claim verdicts, and
+refresh steps are in
+[nia_budget_change_summary.md](nia_budget_change_summary.md).

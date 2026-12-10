@@ -41,15 +41,21 @@ OUT_PATH = HERE / 'pow_review_availability.json'
 
 # Local drop shipped with the repo (PBC "FOR REVIEW" upload; canonical upstream
 # is the PEOPLE'S BUDGET COALITION REQUIREMENTS Drive folder). Override with
-# NIA_POW_ROOT when the mirror moves.
+# NIA_POW_ROOT when the mirror moves. Refresh and reconcile the mirror with
+# scripts/nia_pbc_drive.py --drop pow.
 PBC_DRIVE_URL = (
     'https://drive.google.com/drive/u/0/folders/1orH0hcmtfTuYRz4qdOBXwcYhIKk1Yt-m'
+)
+POW_REVIEW_DRIVE_URL = (
+    'https://drive.google.com/drive/u/0/folders/1g7d3hQXSGi7nbnNMPLIAxtUE77A8u0NA'
 )
 POW_ROOT = Path(os.environ.get(
     'NIA_POW_ROOT',
     str(ROOT / 'NIA_DATA' / '[POW FOR REVIEW] PROGRAM OF WORKS AND PICTURES'),
 ))
 SOURCE_SUBFOLDER = '[POW FOR REVIEW] PROGRAM OF WORKS AND PICTURES'
+# Drive manifest sits next to the mirror; join per-file dates onto packages.
+DRIVE_MANIFEST = ROOT / 'NIA_DATA' / 'pow_review_drive_manifest.json'
 
 REGION_MAP = {
     'CAR': ['Cordillera Administrative Region', 'CAR'],
@@ -132,9 +138,9 @@ CATEGORY_WORDS = {
     'resto', 'repair', 'service', 'roads', 'road', 'nis', 'cis', 'ris', 'pis',
     'epip', 'egpip', 'sip', 'srip', 'spip', 'spis', 'isr', 'srcis', 'line',
     'proj', 'project', 'climate', 'change', 'extension', 'expansion',
-    'establishment', 'pump', 'ip', 'improvement', 'of', 'the', 'in', 'works',
-    'solar', 'existing', 'national', 'communal', 'pis', 'ccaw', 'ext',
-    'lineprojects', 'line',
+    'establishment', 'pump', 'irrigation', 'ip', 'improvement', 'of', 'the',
+    'in', 'works', 'solar', 'existing', 'national', 'communal', 'pis', 'ccaw',
+    'ext', 'lineprojects', 'line',
 }
 
 # IMO / province folder acronyms that do not spell a province
@@ -247,10 +253,19 @@ def doc_files_in(path: Path) -> list[Path]:
     return out
 
 
+def _is_pdf_bytes(f: Path) -> bool:
+    """Some POW uploads omit the .pdf extension; sniff the magic header."""
+    try:
+        with f.open('rb') as h:
+            return h.read(5) == b'%PDF-'
+    except OSError:
+        return False
+
+
 def classify_file(f: Path) -> str:
     """bucket: pdf | image | other  (picture-named PDFs remain pdf bucket here)"""
     ext = f.suffix.lower()
-    if ext == '.pdf':
+    if ext == '.pdf' or (not ext and _is_pdf_bytes(f)):
         return 'pdf'
     if ext in IMAGE_EXTS:
         return 'image'
@@ -262,6 +277,9 @@ def make_counts(files: list[Path]) -> dict:
     pdfs, images, other = [], [], []
     for f in files:
         ext = f.suffix.lower()
+        if not ext and _is_pdf_bytes(f):
+            pdfs.append(f)          # extensionless PDF upload
+            continue
         if PICTURE_FILE.search(f.stem) or PICS_DIR.match(f.parent.name):
             if ext == '.pdf':
                 pdfs.append(f)          # picture-sheet PDF
@@ -287,6 +305,43 @@ def make_counts(files: list[Path]) -> dict:
         'pdfs': [str(f.relative_to(POW_ROOT)) for f in pdfs][:8],
         'images': [str(f.relative_to(POW_ROOT)) for f in images][:8],
     }
+
+
+# Per-file Drive dates joined from the manifest (path relative to the mirror
+# root, i.e. including the "[POW FOR REVIEW] …" top folder). Local-only files
+# (e.g. leftovers of upstream renames) carry no date.
+_DRIVE_DATES: dict[str, str] | None = None
+
+
+def drive_dates() -> dict[str, str]:
+    global _DRIVE_DATES
+    if _DRIVE_DATES is None:
+        _DRIVE_DATES = {}
+        if DRIVE_MANIFEST.is_file():
+            manifest = json.loads(DRIVE_MANIFEST.read_text())
+            for row in manifest.get('files', []):
+                if row.get('last_modified'):
+                    _DRIVE_DATES[row['path']] = row['last_modified']
+    return _DRIVE_DATES
+
+
+def max_drive_date(dates: list[str | None]) -> tuple[str | None, str | None]:
+    """Pick the latest full timestamp and its Y-M-D truncation.
+
+    HTTP-date strings ('Sun, 06 Dec 2026 03:04:25 GMT') compare correctly
+    lexically once the weekday prefix is dropped; both drive_drop_tools and
+    this module record that exact format.
+    """
+    cleaned = [d.split(', ', 1)[-1] for d in dates if d]
+    if not cleaned:
+        return None, None
+    latest = max(cleaned)
+    ymd = latest[7:11] + '-' + {
+        'Jan': '01', 'Feb': '02', 'Mar': '03', 'Apr': '04',
+        'May': '05', 'Jun': '06', 'Jul': '07', 'Aug': '08',
+        'Sep': '09', 'Oct': '10', 'Nov': '11', 'Dec': '12',
+    }.get(latest[3:6], '01') + '-' + latest[0:2]
+    return latest, ymd
 
 
 def parse_folder_region(name: str) -> str | None:
@@ -384,6 +439,12 @@ class Collector:
         suffix = ''
         if kind == 'loose_pdf':
             suffix = ' :: ' + (norm(name) or 'files')
+        # Drive last-modified dates for this package's files (path relative
+        # to the mirror root, including the "[POW FOR REVIEW] …" top folder).
+        dates = drive_dates()
+        pkg_drive_dates = [dates.get(str(f.relative_to(POW_ROOT)))
+                           for f in files if str(f.relative_to(POW_ROOT)) in dates]
+        latest_ts, latest_ymd = max_drive_date(pkg_drive_dates)
         self.pkgs.append({
             'id': f'{region}/{rel}{suffix}',
             'region_folder': region,
@@ -396,6 +457,9 @@ class Collector:
             'system_guess': system or None,
             'amount_php': amount,
             **counts,
+            'last_modified': latest_ts,
+            'last_modified_ymd': latest_ymd,
+            'docs_with_drive_date': len(pkg_drive_dates),
         })
 
     def walk(self, region: str, region_dir: Path):
@@ -441,6 +505,16 @@ class Collector:
                 self._walk_dir(region, s, ctx2)
             if not files and not nav and not pics:
                 return  # empty category folder
+            return
+
+        # Container / batch folder: several child directories each already hold
+        # documents (e.g. ESTABLISHMENT OF PUMP IRRIGATION PROJECT → EMILIA SPIP,
+        # ALLIG SPIP, …). Descend so each child becomes its own package instead
+        # of merging every sibling into one attributed file set.
+        bearing = [s for s in nav if doc_files_in(s)]
+        if len(bearing) >= 2 and not files:
+            for s in nav:
+                self._walk_dir(region, s, ctx)
             return
 
         # project directory — one package, absorbing nested photo folders
@@ -947,6 +1021,7 @@ def build():
                 'work_prefix', 'category_hint', 'system_guess', 'amount_php',
                 'pdf_count', 'image_count', 'other_count', 'doc_count',
                 'pow_pdf_count', 'photo_count', 'pdfs', 'images',
+                'last_modified', 'last_modified_ymd', 'docs_with_drive_date',
             )},
             'match_strength': strength,
             'best_match': top,
@@ -977,6 +1052,8 @@ def build():
             'doc_count': pkg['doc_count'],
             'pow_pdf_count': pkg.get('pow_pdf_count', 0),
             'photo_count': pkg.get('photo_count', 0),
+            'last_modified': pkg.get('last_modified'),
+            'last_modified_ymd': pkg.get('last_modified_ymd'),
         }
         cur = by_project.get(sid)
         if not cur:
@@ -996,6 +1073,7 @@ def build():
                 'pow_pdf_count': pkg.get('pow_pdf_count', 0),
                 'photo_count': pkg.get('photo_count', 0),
                 'packages': [attribution],
+                'last_sync_drive': attribution.get('last_modified'),
             }
             continue
         cur['package_count'] += 1
@@ -1005,6 +1083,9 @@ def build():
         cur['pow_pdf_count'] = cur.get('pow_pdf_count', 0) + pkg.get('pow_pdf_count', 0)
         cur['photo_count'] = cur.get('photo_count', 0) + pkg.get('photo_count', 0)
         cur['packages'].append(attribution)
+        cur['last_sync_drive'] = max(
+            (d for d in (cur.get('last_sync_drive'), attribution.get('last_modified'))
+             if d), default=None) or cur.get('last_sync_drive')
         if top['score'] > cur.get('best_score', -1):
             cur['best_score'] = top['score']
             cur['match_strength'] = pkg['match_strength']
@@ -1018,6 +1099,11 @@ def build():
     # Conflict resolution: a Senate row that collected strong packages with
     # mutually inconsistent parsed amounts keeps only amount-consistent or
     # PDF-confirmed packages; the rest are demoted to review (still listed).
+    # PDF confirmation only rescues a package whose parsed amount does not
+    # contradict the row: POW cost-breakdown lines routinely print values
+    # near the Senate row amount, which would otherwise "confirm" a package
+    # whose own filename amount is 60x off (e.g. 245M/400M EPIP vs a 4M
+    # service-road row).
     for proj in by_project.values():
         amts = {pk.get('amount_php') for pk in (
             next((q for q in matched_packages if q['id'] == pk['package_id']), {})
@@ -1031,8 +1117,18 @@ def build():
                 pa = pkgq.get('amount_php')
                 consistent = (pa is None or pa == proj.get('amount')
                               or (proj.get('amount') and abs(pa - proj['amount'])
-                                  / max(proj['amount'], 1) <= 0.02))
-                if consistent or pk.get('pdf_confirmed'):
+                                  / max(proj.get('amount'), 1) <= 0.02))
+                # PDF confirmation only rescues a package whose parsed amount
+                # is missing (nothing to contradict) or near the row amount.
+                # A confirming PDF whose cost-breakdown lines merely echo the
+                # row amount must not rescue a package whose own filename
+                # amount is off by >=2x / <=0.5x.
+                contradiction = bool(
+                    pa and proj.get('amount')
+                    and not (pa == proj['amount']
+                             or abs(pa - proj['amount'])
+                             / max(proj['amount'], 1) <= 0.02))
+                if consistent or (pk.get('pdf_confirmed') and not contradiction):
                     keep.append(pk)
                 else:
                     pk['conflict_demoted'] = True
@@ -1160,6 +1256,7 @@ def build():
         'source_drive_url': PBC_DRIVE_URL,
         'source_drive_folder': "PEOPLE'S BUDGET COALITION REQUIREMENTS",
         'source_subfolder': SOURCE_SUBFOLDER,
+        'source_subfolder_drive_url': POW_REVIEW_DRIVE_URL,
         'note': (
             'Supporting-document availability from the [POW FOR REVIEW] Program of '
             'Works drop. Packages are parsed as work-type / system / amount from '
@@ -1170,7 +1267,10 @@ def build():
             'drop mapped to the Senate row. Weak filename matches are re-checked '
             'against POW PDF text (native layer; OCR only where tesseract exists). '
             'Local path is configured in extract_pow_review_availability.py '
-            '(or NIA_POW_ROOT); canonical upstream is the PBC Google Drive folder.'
+            '(or NIA_POW_ROOT); canonical upstream is the PBC Google Drive folder. '
+            'last_modified / last_sync_drive fields carry the Drive last-modified '
+            'dates joined from NIA_DATA/pow_review_drive_manifest.json; '
+            'last_sync_drive is the latest across a row\'s attributed packages.'
         ),
         'summary': {
             'region_folders': len({p['region_folder'] for p in matched_packages}),

@@ -6,8 +6,10 @@ import './niaSection.css'
 
 const icons = {
   provenance: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M6.5 10v7a1 1 0 0 0 1 1H14"/></>,
+  summary: <><path d="M4 4h16v16H4zM4 9h16M9 9v11M14 9v11"/></>,
   titles: <><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 8h3m-3 4h3m-3 4h3m6-8h3m-3 4h3m-3 4h3"/></>,
   documents: <><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 14h8m-8 3h5"/><path d="m8 10 1 1 2-2"/></>,
+  'second-reading-documents': <><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7"/><path d="M8 13h8M8 16h5M16 19l2 2 4-4"/></>,
   coordinates: <><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></>,
   map: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></>,
 }
@@ -19,7 +21,7 @@ function Landing() {
         <p className="nia-hub-eyebrow">National Irrigation Administration · FY2027</p>
         <h1>NIA Budget Explorer</h1>
         <p>Explore how irrigation project proposals, allocations and supporting evidence change across the budget process. Choose a tool to investigate the data from a different perspective.</p>
-        <div className="nia-hub-stages" aria-label="Budget sources"><span>NEP</span><span aria-hidden="true">→</span><span>House bill</span><span aria-hidden="true">→</span><span>NIA workbooks</span><span aria-hidden="true">→</span><span>Senate committee</span></div>
+        <div className="nia-hub-stages" aria-label="Budget sources"><span>NEP</span><span aria-hidden="true">→</span><span>House bill</span><span aria-hidden="true">→</span><span>NIA workbooks</span><span aria-hidden="true">→</span><span>Senate committee</span><span aria-hidden="true">→</span><span>Senate second reading</span></div>
       </section>
       <section aria-labelledby="tools-heading">
         <h2 id="tools-heading" className="nia-hub-section-title">Analysis tools</h2>

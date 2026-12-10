@@ -10,6 +10,14 @@ import AnnexTrail from './AnnexTrail.jsx'
 import './styles.css'
 import { dpwhKeyDocuments as KEY_DOCS } from './dpwhDocumentTypes.mjs'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
+import {
+  attachDpwhSecondReading, classifyHouseSecondReading, dpwhOperations, houseSecondReadingCategories,
+  houseSecondReadingFacet,
+} from './dpwhSecondReading.mjs'
+import HouseSecondReadingSummary from './DpwhHouseSecondReadingSummary.jsx'
+import DpwhForeignAssisted from './DpwhForeignAssisted.jsx'
+import betterGovReference from './dpwhSecondReadingReference.json'
+import secondReadingPdf from "../../senate_2nd_reading/Annex A-5. Details of DPWH's Programs and Projects.pdf?url"
 
 const DpwhStageFlow = lazy(() => import('./Flow.jsx').then((module) => ({ default: module.DpwhStageFlow })))
 
@@ -19,6 +27,17 @@ const stages = [
 const amount = (value) => fmtBudget(value, '₱')
 const humanize = (key) => (key || '').replaceAll('_', ' ')
 const regionKeyOf = (value) => value?.toUpperCase().replace(/^REGION 0+(?=\d)/, 'REGION ') || ''
+const annexRegions = {
+  'National Capital Region': 'NCR',
+  'Cordillera Administrative Region': 'CAR',
+  'Negros Island Region': 'NIR',
+  'MIMAROPA Region': 'MIMAROPA',
+}
+function secondReadingRegion(value) {
+  const label = value?.replace(/^(?:[a-z]|\d+)\.\s+/i, '') || ''
+  return annexRegions[label] ?? label
+}
+
 
 const stageActions = [
   { key: 'nep_house', label: 'NEP → House' },
@@ -26,15 +45,31 @@ const stageActions = [
 ]
 const typeOptions = [
   ['house', 'House project rows'], ['nep_only', 'NEP without House link'],
-  ['senate_only', 'Senate A-4 row without House link'], ['control', 'House control or FAP total'],
+  ['senate_only', 'Senate A-4 row without House link'], ['second_reading_only', 'Unlinked second-reading row'], ['control', 'House control or FAP total'],
 ]
+const comparisonTitles = [
+  { key: 'nep', label: 'NEP title' },
+  { key: 'house', label: 'House I-C title' },
+  { key: 'senate', label: 'Senate Committee Report title' },
+  { key: 'secondReading', label: 'Senate second-reading title' },
+]
+const titleStageActions = [...stageActions, houseSecondReadingFacet, {
+  key: 'scr_second_reading', label: 'SCR → Senate second reading',
+  options: ['Title or amount changed', 'Title changed',
+    'Amount changed from SCR', 'Amount increased from SCR', 'Amount decreased from SCR',
+    'Same title and amount from SCR',
+    'Amount changed from House', 'Amount increased from House', 'Amount decreased from House',
+    'Cut to zero from House', 'Same title and amount from House',
+    'Restored NEP',
+    'Funded second reading without an SCR link', 'Funded SCR without a second-reading link'],
+}]
 const flagFamily = {
   documents: 'Documents', nep: 'NEP comparison', cost: 'Amount and cost',
   history: 'Repeats and history', location: 'Location and map',
 }
 
 function title(row) {
-  return row.house?.title || row.nep?.title || row.senate?.hb_title || row.senate?.senate_title
+  return row.house?.title || row.nep?.title || row.senate?.hb_title || row.senate?.senate_title || row.secondReading?.senate_title || row.secondReading?.hb_title
 }
 
 function senateAction(s) {
@@ -50,16 +85,59 @@ function normTitle(text) {
   return (text || '').replace(/\s+/g, ' ').trim()
 }
 
-function adapt(row) {
+function adapt(row, operations) {
+  const second = row.secondReading
+  const stageTitles = {
+    nep: row.nep?.title,
+    house: row.house?.title,
+    senate: row.senate?.senate_title || row.senate?.hb_title,
+    secondReading: second?.senate_title || second?.hb_title,
+  }
+  const stageAmounts = {
+    nep: row.nep?.amount_php,
+    house: row.house?.amount_php,
+    senate: row.senate && (row.senate.sv_php ?? 0),
+    secondReading: second?.sv_php ?? (second?.gab_php > 0 && second.net_php === -second.gab_php ? 0 : null),
+  }
+  const titleChanged = Boolean(stageTitles.senate && stageTitles.secondReading &&
+    normTitle(stageTitles.senate).toLowerCase() !== normTitle(stageTitles.secondReading).toLowerCase())
+  const delta = stageAmounts.senate != null && stageAmounts.secondReading != null
+    ? stageAmounts.secondReading - stageAmounts.senate : null
+  const senateChanges = [
+    (titleChanged || (delta != null && delta !== 0)) && 'Title or amount changed',
+    titleChanged && 'Title changed',
+    delta != null && delta !== 0 && 'Amount changed from SCR',
+    delta > 0 && 'Amount increased from SCR',
+    delta < 0 && 'Amount decreased from SCR',
+    delta === 0 && !titleChanged && 'Same title and amount from SCR',
+    stageAmounts.house != null && stageAmounts.house > 0 && stageAmounts.secondReading != null && (() => {
+      const houseDelta = stageAmounts.secondReading - stageAmounts.house
+      const cutToZero = houseDelta === -stageAmounts.house
+      return [
+        houseDelta !== 0 && 'Amount changed from House',
+        houseDelta > 0 && 'Amount increased from House',
+        houseDelta < 0 && !cutToZero && 'Amount decreased from House',
+        cutToZero && 'Cut to zero from House',
+        houseDelta === 0 && !titleChanged && 'Same title and amount from House',
+      ]
+    })(),
+    second?.restoredFromNep && 'Restored NEP',
+    second && !second.basis && stageAmounts.secondReading > 0 && 'Funded second reading without an SCR link',
+    !second && row.senate && stageAmounts.senate > 0 && 'Funded SCR without a second-reading link',
+  ].flat().filter(Boolean)
   const region = row.house?.region_key || row.nep?.region_key
-    || regionKeyOf(row.senate?.region_key || row.senate?.region)
+    || row.senate?.region_key || regionKeyOf(row.senate?.region) || secondReadingRegion(second?.region)
   const actions = {
     nep_house: row.nep && row.house
       ? (row.nep.amount_php === row.house.amount_php ? 'Same amount' : 'Amount changed')
       : row.house ? 'House without NEP link' : row.nep ? 'NEP without House link' : null,
     house_senate: senateAction(row.senate) ?? (row.house ? 'Unchanged from House (not in A-4)' : null),
   }
+  const houseChangeKey = classifyHouseSecondReading(row, operations)
+  const houseChange = houseSecondReadingCategories.find(({ key }) => key === houseChangeKey)
   const notes = {
+    house_second_reading: houseChange ? [houseChange.label] : [],
+    scr_second_reading: senateChanges,
     house_senate: [
       row.senate?.senate_title && row.senate.hb_title && normTitle(row.senate.senate_title) !== normTitle(row.senate.hb_title)
         ? 'Title revised' : null,
@@ -70,10 +148,17 @@ function adapt(row) {
   const review = row.review
   const type = row.house?.allocation_kind === 'control' ? 'control'
     : row.house ? 'house'
-    : row.nep ? 'nep_only' : 'senate_only'
+    : row.nep ? 'nep_only' : row.senate ? 'senate_only' : 'second_reading_only'
   return {
     id: row.id, raw: row, title: title(row), region, municipality: null, province: region,
-    actions, stageNotes: notes, type,
+    actions, stageNotes: notes, type, stageTitles, stageAmounts,
+    stageTitleChanges: { secondReading: titleChanged },
+    stageRefs: {
+      nep: row.nep?.pdf_page != null ? `NEP · p. ${row.nep.pdf_page}` : null,
+      house: row.house?.pdf_page != null ? `House Vol. I-C · p. ${row.house.pdf_page}` : null,
+      senate: row.senate ? `Annex A-4 · p. ${row.senate.pdf_page}` : null,
+      secondReading: second ? `Annex A-5 · p. ${second.pdf_page}` : null,
+    },
     nep: row.nep && { amount_m: row.nep.amount_php / 1e6 },
     house_m: row.house ? row.house.amount_php / 1e6 : null,
     senate: row.senate && {
@@ -98,7 +183,7 @@ function adapt(row) {
       row.house?.pap, row.nep?.pap, row.senate?.office, row.senate?.program,
       row.senate?.hb_title, row.senate?.senate_title,
       review?.hgab_id, review?.dpwh_proposal_code, review?.legislative_districts,
-      row.comparison?.id,
+      row.comparison?.id, stageTitles.secondReading, second?.hb_title, second?.id, second?.office,
     ].filter(Boolean).join(' ').toLowerCase(),
   }
 }
@@ -122,14 +207,21 @@ function railAction(row, key) {
   return row.actions.house_senate === 'No Senate record' ? 'Unchanged from House (not in A-4)' : (row.actions.house_senate ?? (row.house ? 'Unchanged from House (not in A-4)' : null))
 }
 
-function Rail({ project, onSelect, selected }) {
+function Rail({ project, onSelect, selected, onlyStage }) {
   const { raw, actions } = project
-  return <BudgetStageRail ids={stages.map(([key]) => key)} agency="DPWH"
+  const second = raw.secondReading
+  const ids = stages.map(([key]) => key)
+  if (second) ids.push('secondReading')
+  return <BudgetStageRail ids={ids} agency="DPWH" onlyStage={onlyStage}
     stages={[
       ['NEP', raw.nep ? 'Proposed' : null],
       ['House I-C', actions.nep_house],
       ['HGAB review', railAction(raw, 'review'), raw.review?.red_flags != null ? [{ status: raw.review.red_flags ? 'PENDING REVIEW' : 'RESOLVED' }] : null],
       ['Senate', senateOutcome(project)],
+      ...(second ? [['Second reading',
+        project.stageNotes.scr_second_reading?.includes('Same title and amount from SCR') ? 'Same from SCR'
+          : second.basis ? 'Annex A-5' : 'Unlinked',
+        null, false, project.stageNotes.scr_second_reading]] : []),
     ]} onSelect={onSelect} selected={selected} />
 }
 
@@ -171,13 +263,20 @@ function AnnexTrailWrap({ s, amount: fmt }) {
 function Evidence({ rec, initialStage, onClose, onJump }) {
   const row = rec.raw
   const [selected, setSelected] = useState(initialStage ??
-    (row.nep ? 'nep' : row.house ? 'house' : 'senate'))
+    (row.nep ? 'nep' : row.house ? 'house' : row.senate ? 'senate' : 'secondReading'))
 
   return <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose}
     Rail={Rail} typeLabel={typeLabels[rec.type]}>
     {row.house?.note && <div className="callout">
       <div className="kind">House control observation</div>
       <p>{row.house.note}</p>
+    </div>}
+    {row.secondReadingGroup && <div className="callout">
+      <div className="kind">Shared House allocation group</div>
+      <p>Two House rows share the same title and amount. Annex A-5 raises one line and removes the other.
+        {' '}<a href={`${secondReadingPdf}#page=${row.secondReadingGroup[0].pdf_page}`}
+          target="_blank" rel="noreferrer">View both Annex A-5 lines</a>
+      </p>
     </div>}
     {row.senate?.bridge_note && <div className="callout">
       <div className="kind">Unresolved bridge</div>
@@ -268,6 +367,22 @@ function Evidence({ rec, initialStage, onClose, onJump }) {
         +{row.flags.length - 30} more flags on the project reviewer page
       </p>}
     </section>}
+    {selected === 'secondReading' && row.secondReading && <section className="stage">
+      <h4>Senate second reading — Annex A-5</h4>
+      <DetailTable label="Annex A-5 source" pairs={[
+        ['House title printed in A-5', row.secondReading.hb_title],
+        ['Senate title', rec.stageTitles.secondReading],
+        ['House amount printed in A-5', amount(row.secondReading.gab_php)],
+        ['SCR amount', amount(rec.stageAmounts.senate)],
+        ['Second-reading amount', amount(rec.stageAmounts.secondReading)],
+        ['Office', row.secondReading.office],
+        ['Cited House page', row.secondReading.hb_page_cited],
+        ['Match evidence', row.secondReading.basis || 'Unlinked'],
+      ]} />
+      <a href={`${secondReadingPdf}#page=${row.secondReading.pdf_page}`} target="_blank" rel="noreferrer">
+        Open Annex A-5, page {row.secondReading.pdf_page}
+      </a>
+    </section>}
     {selected === 'senate' && <section className="stage">
       <h4 style={{ color: 'var(--senate)' }}>Senate — Committee Report Annex A-4</h4>
       {row.senate ? <>
@@ -310,6 +425,7 @@ function aggregate(projects) {
   for (const p of projects) {
     for (const [key, value] of [
       ['nep_m', p.nep?.amount_m], ['house_m', p.house_m], ['senate_m', p.senate?.sv_m],
+      ['second_reading_m', p.stageAmounts.secondReading == null ? null : p.stageAmounts.secondReading / 1e6],
     ]) {
       if (value == null) continue
       const group = p.region || 'UNSPECIFIED'
@@ -324,17 +440,33 @@ function aggregate(projects) {
   }
 }
 
-export default function DpwhProvenance() {
+export default function DpwhProvenance({ mode = 'provenance' }) {
+  const compare = mode === 'titles'
+  const summary = mode === 'summary'
+  const foreignAssisted = mode === 'foreign-assisted'
+  const needsAnnex = compare || summary || foreignAssisted
   const [bundle, setBundle] = useState(null)
   const [error, setError] = useState('')
   useEffect(() => {
-    fetch(new URL('data/dpwh.json', window.location.href)).then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const load = async (path) => {
+      const response = await fetch(new URL(path, window.location.href))
+      if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`)
       return response.json()
-    }).then(setBundle).catch((err) => setError(err.message))
-  }, [])
+    }
+    Promise.all([load('data/dpwh.json'), needsAnnex ? load('data/dpwh-senate-second-reading.json') : null])
+      .then(([ledger, annex]) => setBundle({ ...ledger, annex })).catch((err) => setError(err.message))
+  }, [needsAnnex])
 
-  const projects = useMemo(() => (bundle?.chains ?? []).map(adapt), [bundle])
+  const annexOperations = useMemo(() => bundle?.annex ? dpwhOperations(bundle.annex) : null, [bundle])
+  const reference = bundle?.annex?.metadata.source_pdf_sha256 === betterGovReference.annexSha256
+    ? betterGovReference : null
+  const chains = useMemo(() => {
+    if (!bundle) return []
+    return bundle.annex
+      ? attachDpwhSecondReading(bundle.chains, bundle.annex.projects, reference?.restorations, reference)
+      : bundle.chains
+  }, [bundle, reference])
+  const projects = useMemo(() => summary || foreignAssisted ? [] : chains.map(chain => adapt(chain, annexOperations)), [chains, annexOperations, summary, foreignAssisted])
   const geography = useMemo(() => aggregate(projects), [projects])
   const config = useMemo(() => {
     const counts = new Map()
@@ -356,17 +488,40 @@ export default function DpwhProvenance() {
                             flagFamily[family] ?? humanize(family)])),
     ]
     return {
-      stages: stageActions, typeOptions, typeLabels,
+      stages: compare ? titleStageActions : stageActions,
+      typeOptions: compare ? typeOptions : typeOptions.filter(([type]) => type !== 'second_reading_only'),
+      typeLabels,
+      ...(compare && {
+        explorerOnly: true, explorerEager: true, infiniteScroll: true,
+        titleSorting: true, defaultTitleSort: 'project:asc',
+        compareTitles: comparisonTitles, explorerHeading: 'Title comparison',
+      }),
       grouping: null,
       comparisonOptions: [],
       agencyHeading: 'Key docs',
       AgencyAmount, Rail, flagOptions, fixOptions: [],
       Evidence: (props) => <Evidence {...props} />,
     }
-  }, [projects])
+  }, [projects, compare])
 
   if (error) return <><SiteNav current="dpwh" /><p role="alert">Unable to load the DPWH export ({error}).</p></>
   if (!bundle) return <><SiteNav current="dpwh" /><div className="loading" role="status">Loading DPWH records…</div></>
+
+  if (foreignAssisted) return <DpwhForeignAssisted chains={chains}
+    operations={annexOperations} sourcePdf={secondReadingPdf} />
+
+  if (summary) return <HouseSecondReadingSummary annex={bundle.annex} chains={chains} operations={annexOperations}
+    reference={reference} sourcePdf={secondReadingPdf} controls={bundle.budget_controls} />
+
+  if (compare) return <ProvenancePage data={{ projects, ...geography, manifest: {} }} config={config}
+    header={<PageHeader program="dpwh" section="titles"
+      title="DPWH Title Comparison — FY2027 stages"
+      sub="NEP Vol. II-B · House Vol. I-C · Senate Committee Report · Senate second reading" />}
+    footer="Sources include SCR Annex A-4 and second-reading Annex A-5.">
+    <p>Annex A-5 uses the House bill as its baseline. A blank Senate cell means there is no linked annex row.
+      {' '}<a href={secondReadingPdf} target="_blank" rel="noreferrer">Open Annex A-5 PDF</a>
+    </p>
+  </ProvenancePage>
 
   const t = bundle.totals
   const totals = {
