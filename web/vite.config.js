@@ -58,6 +58,7 @@ export default defineConfig({
         'dpwh-lump-sum': fileURLToPath(new URL('./dpwh-lump-sum.html', import.meta.url)),
         'dpwh-findings': fileURLToPath(new URL('./dpwh-findings.html', import.meta.url)),
         'dpwh-clusters': fileURLToPath(new URL('./dpwh-clusters.html', import.meta.url)),
+        'dpwh-districts': fileURLToPath(new URL('./dpwh-districts.html', import.meta.url)),
         'dpwh-mpb-subdivisions': fileURLToPath(new URL('./dpwh-mpb-subdivisions.html', import.meta.url)),
         'dpwh-mpb-subdivisions-historical': fileURLToPath(new URL('./dpwh-mpb-subdivisions-historical.html', import.meta.url)),
         'dpwh-foreign-assisted': fileURLToPath(new URL('./dpwh-foreign-assisted.html', import.meta.url)),
