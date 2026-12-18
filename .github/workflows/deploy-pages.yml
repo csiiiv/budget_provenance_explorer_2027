@@ -11,6 +11,7 @@ on:
       - 'analysis/data/**'
       - 'Senate_report_data/data/derived/**'
       - 'dpwh_HGAB_REVIEW_SET/**'
+      - 'BICAM/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
