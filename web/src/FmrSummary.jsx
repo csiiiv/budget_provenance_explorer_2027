@@ -140,11 +140,27 @@ function BicamOutcomeTable({ bicam }) {
     bicam: sum.bicam + base.total.bicam,
   }), { count: 0, house: 0, bicam: 0 }), [cats])
 
-  const splitCell = (total, base, split) => {
-    if (!total.count) return <td className="num"><span className="allocation-empty">0</span></td>
+  const grandRetained = useMemo(() => cats.reduce((sum, base) => ({
+    count: sum.count + base.retained.count,
+    house: sum.house + base.retained.house,
+    bicam: sum.bicam + base.retained.bicam,
+  }), { count: 0, house: 0, bicam: 0 }), [cats])
+  const grandCut = useMemo(() => cats.reduce((sum, base) => ({
+    count: sum.count + base.senateCut.count,
+    house: sum.house + base.senateCut.house,
+    bicam: sum.bicam + base.senateCut.bicam,
+  }), { count: 0, house: 0, bicam: 0 }), [cats])
+
+  // Always emit exactly 4 cells (Records · House · BICAM · Δ) so every row
+  // keeps the 10-column grid; .split-group marks group starts for borders.
+  const splitCell = (total) => {
+    if (!total.count) return <>
+      <td className="num split-group"><span className="allocation-empty">0</span></td>
+      <td className="num" /><td className="num" /><td className="num" />
+    </>
     const d = total.bicam - total.house
     return <>
-      <td className="num">{count(total.count)}</td>
+      <td className="num split-group">{count(total.count)}</td>
       <td className="num" title={total.house ? pesos.format(total.house) : undefined}>
         {total.house ? compact(total.house) : '—'}
       </td>
@@ -169,16 +185,20 @@ function BicamOutcomeTable({ bicam }) {
       aria-label="House to BICAM comparison summary">
       <table>
         <thead><tr>
-          <th scope="col" rowSpan={2}>Status</th>
-          <th scope="colgroup" colSpan={4}>Senate retained</th>
-          <th scope="colgroup" colSpan={4}>Senate cut</th>
-          <th scope="col" rowSpan={2}>vs House</th>
+          <th scope="col" rowSpan={2} className="row-label">Status</th>
+          <th scope="colgroup" colSpan={4} className="split-group group-label group-retained">Senate retained</th>
+          <th scope="colgroup" colSpan={4} className="split-group group-label group-cut">Senate cut</th>
+          <th scope="col" rowSpan={2} className="num">vs House</th>
         </tr>
         <tr>
-          <th scope="col">Records</th><th scope="col">House</th>
-          <th scope="col">BICAM</th><th scope="col">Δ</th>
-          <th scope="col">Records</th><th scope="col">House</th>
-          <th scope="col">BICAM</th><th scope="col">Δ</th>
+          <th scope="col" className="num split-group">Records</th>
+          <th scope="col" className="num">House</th>
+          <th scope="col" className="num">BICAM</th>
+          <th scope="col" className="num">Δ</th>
+          <th scope="col" className="num split-group">Records</th>
+          <th scope="col" className="num">House</th>
+          <th scope="col" className="num">BICAM</th>
+          <th scope="col" className="num">Δ</th>
         </tr></thead>
         <tbody>{cats.map(base => {
           const total = base.total
@@ -190,8 +210,8 @@ function BicamOutcomeTable({ bicam }) {
                 <span className="summary-rule">{base.rule}</span>
               </div>
             </td>
-            {splitCell(base.retained, base, 'senate_retained')}
-            {splitCell(base.senateCut, base, 'senate_cut')}
+            {splitCell(base.retained)}
+            {splitCell(base.senateCut)}
             <td className={`num summary-delta ${deltaClass(d)}`}
               title={pesos.format(d)}>{signedCompact(d)}</td>
           </tr>
@@ -199,11 +219,10 @@ function BicamOutcomeTable({ bicam }) {
         <tfoot>
           <tr className="summary-total">
             <th scope="row">Total</th>
-            <td className="num"><strong>{count(grand.count)}</strong></td>
-            <td className="num" title={pesos.format(grand.house)}>{compact(grand.house)}</td>
-            <td className="num" title={pesos.format(grand.bicam)}>{compact(grand.bicam)}</td>
+            {splitCell(grandRetained)}
+            {splitCell(grandCut)}
             <td className={`num summary-delta ${deltaClass(grand.bicam - grand.house)}`}
-              colSpan={9} title={pesos.format(grand.bicam - grand.house)}>
+              title={pesos.format(grand.bicam - grand.house)}>
               {signedCompact(grand.bicam - grand.house)}
             </td>
           </tr>
@@ -304,12 +323,12 @@ function BicamPresence({ bicam, chains }) {
         aria-label="NEP House Senate BICAM presence summary">
         <table>
           <thead><tr>
-            <th scope="col">Path</th>
-            <th scope="col">Records</th>
-            <th scope="col">House ₱</th>
-            <th scope="col">BICAM ₱</th>
-            <th scope="col">vs House</th>
-            <th scope="col">Rule</th>
+            <th scope="col" className="row-label">Path</th>
+            <th scope="col" className="num">Records</th>
+            <th scope="col" className="num">House ₱</th>
+            <th scope="col" className="num">BICAM ₱</th>
+            <th scope="col" className="num">vs House</th>
+            <th scope="col" className="row-label">Rule</th>
           </tr></thead>
           <tbody>{cats.map(({ key, label, rule, tone }) => {
             const total = totals[key] || { count: 0, house: 0, bicam: 0 }
@@ -366,11 +385,11 @@ function BicamPresence({ bicam, chains }) {
       <div className="tablewrap summary-table" tabIndex={0} role="region" aria-label="BICAM regional totals">
         <table>
           <thead><tr>
-            <th scope="col">Region</th>
-            <th scope="col">FROM (House)</th>
-            <th scope="col">TO (BICAM)</th>
-            <th scope="col">vs House</th>
-            <th scope="col">PDF page</th>
+            <th scope="col" className="row-label">Region</th>
+            <th scope="col" className="num">FROM (House)</th>
+            <th scope="col" className="num">TO (BICAM)</th>
+            <th scope="col" className="num">vs House</th>
+            <th scope="col" className="row-label">PDF page</th>
           </tr></thead>
           <tbody>{regions.map(row => {
             const d = (row.to_php || 0) - (row.from_php || 0)
@@ -497,15 +516,15 @@ function Summary({ data }) {
           aria-label="House to Senate second-reading summary">
           <table>
             <thead><tr>
-              <th scope="col">Status</th>
-              <th scope="col">Records</th>
-              <th scope="col">HGAB baseline</th>
-              <th scope="col">SCR</th>
-              <th scope="col">SGAB outcome</th>
-              <th scope="col">vs House</th>
-              <th scope="col">vs SCR</th>
-              <th scope="col">Linked NEP</th>
-              <th scope="col">vs NEP</th>
+              <th scope="col" className="row-label">Status</th>
+              <th scope="col" className="num">Records</th>
+              <th scope="col" className="num">HGAB baseline</th>
+              <th scope="col" className="num">SCR</th>
+              <th scope="col" className="num">SGAB outcome</th>
+              <th scope="col" className="num">vs House</th>
+              <th scope="col" className="num">vs SCR</th>
+              <th scope="col" className="num">Linked NEP</th>
+              <th scope="col" className="num">vs NEP</th>
             </tr></thead>
             <tbody>{fmrSecondReadingCategories.map(({ key, label, rule, tone }) => {
               const total = totals[key]
@@ -609,13 +628,13 @@ function Summary({ data }) {
         <div className="tablewrap summary-table" tabIndex={0} role="region" aria-label="Regional totals as printed">
           <table>
             <thead><tr>
-              <th scope="col">Region</th>
-              <th scope="col">House bill</th>
-              <th scope="col">SCR</th>
-              <th scope="col">Senate</th>
-              <th scope="col">vs House</th>
-              <th scope="col">vs SCR</th>
-              <th scope="col">PDF page</th>
+              <th scope="col" className="row-label">Region</th>
+              <th scope="col" className="num">House bill</th>
+              <th scope="col" className="num">SCR</th>
+              <th scope="col" className="num">Senate</th>
+              <th scope="col" className="num">vs House</th>
+              <th scope="col" className="num">vs SCR</th>
+              <th scope="col" className="row-label">PDF page</th>
             </tr></thead>
             <tbody>{regions.map(row => {
               const scr = annex.committee_report?.regions?.[row.hb_title]?.amount_php

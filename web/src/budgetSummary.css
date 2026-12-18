@@ -78,11 +78,42 @@
   white-space: normal;
   min-width: 5.5rem;
   line-height: 1.25;
+  text-align: center;
 }
 
 .budget-summary .summary-table td.num {
   min-width: 5.5rem;
 }
+
+/* Faint column rules keep headers visually attached to their amount
+   columns in otherwise borderless summary tables. */
+.budget-summary .summary-table td + td {
+  border-left: 1px solid color-mix(in srgb, var(--line) 40%, transparent);
+}
+.budget-summary .summary-table th + th {
+  border-left: 1px solid color-mix(in srgb, var(--line) 40%, transparent);
+}
+/* Row-label and last columns bookend the grid without their own rules. */
+.budget-summary .summary-table th:first-child,
+.budget-summary .summary-table td:first-child,
+.budget-summary .summary-table td:last-child {
+  border-left: none;
+}
+
+/* House→BICAM split groups: stronger vertical boundary between the
+   Senate-retained and Senate-cut column groups, with tinted labels. */
+.budget-summary .summary-table th.split-group,
+.budget-summary .summary-table td.split-group {
+  border-left: 1px solid var(--line);
+}
+.budget-summary .summary-table th.group-label {
+  text-align: center;
+  font-weight: 650;
+  letter-spacing: .02em;
+  padding-bottom: 4px;
+}
+.budget-summary .summary-table th.group-retained { color: var(--senate); }
+.budget-summary .summary-table th.group-cut { color: var(--cut); }
 
 .budget-summary .summary-table th:first-child,
 .budget-summary .summary-table td:first-child {
