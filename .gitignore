@@ -46,8 +46,7 @@ analysis/data/stage_trace_2027.json
 analysis/data/hb_dpwh_native_ic_projects_3rd_reading.json
 web/public/data/dpwh.json
 
-# --- BICAM FMR sources: 47MB annex PDF + raw OCR page dumps stay local ---
-# (xlsx workbook, derived snapshots, scripts and docs are committed)
-BICAM/FMR/data/FMR\ FY\ 2027.pdf
+# --- BICAM FMR sources: raw OCR page dumps stay local ---
+# (the 47MB annex PDF, xlsx workbook, derived snapshots, scripts and docs are committed)
 BICAM/FMR/data/ocr_pages/
 BICAM/FMR/data/paddleocr_online/
