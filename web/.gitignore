@@ -1,2 +1,4 @@
 node_modules/
 dist/
+data/bicam/local-approvals-2027.json
+data/bicam/*.tmp

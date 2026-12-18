@@ -1,3 +1,4 @@
+import RecordsLink, { AllocationCell } from './SummaryRecords.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PageHeader } from './SiteHeader.jsx'
@@ -5,8 +6,14 @@ import {
   attachSecondReading, fmrSecondReadingCategories,
   fmrSecondReadingFacet, summarizeFmrAnnexRows, summarizeFmrSecondReading,
 } from './fmrSecondReading.mjs'
+import {
+  attachBicam, bicamOutcomeCategories, bicamOutcomeFacet, bicamDeltaLabels,
+  summarizeBicam, bicamOutcomeComparisons, bicamComparisonRows,
+  summarizeBicamComparisonSplit,
+} from './fmrBicam.mjs'
 import betterGovReference from './fmrSecondReadingReference.json'
 import sourcePdf from '../../senate_2nd_reading/Annex A-1. DA- Details of Farm-to-Market Roads.pdf?url'
+import bicamPdf from '../../BICAM/FMR/data/FMR FY 2027.pdf?url'
 import './styles.css'
 import './budgetSummary.css'
 
@@ -28,6 +35,9 @@ const signedCompact = value => {
 const deltaClass = value => (value > 0 ? 'up' : value < 0 ? 'down' : 'flat')
 const recordsLink = label => './FMR-titles.html?' + new URLSearchParams({
   [fmrSecondReadingFacet.key]: label,
+})
+const bicamRecordsLink = label => './FMR-titles.html?' + new URLSearchParams({
+  [bicamOutcomeFacet.key]: label,
 })
 
 function AgencyStatement({ annex, raw }) {
@@ -106,12 +116,301 @@ function AgencyStatement({ annex, raw }) {
   </section>
 }
 
+function BicamOutcomeTable({ bicam }) {
+  const rows = useMemo(() => bicamComparisonRows(bicam?.rows), [bicam])
+  const splitTotals = useMemo(() => summarizeBicamComparisonSplit(rows), [rows])
+  const cats = bicamOutcomeComparisons
+    .map(base => ({
+      ...base,
+      retained: splitTotals[base.key + '_senate_retained'] || { count: 0, house: 0, bicam: 0 },
+      senateCut: splitTotals[base.key + '_senate_cut'] || { count: 0, house: 0, bicam: 0 },
+    }))
+    .map(base => ({
+      ...base,
+      total: {
+        count: base.retained.count + base.senateCut.count,
+        house: base.retained.house + base.senateCut.house,
+        bicam: base.retained.bicam + base.senateCut.bicam,
+      },
+    }))
+    .filter(base => base.total.count > 0)
+  const grand = useMemo(() => cats.reduce((sum, base) => ({
+    count: sum.count + base.total.count,
+    house: sum.house + base.total.house,
+    bicam: sum.bicam + base.total.bicam,
+  }), { count: 0, house: 0, bicam: 0 }), [cats])
+
+  const splitCell = (total, base, split) => {
+    if (!total.count) return <td className="num"><span className="allocation-empty">0</span></td>
+    const d = total.bicam - total.house
+    return <>
+      <td className="num">{count(total.count)}</td>
+      <td className="num" title={total.house ? pesos.format(total.house) : undefined}>
+        {total.house ? compact(total.house) : '—'}
+      </td>
+      <td className="num" title={total.bicam ? pesos.format(total.bicam) : undefined}>
+        {total.bicam ? compact(total.bicam) : '—'}
+      </td>
+      <td className={`num summary-delta ${deltaClass(d)}`}
+        title={pesos.format(d)}>{signedCompact(d)}</td>
+    </>
+  }
+
+  return <section className="panel">
+    <h2>House to BICAM comparison</h2>
+    <p className="summary-lead">
+      Same method as the House→Senate table: every printed line gets one (House ₱, BICAM ₱)
+      pair — realignment replacements borrow the paired cut&rsquo;s House amount.
+      Each outcome is split by whether the <strong>Senate retained</strong> the line
+      (second reading funded it, <code>sv&nbsp;&gt;&nbsp;0</code>) or had cut it.
+      {' '}<a href="./FMR-bicam.html">Open BICAM annex explorer</a>
+    </p>
+    <div className="tablewrap summary-table" tabIndex={0} role="region"
+      aria-label="House to BICAM comparison summary">
+      <table>
+        <thead><tr>
+          <th scope="col" rowSpan={2}>Status</th>
+          <th scope="colgroup" colSpan={4}>Senate retained</th>
+          <th scope="colgroup" colSpan={4}>Senate cut</th>
+          <th scope="col" rowSpan={2}>vs House</th>
+        </tr>
+        <tr>
+          <th scope="col">Records</th><th scope="col">House</th>
+          <th scope="col">BICAM</th><th scope="col">Δ</th>
+          <th scope="col">Records</th><th scope="col">House</th>
+          <th scope="col">BICAM</th><th scope="col">Δ</th>
+        </tr></thead>
+        <tbody>{cats.map(base => {
+          const total = base.total
+          const d = total.bicam - total.house
+          return <tr key={base.key}>
+            <td className="status">
+              <div className="summary-status">
+                <span className={`st st-${base.tone}`}>{base.label}</span>
+                <span className="summary-rule">{base.rule}</span>
+              </div>
+            </td>
+            {splitCell(base.retained, base, 'senate_retained')}
+            {splitCell(base.senateCut, base, 'senate_cut')}
+            <td className={`num summary-delta ${deltaClass(d)}`}
+              title={pesos.format(d)}>{signedCompact(d)}</td>
+          </tr>
+        })}</tbody>
+        <tfoot>
+          <tr className="summary-total">
+            <th scope="row">Total</th>
+            <td className="num"><strong>{count(grand.count)}</strong></td>
+            <td className="num" title={pesos.format(grand.house)}>{compact(grand.house)}</td>
+            <td className="num" title={pesos.format(grand.bicam)}>{compact(grand.bicam)}</td>
+            <td className={`num summary-delta ${deltaClass(grand.bicam - grand.house)}`}
+              colSpan={9} title={pesos.format(grand.bicam - grand.house)}>
+              {signedCompact(grand.bicam - grand.house)}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p className="summary-footnote">
+      Senate retained = the Senate second reading funded the same identity (presence code
+      SGAB&nbsp;=&nbsp;<code>Y</code>); Senate cut = the Senate zeroed or dropped it, so the
+      BICAM outcome was decided in conference. Removed counts zeroed/dropped FROM lines;
+      Realigned borrows the paired cut&rsquo;s House amount; No amount shown are dash rows.
+      Absorbed cut halves are counted once with their replacement.
+    </p>
+  </section>
+}
+
+function BicamPresence({ bicam, chains }) {
+  const primary = useMemo(
+    () => (bicam?.rows || []).filter(row => row.role !== 'absorbed_cut'),
+    [bicam],
+  )
+  // Prefer summing the annex primary rows (complete) over chain attachment
+  // (which may omit absorbed-only or unmatched edges).
+  const totals = useMemo(() => {
+    const fromChains = summarizeBicam(chains)
+    const fromRows = Object.fromEntries(bicamOutcomeCategories.map(({ key }) =>
+      [key, { count: 0, house: 0, bicam: 0 }]))
+    for (const row of primary) {
+      const key = row.presence || row.outcome
+      if (!fromRows[key]) continue
+      fromRows[key].count += 1
+      fromRows[key].house += row.from_php || 0
+      fromRows[key].bicam += row.to_php || 0
+    }
+    // Prefer row sums when they cover the pattern; else chain attachment
+    return Object.fromEntries(bicamOutcomeCategories.map(({ key }) => {
+      const row = fromRows[key]
+      const chain = fromChains[key] || { count: 0, house: 0, bicam: 0 }
+      return [key, row.count ? row : chain]
+    }))
+  }, [chains, primary])
+  const national = bicam?.national
+  const deltas = bicam?.summary?.deltas || {}
+  const cats = bicamOutcomeCategories.filter(({ key }) => (totals[key]?.count || 0) > 0)
+  const fromPhp = national?.from_php
+    ?? primary.reduce((sum, row) => sum + (row.from_php || 0), 0)
+  const toPhp = national?.to_php
+    ?? primary.reduce((sum, row) => sum + (row.to_php || 0), 0)
+  const regions = bicam?.regions || []
+
+  return <>
+    <section className="panel">
+      <h2>NEP → HGAB → SGAB → BICAM</h2>
+      <p className="summary-lead">
+        Conference annex presence path for each project
+        {' '}(<code>Y</code>=funded, <code>n</code>=absent/zeroed).
+        Printed national total{' '}
+        <strong>{pesos.format(fromPhp)} → {pesos.format(toPhp)}</strong>
+        {' '}({signedCompact(toPhp - fromPhp)}).
+        {' '}<a href="./FMR-bicam.html">Open BICAM annex explorer</a>
+        {' · '}<a href={`${bicamPdf}#page=${national?.pdf_page || 1}`} target="_blank" rel="noreferrer">
+          Open BICAM PDF
+        </a>
+      </p>
+      <div className="kpirow summary-kpis">
+        <div className="kpi">
+          <div className="lab">House (FROM)</div>
+          <div className="val" style={{ color: 'var(--house)' }}>{pesos.format(fromPhp)}</div>
+          <div className="note">{compact(fromPhp)} HGAB baseline</div>
+        </div>
+        <div className="kpi">
+          <div className="lab">BICAM (TO)</div>
+          <div className="val" style={{ color: 'var(--senate)' }}>{pesos.format(toPhp)}</div>
+          <div className="note">{compact(toPhp)} conference approved</div>
+        </div>
+        <div className="kpi">
+          <div className="lab">vs House</div>
+          <div className={`val ${deltaClass(toPhp - fromPhp)}`}>
+            {(toPhp - fromPhp > 0 ? '+' : '') + pesos.format(toPhp - fromPhp)}
+          </div>
+          <div className="note">{signedCompact(toPhp - fromPhp)}</div>
+        </div>
+        <div className="kpi">
+          <div className="lab">Primary lines</div>
+          <div className="val">{count(primary.length)}</div>
+          <div className="note">{count(bicam?.summary?.absorbed_cuts || 0)} absorbed realign cuts</div>
+        </div>
+        <div className="kpi">
+          <div className="lab">House→BICAM deltas</div>
+          <div className="val">{count((deltas.kept || 0) + (deltas.renamed || 0) + (deltas.repriced || 0))}</div>
+          <div className="note">
+            kept {count(deltas.kept || 0)} · renamed {count(deltas.renamed || 0)} · repriced {count(deltas.repriced || 0)}
+          </div>
+        </div>
+      </div>
+
+      <div className="tablewrap summary-table" tabIndex={0} role="region"
+        aria-label="NEP House Senate BICAM presence summary">
+        <table>
+          <thead><tr>
+            <th scope="col">Path</th>
+            <th scope="col">Records</th>
+            <th scope="col">House ₱</th>
+            <th scope="col">BICAM ₱</th>
+            <th scope="col">vs House</th>
+            <th scope="col">Rule</th>
+          </tr></thead>
+          <tbody>{cats.map(({ key, label, rule, tone }) => {
+            const total = totals[key] || { count: 0, house: 0, bicam: 0 }
+            const d = total.bicam - total.house
+            return <tr key={key}>
+              <td className="status">
+                <div className="summary-status">
+                  <span className={`st st-${tone}`}><code>{key}</code> {label}</span>
+                  <span className="summary-rule">{rule}</span>
+                </div>
+              </td>
+              <td className="num">
+                <a href={bicamRecordsLink(label)} aria-label={`View records for ${label}`}>
+                  {count(total.count)}
+                </a>
+              </td>
+              <td className="num" title={total.house ? pesos.format(total.house) : undefined}>
+                {total.house ? compact(total.house) : '—'}
+              </td>
+              <td className="num" title={total.bicam ? pesos.format(total.bicam) : undefined}>
+                {total.bicam ? compact(total.bicam) : '—'}
+              </td>
+              <td className={`num summary-delta ${deltaClass(d)}`}
+                title={pesos.format(d)}>{signedCompact(d)}</td>
+              <td className="muted">{rule}</td>
+            </tr>
+          })}</tbody>
+          <tfoot>
+            <tr className="summary-total">
+              <th scope="row">Total (primary)</th>
+              <td className="num"><strong>{count(primary.length)}</strong></td>
+              <td className="num" title={pesos.format(fromPhp)}>{compact(fromPhp)}</td>
+              <td className="num" title={pesos.format(toPhp)}>{compact(toPhp)}</td>
+              <td className={`num summary-delta ${deltaClass(toPhp - fromPhp)}`}
+                title={pesos.format(toPhp - fromPhp)}>
+                {signedCompact(toPhp - fromPhp)}
+              </td>
+              <td className="muted">Absorbed cut halves excluded</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p className="summary-footnote">
+        Path letters are NEP · HGAB · SGAB · BICAM. House→BICAM title/amount changes are recorded as
+        deltas ({Object.entries(deltas).map(([k, v]) => `${bicamDeltaLabels[k] || k} ${count(v)}`).join(' · ') || '—'})
+        when both stages fund the same identity (same-row or via realign).
+      </p>
+    </section>
+
+    <BicamOutcomeTable bicam={bicam} />
+
+    {regions.length > 0 && <section className="panel">
+      <h2>BICAM regional totals as printed</h2>
+      <div className="tablewrap summary-table" tabIndex={0} role="region" aria-label="BICAM regional totals">
+        <table>
+          <thead><tr>
+            <th scope="col">Region</th>
+            <th scope="col">FROM (House)</th>
+            <th scope="col">TO (BICAM)</th>
+            <th scope="col">vs House</th>
+            <th scope="col">PDF page</th>
+          </tr></thead>
+          <tbody>{regions.map(row => {
+            const d = (row.to_php || 0) - (row.from_php || 0)
+            return <tr key={row.name}>
+              <td>{row.name}</td>
+              <td className="num" title={pesos.format(row.from_php)}>{compact(row.from_php)}</td>
+              <td className="num" title={pesos.format(row.to_php)}>{compact(row.to_php)}</td>
+              <td className={`num summary-delta ${deltaClass(d)}`} title={pesos.format(d)}>
+                {signedCompact(d)}
+              </td>
+              <td><a href={`${bicamPdf}#page=${row.pdf_page}`} target="_blank" rel="noreferrer"
+                aria-label={`Open BICAM annex page ${row.pdf_page}`}>{row.pdf_page}</a></td>
+            </tr>
+          })}</tbody>
+          <tfoot>
+            <tr className="summary-total">
+              <th scope="row">National</th>
+              <td className="num" title={pesos.format(fromPhp)}>{compact(fromPhp)}</td>
+              <td className="num" title={pesos.format(toPhp)}>{compact(toPhp)}</td>
+              <td className={`num summary-delta ${deltaClass(toPhp - fromPhp)}`}
+                title={pesos.format(toPhp - fromPhp)}>
+                {signedCompact(toPhp - fromPhp)}
+              </td>
+              <td><a href={`${bicamPdf}#page=133`} target="_blank" rel="noreferrer">133</a></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>}
+  </>
+}
+
 function Summary({ data }) {
   const annex = data.secondReading
-  const chains = useMemo(
-    () => attachSecondReading(data, { includeOrphans: true }),
-    [data],
-  )
+  const chains = useMemo(() => {
+    const with2r = attachSecondReading(data, { includeOrphans: true })
+    return data.bicam?.rows
+      ? attachBicam(with2r, data.bicam.rows, { includeOrphans: true })
+      : with2r
+  }, [data])
   const totals = useMemo(() => summarizeFmrSecondReading(chains), [chains])
   const raw = useMemo(() => summarizeFmrAnnexRows(annex.rows), [annex])
   const grand = annex.rows.find(row => row.kind === 'heading' && row.level === 0)
@@ -127,6 +426,8 @@ function Summary({ data }) {
     [annex],
   )
   const statusGrand = useMemo(() => Object.values(totals).reduce((sum, total) => ({
+    houseCount: sum.houseCount + total.houseCount,
+    senateCount: sum.senateCount + total.senateCount,
     count: sum.count + total.count,
     house: sum.house + total.house,
     scr: sum.scr + total.scr,
@@ -135,7 +436,7 @@ function Summary({ data }) {
     nep: sum.nep + total.nep,
     withNep: sum.withNep + total.withNep,
     nepDelta: sum.nepDelta + total.nepDelta,
-  }), { count: 0, house: 0, scr: 0, withScr: 0, senate: 0, nep: 0, withNep: 0, nepDelta: 0 }), [totals])
+  }), { houseCount: 0, senateCount: 0, count: 0, house: 0, scr: 0, withScr: 0, senate: 0, nep: 0, withNep: 0, nepDelta: 0 }), [totals])
   const regionGrand = useMemo(() => ({
     house: regions.reduce((sum, row) => sum + (row.gab || 0), 0),
     senate: regions.reduce((sum, row) => sum + (row.sv || 0), 0),
@@ -188,7 +489,7 @@ function Summary({ data }) {
           <div className="kpi">
             <div className="lab">Funded projects</div>
             <div className="val">{count(funded.length)}</div>
-            <div className="note">{count(cutRows.length)} cut to zero</div>
+            <div className="note">{count(totals.cut.count)} removals · {count(cutRows.length)} raw zeroed rows</div>
           </div>
         </div>
 
@@ -198,9 +499,9 @@ function Summary({ data }) {
             <thead><tr>
               <th scope="col">Status</th>
               <th scope="col">Records</th>
-              <th scope="col">House bill</th>
+              <th scope="col">HGAB baseline</th>
               <th scope="col">SCR</th>
-              <th scope="col">Senate</th>
+              <th scope="col">SGAB outcome</th>
               <th scope="col">vs House</th>
               <th scope="col">vs SCR</th>
               <th scope="col">Linked NEP</th>
@@ -219,9 +520,9 @@ function Summary({ data }) {
                 </td>
                 <td className="num">
                   <div className="summary-count-pair">
-                    <a href={recordsLink(label)} aria-label={`View records for ${label.toLowerCase()}`}>
+                    <RecordsLink program="fmr" status={key} label={label} bundle={{ chains }} href={recordsLink(label)} aria-label={`View records for ${label.toLowerCase()}`}>
                       {count(total.count)}
-                    </a>
+                    </RecordsLink>
                     {reference && <small>{external
                       ? <a href={`${reference.page}?view=projects&sv=${key}`}
                           target="_blank" rel="noreferrer"
@@ -231,14 +532,16 @@ function Summary({ data }) {
                       : 'BetterGov —'}</small>}
                   </div>
                 </td>
-                <td className="num" title={pesos.format(total.house)}>{compact(total.house)}</td>
+                <AllocationCell program="fmr" stage="house" status={key} label={label}
+                  entry={total} bundle={{ chains }} format={compact} />
                 <td className="num" title={total.withScr ? pesos.format(total.scr) : undefined}>
                   {total.withScr ? compact(total.scr) : '—'}
                   {total.withScr > 0 && total.withScr < total.count && <>
                     <br /><small>{count(total.withScr)} linked</small>
                   </>}
                 </td>
-                <td className="num" title={pesos.format(total.senate)}>{compact(total.senate)}</td>
+                <AllocationCell program="fmr" stage="senate" status={key} label={label}
+                  entry={total} bundle={{ chains }} format={compact} />
                 <td className={`num summary-delta ${deltaClass(houseDelta)}`}
                   title={pesos.format(houseDelta)}>{signedCompact(houseDelta)}</td>
                 <td className={`num summary-delta ${total.withScr ? deltaClass(total.senate - total.scr) : 'flat'}`}
@@ -266,14 +569,16 @@ function Summary({ data }) {
                     {bgGrand != null && <small>BetterGov {count(bgGrand)}</small>}
                   </div>
                 </td>
-                <td className="num" title={pesos.format(statusGrand.house)}>{compact(statusGrand.house)}</td>
+                <AllocationCell program="fmr" stage="house" label="Total"
+                  entry={statusGrand} bundle={{ chains }} format={compact} />
                 <td className="num" title={statusGrand.withScr ? pesos.format(statusGrand.scr) : undefined}>
                   {statusGrand.withScr ? compact(statusGrand.scr) : '—'}
                   {statusGrand.withScr > 0 && statusGrand.withScr < statusGrand.count && <>
                     <br /><small>{count(statusGrand.withScr)} linked</small>
                   </>}
                 </td>
-                <td className="num" title={pesos.format(statusGrand.senate)}>{compact(statusGrand.senate)}</td>
+                <AllocationCell program="fmr" stage="senate" label="Total"
+                  entry={statusGrand} bundle={{ chains }} format={compact} />
                 <td className={`num summary-delta ${deltaClass(statusGrand.senate - statusGrand.house)}`}
                   title={pesos.format(statusGrand.senate - statusGrand.house)}>
                   {signedCompact(statusGrand.senate - statusGrand.house)}
@@ -355,42 +660,18 @@ function Summary({ data }) {
             </tfoot>
           </table>
         </div>
-        <aside className="summary-note" aria-label="Why regional and status totals differ">
-          <p>
-            Printed control total{' '}
-            <strong>{compact(regionGrand.house)} → {compact(regionGrand.senate)}</strong>.
-            The status table above only sums linked ledger chains, so the two House columns
-            differ.
-          </p>
-          <ul>
-            <li>
-              <span className="note-label">House gap</span>
-              <span>
-                About <strong>{compact(regionGrand.house - statusGrand.house)}</strong> lower
-                in the status table — mostly{' '}
-                <strong>{count(raw.cut.count - totals.cut.count)}</strong> cut-to-zero annex rows
-                that never attach to a local chain.
-              </span>
-            </li>
-            <li>
-              <span className="note-label">Dropped House</span>
-              <span>
-                Those cuts are House roads removed before or at the Senate stages and left unpaired
-                here, so they appear in the printed regional total but not in the classified rows.
-              </span>
-            </li>
-            <li>
-              <span className="note-label">NEP only</span>
-              <span>
-                Same pattern for unmatched NEP proposals:{' '}
-                <strong>{count(totals.nep_only.count)}</strong> local
-                {reference && <> vs <strong>{count(reference.status.nep_only.count)}</strong> BetterGov</>}
-                {' '}never gained a House or Senate line.
-              </span>
-            </li>
-          </ul>
+        <aside className="summary-note" aria-label="Regional and status reconciliation">
+          <p>The printed regional totals are <strong>{compact(regionGrand.house)} → {compact(regionGrand.senate)}</strong>.
+            {regionGrand.house === statusGrand.house && regionGrand.senate === statusGrand.senate
+              ? ' Both amounts match the classified records.'
+              : ' Compare these amounts with the linked totals in the status table.'}</p>
+          <p>For {count(totals.realigned.count)} realignments and {count(totals.possible_edit.count)} possible edits, the annex prints a House cut and a separate
+            funded replacement. The status table counts each pair once, using the original House amount
+            and the funded Senate amount.</p>
         </aside>
       </section>
+
+      {data.bicam && <BicamPresence bicam={data.bicam} chains={chains} />}
 
       <section className="panel">
         <h2>Coverage and corroboration</h2>
@@ -426,13 +707,9 @@ function Summary({ data }) {
 
       {reference && <section className="panel">
         <h2>Why the counts differ</h2>
-        <p>BetterGov pairs House and NEP rows into Senate annex lines before classifying, so more same-amount
-          rows land as renamed ({count(reference.status.renamed.count)}) rather than as raw cut + insertion pairs,
-          and restorations resolve closer to the NEP workbook ({count(reference.status.restored.count)} vs
-          {' '}{count(totals.restored.count)} here). Raised / reduced also diverge because BetterGov keeps some
-          realigned replacements inside amount-change buckets ({count(reference.status.raised.count)} raised /
-          {' '}{count(reference.status.reduced.count)} reduced) while the local annex-row read keeps the printed
-          {' '}{count(raw.raised.count)} / {count(raw.reduced.count)}.</p>
+        <p>The local summary groups {count(totals.realigned.count)} documented House cut and replacement
+          pairs under Realigned. BetterGov distributes such pairs across categories including renamed,
+          raised and reduced. The raw annex counts above still reflect the separately printed rows.</p>
         <p>The DA worksheet uses a still stricter same-project rule (name + barangay + coordinates, with a short
           list of spelling precedents). Under that rule, about 197 title/coordinate revisions count as deleted + new,
           which inflates both removed and new relative to BetterGov while preserving the same −₱3.468B net.</p>
@@ -456,8 +733,9 @@ function App() {
       load('data/fmr/manifest.json'),
       load('data/fmr/projects.json'),
       load('data/fmr/senate-second-reading.json'),
-    ]).then(([manifest, projects, secondReading]) =>
-      setData({ manifest, projects, secondReading }))
+      load('data/fmr/bicam.json').catch(() => null),
+    ]).then(([manifest, projects, secondReading, bicam]) =>
+      setData({ manifest, projects, secondReading, bicam }))
       .catch(() => setError(true))
   }, [])
 

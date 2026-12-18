@@ -1,3 +1,4 @@
+import { allocationStages, hasStageRecord } from './allocationStages.mjs'
 // Compare the effective Senate Committee Report entry with the Senate title
 // and endpoints in the new annex. The House columns are a shared source anchor.
 // The legacy extraction can append wrapped coordinate text to a title.
@@ -158,6 +159,26 @@ export function matchSenateAnnexes(committeeRows, secondReadingRows, {
   linkUnique(fundedCommittee, fundedSecondReading, routeAndLocality,
     'Unique SCR route, locality and amount', noConflictingHouse)
 
+  // A separate funded insertion can restore a road whose shared House row
+  // still prints zero in both annexes. Keep the cut pair for the row audit.
+  const restorationKey = ({ region, title, coords }) => {
+    const [description, locality] = title.split(/\bfmr\b/)
+    const places = locality?.split(',').map(part => part.trim()).filter(Boolean) ?? []
+    const route = description.replace(/-|\bto\b/g, ' ').replace(/\s+/g, ' ').trim()
+    return places.length >= 2 ? evidenceKey(region, route, ...places.slice(-2), coords) : null
+  }
+  const restorations = new Map()
+  const priorByRoute = uniqueBy(committee, restorationKey)
+  for (const [key, target] of uniqueBy(fundedSecondReading, restorationKey)) {
+    const source = priorByRoute.get(key)
+    if (!source || !target || used.has(target.row.id) || target.row.gab ||
+        !source.row.gab || source.row.sv !== 0 || pairs.get(source.row.id)?.row.sv !== 0) continue
+    restorations.set(source.row.id, {
+      row: target.row, basis: 'Same route, locality and endpoints as the SCR cut', restored: true,
+    })
+    used.add(target.row.id)
+  }
+
   // A replacement can change all of its project evidence. Only associate
   // remaining insertions by placement when both neighboring rows already
   // match, the first is a shared House cut, and the Senate amounts agree.
@@ -192,7 +213,7 @@ export function matchSenateAnnexes(committeeRows, secondReadingRows, {
     const target = secondReading[j + 1]
     const following = secondReading[j + 2]
     if (!target || !following || used.has(target.row.id) || afterMatch?.id !== following.row.id) continue
-    if (target.row.gab || target.row.sv !== row.sv || target.region !== region) continue
+    if (used.has(target.row.id) || target.row.gab || target.row.sv !== row.sv || target.region !== region) continue
     // Both surrounding rows share the row's region, or the block is a
     // region boundary where projects from adjacent provinces interleave;
     // either way the matched neighbors anchor the placement.
@@ -200,26 +221,6 @@ export function matchSenateAnnexes(committeeRows, secondReadingRows, {
       row: target.row,
       basis: 'Same surrounding rows and Senate amount; insertion replaced between readings',
       replacement: true,
-    })
-    used.add(target.row.id)
-  }
-
-  // A separate funded insertion can restore a road whose shared House row
-  // still prints zero in both annexes. Keep the cut pair for the row audit.
-  const restorationKey = ({ region, title, coords }) => {
-    const [description, locality] = title.split(/\bfmr\b/)
-    const places = locality?.split(',').map(part => part.trim()).filter(Boolean) ?? []
-    const route = description.replace(/-|\bto\b/g, ' ').replace(/\s+/g, ' ').trim()
-    return places.length >= 2 ? evidenceKey(region, route, ...places.slice(-2), coords) : null
-  }
-  const restorations = new Map()
-  const priorByRoute = uniqueBy(committee, restorationKey)
-  for (const [key, target] of uniqueBy(fundedSecondReading, restorationKey)) {
-    const source = priorByRoute.get(key)
-    if (!source || !target || used.has(target.row.id) || target.row.gab ||
-        !source.row.gab || source.row.sv !== 0 || pairs.get(source.row.id)?.row.sv !== 0) continue
-    restorations.set(source.row.id, {
-      row: target.row, basis: 'Same route, locality and endpoints as the SCR cut', restored: true,
     })
     used.add(target.row.id)
   }
@@ -269,7 +270,7 @@ function stage(row) {
     // House/Senate pesos and printed titles — used by the budget-change
     // summary classifier without a second annex lookup.
     gab_php: row.gab ?? 0,
-    sv_php: row.sv ?? 0,
+    sv_php: row.sv,
     hb_title: row.hb_title,
     senate_title: row.senate_title,
   }
@@ -300,7 +301,10 @@ export function withSecondReading(projects, committeeRows, secondReadingRows, {
     const before = committeeById.get(id)
     if (!before) return project.senate ? { ...project, committeeAnnex: null } : project
     const match = restorations.get(id) ?? pairs.get(id)
+    const cut = match?.restored ? pairs.get(id)?.row
+      : project.restated_by?.id === id ? pairs.get(project.senate.id)?.row : null
     return {
+      ...(cut?.sv === 0 && { secondReadingCut: stage(cut) }),
       ...project,
       committeeAnnex: { ...stage(before), amount: before.sv / 1e6 },
       ...(match && { secondReading: { ...stage(match.row), basis: match.basis, replacement: match.replacement, restored: match.restored, ambiguous: match.ambiguous, revised: match.revised } }),
@@ -329,6 +333,57 @@ export function withSecondReading(projects, committeeRows, secondReadingRows, {
   ]
 }
 
+// Keep possible scope edits separate from both confirmed realignments and
+// removals. Match only unique funded counterparts, never amounts alone.
+function pairPossibleEdits(chains, annex) {
+  const cuts = chains.filter(c => c.type === 'house' && classifyFmrSecondReading(c) === 'cut')
+  const additions = chains.filter(c => classifyFmrSecondReading(c) === 'added' && !c.secondReading.replacement)
+  const byId = uniqueBy(additions, c => c.id)
+  const route = c => {
+    const row = annex.get(c.secondReading.id)
+    return evidenceKey(c.region, c.secondReading.sv_php || c.secondReading.gab_php,
+      endpointKey(row?.sv ? row.senate_coords : row?.hb_coords))
+  }
+  const byRoute = uniqueBy(additions, route)
+  const byName = uniqueBy(additions, c => evidenceKey(c.region, c.secondReading.sv_php,
+    titleKey(c.secondReading.title).replace(/[^a-z0-9]/g, '')))
+  const candidates = []
+  for (const cut of cuts) {
+    const link = cut.da_replacement || cut.possible_senate_restatement
+    let funded = byId.get(link?.id)
+    let basis
+    if (funded && (funded.da_replacement_of?.id === cut.id || funded.possible_senate_restatement?.id === cut.id)) {
+      basis = cut.da_replacement ? 'Paired replacement in the DA review' : 'Possible Senate restatement in the ledger'
+    } else {
+      funded = byRoute.get(route(cut))
+      basis = 'Same region, both road endpoints and allocation'
+      if (!funded) {
+        const name = titleKey(cut.secondReading.title).replace(/[^a-z0-9]/g, '')
+        funded = byName.get(evidenceKey(cut.region, cut.secondReading.gab_php, name))
+        if (!funded?.da_evidence?.exact || !/correction.*coordinates/i.test(funded.da_evidence.remark)) continue
+        basis = 'Same normalized title and amount with a DA coordinate correction'
+      }
+    }
+    if (!funded || funded.secondReading.sv_php !== cut.secondReading.gab_php) continue
+    candidates.push({ cut, funded, basis })
+  }
+  const unique = uniqueBy(candidates, pair => pair.funded.id)
+  const changes = new Map()
+  for (const pair of candidates) {
+    const { cut, funded, basis } = pair
+    if (!unique.get(funded.id)) continue
+    changes.set(cut.id, {
+      ...cut, secondReadingCut: cut.secondReading,
+      secondReading: funded.secondReading, committeeAnnex: funded.committeeAnnex,
+      possibleEdit: { id: funded.id, basis },
+    })
+    // Retain the original ledger entry for drawer navigation. The House
+    // chain now owns the funded allocation, including its committee amount.
+    changes.set(funded.id, { ...funded, secondReading: null, committeeAnnex: null, pairedHouseId: cut.id })
+  }
+  return chains.map(chain => changes.get(chain.id) ?? chain)
+}
+
 /** Attach second-reading rows when the annex bundle is present. */
 export function attachSecondReading(data, {
   includeOrphans = false,
@@ -337,7 +392,26 @@ export function attachSecondReading(data, {
   const committee = data?.secondReading?.committee_report?.rows
   const rows = data?.secondReading?.rows
   if (!data?.projects || !committee || !rows) return data?.projects ?? []
-  return withSecondReading(data.projects, committee, rows, { includeOrphans, regionOf })
+  const chains = withSecondReading(data.projects, committee, rows, { includeOrphans, regionOf })
+  // Flag a possible scope change without joining the NEP record or assigning
+  // its amount. Require a unique road title and a start within 0.0001° per axis.
+  const roadKey = title => titleKey(title).replace(/\bsto\.?\s+/g, 'santo ')
+    .replace(/\broad\b/g, '').replace(/[^a-z0-9]/g, '')
+  const proposals = uniqueBy(chains.filter(chain => classifyFmrSecondReading(chain) === 'nep_only'),
+    chain => roadKey(chain.nep.title))
+  const annex = new Map(rows.map(row => [row.id, row]))
+  const start = coords => coords?.find(line => /^START:/i.test(line))
+    ?.slice(6).split(',').map(Number)
+  return pairPossibleEdits(chains, annex).map(chain => {
+    if (classifyFmrSecondReading(chain) !== 'added') return chain
+    const candidate = proposals.get(roadKey(chain.secondReading.title))
+    if (!candidate) return chain
+    const coords = annex.get(chain.secondReading.id)?.senate_coords
+    const a = start(candidate.nep.coords)
+    const b = start(coords)
+    if (a?.length !== 2 || b?.length !== 2 || !a.every((v, i) => Math.abs(v - b[i]) <= 0.0001)) return chain
+    return { ...chain, possibleNep: { id: candidate.id, proposal: candidate.nep, coords } }
+  })
 }
 
 // House → Senate second-reading categories shared with the NIA / DPWH summary
@@ -346,7 +420,10 @@ export const fmrSecondReadingCategories = [
   { key: 'cut', label: 'Removed', tone: 'cut', rule: 'House allocation cut to zero' },
   { key: 'reduced', label: 'Reduced', tone: 'reduced', rule: 'Funded in both stages with a smaller Senate allocation' },
   { key: 'raised', label: 'Raised', tone: 'raised', rule: 'Funded in both stages with a larger Senate allocation' },
-  { key: 'added', label: 'New Senate project', tone: 'inserted', rule: 'Funded in Annex A-1 with a blank or zero House amount and no linked NEP restoration' },
+  { key: 'added', label: 'New Senate project', tone: 'inserted', rule: 'Funded in Annex A-1 with a blank or zero House amount and no linked House realignment or NEP restoration' },
+  { key: 'possible_nep', label: 'Possible NEP match', tone: 'realigned', rule: 'A similar road title and nearby start point require review before confirming a restoration.' },
+  { key: 'possible_edit', label: 'Possible edit', tone: 'realigned', rule: 'A House cut and a funded Senate row may represent one revised project. Both source rows remain available for review.' },
+  { key: 'realigned', label: 'Realigned', tone: 'realigned', rule: 'A funded replacement linked to a House cut. Uses the original House allocation.' },
   { key: 'restored', label: 'Restored from the NEP', tone: 'reinstated', rule: 'A funded Senate insertion linked to an NEP row without a House record' },
   { key: 'renamed', label: 'Renamed', tone: 'renamed', rule: 'Same allocation with a revised title' },
   { key: 'unchanged', label: 'Listed, unchanged', tone: 'restated', rule: 'Listed in Annex A-1 with the same title and allocation' },
@@ -366,6 +443,14 @@ function pesosOfMillions(value) {
   return value == null ? null : Math.round(Number(value) * 1e6)
 }
 
+// Keep the printed blank House cell intact for annex audits. A documented
+// cut/replacement pair belongs to one House chain for budget comparisons.
+function realignedHouse(chain) {
+  if (chain.senate?.status !== 'realigned' || !chain.restated_by?.id ||
+      chain.committeeAnnex?.id !== chain.restated_by.id || chain.secondReading?.gab_php) return null
+  return pesosOfMillions(chain.house_m) ?? chain.house?.amount_php
+}
+
 /** Classify a chain after attachSecondReading({ includeOrphans: true }). */
 export function classifyFmrSecondReading(chain) {
   const row = chain.secondReading
@@ -374,18 +459,21 @@ export function classifyFmrSecondReading(chain) {
     if (chain.nep) return 'nep_only'
     return null
   }
-  const house = row.gab_php ?? 0
-  const senate = row.sv_php ?? row.amount ?? 0
+  const house = chain.secondReadingCut?.gab_php && row.restored ? chain.secondReadingCut.gab_php : row.gab_php ?? 0
+  const senate = row.sv_php ?? row.amount
   if (house === 0 && senate > 0) {
+    if (chain.possibleEdit) return 'possible_edit'
+    if (realignedHouse(chain) > 0) return 'realigned'
     // Prefer the annex linker's restored flag; otherwise a NEP-only chain
     // that second reading funds is a restoration of a House deletion.
     const restored = Boolean(row.restored || chain.type === 'nep_only')
-    return restored ? 'restored' : 'added'
+    if (restored) return 'restored'
+    return chain.possibleNep ? 'possible_nep' : 'added'
   }
   if (house > 0 && senate === 0) return 'cut'
   if (!(house > 0 && senate > 0)) return null
   if (senate !== house) return senate > house ? 'raised' : 'reduced'
-  return row.senate_title && comparisonTitle(row.senate_title) !== comparisonTitle(row.hb_title)
+  return row.senate_title && comparisonTitle(row.senate_title) !== comparisonTitle(chain.secondReadingCut?.hb_title ?? row.hb_title)
     ? 'renamed' : 'unchanged'
 }
 
@@ -400,19 +488,15 @@ function scrPesos(chain) {
 
 export function summarizeFmrSecondReading(chains) {
   const totals = Object.fromEntries(fmrSecondReadingCategories.map(({ key }) =>
-    [key, { count: 0, house: 0, senate: 0, scr: 0, withScr: 0, scrDelta: 0,
+    [key, { count: 0, houseCount: 0, senateCount: 0, house: 0, senate: 0, scr: 0, withScr: 0, scrDelta: 0,
       nep: 0, withNep: 0, nepDelta: 0 }]))
   for (const chain of chains) {
     const key = classifyFmrSecondReading(chain)
     if (!key) continue
     const total = totals[key]
-    const house = chain.secondReading?.gab_php
-      ?? pesosOfMillions(chain.house_m)
-      ?? chain.house?.amount_php
-      ?? 0
-    const senate = chain.secondReading?.sv_php
-      ?? chain.secondReading?.amount
-      ?? (key === 'untouched' ? house : 0)
+    const { house, senate } = allocationStages(chain, key)
+    if (house > 0) total.houseCount++
+    if (hasStageRecord('senate', senate, key)) total.senateCount++
     const scr = scrPesos(chain)
     const nep = chain.nep?.amount_php ?? pesosOfMillions(chain.nep?.amount_m)
     total.count += 1

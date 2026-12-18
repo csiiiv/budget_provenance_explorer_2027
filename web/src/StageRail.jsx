@@ -1,5 +1,6 @@
 import { actionColor, actionLabel, coordsDiffer, titlesDiffer, senateOutcome, senateOutcomeLabels, fmtBudget } from './lib.jsx'
 import { committeeEntry, senateTitlesDiffer } from './fmrSecondReading.mjs'
+import { bicamOutcomeLabels } from './fmrBicam.mjs'
 
 function ReviewMarks({ reviews = [], original = false, agency = 'DA' }) {
   const fixed = reviews.some((review) => review.status.startsWith('FIXED'))
@@ -102,14 +103,33 @@ export default function StageRail({ project, onSelect, selected, onlyStage }) {
     ids.push('secondReading')
   }
 
+  if (project.bicam) {
+    // BICAM conference stop: presence path + House→BICAM delta.
+    const bc = project.bicam
+    const outcome = bc.outcomeLabel || bicamOutcomeLabels[bc.outcome] || bc.outcome
+    const notes = [
+      bc.presence && `Path ${bc.presence}`,
+      bc.delta && `${bc.delta}${bc.deltaMechanism === 'via_realign' ? ' via realign' : ''}`,
+      bc.lineId && `Annex ${bc.lineId} (p. ${bc.page})`,
+      (bc.fromAmount != null && bc.amount != null && bc.fromAmount !== bc.amount)
+        ? `${bc.amount > bc.fromAmount ? '+' : '−'}${fmtBudget(Math.round(Math.abs(bc.amount - bc.fromAmount) * 1e6), '₱')}` : null,
+      project.bicamRow?.replaces_id
+        ? `Replaces cut ${project.bicamRow.replaces_id.split(':').pop()} (sim ${project.bicamRow.replaces_similarity}%)` : null,
+      bc.nepCorroborated && 'NEP-corroborated',
+    ].filter(Boolean)
+    stages.push(['BICAM', outcome, null, false, notes])
+    ids.push('bicam')
+  }
+
   return <BudgetStageRail stages={stages} ids={ids}
     onSelect={onSelect} selected={selected} onlyStage={onlyStage} />
 }
 
 export function BudgetStageRail({ stages, ids, onSelect, selected, agency, onlyStage, labels = actionLabel }) {
-  const colors = ['var(--nep)', 'var(--house)', '#b27be2', '#b27be2', 'var(--senate)', 'var(--senate)']
+  const colors = ['var(--nep)', 'var(--house)', '#b27be2', '#b27be2', 'var(--senate)', 'var(--senate)', 'var(--raised)']
   return (
     <div className={selected ? 'stage-statuses drawer-rail' : onlyStage ? 'stage-statuses title-stage' : 'stage-statuses'}
+      style={onlyStage ? undefined : { '--stage-count': stages.length }}
       aria-label={onlyStage ? undefined : 'Budget stages'}>
       {stages.map(([stage, action, findings, original, notes = []], index) => {
         const id = ids[index]
@@ -125,7 +145,7 @@ export function BudgetStageRail({ stages, ids, onSelect, selected, agency, onlyS
         </>
         return onSelect ? (
           <button type="button" key={id} className="stage-status" aria-pressed={selected ? selected === id : undefined}
-                  style={{ '--stop-color': colors[index] }}
+                  style={{ '--stop-color': id === 'bicam' ? '#fb7185' : colors[index] }}
                   onClick={(event) => { event.stopPropagation(); onSelect(id) }}>
             {selected && <>
               <span className="rail-stop" aria-hidden="true" />

@@ -1,15 +1,23 @@
 import { useState } from 'react'
+import { parseEndpoint } from './fmrCoordinateCoverage.mjs'
+import { formatMapPoint } from './NiaCoordinateMap.jsx'
 import Trail from './AnnexTrail.jsx'
 import StageRail from './StageRail.jsx'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
+import bicamPdf from '../../BICAM/FMR/data/FMR FY 2027.pdf?url'
+import { bicamOutcomeLabels } from './fmrBicam.mjs'
 import secondReadingPdf from '../../senate_2nd_reading/Annex A-1. DA- Details of Farm-to-Market Roads.pdf?url'
 import {
   Chip, coordsDiffer, fmtCoords, fmtBudget, fmtM, nepHouseChips, houseSenateChips, actionLabel,
   reasonLabel, statusLabel, titlesDiffer, typeLabel, typeShort,
 } from './lib.jsx'
-import { committeeEntry } from './fmrSecondReading.mjs'
+import { classifyFmrSecondReading, committeeEntry } from './fmrSecondReading.mjs'
 
 function explainRec(rec) {
+  if (rec.secondReading?.restored && rec.secondReadingCut?.gab_php) {
+    return { kind: "House road funded again at second reading",
+      body: `Annex A-1 shows the cut on page ${rec.secondReadingCut.page} and funding for the same route on page ${rec.secondReading.page}. The comparison uses the original House allocation and the final Senate amount.` }
+  }
   if (rec.type === 'senate_insertion' && rec.replaces) {
     const why = reasonLabel[rec.replaces.reason] || 'corrected'
     return { kind: 'Senate realignment (delete + insert)',
@@ -37,6 +45,7 @@ function explainRec(rec) {
     return { kind: 'DA draft row without NEP/House link',
       body: `Appears in the DA working draft (control ${rec.da12?.ctrl || rec.da5?.ctrl || '—'}) but we have no match edge into our NEP or House locators yet.` }
   }
+  if (rec.possibleEdit) return { kind: 'Possible Senate edit', body: rec.possibleEdit.basis }
   if (rec.type === 'house' && rec.restated_by) {
     const why = reasonLabel[rec.restated_by.reason] || 'corrected'
     return { kind: 'House road realigned by the Senate',
@@ -134,6 +143,33 @@ export function DeltaBar({ label, chips, note }) {
       {note && <div className="empty" style={{ marginTop: 5 }}>{note}</div>}
     </div>
   )
+}
+
+function CoordinateLines({ lines }) {
+  return lines?.map((line, index) => {
+    const point = parseEndpoint(line)
+    return <div className="coords coordinate-line" key={index}>
+      <span>Raw</span><span>{line}</span>
+      <span>Map</span><span>{point ? formatMapPoint(point) : 'No valid map point'}
+        {point?.outsideBounds && ' · Outside Philippine screening bounds'}</span>
+    </div>
+  })
+}
+
+function CoordinateField({ label, from, to, showEmpty }) {
+  if (!from?.length && !to?.length && !showEmpty) return null
+  const changed = from?.length && to?.length && fmtCoords(from) !== fmtCoords(to)
+  return <div className="field">
+    <div className="flab">{label}</div>
+    {changed ? <>
+      <div className="flab">Before</div>
+      <CoordinateLines lines={from} />
+      <div className="flab">After</div>
+    </> : null}
+    {to?.length || from?.length
+      ? <CoordinateLines lines={to?.length ? to : from} />
+      : <div className="empty">No coordinates printed</div>}
+  </div>
 }
 
 export function FieldDiff({ label, from, to, mono }) {
@@ -283,8 +319,8 @@ function DaDraft({ rec, vintage }) {
             <tr><th scope="row">Proposed amount</th><td>{fmtM(earlier?.proposed_m)}</td><td>{fmtM(later?.proposed_m)}</td></tr>
             <tr><th scope="row">Title</th><td>{earlier ? earlier.title || rec.title : '—'}</td><td>{later ? later.title || rec.title : '—'}</td></tr>
             {coordsDiffer(earlier?.to_coords, later?.to_coords) && <tr>
-              <th scope="row">Endpoints</th><td className="coords">{fmtCoords(earlier.to_coords)}</td>
-              <td className="coords">{fmtCoords(later.to_coords)}</td>
+              <th scope="row">Endpoints</th><td><CoordinateLines lines={earlier.to_coords} /></td>
+              <td><CoordinateLines lines={later.to_coords} /></td>
             </tr>}
             <tr><th scope="row">Review</th>{['nov5', 'nov12'].map((key) => <td key={key}>
               {[...new Set(rec.da_reviews?.[key]?.map((finding) => finding.status))].join(' · ') || '—'}
@@ -300,9 +336,9 @@ function DaDraft({ rec, vintage }) {
                         ['proposed amount', fmtM(original.proposed_m)], ['Excel row', original.excel_row], ['match side', original.match_side]]} />
           <Remark text={original.remark} />
         </>}
-        {draft && <FieldDiff label="GPS coordinates" mono
-          from={coordsDiffer(original?.from_coords, draft.to_coords) ? fmtCoords(original.from_coords) : null}
-          to={fmtCoords(draft.to_coords || draft.from_coords)} />}
+        {draft && <CoordinateField label="GPS coordinates"
+          from={coordsDiffer(original?.from_coords, draft.to_coords) ? original.from_coords : null}
+          to={draft.to_coords || draft.from_coords} />}
         {revision && <>
           <Meta pairs={[['corrected control', rec.da_revision.ctrl], ['Senate row', rec.da_revision.senate_id]]} />
           <Remark text={revision.remark} />
@@ -361,7 +397,7 @@ export function Downloads({ program }) {
 
 export default function Detail({ rec, initialStage, projects, onClose, onJump, titleDetails }) {
   const [selected, setSelected] = useState(initialStage ??
-    (rec.type === 'senate_second_reading' ? 'secondReading' : rec.type === 'senate_insertion' ? 'senate' : rec.type === 'da_only' ? 'da12' : rec.nep ? 'nep' : 'house'))
+    (rec.type === 'bicam_insertion' ? 'bicam' : rec.type === 'senate_second_reading' ? 'secondReading' : rec.type === 'senate_insertion' ? 'senate' : rec.type === 'da_only' ? 'da12' : rec.nep ? 'nep' : 'house'))
   const stage = (title, color, body, missing) => (
     <div className={'stage' + (missing ? ' missing' : '')} key={title}>
       <h4 style={{ color: missing ? undefined : color }}>{title}</h4>{body}
@@ -372,7 +408,7 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
   const linked = rec.replaces?.house_id
     ? projects.find((p) => p.id === rec.replaces.house_id) : null
   const statusBlurb = {
-    cut: 'Senate amount set to ₱0 with no paired insertion — a true net removal.',
+    cut: rec.possibleEdit ? 'Original line zeroed with a possible funded replacement.' : 'Senate amount set to ₱0 without a linked replacement.',
     realigned: 'Annex prints a cut + insertion pair; effective Senate funding continues after correction.',
     inserted: 'New Senate-side row (no House/GAB amount on this annex line).',
     renamed: 'Same peso amount; committee prints a revised project name (and often coordinates).',
@@ -383,6 +419,7 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
   }
   const effSenateAmt = rec.senate?.status === 'realigned' && rec.restated_by
     ? rec.restated_by.sv_m : rec.senate?.sv_m
+  const bc = rec.bicam
   const scr = committeeEntry(rec)
   const scrTitle = rec.stageTitles?.senate ?? scr.title
   const scrAmount = rec.stageAmounts?.senate
@@ -390,6 +427,15 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
 
   return (
     <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose} titleDetails={titleDetails}>
+      {rec.possibleEdit && <div className="callout">
+        <div className="kind">Possible edit · review needed</div>
+        <p>{rec.possibleEdit.basis}. These two Annex A-1 rows are provisionally counted together.</p>
+        {[rec.secondReadingCut, rec.secondReading].map(row => <p key={row.id}>
+          <a href={secondReadingPdf + '#page=' + row.page} target="_blank" rel="noreferrer">{row.id}</a>
+          {' · '}{row.title} · {fmtBudget(row.sv_php, '₱')}
+        </p>)}
+        <button className="linkish" onClick={() => onJump(rec.possibleEdit.id, 'senate')}>Open replacement evidence</button>
+      </div>}
       {(selected === 'da5' || selected === 'da12' || selected === 'senate') &&
         (rec.da_replacement || rec.da_replacement_of) && (
           <div className="callout">
@@ -432,9 +478,8 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
         <SourceFindings reviews={rec.da_reviews} document="2027 NEP" />
         {rec.nep ? <>
           <FieldDiff label="Project title" from={null} to={rec.nep.title} />
-          <FieldDiff label="GPS coordinates" mono={true}
-            from={coordsDiffer(rec.nep.coords, rec.house_coords) ? fmtCoords(rec.nep.coords) : null}
-            to={fmtCoords(rec.nep.coords)} />
+          <CoordinateField label="GPS coordinates"
+            to={rec.nep.coords} />
           <Flags flags={rec.nep.flags} />
           <DetailTable label="Allocation" pairs={[[ 'NEP amount', fmtM(rec.nep.amount_m)]]} />
           <DetailTable label="Source reference" pairs={[
@@ -458,9 +503,9 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
           <DetailTable label="Amounts" pairs={[
             ['NEP', rec.nep && fmtM(rec.nep.amount_m)], ['House', fmtM(rec.house_m)],
           ]} />
-          <FieldDiff label="GPS coordinates" mono={true}
-            from={coordsDiffer(rec.nep?.coords, rec.house_coords) ? fmtCoords(rec.nep.coords) : null}
-            to={fmtCoords(rec.house_coords)} />
+          <CoordinateField label="GPS coordinates"
+            from={coordsDiffer(rec.nep?.coords, rec.house_coords) ? rec.nep.coords : null}
+            to={rec.house_coords} />
           <Flags flags={rec.house_flags} />
           <DetailTable label="Source reference" pairs={[
             ['PDF page', rec.house_page != null ? <PdfPageLink docKey="hb-ib" page={rec.house_page} title="HB 10858 Vol I-B (2nd reading)">p. {rec.house_page} · Preview PDF</PdfPageLink> : null],
@@ -470,9 +515,45 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
       </>}
       {(selected === 'da5' || selected === 'da12') && <DaDraft rec={rec} vintage={selected} />}
 
+      {selected === 'bicam' && bc && stage('BICAM — Conference annex', '#fb7185',
+        <>
+          <DetailTable label="Conference decision" pairs={[
+            ['Outcome', bicamOutcomeLabels[bc.outcome] || bc.outcomeLabel],
+            ['House (FROM)', fmtM(bc.fromAmount)],
+            ['BICAM (TO)', fmtM(bc.amount)],
+          ]} />
+          <FieldDiff label="House title (FROM)" to={bc.fromTitle} />
+          <CoordinateField label="House coordinates (FROM)" to={bc.fromCoords} />
+          <FieldDiff label="BICAM title (TO)" to={bc.toTitle} />
+          <CoordinateField label="BICAM coordinates (TO)" to={bc.toCoords} showEmpty />
+          <DetailTable label="Source reference" pairs={[
+            ['Annex line', bc.lineId || bc.id],
+            ['PDF page', bc.page && <a href={bicamPdf + '#page=' + bc.page} target="_blank" rel="noreferrer">
+              p. {bc.page} · Open PDF</a>],
+          ]} />
+        </>
+      )}
+
       {selected === 'secondReading' && rec.secondReading && stage(
         'Senate second reading — Annex A-1 (For Third Reading)', 'var(--senate)',
         <>
+          {rec.possibleNep && <div className="callout">
+            <div className="kind">Possible NEP match · review needed</div>
+            <p>The road titles and starting points are similar. Check the endpoints and amounts before linking these projects.</p>
+            <CoordinateField label="GPS (NEP → second reading)"
+              from={rec.possibleNep.proposal.coords} to={rec.possibleNep.coords} />
+            <button className="linkish" onClick={() => onJump(rec.possibleNep.id, 'nep')}>
+              View NEP proposal · {fmtM(rec.possibleNep.proposal.amount_m)} · p. {rec.possibleNep.proposal.page}
+            </button>
+          </div>}
+          {classifyFmrSecondReading(rec) === 'realigned' && <div className="callout">
+            <div className="kind">House realignment</div>
+            The annex removes {fmtM(rec.house_m)} from the original House line
+            {rec.secondReadingCut && <> on <a href={secondReadingPdf + '#page=' + rec.secondReadingCut.page}
+              target="_blank" rel="noreferrer">page {rec.secondReadingCut.page}</a></>} and funds the linked
+            replacement on page {rec.secondReading.page}. {reasonLabel[rec.restated_by.reason] || 'Linked House replacement'}.{' '}
+            <button className="linkish" onClick={() => setSelected('senate')}>Compare the paired records</button>
+          </div>}
           <FieldDiff label="Project title (SCR → second reading)"
             from={titlesDiffer(scrTitle, rec.secondReading.title) ? scrTitle : null}
             to={rec.secondReading.title} />
@@ -532,13 +613,13 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
             ['House', rec.senate.gab_m == null ? null : fmtM(rec.senate.gab_m)],
             ['Senate', fmtM(effSenateAmt)],
           ]} />
-          <FieldDiff label="GPS coordinates" mono={true}
+          <CoordinateField label="GPS coordinates"
             from={coordsDiffer(
                 rec.restated_by?.from_coords || rec.senate.hb_coords,
                 rec.restated_by?.to_coords || rec.senate.senate_coords)
-              ? fmtCoords(rec.restated_by?.from_coords || rec.senate.hb_coords) : null}
-            to={fmtCoords(rec.restated_by?.to_coords || rec.senate.senate_coords
-              || rec.senate.hb_coords)} />
+              ? rec.restated_by?.from_coords || rec.senate.hb_coords : null}
+            to={rec.restated_by?.to_coords || rec.senate.senate_coords
+              || rec.senate.hb_coords} />
           <DetailTable label="Annex A-1 source" pairs={[['Status', statusLabel[rec.senate.status]],
                         ['annex action', rec.senate.source_status],
                         ['annex page', rec.senate.page != null
@@ -559,9 +640,9 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
             Effective Senate funding is the insertion amount, not ₱0.
           </div>
           <FieldDiff label="Title" from={null} to={rec.restated_by.title} />
-          <FieldDiff label="GPS (cut → insertion)" mono={true}
-            from={fmtCoords(rec.restated_by.from_coords)}
-            to={fmtCoords(rec.restated_by.to_coords)} />
+          <CoordinateField label="GPS (cut → insertion)"
+            from={rec.restated_by.from_coords}
+            to={rec.restated_by.to_coords} />
           <DetailTable label="Realignment evidence" pairs={[
             ['reason', reasonLabel[rec.restated_by.reason] || rec.restated_by.reason],
             ['title similarity', rec.restated_by.similarity != null ? rec.restated_by.similarity + '%' : null],
@@ -638,9 +719,9 @@ export default function Detail({ rec, initialStage, projects, onClose, onJump, t
           <FieldDiff label="Title (cut → this insertion)"
             from={titlesDiffer(rec.replaces.hb_title, rec.title) ? rec.replaces.hb_title : null}
             to={rec.title} />
-          <FieldDiff label="GPS (cut → insertion)" mono={true}
-            from={fmtCoords(rec.replaces.from_coords)}
-            to={fmtCoords(rec.replaces.to_coords)} />
+          <CoordinateField label="GPS (cut → insertion)"
+            from={rec.replaces.from_coords}
+            to={rec.replaces.to_coords} />
           <DetailTable label="Realignment evidence" pairs={[
             ['reason', reasonLabel[rec.replaces.reason] || rec.replaces.reason],
             ['title similarity', rec.replaces.similarity != null ? rec.replaces.similarity + '%' : null],

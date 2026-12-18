@@ -59,7 +59,7 @@ export const typeLabel = {
 }
 export const typeShort = {
   house: 'House chain', nep_only: 'NEP only',
-  senate_insertion: 'Senate insertion', senate_second_reading: 'Second-reading row', scr_annex: 'SCR annex row', da_only: 'DA only',
+  bicam_insertion: 'BICAM entry', senate_insertion: 'Senate insertion', senate_second_reading: 'Second-reading row', scr_annex: 'SCR annex row', da_only: 'DA only',
 }
 export const statusColor = {
   cut: '#e05252', realigned: '#c27ae0', possible_restatement: '#ffd19a', renamed: '#4f8ff7', raised: '#2fbf71',
@@ -172,8 +172,12 @@ export function useLedger(includeSecondReading = true) {
       // Provenance / map / docs drawers need the annex to show the Senate
       // second-reading stage; titles mode keeps unmatched annex orphans too.
       includeSecondReading ? load('data/fmr/senate-second-reading.json').catch(() => null) : null,
-    ]).then(([manifest, regions, projects, localities, secondReading]) =>
-      setData({ manifest, regions, projects, localities, secondReading }))
+      // BICAM conference annex (may be absent on older deployments)
+      load('data/fmr/bicam.json').then((bicam) => bicam.rows
+        ? { rows: bicam.rows, national: bicam.national, regions: bicam.regions, summary: bicam.summary }
+        : null).catch(() => null),
+    ]).then(([manifest, regions, projects, localities, secondReading, bicam]) =>
+      setData({ manifest, regions, projects, localities, secondReading, bicam }))
       .catch((e) => console.error('ledger load failed', e))
   }, [includeSecondReading])
   return data

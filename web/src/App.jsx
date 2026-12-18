@@ -6,10 +6,11 @@ import Regions from './Regions.jsx'
 import Localities from './Localities.jsx'
 import StageRail from './StageRail.jsx'
 import {
-  attachSecondReading, classifyFmrSecondReading, committeeEntry, fmrSecondReadingCategories,
+  classifyFmrSecondReading, committeeEntry, fmrSecondReadingCategories,
   fmrSecondReadingFacet, senateTitlesDiffer,
 } from './fmrSecondReading.mjs'
 import { SECOND_READING_OPTIONS, secondReadingNotes } from './secondReadingNotes.mjs'
+import { fmrChains, bicamOutcomeFacet, bicamOutcomeLabels } from './fmrBicam.mjs'
 import { PageHeader, SiteNav } from './SiteHeader.jsx'
 
 const Flow = lazy(() => import('./Flow.jsx'))
@@ -27,6 +28,7 @@ export const FMR_COMPARE_TITLES = [
   { key: 'da12', label: 'DA Nov 12 title' },
   { key: 'senate', label: 'Senate Committee Report title' },
   { key: 'secondReading', label: 'Senate second-reading title' },
+  { key: 'bicam', label: 'BICAM TO-side title' },
 ]
 
 export const TITLE_DIFF_OPTIONS = [
@@ -42,7 +44,7 @@ const SCR_TO_SECOND_READING = {
   label: 'SCR → Senate second reading',
   options: SECOND_READING_OPTIONS,
 }
-const FMR_TITLE_STAGES = [...actionStages, SCR_TO_SECOND_READING, fmrSecondReadingFacet]
+const FMR_TITLE_STAGES = [...actionStages, SCR_TO_SECOND_READING, fmrSecondReadingFacet, bicamOutcomeFacet]
 
 function ExplorerSection({ drillCount, config, ...props }) {
   const [nearViewport, setNearViewport] = useState(false)
@@ -100,6 +102,7 @@ function stageTitlesOf(p) {
     da12: daDraftOf(p, 'da12')?.title ?? null,
     senate: committeeEntry(p).title ?? null,
     secondReading: p.secondReading?.title ?? null,
+    bicam: p.bicam?.title ?? null,
   }
 }
 
@@ -114,6 +117,7 @@ function stageAmountsOf(p) {
     da12: amount(daDraftOf(p, 'da12')?.proposed_m),
     senate: amount(committeeEntry(p).amount),
     secondReading: p.secondReading?.amount ?? null,
+    bicam: p.bicam ? p.bicam.amount != null ? Math.round(p.bicam.amount * 1e6) : null : null,
   }
 }
 
@@ -125,6 +129,7 @@ function stageRefsOf(p) {
     da12: daDraftOf(p, 'da12')?.ctrl ?? null,
     senate: committeeEntry(p).page != null ? `SCR Annex A-1 · p. ${committeeEntry(p).page}` : null,
     secondReading: p.secondReading ? `Second reading Annex A-1 · p. ${p.secondReading.page}` : null,
+    bicam: p.bicam?.page != null ? `BICAM annex ${p.bicam.lineId ?? ''} · p. ${p.bicam.page}` : null,
   }
 }
 
@@ -133,7 +138,7 @@ function stageRefsOf(p) {
 // FMR titles use comma-separated locality tails instead.
 function baseTitleOf(titles) {
   const heading = (text) => (text || '').split(',')[0].replace(/\s+/g, ' ').trim()
-  for (const key of ['secondReading', 'senate', 'da12', 'da5', 'house', 'nep']) {
+  for (const key of ['bicam', 'secondReading', 'senate', 'da12', 'da5', 'house', 'nep']) {
     const value = heading(titles[key])
     if (value) return value
   }
@@ -166,7 +171,7 @@ export function withTitleFields(project) {
     ? null : amounts.secondReading - amounts.senate
   const amountChanged = delta != null && delta !== 0
   const stageTitleChanges = {}
-  const order = ['nep', 'house', 'da5', 'da12', 'senate', 'secondReading']
+  const order = ['nep', 'house', 'da5', 'da12', 'senate', 'secondReading', 'bicam']
   let prevKey = null
   for (const key of order) {
     const text = titles[key]
@@ -191,7 +196,7 @@ export function withTitleFields(project) {
     houseTitle: titles.house,
     houseAmount: amounts.house,
     houseCutAtScr: amounts.house > 0 && amounts.senate === 0,
-    restoredNep: project.secondReading?.restored || project.senateRestoredNep,
+    restoredNep: !amounts.house && (project.secondReading?.restored || project.senateRestoredNep),
     insertionReplaced: project.secondReading?.replacement,
   })
   return {
@@ -207,10 +212,16 @@ export function withTitleFields(project) {
       scr_second_reading: transition,
       house_second_reading: [classifyFmrSecondReading(project)].flatMap(key => key
         ? [fmrSecondReadingCategories.find(({ key: entry }) => entry === key).label] : []),
+      house_bicam: project.bicam?.outcomeLabel
+        ? [project.bicam.outcomeLabel]
+        : project.bicam?.presence
+          ? [bicamOutcomeLabels[project.bicam.presence] || project.bicam.presence]
+          : [],
     },
     searchText: [
       project.id, project.region, project.province, project.municipality,
       ...Object.values(titles), project.secondReading?.id, project.senate?.id, project.nep?.id,
+      project.bicam?.id, project.bicam?.lineId,
       project.da12?.ctrl, project.da5?.ctrl, project.da_revision?.ctrl,
     ].filter(Boolean).join(' ').toLowerCase(),
     reviewStatus: { flagged: false },
@@ -222,6 +233,7 @@ export function withTitleFields(project) {
 export function CompareRail({ project, ...props }) {
   if (props.onlyStage === 'senate' && !project.stageTitles?.senate) return null
   if (props.onlyStage === 'secondReading' && !project.secondReading) return null
+  if (props.onlyStage === 'bicam' && !project.bicam) return null
   return <StageRail project={project} {...props} />
 }
 
@@ -240,10 +252,12 @@ export default function App({ mode = 'explorer' } = {}) {
   } : undefined, [compare, hasSecondReading])
   // Attach second-reading onto every FMR page that uses the drawer. Titles
   // mode also keeps unmatched annex orphans; provenance keeps chain counts.
+  // BICAM rows attach on top (House chains by house_id, orphans in titles
+  // mode for inserted/reinstated TO-side lines).
   const pageData = useMemo(() => {
     if (!data) return data
-    const projects = attachSecondReading(data, { includeOrphans: compare })
-    return { ...data, projects: compare ? projects.map(withTitleFields) : projects }
+    const attached = fmrChains(data, compare)
+    return { ...data, projects: compare ? attached.map(withTitleFields) : attached }
   }, [compare, data])
   if (!data) return <><SiteNav current="fmr" /><div className="loading">loading ledger bundles…</div></>
   const { manifest, projects } = data
