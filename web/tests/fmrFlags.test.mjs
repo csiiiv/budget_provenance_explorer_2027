@@ -1,28 +1,48 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { assess, attributeReports, chainRecords, flagOfChain, pesosOf, stageAmounts } from '../src/fmrFlagsModel.mjs'
+import { attachSecondReading } from '../src/fmrSecondReading.mjs'
+import {
+  assess, assessSecondReading, attributeReports, chainRecords, flagOfChain, pesosOf, stageAmounts,
+} from '../src/fmrFlagsModel.mjs'
 
 const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const index = readJson('../../web/public/data/fmr-docs.json')
 const projects = readJson('../../web/public/data/fmr/projects.json')
+const annex = readJson('../../web/public/data/fmr/senate-second-reading.json')
 
-test('assess() reconciles with the retained snapshot in budgetOverviewData.json', () => {
+test('assess() reconciles SCR columns retained in budgetOverviewData.json', () => {
   const overview = readJson('../src/budgetOverviewData.json')
   const result = assess(index, projects)
-  const expected = overview.fmr.flagColumns.map(([key]) => key)
-  assert.deepEqual(Object.keys(result.byStage), expected)
-  for (const [stage, summary] of Object.entries(overview.fmr.flags)) {
+  assert.deepEqual(
+    overview.fmr.flagColumns.map(([key]) => key),
+    ['senate', 'second_reading'],
+  )
+  for (const stage of ['nep', 'house', 'senate']) {
+    const summary = overview.fmr.flags[stage]
     const actual = result.byStage[stage]
     for (const [flag, bucket] of Object.entries(summary)) {
       assert.equal(actual.buckets[flag].count, bucket.count, `${stage} ${flag} count`)
       assert.equal(actual.buckets[flag].amount, bucket.amount, `${stage} ${flag} amount`)
     }
+    const totals = overview.fmr.flagTotals[stage]
+    assert.equal(actual.funded, totals.funded, `${stage} funded`)
+    assert.equal(actual.amount, totals.amount, `${stage} amount`)
   }
-  for (const [stage, totals] of Object.entries(overview.fmr.flagTotals)) {
-    assert.equal(result.byStage[stage].funded, totals.funded, `${stage} funded`)
-    assert.equal(result.byStage[stage].amount, totals.amount, `${stage} amount`)
-  }
+})
+
+test('assessSecondReading() reconciles funded totals before workbook-support overrides', () => {
+  const overview = readJson('../src/budgetOverviewData.json')
+  const actual = assessSecondReading(index, projects, annex, { attachSecondReading })
+  assert.equal(actual.funded, overview.fmr.flagTotals.second_reading.funded)
+  assert.equal(actual.amount, overview.fmr.flagTotals.second_reading.amount)
+  const counted = Object.values(actual.buckets).reduce((n, bucket) => n + bucket.count, 0)
+  const amount = Object.values(actual.buckets).reduce((n, bucket) => n + bucket.amount, 0)
+  assert.equal(counted, actual.funded)
+  assert.equal(amount, actual.amount)
+  // Overview then promotes red rows with verified workbook support files to yellow.
+  assert.equal(overview.fmr.flags.second_reading.red.count, 0)
+  assert.ok(overview.fmr.flags.second_reading.yellow.count > actual.buckets.yellow.count)
 })
 
 test('no orange or green FMR cases are assigned', () => {
@@ -31,6 +51,9 @@ test('no orange or green FMR cases are assigned', () => {
     assert.equal(assessed.buckets.orange.count, 0)
     assert.equal(assessed.buckets.green.count, 0)
   }
+  const second = assessSecondReading(index, projects, annex, { attachSecondReading })
+  assert.equal(second.buckets.orange.count, 0)
+  assert.equal(second.buckets.green.count, 0)
 })
 
 test('assigned flags plus queue must equal the funded population', () => {

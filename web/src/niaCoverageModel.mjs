@@ -118,21 +118,46 @@ export function selectDrop(raw, { folderIdByPath = null } = {}) {
       senate_id: p.best_match.senate_id, title: p.best_match.title, score: p.best_match.score,
       amount: p.best_match.amount, pdf_confirmed: !!p.best_match.pdf_confirmed,
     },
+    // Slim candidate ids for amount-first agreement (best_match can be wrong).
+    candidates: (p.candidates || [])
+      .map(c => c?.senate_id && { senate_id: c.senate_id })
+      .filter(Boolean),
   }))
   const byPackage = new Map(packages.map(pkg => [pkg.id, pkg]))
   const coverageWithFiles = coverage.map(row => {
     const pkgs = row.packages.map(pkg => {
       const full = byPackage.get(pkg.package_id)
+      const files = full?.files || pkg.files || []
       return {
         ...pkg,
-        files: full?.files || pkg.files || [],
+        files,
         drive_url: pkg.drive_url || full?.drive_url || null,
+        // Prefer live file-kind counts when the package was enriched from disk.
+        pow_pdf_count: full?.pow_pdf_count ?? pkg.pow_pdf_count,
+        photo_count: full?.photo_count ?? pkg.photo_count,
+        doc_count: full?.doc_count ?? pkg.doc_count,
       }
     })
+    const files = pkgs.flatMap(pkg => pkg.files || [])
+    // Filenames containing "photo" (and other picture kinds) upgrade has_photos
+    // even when the static inventory still marked the row POW-only.
+    const photo_count = files.length
+      ? pkgs.reduce((n, pkg) => n + (pkg.photo_count || 0), 0)
+      : row.photo_count
+    const pow_pdf_count = files.length
+      ? pkgs.reduce((n, pkg) => n + (pkg.pow_pdf_count || 0), 0)
+      : row.pow_pdf_count
+    const has_photos = files.length ? photo_count > 0 : row.has_photos
+    const has_pow = files.length ? pow_pdf_count > 0 : row.has_pow
     return {
       ...row,
       packages: pkgs,
-      files: pkgs.flatMap(pkg => pkg.files || []),
+      files,
+      photo_count,
+      pow_pdf_count,
+      has_photos,
+      has_pow,
+      doc_count: files.length ? files.length : row.doc_count,
     }
   })
   const drop = { label: raw.source_subfolder, drive_url: raw.source_drive_url,

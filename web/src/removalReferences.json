@@ -1,0 +1,41 @@
+{
+  "dpwh": {
+    "page": "https://budget.bettergov.ph/senate/2027/dpwh",
+    "source": "https://budget-assets.bettergov.ph/senate/2027/compare/dpwh/projects.parquet",
+    "sha256": "a47211fce0a160d6528c0ac6c24d1a8d02af06933d6e3aedf550bb0fffc81208",
+    "checked": "2026-12-14",
+    "houseRemoved": 1341,
+    "houseRemovedPhp": 75670229000,
+    "senateRemoved": 3540,
+    "senateRemovedPhp": 107213886750,
+    "houseTotal": 587075661000,
+    "senateTotal": 563000064790,
+    "unchangedAtThirdReading": 18679
+  },
+  "fmr": {
+    "page": "https://budget.bettergov.ph/senate/2027/fmr",
+    "source": "https://budget-assets.bettergov.ph/senate/2027/compare/fmr/projects.parquet",
+    "sha256": "7a53b55e472f644f2a1e61b2e8a99354535c538f0859e4f9c6ba1f9f3712c635",
+    "checked": "2026-12-14",
+    "houseRemoved": 95,
+    "houseRemovedPhp": 2295905000,
+    "senateRemoved": 402,
+    "senateRemovedPhp": 8222380000,
+    "houseTotal": 19628100000,
+    "senateTotal": 16160000000,
+    "unchangedAtThirdReading": 1213
+  },
+  "nia": {
+    "page": "https://budget.bettergov.ph/senate/2027/nia",
+    "source": "https://budget-assets.bettergov.ph/senate/2027/compare/nia/projects.parquet",
+    "sha256": "4075ca57ed28708d72d2271728046c6639b71223e0147c7dec2ea18ca3c88032",
+    "checked": "2026-12-14",
+    "houseRemoved": 185,
+    "houseRemovedPhp": 6150576000,
+    "senateRemoved": 149,
+    "senateRemovedPhp": 5759000000,
+    "houseTotal": 17999305000,
+    "senateTotal": 17953181000,
+    "unchangedAtThirdReading": 1128
+  }
+}

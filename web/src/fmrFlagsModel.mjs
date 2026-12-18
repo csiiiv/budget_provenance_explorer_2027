@@ -171,3 +171,112 @@ export function assess(index, projects, stages = STAGES.map(({ key }) => key)) {
     byStage: Object.fromEntries(stages.map(stage => [stage, assessStage(records, stage)])),
   }
 }
+
+/**
+ * Flag funded Senate second-reading Annex A-1 rows. Document colors transfer
+ * from the linked FMR chain via attachSecondReading; rows that cannot be joined
+ * to a chain with coverage land in unresolved (join failure).
+ */
+export function assessSecondReading(index, projects, annex, {
+  attachSecondReading,
+} = {}) {
+  if (typeof attachSecondReading !== 'function') {
+    throw new TypeError('assessSecondReading requires attachSecondReading')
+  }
+  const empty = () => ({ count: 0, amount: 0 })
+  const buckets = Object.fromEntries(FLAGS.map(({ key }) => [key, empty()]))
+  const grades = { strong: 0, weak: 0, review: 0, unmatched: 0 }
+  const joinFailures = { no_chain: empty() }
+
+  const recordsById = new Map(chainRecords(index, projects).map(record => [record.projectId, record]))
+  const enriched = attachSecondReading(
+    { projects, secondReading: annex },
+    { includeOrphans: true },
+  )
+  // Prefer a unique chain owner for each annex id. When several enriched
+  // records claim the same second-reading row, keep the first coverage-backed
+  // chain and treat later collisions as join failures only if nothing linked.
+  const chainByAnnex = new Map()
+  const ambiguous = new Set()
+  for (const project of enriched) {
+    const annexId = project.secondReading?.id
+    if (!annexId) continue
+    if (chainByAnnex.has(annexId)) {
+      ambiguous.add(annexId)
+      continue
+    }
+    chainByAnnex.set(annexId, project.id)
+  }
+
+  const fundedRows = (annex?.rows ?? []).filter(row => row.kind === 'project' && (row.sv || 0) > 0)
+  const records = []
+  let funded = 0
+  let amount = 0
+  let assigned = 0
+  for (const row of fundedRows) {
+    const value = Math.round(Number(row.sv) || 0)
+    funded += 1
+    amount += value
+    const projectId = chainByAnnex.get(row.id)
+    const record = projectId ? recordsById.get(projectId) : null
+    const title = row.senate_title || row.hb_title || ''
+    const region = Array.isArray(row.path) ? (row.path.at(-1) || '') : ''
+    const page = row.pdf_page ?? null
+    if (!projectId || !record || ambiguous.has(row.id)) {
+      const reason = ambiguous.has(row.id) ? 'ambiguous_chain' : 'no_chain'
+      joinFailures.no_chain.count += 1
+      joinFailures.no_chain.amount += value
+      buckets.unresolved.count += 1
+      buckets.unresolved.amount += value
+      records.push({
+        id: row.id, title, region, amount: value, page,
+        flag: 'unresolved', reason, projectId: projectId || null,
+      })
+      continue
+    }
+    assigned += 1
+    const flag = record.flag
+    buckets[flag].count += 1
+    buckets[flag].amount += value
+    const best = record.evidence.attributed[0]
+    let reason = 'unmatched'
+    if (best) {
+      grades[best.grade] += 1
+      reason = best.grade
+    } else if (record.evidence.review.length > 0) {
+      grades.review += 1
+      reason = 'review'
+    } else {
+      grades.unmatched += 1
+    }
+    records.push({
+      id: row.id, title, region, amount: value, page,
+      flag, reason, projectId,
+      reportPath: best?.path || record.evidence.review[0]?.path || null,
+    })
+  }
+
+  return {
+    stage: 'second_reading',
+    buckets,
+    grades,
+    joinFailures,
+    funded,
+    amount,
+    assigned,
+    unassigned: funded - assigned,
+    records,
+    coverage: {
+      funded,
+      assigned,
+      supported: grades.strong + grades.weak,
+      strong: grades.strong,
+      weak: grades.weak,
+      review: grades.review,
+      unmatched: grades.unmatched,
+      unmatched_amount: buckets.red.amount,
+      join_failures: joinFailures.no_chain.count,
+      join_failure_amount: joinFailures.no_chain.amount,
+    },
+  }
+}

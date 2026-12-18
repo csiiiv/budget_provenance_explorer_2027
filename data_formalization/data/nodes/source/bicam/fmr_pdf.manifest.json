@@ -1,0 +1,13 @@
+{
+ "node": "source/bicam/fmr_pdf",
+ "type": "source_doc",
+ "path": "BICAM/FMR/data/FMR FY 2027.pdf",
+ "content_sha256": "9305660df254ef621046513f5f71c1381e27cde8e25cd761ce40431634b53872",
+ "built_by": "unknown",
+ "inputs": [],
+ "registered": "2026-12-18T01:48:01",
+ "meta": {
+  "label": "BICAM FY2027 FMR annex (scanned, signed p133)",
+  "program": "fmr"
+ }
+}

@@ -9,11 +9,13 @@ export const STAGE_COLORS = {
   house: '#facc15',   // vivid yellow
   da5: '#f97316',     // bright orange
   da12: '#e879f9',    // bright magenta
+  bicam: '#fb7185',
   senate: '#22c55e',  // vivid green
 }
-export const STAGE_LABELS = { nep: 'NEP', house: 'House', da5: 'DA Nov 5', da12: 'DA Nov 12', senate: 'Senate' }
-export const STAGE_ORDER = ['nep', 'house', 'da5', 'da12', 'senate']
+export const STAGE_LABELS = { nep: 'NEP', house: 'House', da5: 'DA Nov 5', da12: 'DA Nov 12', senate: 'Senate', bicam: 'BICAM' }
+export const STAGE_ORDER = ['nep', 'house', 'da5', 'da12', 'senate', 'bicam']
 
+const SEGMENTS = 'fmr-road-segments'
 const DOTS = 'fmr-stage-dots'
 const ARROWS = 'fmr-revision-arrows'
 
@@ -38,7 +40,7 @@ export function bearingOf([from, to]) {
   return (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360
 }
 
-export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSelectProject }) {
+export function FmrMapCanvas({ points, segments, showSegments, arrows, visibleStages, showArrows, onSelectProject }) {
   const container = useRef(null)
   const mapRef = useRef(null)
   const pointsRef = useRef(points)
@@ -109,14 +111,14 @@ export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSele
   }, [])
 
   // Current display settings, read by the style.load handler.
-  const stateRef = useRef({ points, arrows, visibleStages, showArrows })
-  stateRef.current = { points, arrows, visibleStages, showArrows }
+  const stateRef = useRef({ points, segments, showSegments, arrows, visibleStages, showArrows })
+  stateRef.current = { points, segments, showSegments, arrows, visibleStages, showArrows }
 
   // Filter pass: update data + layer filters without rebuilding the map.
   useEffect(() => {
     const map = mapRef.current
-    if (map && map.isStyleLoaded()) updateStageLayers(map, stateRef.current)
-  }, [points, arrows, visibleStages, showArrows])
+    if (map?.getLayer(DOTS)) updateStageLayers(map, stateRef.current)
+  }, [points, segments, showSegments, arrows, visibleStages, showArrows])
 
   function switchBasemap(next) {
     if (next === basemapRef.current) return
@@ -142,12 +144,26 @@ export function FmrMapCanvas({ points, arrows, visibleStages, showArrows, onSele
 
 function addStageLayers(map) {
   // Idempotent: a style reload re-registers the same ids.
-  for (const id of [ARROWS + '-heads', ARROWS, DOTS]) {
+  for (const id of [ARROWS + '-heads', ARROWS, DOTS, SEGMENTS]) {
     if (map.getLayer(id)) map.removeLayer(id)
   }
-  for (const id of [DOTS, ARROWS]) {
+  for (const id of [SEGMENTS, DOTS, ARROWS]) {
     if (map.getSource(id)) map.removeSource(id)
   }
+
+  const stageColor = ['match', ['get', 'stage'],
+    'nep', STAGE_COLORS.nep, 'house', STAGE_COLORS.house,
+    'da5', STAGE_COLORS.da5, 'da12', STAGE_COLORS.da12,
+    'senate', STAGE_COLORS.senate, 'bicam', STAGE_COLORS.bicam, '#888']
+  map.addSource(SEGMENTS, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
+  map.addLayer({
+    id: SEGMENTS, type: 'line', source: SEGMENTS,
+    paint: {
+      'line-color': stageColor,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.5, 14, 3],
+      'line-opacity': 0.85,
+    },
+  })
 
   map.addSource(DOTS, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
   // moved: 0 = stable re-print (small, translucent), 1 = superseded location,
@@ -158,13 +174,10 @@ function addStageLayers(map) {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5,
         ['case', ['==', ['get', 'moved'], 2], 4.5, ['==', ['get', 'moved'], 1], 3.5, 2.2], 14,
         ['case', ['==', ['get', 'moved'], 2], 9, ['==', ['get', 'moved'], 1], 7, 4]],
-      'circle-color': ['match', ['get', 'stage'],
-        'nep', STAGE_COLORS.nep, 'house', STAGE_COLORS.house,
-        'da5', STAGE_COLORS.da5, 'da12', STAGE_COLORS.da12,
-        'senate', STAGE_COLORS.senate, '#888'],
+      'circle-color': stageColor,
       'circle-opacity': ['case', ['==', ['get', 'moved'], 0], 0.5, 1],
-      'circle-stroke-color': '#fff',
-      'circle-stroke-width': ['case', ['==', ['get', 'moved'], 2], 1.6, 0.5],
+      'circle-stroke-color': ['case', ['get', 'outsideBounds'], '#ef4444', '#fff'],
+      'circle-stroke-width': ['case', ['get', 'outsideBounds'], 3, ['==', ['get', 'moved'], 2], 1.6, 0.5],
     },
   })
 
@@ -176,7 +189,7 @@ function addStageLayers(map) {
       'line-color': ['match', ['get', 'toStage'],
         'nep', STAGE_COLORS.nep, 'house', STAGE_COLORS.house,
         'da5', STAGE_COLORS.da5, 'da12', STAGE_COLORS.da12,
-        'senate', STAGE_COLORS.senate, '#e05252'],
+        'senate', STAGE_COLORS.senate, 'bicam', STAGE_COLORS.bicam, '#e05252'],
       'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.4, 14, 2.6],
       'line-dasharray': [2, 1.5],
       'line-opacity': 0.9,
@@ -203,7 +216,7 @@ function addStageLayers(map) {
   })
 }
 
-function updateStageLayers(map, { points, arrows, visibleStages, showArrows }) {
+function updateStageLayers(map, { points, segments, showSegments, arrows, visibleStages, showArrows }) {
   if (!map.getLayer(DOTS)) return
   const dots = map.getSource(DOTS)
   if (dots) dots.setData({
@@ -215,6 +228,7 @@ function updateStageLayers(map, { points, arrows, visibleStages, showArrows }) {
       properties: {
         stage: point.stage,
         role: point.role,
+        outsideBounds: !!point.outsideBounds,
         moved: point.moved ?? 0,
         label: `${STAGE_LABELS[point.stage] ?? point.stage} · ${formatMapPoint(point)}`,
       },
@@ -224,6 +238,9 @@ function updateStageLayers(map, { points, arrows, visibleStages, showArrows }) {
   const stageSet = new Set(visibleStages)
   const showAll = !stageSet.size
   const stageMatch = ['match', ['get', 'stage'], [...stageSet], true, false]
+  map.getSource(SEGMENTS).setData({ type: 'FeatureCollection', features: segments })
+  map.setLayoutProperty(SEGMENTS, 'visibility', showSegments ? 'visible' : 'none')
+  map.setFilter(SEGMENTS, showAll ? null : stageMatch)
   map.setFilter(DOTS, showAll ? null : stageMatch)
 
   // When a stage is hidden, drop the arrows that touch it.

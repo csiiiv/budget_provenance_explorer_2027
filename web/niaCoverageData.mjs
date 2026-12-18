@@ -37,9 +37,14 @@ function loadDrop(id, file) {
   // Attach full local file lists before selectDrop so coverage packages inherit them.
   if (powRoot) raw.packages = enrichPackagesWithFiles(raw.packages, powRoot, docPrefix)
   else raw.packages = enrichPackagesWithFiles(raw.packages, null, docPrefix)
-  return selectDrop(raw, {
+  const drop = selectDrop(raw, {
     folderIdByPath: id === 'review' ? reviewFolderIds() : null,
   })
+  const manifest = new URL('../NIA_DATA/pow_review_drive_manifest.json', import.meta.url)
+  if (id === 'review' && existsSync(manifest)) {
+    drop.manifest_paths = JSON.parse(readFileSync(manifest, 'utf8')).files.map(file => file.path)
+  }
+  return drop
 }
 
 export default function niaCoverageData() {

@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "note": "Funded post-senate 2R FMR entries that still need attention. Wrong-link rows with a correct drop twin are exemptions (not listed here). row = Excel row in Copy of Sheet1 / Sheet1 of the validation-report workbook.",
+ "summary": {
+  "total": 3,
+  "no_url": 0,
+  "wrong_link": 0,
+  "weak_filename": 3,
+  "amount_m_total": 35.0
+ },
+ "issues": [
+  {
+   "row": 167,
+   "code": "",
+   "region": "R1",
+   "tag": "SENATE",
+   "amount_m": 10.0,
+   "title": "Construction of Brgy. Calangcuasan FMR, Brgy. Calangcuasan, Salcedo, Ilocos Sur",
+   "issue": "Weak / abbreviated linked filename",
+   "description": "Sheet hyperlink filename does not clearly match the project title (Additional_Calangcuasan FMR.pdf). No alternate drop twin via title comparison.",
+   "workbook_url": "https://drive.google.com/file/d/1F5orCVWxeAQAhWrQQGg1MURICEhtaBC7/view?usp=drive_link",
+   "right_report_path": "",
+   "bucket": "C_weak_or_wrong_link_no_drop_twin"
+  },
+  {
+   "row": 1076,
+   "code": "R7-006",
+   "region": "R7",
+   "tag": "HOR",
+   "amount_m": 15.0,
+   "title": "Construction of Brgy.Brgy. Bulak, FMR Dalaguete, Cebu",
+   "issue": "Weak / abbreviated linked filename",
+   "description": "Sheet hyperlink filename does not clearly match the project title (Const of Brgy.Brgy. Bulak FMR Dalaguete 2027.pdf). No alternate drop twin via title comparison.",
+   "workbook_url": "https://drive.google.com/file/d/1Wj1GTMnHDCJRVEv4KMahLlolwJnwEvXu/view?usp=sharing",
+   "right_report_path": "",
+   "bucket": "C_weak_or_wrong_link_no_drop_twin"
+  },
+  {
+   "row": 1273,
+   "code": "",
+   "region": "R10",
+   "tag": "SENATE",
+   "amount_m": 10.0,
+   "title": "Concreting of Brgy. Poblacion FMR, Brgy. Poblacion, Kadingilan, Bukidnon",
+   "issue": "Weak / abbreviated linked filename",
+   "description": "Sheet hyperlink filename does not clearly match the project title (ANNEX 1 Kadingilan 2027.pdf). No alternate drop twin via title comparison.",
+   "workbook_url": "https://drive.google.com/file/d/1IgRuR_ko1hd_bWVypmfsILYjeHNcLYIs/view?usp=sharing",
+   "right_report_path": "",
+   "bucket": "C_weak_or_wrong_link_no_drop_twin"
+  }
+ ]
+}

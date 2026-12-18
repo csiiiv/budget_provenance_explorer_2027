@@ -1,0 +1,881 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Philippine Senate geographic affiliations",
+  "congress": 20,
+  "congress_term": "2025–2028",
+  "reference_date": "2026-12-10",
+  "dataset_status": "preliminary_transcription",
+  "methodology": {
+    "description": "Structured transcription of the preceding chat response, not a fresh verification of the Senate roster, geographic claims or election figures.",
+    "primary_affiliation": "One analytical anchor per senator; not necessarily a political or electoral bailiwick.",
+    "additional_affiliations": "Nonexclusive reported links. Some links apply at a broader geographic level than the primary locality.",
+    "electoral_samples": "Illustrative figures as reported in the preceding response; do not treat as certified or verified results. The denominator was reported as registered voters but has not been checked.",
+    "location_quotient": "local_vote_penetration_pct / national_vote_penetration_pct",
+    "geographic_normalization": "Metro Manila is stored as an administrative area, not a province. Davao City is not assigned to a province. PSGC identifiers are null pending validation. Panay spans multiple provinces and regions under current administrative boundaries; the Region VI assignment is transcribed and nonexclusive.",
+    "attribution_limit": "Geographic associations and electoral support do not establish responsibility for budget amendments.",
+    "source_limitation": "Reference URLs are general research entry points from the prior response, not verified row-level citations. Empty source_urls arrays indicate no verified row-level source."
+  },
+  "reference_sources": [
+    {
+      "name": "Senate of the Philippines",
+      "url": "https://senate.gov.ph/"
+    },
+    {
+      "name": "COMELEC 2025 Election Results",
+      "url": "https://2025electionresults.comelec.gov.ph/"
+    },
+    {
+      "name": "BotoSenado",
+      "url": "https://www.botosenado.ph/"
+    },
+    {
+      "name": "OpenHalalan",
+      "url": "https://robertrleung.github.io/OpenHalalan/"
+    },
+    {
+      "name": "Rappler Election Map",
+      "url": "https://ph.rappler.com/elections/2025/senatorial-race/map-results"
+    },
+    {
+      "name": "BetterGov Dynasty Tracker",
+      "url": "https://dynasties.bettergov.ph/"
+    }
+  ],
+  "senator_count": 24,
+  "primary_affiliation_summary": {
+    "by_region": [
+      {
+        "region_code": "NCR",
+        "region_name": "National Capital Region",
+        "senator_count": 11,
+        "share_pct": 45.83
+      },
+      {
+        "region_code": "III",
+        "region_name": "Central Luzon",
+        "senator_count": 3,
+        "share_pct": 12.5
+      },
+      {
+        "region_code": "IV-A",
+        "region_name": "CALABARZON",
+        "senator_count": 3,
+        "share_pct": 12.5
+      },
+      {
+        "region_code": "V",
+        "region_name": "Bicol Region",
+        "senator_count": 2,
+        "share_pct": 8.33
+      },
+      {
+        "region_code": "XI",
+        "region_name": "Davao Region",
+        "senator_count": 2,
+        "share_pct": 8.33
+      },
+      {
+        "region_code": "I",
+        "region_name": "Ilocos Region",
+        "senator_count": 1,
+        "share_pct": 4.17
+      },
+      {
+        "region_code": "VI",
+        "region_name": "Western Visayas",
+        "senator_count": 1,
+        "share_pct": 4.17
+      },
+      {
+        "region_code": "X",
+        "region_name": "Northern Mindanao",
+        "senator_count": 1,
+        "share_pct": 4.17
+      }
+    ],
+    "by_island_group": {
+      "Luzon": 20,
+      "Visayas": 1,
+      "Mindanao": 3
+    }
+  },
+  "senators": [
+    {
+      "senator_id": "bam_aquino",
+      "senator_name": "Bam Aquino",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Concepcion",
+          "province": "Tarlac",
+          "administrative_area": null,
+          "region_code": "III",
+          "region_name": "Central Luzon",
+          "psgc_code": null,
+          "association_types": [
+            "reported_hometown",
+            "family_political_network"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "alan_peter_cayetano",
+      "senator_name": "Alan Peter Cayetano",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Taguig",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_congressman",
+            "local_political_base"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "municipality",
+          "locality": "Pateros",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_congressional_constituency"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "pia_cayetano",
+      "senator_name": "Pia Cayetano",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Taguig",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_congresswoman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "municipality",
+          "locality": "Pateros",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_congressional_constituency"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "ronald_dela_rosa",
+      "senator_name": "Ronald dela Rosa",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Santa Cruz",
+          "province": "Davao del Sur",
+          "administrative_area": null,
+          "region_code": "XI",
+          "region_name": "Davao Region",
+          "psgc_code": null,
+          "association_types": [
+            "reported_hometown",
+            "regional_political_network"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "jv_ejercito",
+      "senator_name": "JV Ejercito",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "San Juan",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_mayor",
+            "former_congressman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "chiz_escudero",
+      "senator_name": "Chiz Escudero",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Sorsogon City",
+          "province": "Sorsogon",
+          "administrative_area": null,
+          "region_code": "V",
+          "region_name": "Bicol Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_governor",
+            "former_congressman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "jinggoy_estrada",
+      "senator_name": "Jinggoy Estrada",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "San Juan",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_mayor",
+            "family_political_network"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "win_gatchalian",
+      "senator_name": "Win Gatchalian",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Valenzuela",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_mayor",
+            "former_congressman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "bong_go",
+      "senator_name": "Bong Go",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Davao City",
+          "province": null,
+          "administrative_area": null,
+          "region_code": "XI",
+          "region_name": "Davao Region",
+          "psgc_code": null,
+          "association_types": [
+            "regional_political_network"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "risa_hontiveros",
+      "senator_name": "Risa Hontiveros",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Quezon City",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "reported_voter_registration"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "island",
+          "locality": null,
+          "province": null,
+          "administrative_area": "Panay",
+          "region_code": "VI",
+          "region_name": "Western Visayas",
+          "psgc_code": null,
+          "association_types": [
+            "ancestral_roots"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "ping_lacson",
+      "senator_name": "Ping Lacson",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Imus",
+          "province": "Cavite",
+          "administrative_area": null,
+          "region_code": "IV-A",
+          "region_name": "CALABARZON",
+          "psgc_code": null,
+          "association_types": [
+            "reported_hometown",
+            "reported_voter_registration"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "lito_lapid",
+      "senator_name": "Lito Lapid",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Porac",
+          "province": "Pampanga",
+          "administrative_area": null,
+          "region_code": "III",
+          "region_name": "Central Luzon",
+          "psgc_code": null,
+          "association_types": [
+            "former_governor",
+            "reported_hometown"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "loren_legarda",
+      "senator_name": "Loren Legarda",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Pandan",
+          "province": "Antique",
+          "administrative_area": null,
+          "region_code": "VI",
+          "region_name": "Western Visayas",
+          "psgc_code": null,
+          "association_types": [
+            "former_congresswoman",
+            "ancestral_roots"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "rodante_marcoleta",
+      "senator_name": "Rodante Marcoleta",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Cainta",
+          "province": "Rizal",
+          "administrative_area": null,
+          "region_code": "IV-A",
+          "region_name": "CALABARZON",
+          "psgc_code": null,
+          "association_types": [
+            "reported_voter_registration"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "imee_marcos",
+      "senator_name": "Imee Marcos",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Laoag",
+          "province": "Ilocos Norte",
+          "administrative_area": null,
+          "region_code": "I",
+          "region_name": "Ilocos Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_governor",
+            "former_congresswoman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "province",
+          "locality": null,
+          "province": "Leyte",
+          "administrative_area": null,
+          "region_code": "VIII",
+          "region_name": "Eastern Visayas",
+          "psgc_code": null,
+          "association_types": [
+            "maternal_family_roots"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "robin_padilla",
+      "senator_name": "Robin Padilla",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Jose Panganiban",
+          "province": "Camarines Norte",
+          "administrative_area": null,
+          "region_code": "V",
+          "region_name": "Bicol Region",
+          "psgc_code": null,
+          "association_types": [
+            "family_roots",
+            "reported_voter_registration"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "province",
+          "locality": null,
+          "province": "Nueva Ecija",
+          "administrative_area": null,
+          "region_code": "III",
+          "region_name": "Central Luzon",
+          "psgc_code": null,
+          "association_types": [
+            "family_political_connections"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "kiko_pangilinan",
+      "senator_name": "Kiko Pangilinan",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Silang",
+          "province": "Cavite",
+          "administrative_area": null,
+          "region_code": "IV-A",
+          "region_name": "CALABARZON",
+          "psgc_code": null,
+          "association_types": [
+            "reported_voter_registration",
+            "agricultural_activities"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "province",
+          "locality": null,
+          "province": "Pampanga",
+          "administrative_area": null,
+          "region_code": "III",
+          "region_name": "Central Luzon",
+          "psgc_code": null,
+          "association_types": [
+            "paternal_family_roots"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "tito_sotto",
+      "senator_name": "Tito Sotto",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Quezon City",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_vice_mayor"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "erwin_tulfo",
+      "senator_name": "Erwin Tulfo",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Quezon City",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "reported_voter_registration"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "city",
+          "locality": "Davao City",
+          "province": null,
+          "administrative_area": null,
+          "region_code": "XI",
+          "region_name": "Davao Region",
+          "psgc_code": null,
+          "association_types": [
+            "reported_childhood_and_upbringing"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "raffy_tulfo",
+      "senator_name": "Raffy Tulfo",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Quezon City",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "reported_voter_registration"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        },
+        {
+          "is_primary": false,
+          "geographic_level": "city",
+          "locality": "Davao City",
+          "province": null,
+          "administrative_area": null,
+          "region_code": "XI",
+          "region_name": "Davao Region",
+          "psgc_code": null,
+          "association_types": [
+            "reported_childhood_and_upbringing"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "joel_villanueva",
+      "senator_name": "Joel Villanueva",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Bocaue",
+          "province": "Bulacan",
+          "administrative_area": null,
+          "region_code": "III",
+          "region_name": "Central Luzon",
+          "psgc_code": null,
+          "association_types": [
+            "reported_hometown",
+            "family_political_network"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "camille_villar",
+      "senator_name": "Camille Villar",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Las Piñas",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_congresswoman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "mark_villar",
+      "senator_name": "Mark Villar",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "city",
+          "locality": "Las Piñas",
+          "province": null,
+          "administrative_area": "Metro Manila",
+          "region_code": "NCR",
+          "region_name": "National Capital Region",
+          "psgc_code": null,
+          "association_types": [
+            "former_congressman"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    },
+    {
+      "senator_id": "migz_zubiri",
+      "senator_name": "Migz Zubiri",
+      "affiliations": [
+        {
+          "is_primary": true,
+          "geographic_level": "municipality",
+          "locality": "Maramag",
+          "province": "Bukidnon",
+          "administrative_area": null,
+          "region_code": "X",
+          "region_name": "Northern Mindanao",
+          "psgc_code": null,
+          "association_types": [
+            "former_congressman",
+            "family_political_network"
+          ],
+          "verification_status": "preliminary_not_independently_reverified",
+          "source_urls": []
+        }
+      ]
+    }
+  ],
+  "electoral_samples": [
+    {
+      "senator_id": "ronald_dela_rosa",
+      "election_year": 2025,
+      "geographic_level": "city",
+      "locality": "Davao City",
+      "province": null,
+      "administrative_area": null,
+      "region_code": "XI",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 66.17,
+      "national_vote_penetration_pct": 29.77,
+      "location_quotient": 2.2227,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "bam_aquino",
+      "election_year": 2025,
+      "geographic_level": "municipality",
+      "locality": "Concepcion",
+      "province": "Tarlac",
+      "administrative_area": null,
+      "region_code": "III",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 63.73,
+      "national_vote_penetration_pct": 30.06,
+      "location_quotient": 2.1201,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "imee_marcos",
+      "election_year": 2025,
+      "geographic_level": "province",
+      "locality": null,
+      "province": "Ilocos Norte",
+      "administrative_area": null,
+      "region_code": "I",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 59.47,
+      "national_vote_penetration_pct": 19.05,
+      "location_quotient": 3.1218,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "bong_go",
+      "election_year": 2025,
+      "geographic_level": "city",
+      "locality": "Davao City",
+      "province": null,
+      "administrative_area": null,
+      "region_code": "XI",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 67.25,
+      "national_vote_penetration_pct": 38.87,
+      "location_quotient": 1.7301,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "pia_cayetano",
+      "election_year": 2025,
+      "geographic_level": "city",
+      "locality": "Taguig",
+      "province": null,
+      "administrative_area": "Metro Manila",
+      "region_code": "NCR",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 39.65,
+      "national_vote_penetration_pct": 20.89,
+      "location_quotient": 1.898,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "lito_lapid",
+      "election_year": 2025,
+      "geographic_level": "province",
+      "locality": null,
+      "province": "Pampanga",
+      "administrative_area": null,
+      "region_code": "III",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 38.53,
+      "national_vote_penetration_pct": 19.14,
+      "location_quotient": 2.0131,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "ping_lacson",
+      "election_year": 2025,
+      "geographic_level": "city",
+      "locality": "Imus",
+      "province": "Cavite",
+      "administrative_area": null,
+      "region_code": "IV-A",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 37.3,
+      "national_vote_penetration_pct": 21.72,
+      "location_quotient": 1.7173,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    },
+    {
+      "senator_id": "kiko_pangilinan",
+      "election_year": 2025,
+      "geographic_level": "municipality",
+      "locality": "Silang",
+      "province": "Cavite",
+      "administrative_area": null,
+      "region_code": "IV-A",
+      "psgc_code": null,
+      "local_vote_count": null,
+      "local_vote_penetration_pct": 29.72,
+      "national_vote_penetration_pct": 21.96,
+      "location_quotient": 1.3534,
+      "denominator": "registered_voters_reported_in_previous_response_not_verified",
+      "verification_status": "unverified_transcribed_example",
+      "source_urls": []
+    }
+  ]
+}

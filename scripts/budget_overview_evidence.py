@@ -85,13 +85,15 @@ class DpwhEvidence:
             found = None
         else:
             found = max(int(review["key_documents_found"]) for review in candidates)
+        # Prior workbook fill on checked sources: 4–5 yellow, 1–3 orange, 0 red.
+        # Unchecked inventory links return None → matching queue (unresolved).
         if found is None:
             return None
-        if found == 5:
+        if found >= 4:
             return "yellow"
         if found == 0:
             return "red"
-        if 1 <= found <= 4:
+        if 1 <= found <= 3:
             return "orange"
         raise ValueError(f"Invalid DPWH key-document count {found}")
 
@@ -111,6 +113,68 @@ def dpwh_breakdown(rows, stages, evidence):
             bucket["amount"] += value
         results[stage] = buckets
     return results
+
+
+def dpwh_second_reading_assessment(root):
+    """Flag funded Annex A-5 Operations rows via the shared OO1/OO2 JS model.
+
+    Overview's Senate column follows dpwh-senate-documents.html: five key
+    document types from HGAB review-set booleans merged with downloaded OO1/OO2
+    amendment folders. Unchecked sources land in unresolved.
+    """
+    import subprocess
+
+    script = root / "scripts" / "dpwh_overview_second_reading_flags.mjs"
+    result = subprocess.run(
+        ["node", str(script)],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return json.loads(result.stdout)
+
+
+def dpwh_inventory_assessment(root, rows, stages):
+    """HGAB stage flags retained for SCR comparison; Overview also shows 2R."""
+    house_flags = dpwh_breakdown(rows, stages, DpwhEvidence(root))
+    second = dpwh_second_reading_assessment(root)
+    return {
+        "flags": {
+            **house_flags,
+            "second_reading": second["flags"],
+        },
+        "flagTotals": {
+            **{
+                stage: {
+                    "funded": sum(bucket["count"] for bucket in house_flags[stage].values()),
+                    "amount": sum(bucket["amount"] for bucket in house_flags[stage].values()),
+                }
+                for stage in stages
+            },
+            "second_reading": {
+                "funded": second["funded"],
+                "amount": second["amount"],
+            },
+        },
+        "flagColumns": [
+            ["senate", "Senate committee (SCR)"],
+            ["second_reading", "Senate second reading"],
+        ],
+        "documentCoverage": dpwh_document_coverage(root),
+        "secondReading": {
+            "coverage": second["coverage"],
+            "excluded": second.get("excluded") or {},
+            "cut_or_zero": second.get("cut_or_zero") or 0,
+            "cut_or_zero_house_amount": second.get("cut_or_zero_house_amount") or 0,
+            "uncheckedSlices": second.get("uncheckedSlices") or [],
+            "unlistedSlices": second.get("unlistedSlices") or [],
+            "fapOrange": second.get("fapOrange") or {},
+            "operationsControl": second.get("operationsControl") or {},
+            "evidenceLink": "./dpwh-senate-documents.html",
+            "records": second.get("records") or [],
+        },
+    }
 
 
 def dpwh_document_coverage(root):
@@ -195,6 +259,21 @@ def scoped_breakdown(rows, stage, assignments):
     return dict(buckets)
 
 
+def fmr_second_reading_assessment(root):
+    """Flag funded Annex A-1 second-reading rows via the shared JS classifier."""
+    import subprocess
+
+    script = root / "scripts" / "fmr_overview_second_reading_flags.mjs"
+    result = subprocess.run(
+        ["node", str(script)],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return json.loads(result.stdout)
+
+
 def fmr_inventory_assessment(root, stages):
     index = json.loads((root / "web/public/data/fmr-docs.json").read_text())
     projects = {
@@ -254,15 +333,28 @@ def fmr_inventory_assessment(root, stages):
             "unmatched_amount": buckets["red"]["amount"],
             "memberships": {source: chain_counts[f"{source}_funded"] for source in stages},
         }
+
+    # Retain committee-chain flags for SCR comparison; Overview also shows 2R.
+    second = fmr_second_reading_assessment(root)
+    flags["second_reading"] = second["flags"]
+    totals["second_reading"] = {
+        "funded": second["funded"],
+        "amount": second["amount"],
+    }
     return {
         "flags": flags,
         "flagTotals": totals,
         "coverage": {"chains": index["summary"]["chains"], "stages": coverage},
         "flagColumns": [
-            ["nep", "Original NEP chains"],
-            ["house", "House bill chains"],
-            ["senate", "Senate committee chains"],
+            ["senate", "Senate committee (SCR)"],
+            ["second_reading", "Senate second reading"],
         ],
+        "secondReading": {
+            "join_failures": second["join_failures"],
+            "coverage": second["coverage"],
+            "evidenceLink": "./FMR-second-reading-validation.html?funded=1",
+            "records": second.get("records") or [],
+        },
     }
 
 
@@ -289,6 +381,26 @@ def nia_workbook_ids(root, rows):
     return {key: value for key, value in row_ids.items() if workbook_counts[value] == 1}
 
 
+def nia_second_reading_assessment(root):
+    """Flag funded Annex A-4 second-reading rows via the shared JS classifier.
+
+    The Overview Senate column follows nia-second-reading-documents.html:
+    POW/picture flags transfer only through a unique hearing-workbook ID;
+    join failures collapse into unresolved for the four-color table.
+    """
+    import subprocess
+
+    script = root / "scripts" / "nia_overview_second_reading_flags.mjs"
+    result = subprocess.run(
+        ["node", str(script)],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return json.loads(result.stdout)
+
+
 def nia_inventory_assessment(root, rows):
     path = root / "analysis-nia/data/program_of_works/pow_review_availability.json"
     inventory = json.loads(path.read_text())
@@ -311,20 +423,28 @@ def nia_inventory_assessment(root, rows):
         bucket["count"] += 1
         bucket["amount"] += project["amount"] or 0
 
+    # Retain the committee-roster transfer for reconciliation checks / audits,
+    # but Overview's Senate column is the second-reading annex population.
     assignments = {
         row: classification[workbook]
         for row, workbook in nia_workbook_ids(root, rows).items()
         if workbook in by_workbook
     }
+    second = nia_second_reading_assessment(root)
     return {
         "flags": {
             "workbook": dict(workbook_flags),
+            "second_reading": second["flags"],
             "senate": scoped_breakdown(rows, "senate", assignments),
         },
         "flagTotals": {
             "workbook": {
                 "funded": len(by_workbook),
                 "amount": sum(row["amount"] or 0 for row in by_workbook.values()),
+            },
+            "second_reading": {
+                "funded": second["funded"],
+                "amount": second["amount"],
             },
             "senate": {
                 "funded": sum(amount(row, "senate") > 0 for row in rows),
@@ -333,8 +453,14 @@ def nia_inventory_assessment(root, rows):
         },
         "flagColumns": [
             ["workbook", "Senate hearing workbook"],
-            ["senate", "Senate committee roster"],
+            ["second_reading", "Senate second reading"],
         ],
+        "secondReading": {
+            "join_failures": second["join_failures"],
+            "coverage": second["coverage"],
+            "evidenceLink": "./nia-second-reading-documents.html",
+            "records": second.get("records") or [],
+        },
     }
 
 

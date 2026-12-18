@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "approvals-server": "node ./scripts/bicam-approvals-server.mjs",
+    "snapshot:bicam-hierarchy": "node ./scripts/snapshot-bicam-hierarchy.mjs"
   },
   "dependencies": {
     "echarts": "^5.5.1",

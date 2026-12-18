@@ -4,7 +4,7 @@ import { PageHeader } from './SiteHeader.jsx'
 import { PdfPageLink } from './PdfPreviewModal.jsx'
 import Detail from './Detail.jsx'
 import { useLedger } from './lib.jsx'
-import { attachSecondReading } from './fmrSecondReading.mjs'
+import { fmrChains } from './fmrBicam.mjs'
 import './styles.css'
 import './niaCoverage.css'
 import './fmrDocs.css'
@@ -33,8 +33,23 @@ const grades = [
   ['strong', 'Strong match'], ['weak', 'Weak match'], ['review', 'Review candidates'],
   ['unmatched', 'No qualifying candidate'],
 ]
+const reportStatusOptions = [
+  ['', 'All reports'],
+  ['matched', 'Matched'],
+  ['review', 'Needs review'],
+  ['unmatched', 'Not matched'],
+]
 const chainEvidenceLabels = { top: 'Top match', review: 'Candidate for review', unmatched: 'No candidate' }
 const chainEvidenceOrder = { top: 0, review: 1, unmatched: 2 }
+const chainStatusOptions = [
+  ['', 'All chains'],
+  ['matched', 'Matched'],
+  ['review', 'Needs review'],
+  ['unmatched', 'Not matched'],
+]
+const reportStatusOf = (grade) => (grade === 'strong' || grade === 'weak') ? 'matched' : (grade || 'unmatched')
+const chainStatusOf = (evidence) => evidence === 'top' ? 'matched' : (evidence || 'unmatched')
+const statusLabels = { matched: 'Matched', review: 'Needs review', unmatched: 'Not matched' }
 const ALLOC_SOURCES = [
   ['all_nep', 'All NEP funded'],
   ['all_hgab', 'All HGAB funded'],
@@ -91,20 +106,19 @@ function csv(rows, fields) {
   return [fields.map(([name]) => cell(name)).join(','), ...rows.map(r =>
     fields.map(([, get]) => cell(get(r))).join(','))].join('\r\n') + '\r\n'
 }
-function KPI({ label, value, note, accent, valColor, bar }) {
-  return <div className="kpi" style={{ '--kpi-accent': accent, '--kpi-val': valColor }}>
+function KPI({ label, value, note, accent, valColor, bar, active, onClick }) {
+  const className = 'kpi' + (onClick ? ' fmrdocs-kpi-btn' : '') + (active ? ' is-active' : '')
+  const body = <>
     <div className="lab">{label}</div>
     <div className="val">{value}</div>
     {bar}
     <div className="note">{note}</div>
-  </div>
-}
-function MiniBar({ parts }) {
-  const total = Object.values(parts).reduce((a, b) => a + b, 0)
-  return <div className="fmrdocs-mini-bar" aria-hidden="true">
-    {Object.entries(parts).filter(([, v]) => v > 0).map(([k, v]) =>
-      <span key={k} className={'fmrdocs-' + k} style={{ width: total ? (100 * v / total) + '%' : 0 }} title={`${k}: ${n(v)}`} />)}
-  </div>
+  </>
+  if (!onClick) {
+    return <div className={className} style={{ '--kpi-accent': accent, '--kpi-val': valColor }}>{body}</div>
+  }
+  return <button type="button" className={className} style={{ '--kpi-accent': accent, '--kpi-val': valColor }}
+    aria-pressed={Boolean(active)} onClick={onClick}>{body}</button>
 }
 function SplitBar({ parts }) {
   const total = Object.values(parts).reduce((a, b) => a + b, 0)
@@ -115,7 +129,27 @@ function SplitBar({ parts }) {
 }
 function GradeDots({ report }) {
   const g = report.match_grade
-  return <span style={{ color: gradeColor[g] }}>● {grades.find(([k]) => k === g)?.[1] ?? g}</span>
+  const status = reportStatusOf(g)
+  return <span className={'fmrdocs-status fmrdocs-status-' + status} style={{ color: gradeColor[g] }}>
+    ● {statusLabels[status]}{g === 'strong' || g === 'weak' ? ` · ${grades.find(([k]) => k === g)?.[1] ?? g}` : ''}
+  </span>
+}
+
+function MatchStatusChips({ view, status, onChange, counts }) {
+  const options = view === 'reports' ? reportStatusOptions : chainStatusOptions
+  return <div className="fmrdocs-status-chips" role="group" aria-label="Match status">
+    {options.map(([value, label]) => {
+      const count = value === '' ? counts.all : counts[value]
+      const active = status === value
+      return <button
+        key={value || 'all'}
+        type="button"
+        className={'chip fmrdocs-status-chip' + (active ? ' is-active' : '') + (value ? ' fmrdocs-status-' + value : '')}
+        aria-pressed={active}
+        onClick={() => onChange(value)}
+      >{label}{count != null ? ` (${n(count)})` : ''}</button>
+    })}
+  </div>
 }
 
 function RegionTable({ byRegion, onPick }) {
@@ -177,13 +211,17 @@ function ReportRow({ r, onOpenProject }) {
 }
 
 function ProjectRow({ c, onOpenProject }) {
+  const status = chainStatusOf(c.evidence)
+  const tone = c.evidence === 'top' ? c.best.grade : c.evidence
   return <tr>
     <td><strong>{c.title}</strong>
       <div><button type="button" className="linkish" onClick={() => onOpenProject(c.project_id)}>{c.project_id} · View provenance</button></div>
     </td>
     <td>{regionName(c.region)}<br/>{c.type}</td>
     <td>{c.house_m != null ? '₱' + c.house_m + 'M' : c.nep_m != null ? '₱' + c.nep_m + 'M (NEP)' : '—'}</td>
-    <td><span style={{ color: gradeColor[c.evidence === 'top' ? c.best.grade : c.evidence] }}>● {chainEvidenceLabels[c.evidence]}</span></td>
+    <td><span className={'fmrdocs-status fmrdocs-status-' + status} style={{ color: gradeColor[tone] }}>
+      ● {statusLabels[status]}{c.evidence === 'top' && c.best?.grade ? ` · ${grades.find(([k]) => k === c.best.grade)?.[1] ?? c.best.grade}` : ''}
+    </span></td>
     <td>{c.reports.length > 0 ? <details><summary>{c.reports.length} report{c.reports.length > 1 ? 's' : ''}{c.shared && ' · Shared match'}</summary>
       {c.reports.map(x => <div key={x.report_id}>
         <strong><PdfPageLink docKey={`fmr-val/${x.path}`} page={1} title={x.title}>{x.title}</PdfPageLink></strong>
@@ -260,7 +298,16 @@ function Dashboard({ data, byId, onOpenProject }) {
     })
   }, [coverage, reports])
   const [view, setView] = useState(() => initialParams.get('view') === 'coverage' ? 'coverage' : 'reports')
-  const [grade, setGrade] = useState(() => initialParams.get('grade') || '')
+  const [status, setStatus] = useState(() => {
+    const s = initialParams.get('status') || ''
+    return ['matched', 'review', 'unmatched'].includes(s) ? s : ''
+  })
+  const [grade, setGrade] = useState(() => {
+    const g = initialParams.get('grade') || ''
+    // Legacy: grade=matched used to mean strong+weak; map onto status.
+    if (g === 'matched') return ''
+    return g
+  })
   const [region, setRegion] = useState(() => initialParams.get('region') || '')
   const [textOnly, setTextOnly] = useState(() => initialParams.get('text') || '')
   const [alloc, setAlloc] = useState(() => {
@@ -276,6 +323,7 @@ function Dashboard({ data, byId, onOpenProject }) {
     const params = new URLSearchParams()
     if (view !== 'reports') params.set('view', view)
     if (region) params.set('region', region)
+    if (status) params.set('status', status)
     if (grade) params.set('grade', grade)
     if (view === 'reports' && textOnly) params.set('text', textOnly)
     if (alloc) params.set('alloc', alloc)
@@ -287,25 +335,44 @@ function Dashboard({ data, byId, onOpenProject }) {
     const qs = params.toString()
     const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash
     window.history.replaceState(null, '', nextUrl)
-  }, [view, region, grade, textOnly, alloc, query, sharedOnly, threshold, scoreFloor, filterLo, filterHi])
+  }, [view, region, status, grade, textOnly, alloc, query, sharedOnly, threshold, scoreFloor, filterLo, filterHi])
 
   const reportMatchesAlloc = (r, key) => !key || (r.match ? matchesAlloc(key, byId.get(r.match.project_id), r.match) : false)
   const chainMatchesAlloc = (c, key) => matchesAlloc(key, byId.get(c.project_id), c)
+  const reportMatchesStatus = (r, key) => !key || reportStatusOf(r.match_grade) === key
+  const chainMatchesStatus = (c, key) => !key || chainStatusOf(c.evidence) === key
+  const reportMatchesGrade = (r, key) => {
+    if (!key) return true
+    if (key === 'matched') return reportStatusOf(r.match_grade) === 'matched'
+    return r.match_grade === key
+  }
+  const chainMatchesGrade = (c, key) => {
+    if (!key) return true
+    if (key === 'matched') return c.supported
+    return c.evidence === key || (c.supported && c.best?.grade === key)
+  }
 
-  const baseReports = useMemo(() => reports.filter(r => (!grade || r.match_grade === grade) &&
+  // Seed status from legacy ?grade=matched links.
+  useEffect(() => {
+    if (initialParams.get('grade') === 'matched' && !status) setStatus('matched')
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const baseReports = useMemo(() => reports.filter(r => reportMatchesStatus(r, status) &&
+    reportMatchesGrade(r, grade) &&
     (!sharedOnly || r.candidates.length > 1) &&
     (!region || r.region_folder === region) &&
     (!textOnly || (textOnly === 'text' ? r.has_text : !r.has_text)) &&
     (!scoreFilterActive || inScoreBand(r.match?.score)) &&
     [r.title, r.ocr_title, r.match?.title, r.path].join(' ').toLowerCase().includes(query.trim().toLowerCase())),
-  [reports, grade, region, textOnly, query, sharedOnly, scoreFilterActive, filterLo, filterHi])
+  [reports, status, grade, region, textOnly, query, sharedOnly, scoreFilterActive, filterLo, filterHi])
 
-  const baseCoverage = useMemo(() => chainEvidence.filter(c => (!grade || c.evidence === grade || (c.supported && c.best?.grade === grade)) &&
+  const baseCoverage = useMemo(() => chainEvidence.filter(c => chainMatchesStatus(c, status) &&
+    chainMatchesGrade(c, grade) &&
     (!sharedOnly || c.shared) &&
     (!region || regionName(c.region) === (byRegion[region]?.region ?? region)) &&
     (!scoreFilterActive || inScoreBand(c.best?.score)) &&
     [c.title, c.project_id, ...c.reports.flatMap(report => [report.title, report.path])].join(' ').toLowerCase().includes(query.trim().toLowerCase())),
-  [chainEvidence, grade, region, byRegion, query, sharedOnly, scoreFilterActive, filterLo, filterHi])
+  [chainEvidence, status, grade, region, byRegion, query, sharedOnly, scoreFilterActive, filterLo, filterHi])
 
   const allocCounts = useMemo(() => {
     const counts = Object.fromEntries(ALLOC_SOURCES.map(([k]) => [k, 0]))
@@ -411,9 +478,17 @@ function Dashboard({ data, byId, onOpenProject }) {
 
   const clearScoreFilter = () => { setFilterMin(''); setFilterMax(''); setPage(1) }
   const clearAllFilters = () => {
-    setGrade(''); setRegion(''); setTextOnly(''); setAlloc(''); setQuery('')
+    setStatus(''); setGrade(''); setRegion(''); setTextOnly(''); setAlloc(''); setQuery('')
     setSharedOnly(false); setMinScore(''); clearScoreFilter()
   }
+  const change = setter => value => { setter(value); setPage(1) }
+  const setMatchStatus = (next) => {
+    change(setStatus)(next)
+    // Drop fine-grained grade when it conflicts with the chosen status bucket.
+    if (next === 'matched' && grade && grade !== 'strong' && grade !== 'weak') change(setGrade)('')
+    if ((next === 'review' || next === 'unmatched') && grade && grade !== next) change(setGrade)('')
+  }
+  const toggleMatchStatus = (next) => setMatchStatus(status === next ? '' : next)
   const activeFilters = [
     threshold !== scoreFloor && {
       key: 'min_score', label: `Candidate cutoff ${threshold}`,
@@ -425,6 +500,7 @@ function Dashboard({ data, byId, onOpenProject }) {
     },
     sharedOnly && { key: 'shared', label: 'Shared matches', clear: () => change(setSharedOnly)(false) },
     region && { key: 'region', label: `Region: ${region}`, clear: () => change(setRegion)('') },
+    status && { key: 'status', label: `Status: ${statusLabels[status]}`, clear: () => change(setStatus)('') },
     grade && { key: 'grade', label: (view === 'coverage' ? chainEvidenceLabels[grade] : null)
       ?? grades.find(([k]) => k === grade)?.[1] ?? grade, clear: () => change(setGrade)('') },
     view === 'reports' && textOnly && { key: 'text', label: textOnly === 'text' ? 'With text layer' : 'Image-only scans', clear: () => change(setTextOnly)('') },
@@ -432,16 +508,41 @@ function Dashboard({ data, byId, onOpenProject }) {
     query.trim() && { key: 'q', label: `Search: “${query.trim()}”`, clear: () => change(setQuery)('') },
   ].filter(Boolean)
 
+  // Status chips count against the current filter scope excluding status.
+  const statusChipCounts = useMemo(() => {
+    if (view === 'reports') {
+      const pool = reports.filter(r => reportMatchesGrade(r, grade) &&
+        (!sharedOnly || r.candidates.length > 1) &&
+        (!region || r.region_folder === region) &&
+        (!textOnly || (textOnly === 'text' ? r.has_text : !r.has_text)) &&
+        (!scoreFilterActive || inScoreBand(r.match?.score)) &&
+        reportMatchesAlloc(r, alloc) &&
+        [r.title, r.ocr_title, r.match?.title, r.path].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+      const counts = { all: pool.length, matched: 0, review: 0, unmatched: 0 }
+      for (const r of pool) counts[reportStatusOf(r.match_grade)]++
+      return counts
+    }
+    const pool = chainEvidence.filter(c => chainMatchesGrade(c, grade) &&
+      (!sharedOnly || c.shared) &&
+      (!region || regionName(c.region) === (byRegion[region]?.region ?? region)) &&
+      (!scoreFilterActive || inScoreBand(c.best?.score)) &&
+      chainMatchesAlloc(c, alloc) &&
+      [c.title, c.project_id, ...c.reports.flatMap(report => [report.title, report.path])].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+    const counts = { all: pool.length, matched: 0, review: 0, unmatched: 0 }
+    for (const c of pool) counts[chainStatusOf(c.evidence)]++
+    return counts
+  }, [view, reports, chainEvidence, grade, sharedOnly, region, textOnly, scoreFilterActive, filterLo, filterHi, alloc, query, byRegion, byId])
+
   const items = view === 'reports' ? matchedReports : matchedCoverage
   const maxPage = Math.max(1, Math.ceil(items.length / 50))
   const current = Math.min(page, maxPage)
   const visible = items.slice((current - 1) * 50, current * 50)
-  const change = setter => value => { setter(value); setPage(1) }
 
   const reportCsv = [['report_id', r => r.id], ['filename_title', r => r.title],
     ['ocr_title', r => r.ocr_title], ['work_type', r => r.work_type],
     ['region_folder', r => r.region_folder], ['province_folder', r => r.province_folder],
     ['pages', r => r.pages], ['has_text', r => r.has_text], ['report_amount_php', r => r.amount], ['length_km', r => r.length_km],
+    ['match_status', r => reportStatusOf(r.match_grade)],
     ['grade', r => r.match_grade], ['matched_project_id', r => r.match?.project_id], ['matched_title', r => r.match?.title],
     ['score', r => r.match?.score], ['amount_agrees', r => r.match?.amount_agrees], ['path', r => r.path],
     ['drive_id', r => r.drive_id],
@@ -454,7 +555,8 @@ function Dashboard({ data, byId, onOpenProject }) {
     ['endpoint_distance_m', r => r.match?.evidence?.endpoint_distance_m],
     ['shared_match', r => r.candidates.length > 1], ['candidate_chain_ids', r => r.candidates.map(c => c.project_id).join(' | ')]]
   const coverageCsv = [['project_id', c => c.project_id], ['title', c => c.title], ['region', c => c.region], ['type', c => c.type],
-    ['house_m', c => c.house_m], ['nep_m', c => c.nep_m], ['supported', c => c.supported], ['evidence', c => c.evidence],
+    ['house_m', c => c.house_m], ['nep_m', c => c.nep_m], ['supported', c => c.supported],
+    ['match_status', c => chainStatusOf(c.evidence)], ['evidence', c => c.evidence],
     ['best_report', c => c.best?.report_id], ['best_report_title', c => c.best?.title], ['best_report_path', c => c.best?.path],
     ['best_drive_url', c => driveFileUrl(c.best?.drive_id)],
     ['best_score', c => c.best?.score], ['best_grade', c => c.best?.grade],
@@ -473,7 +575,7 @@ function Dashboard({ data, byId, onOpenProject }) {
     <section className="panel"><h2>Document source and scope</h2>
       <div className="filters">
         <label className="coverage-filter">Analysis view
-          <select value={view} onChange={e => { setView(e.target.value); setGrade(''); setPage(1) }}>
+          <select value={view} onChange={e => { setView(e.target.value); setStatus(''); setGrade(''); setPage(1) }}>
             <option value="reports">Validation reports</option>
             <option value="coverage">FMR chains</option>
           </select>
@@ -551,34 +653,50 @@ function Dashboard({ data, byId, onOpenProject }) {
         <button type="button" className="linkish" onClick={clearAllFilters}>Reset all</button>
       </div>
     )}
-    <div className="kpirow fmrdocs-kpis">
+    <div className="kpirow fmrdocs-kpis" role="group" aria-label="Match status filters">
       {view === 'reports' ? <>
         <KPI
           label="Validation reports"
-          value={n(liveSummary.reports)}
+          value={n(statusChipCounts.all)}
           accent="var(--nep)"
-          note={`${liveSummary.reports !== summary.reports ? `of ${n(summary.reports)} total · ` : ''}${n(liveSummary.with_text)} text · ${n(liveSummary.image_only)} scans`}
+          active={!status}
+          onClick={() => setMatchStatus('')}
+          note={status
+            ? `${n(items.length)} shown · ${statusLabels[status].toLowerCase()} · click to clear`
+            : `${statusChipCounts.all !== summary.reports ? `of ${n(summary.reports)} total · ` : ''}${n(summary.with_text)} text · ${n(summary.image_only)} scans`}
         />
         <KPI
-          label="Matched to FMR chains"
-          value={pct(liveSummary.strong + liveSummary.weak, liveSummary.reports)}
+          label="Matched"
+          value={n(statusChipCounts.matched)}
           accent="var(--senate)"
           valColor="var(--senate)"
-          bar={<MiniBar parts={{ strong: liveSummary.strong, weak: liveSummary.weak, review: liveSummary.review, unmatched: liveSummary.unmatched }} />}
-          note={`${n(liveSummary.strong)} strong · ${n(liveSummary.weak)} weak`}
+          active={status === 'matched'}
+          onClick={() => toggleMatchStatus('matched')}
+          note={`${pct(statusChipCounts.matched, statusChipCounts.all)} of reports · click to list`}
         />
         <KPI
-          label="Review / unmatched"
-          value={n(liveSummary.review + liveSummary.unmatched)}
-          accent={liveSummary.unmatched ? 'var(--cut)' : 'var(--house)'}
-          valColor={liveSummary.review + liveSummary.unmatched ? 'var(--house)' : 'var(--text)'}
-          note={`${n(liveSummary.review)} needs review · ${n(liveSummary.unmatched)} unmatched`}
+          label="Needs review"
+          value={n(statusChipCounts.review)}
+          accent="var(--house)"
+          valColor={statusChipCounts.review ? 'var(--house)' : 'var(--text)'}
+          active={status === 'review'}
+          onClick={() => toggleMatchStatus('review')}
+          note="Top candidate below attribution threshold · click to list"
+        />
+        <KPI
+          label="Not matched"
+          value={n(statusChipCounts.unmatched)}
+          accent={statusChipCounts.unmatched ? 'var(--cut)' : 'var(--line)'}
+          valColor={statusChipCounts.unmatched ? 'var(--cut)' : 'var(--text)'}
+          active={status === 'unmatched'}
+          onClick={() => toggleMatchStatus('unmatched')}
+          note="No qualifying FMR chain candidate · click to list"
         />
         <KPI
           label={`Linked budget (${budgetBasisLabel})`}
           value={shortMoney(liveSummary.linkedBudget)}
           accent="var(--da)"
-          note={`across ${n(liveSummary.linkedChains)} distinct matched chains`}
+          note={`across ${n(liveSummary.linkedChains)} distinct matched chains in list`}
         />
         <KPI
           label="Report cost agreement"
@@ -586,35 +704,42 @@ function Dashboard({ data, byId, onOpenProject }) {
           accent="var(--reinstated)"
           note={liveSummary.checkedAmount
             ? `${n(liveSummary.agree)} agree · ${n(liveSummary.differ)} differ`
-            : 'no extracted costs in scope'}
+            : 'no extracted costs in list'}
         />
       </> : <>
         <KPI
           label="FMR chains"
-          value={n(liveSummary.chains)}
+          value={n(statusChipCounts.all)}
           accent="var(--nep)"
-          note={`${liveSummary.chains !== summary.chains ? `of ${n(summary.chains)} total · ` : ''}${n(liveSummary.nepFunded)} NEP · ${n(liveSummary.hgabFunded)} HGAB · ${n(liveSummary.senateFunded)} Senate`}
+          active={!status}
+          onClick={() => setMatchStatus('')}
+          note={`${statusChipCounts.all !== summary.chains ? `of ${n(summary.chains)} total · ` : ''}${n(liveSummary.nepFunded)} NEP · ${n(liveSummary.hgabFunded)} HGAB · ${n(liveSummary.senateFunded)} Senate in list`}
         />
         <KPI
-          label="Chains with a top match"
-          value={pct(liveSummary.supported_chains, liveSummary.chains)}
+          label="Matched"
+          value={n(statusChipCounts.matched)}
           accent="var(--senate)"
           valColor="var(--senate)"
-          bar={<MiniBar parts={{ strong: liveSummary.strongChains, weak: liveSummary.weakChains,
-            review: liveSummary.reviewChains, unmatched: liveSummary.unmatchedChains }} />}
-          note={`${n(liveSummary.supported_chains)} covered (${n(liveSummary.strongChains)} strong · ${n(liveSummary.weakChains)} weak)`}
+          active={status === 'matched'}
+          onClick={() => toggleMatchStatus('matched')}
+          note={`${pct(statusChipCounts.matched, statusChipCounts.all)} covered · click to list`}
         />
         <KPI
-          label="Candidates for review"
-          value={n(liveSummary.reviewChains)}
+          label="Needs review"
+          value={n(statusChipCounts.review)}
           accent="var(--house)"
+          active={status === 'review'}
+          onClick={() => toggleMatchStatus('review')}
+          note="Candidate present, not attributed · click to list"
         />
         <KPI
-          label="No candidate"
-          value={n(liveSummary.unmatchedChains)}
+          label="Not matched"
+          value={n(statusChipCounts.unmatched)}
           accent="var(--cut)"
-          valColor={liveSummary.unmatchedChains ? 'var(--cut)' : 'var(--text)'}
-          note={`${shortMoney(liveSummary.unmatchedBudget)} with no candidate`}
+          valColor={statusChipCounts.unmatched ? 'var(--cut)' : 'var(--text)'}
+          active={status === 'unmatched'}
+          onClick={() => toggleMatchStatus('unmatched')}
+          note={`${shortMoney(liveSummary.unmatchedBudget)} with no candidate in list`}
         />
         <KPI
           label={`Filtered budget (${budgetBasisLabel})`}
@@ -628,28 +753,38 @@ function Dashboard({ data, byId, onOpenProject }) {
           accent="var(--reinstated)"
           note={liveSummary.supported_chains
             ? `avg ${(liveSummary.attributedReports / liveSummary.supported_chains).toFixed(1)} reports per covered chain`
-            : 'no covered chains in scope'}
+            : 'no covered chains in list'}
         />
       </>}
     </div>
-    <section className="panel" id="fmrdocs-records"><h2>Cross-check records</h2>
+    <section className="panel" id="fmrdocs-records"><h2>Validation report list</h2>
+      <p className="coverage-note">{view === 'reports'
+        ? 'Browse every validation report and filter by match status: matched to an FMR chain, needs review, or not matched.'
+        : 'Browse every FMR budget chain and filter by whether a validation report was attributed, needs review, or is missing.'}</p>
+      <MatchStatusChips
+        view={view}
+        status={status}
+        onChange={(value) => setMatchStatus(value && value === status ? '' : value)}
+        counts={statusChipCounts}
+      />
       <div className="filters coverage-controls">
         <label><input type="checkbox" checked={sharedOnly} onChange={e => change(setSharedOnly)(e.target.checked)}/> Shared matches only</label>
         <input type="search" aria-label="Search records" placeholder="Title, ID, path, candidate…" value={query}
           onChange={e => change(setQuery)(e.target.value)}/>
       </div>
       <div className="coverage-toolbar">
-        <span role="status">{n(items.length)} {view === 'reports' ? 'reports' : 'chains'} · page {current} of {maxPage}</span>
+        <span role="status">{n(items.length)} {view === 'reports' ? 'reports' : 'chains'}
+          {status ? ` · ${statusLabels[status].toLowerCase()}` : ''} · page {current} of {maxPage}</span>
         <button className="chip" onClick={() => download('fmr-docs-' + view + '.csv', csv(items, view === 'reports' ? reportCsv : coverageCsv))}>Export filtered CSV</button>
       </div>
       <div className="tablewrap coverage-record-table">
         {view === 'reports' ? <table><thead><tr>
           <th scope="col">Report (filename title)</th><th scope="col">Region</th><th scope="col">Pages</th>
-          <th scope="col">Reported cost</th><th scope="col">Length (km)</th><th scope="col">Best match</th><th scope="col">Other candidates</th><th scope="col">Drive last modified</th>
+          <th scope="col">Reported cost</th><th scope="col">Length (km)</th><th scope="col">Match status</th><th scope="col">Other candidates</th><th scope="col">Drive last modified</th>
         </tr></thead><tbody>{visible.map(r => <ReportRow key={r.id} r={r} onOpenProject={onOpenProject}/>)}</tbody></table>
         : <table><thead><tr>
           <th scope="col">FMR chain</th><th scope="col">Region / type</th><th scope="col">Amount</th>
-          <th scope="col">Evidence</th><th scope="col">Validation reports</th>
+          <th scope="col">Match status</th><th scope="col">Validation reports</th>
         </tr></thead><tbody>{visible.map(c => <ProjectRow key={c.project_id} c={c} onOpenProject={onOpenProject}/>)}</tbody></table>}
       </div>
       {!items.length && <p>No records match the selected filters.</p>}
@@ -676,7 +811,7 @@ function App() {
   const [error, setError] = useState('')
   const ledger = useLedger()
   const projects = useMemo(
-    () => (ledger ? attachSecondReading(ledger, { includeOrphans: false }) : []),
+    () => fmrChains(ledger),
     [ledger],
   )
   const [selection, setSelection] = useState(null)

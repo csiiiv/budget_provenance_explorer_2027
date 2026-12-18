@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from budget_overview_evidence import (
-    DpwhEvidence, dpwh_breakdown, dpwh_document_coverage,
+    dpwh_inventory_assessment,
     fmr_inventory_assessment, hfep_combined_flags, hfep_combined_records,
     hfep_funding_types, hfep_inventory_coverage,
     inventory_coverage, nia_inventory_assessment,
@@ -67,8 +67,7 @@ def main():
         overview[program] = summarize(rows)
         if overview[program]["totals"]["senate"]["amount"] != CONTROLS[program]:
             raise ValueError(f"Senate amount for {program} differs from the verified control")
-    overview["dpwh"]["flags"] = dpwh_breakdown(by_program["dpwh"], STAGES, DpwhEvidence(ROOT))
-    overview["dpwh"]["documentCoverage"] = dpwh_document_coverage(ROOT)
+    overview["dpwh"].update(dpwh_inventory_assessment(ROOT, by_program["dpwh"], STAGES))
     overview["fmr"].update(fmr_inventory_assessment(ROOT, STAGES))
     overview["nia"].update(nia_inventory_assessment(ROOT, by_program["nia"]))
     overview["hfep"]["fundingTypes"] = hfep_funding_types(by_program["hfep"], STAGES)

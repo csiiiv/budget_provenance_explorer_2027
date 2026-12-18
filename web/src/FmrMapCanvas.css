@@ -7,7 +7,7 @@
   margin: 0;
   padding: 10px 12px;
 }
-.fmr-map-controls .chips { flex-wrap: nowrap; }
+.fmr-map-controls .chips { flex-wrap: wrap; }
 .fmr-map-controls .coverage-note { flex-basis: 100%; margin: 0; }
 .fmr-map-controls .fmr-stage-dot {
   display: inline-block;
@@ -26,4 +26,4 @@
   max-width: calc(100% - 20px);
   background: var(--panel);
 }
-.nia-map-page .fmr-map-controls .coverage-note { display: none; }
+.nia-map-page .fmr-map-controls .coverage-note { font-size: 12px; color: var(--dim); }

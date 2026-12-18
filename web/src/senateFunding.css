@@ -1,0 +1,25 @@
+.funding-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 12px;
+}
+.funding-choices button {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--dim);
+  background: var(--panel);
+  padding: 14px;
+  cursor: pointer;
+}
+.funding-choices button:hover,
+.funding-choices button[aria-pressed="true"] {
+  background: var(--panel2);
+  color: var(--text);
+  border-color: var(--nep);
+}
+.funding-choices strong { font-size: 16px; }
+.funding-choices span { font-variant-numeric: tabular-nums; }

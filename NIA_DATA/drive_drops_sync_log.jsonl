@@ -1,0 +1,9 @@
+{"drop": "nia_pow_for_review", "action": "manifest", "ts": "2026-12-12T02:13:50Z", "drive_files": 2180}
+{"drop": "nia_pow_for_review", "action": "folders", "ts": "2026-12-12T02:14:56Z", "drive_folders": 962}
+{"drop": "nia_pow_for_review", "action": "reconcile", "ts": "2026-12-12T02:14:57Z", "drive_files": 2180, "local_files": 2241, "identical": 1918, "size_differs": 6, "drive_only": 232, "local_only": 293, "renamed": 23, "fuzzy": 1}
+{"drop": "nia_pow_for_review", "action": "download", "ts": "2026-12-12T02:15:53Z", "fetched": 262, "skipped": 1918, "fetched_bytes": 928191656}
+{"drop": "nia_pbc_requirements", "action": "manifest", "ts": "2026-12-12T02:24:06Z", "drive_files": 2055}
+{"drop": "nia_pbc_requirements", "action": "reconcile", "ts": "2026-12-12T02:24:10Z", "drive_files": 2055, "local_files": 2055, "identical": 2053, "size_differs": 0, "drive_only": 0, "local_only": 0, "renamed": 1, "fuzzy": 1}
+{"drop": "nia_pow_for_review", "action": "reconcile", "ts": "2026-12-12T02:24:13Z", "drive_files": 2180, "local_files": 2497, "identical": 2180, "size_differs": 0, "drive_only": 0, "local_only": 317, "renamed": 0, "fuzzy": 0}
+{"drop": "nia_pow_for_review", "action": "manifest", "ts": "2026-12-12T06:23:06Z", "drive_files": 2180}
+{"drop": "nia_pow_for_review", "action": "reconcile", "ts": "2026-12-12T06:23:06Z", "drive_files": 2180, "local_files": 2497, "identical": 2180, "size_differs": 0, "drive_only": 0, "local_only": 317, "renamed": 0, "fuzzy": 0}

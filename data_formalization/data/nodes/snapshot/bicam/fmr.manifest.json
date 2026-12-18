@@ -1,0 +1,16 @@
+{
+ "node": "snapshot/bicam/fmr",
+ "type": "snapshot",
+ "path": "BICAM/FMR/data/derived/bicam_fmr.json",
+ "content_sha256": "8c752c10145bcf73c690a5323a1c743d124892ba98655d0cb3899c80d381b67a",
+ "built_by": "BICAM/FMR/scripts/build_bicam_fmr_snapshot.py",
+ "inputs": [
+  "source/bicam/fmr_xlsx",
+  "source/bicam/fmr_pdf"
+ ],
+ "registered": "2026-12-18T01:48:05",
+ "meta": {
+  "label": "BICAM FMR annex snapshot (1,417 lines, controls validated)",
+  "program": "fmr"
+ }
+}

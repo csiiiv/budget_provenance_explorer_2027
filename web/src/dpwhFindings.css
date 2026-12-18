@@ -19,6 +19,14 @@
 
 .pap-explore-cell{display:block;margin:6px 0 0 auto;padding:4px 7px;font-size:.72rem;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:5px;cursor:pointer}
 .pap-explore-cell:hover,.pap-explore-cell:focus-visible{border-color:var(--nep);color:var(--nep)}
+/* Second-reading documents page: per-document evidence rows and folder sources. */
+.pap-record-docs small.oo-doc-found{color:#a16207}.pap-record-docs small.oo-doc-missing{color:#dc2626}
+.srd-oo-sources{color:var(--dim)}.srd-document-evidence small{display:block;margin:2px 0}
+.pap-findings .kpirow{margin:12px 0}
+#srd-records .pap-record-exports{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+#srd-records .pap-record-exports small{flex-basis:100%;color:var(--dim);font-size:12px}
+#srd-records .pap-record-exports .pap-record-export-primary:not(:disabled){background:var(--nep);border-color:var(--nep);color:#10151c;font-weight:600}
+@media(max-width:760px){#srd-records .pap-record-exports{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#srd-records .pap-record-exports button{width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}}
 .pap-findings{min-width:0}main:has(.pap-findings){grid-template-columns:minmax(0,1fr)}
 .pap-record-dialog{padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);width:min(1200px,96vw);max-width:96vw;max-height:90vh;max-height:90dvh;overflow:auto}
 .pap-record-dialog::backdrop{background:#000b}.pap-record-inner{padding:16px}

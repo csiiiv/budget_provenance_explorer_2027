@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "note": "Bucket B exemptions: workbook hyperlink is wrong/mismatched, but the correct report is already in the retained drop (fmr-docs title comparison). These count as supported in funded_support_coverage (verdict=wrong_link_drop_twin). Remaining weak/wrong links without a drop twin stay in funded_support_issues.",
+ "summary": {
+  "exemptions": 3,
+  "B_wrong_link_right_report_in_drop": 3,
+  "amount_m_B": 70.625
+ },
+ "exemptions": [
+  {
+   "bucket": "B_wrong_link_right_report_in_drop",
+   "row": 447,
+   "code": "R3-094",
+   "region_code": "R3",
+   "tag": "HOR",
+   "amount_m": 20.625,
+   "title": "Construction of Brgy. Balingog East FMR, Brgy. Balingog East, Guimba, Nueva Ecija",
+   "workbook_verdict": "wrong_link_drop_twin",
+   "workbook_url": "https://drive.google.com/file/d/1wz9ZiNQgbwy13mnykMf5CwvbpFcE7RiA/view?usp=sharing",
+   "workbook_linked_filename": "Region III_Construction of Brgy. Balingog West to Brgy. Canarem FMR, Brgy. Balingog West, Guimba, Nueva Ecija.pdf (similarity 0.50); drop twin vr:aa10b19ccd",
+   "chain_id": "nep_fmr:p19:r9",
+   "chain_supported": true,
+   "right_report_id": "vr:aa10b19ccd",
+   "right_report_path": "R3/59. CONSTRUCTION OF BRGY. BALINGOG EAST FMR, BRGY. BALINGOG EAST GUIMBA NUEVA ECIJA.pdf",
+   "note": "Workbook hyperlink points at a differently-named/wrong file, but fmr-docs title comparison already matched the correct drop report"
+  },
+  {
+   "bucket": "B_wrong_link_right_report_in_drop",
+   "row": 1280,
+   "code": "R11-004",
+   "region_code": "R11",
+   "tag": "HOR",
+   "amount_m": 30.0,
+   "title": "Construction of Brgy. Cabayangan FMR, Brgy. Cabayangan, Braulio E. Dujali, Davao del Norte",
+   "workbook_verdict": "wrong_link_drop_twin",
+   "workbook_url": "https://drive.google.com/file/d/12E_q4uwJBM_LyaI5rADN2afXW4_-H4mw/view?usp=drive_link",
+   "workbook_linked_filename": "Construction of Brgy. Naga FMR, Brgy. Naga, Laak, Davao de Oro.pdf (similarity 0.09); drop twin vr:f843b26b6f",
+   "chain_id": "ib:p720:r15",
+   "chain_supported": true,
+   "right_report_id": "vr:f843b26b6f",
+   "right_report_path": "R11/Construction of Brgy. Cabayangan FMR, Brgy. Cabayangan, Braulio E. Dujali, Davao del Norte.pdf",
+   "note": "Workbook hyperlink points at a differently-named/wrong file, but fmr-docs title comparison already matched the correct drop report"
+  },
+  {
+   "bucket": "B_wrong_link_right_report_in_drop",
+   "row": 1402,
+   "code": "R13-046",
+   "region_code": "R13",
+   "tag": "HOR",
+   "amount_m": 20.0,
+   "title": "Construction of Brgy. Cagtinae FMR Phase II, Brgy. Cagtinae, Malimono, Surigao del Norte",
+   "workbook_verdict": "wrong_link_drop_twin",
+   "workbook_url": "https://drive.google.com/file/d/1J90B5LTb08ys-C0uKWhFAP_KZR5M8R9v/view?usp=drive_link",
+   "workbook_linked_filename": "Construction of Brgy. Cambuayon FMR, Brgy. Cambuayon, Bacuag, Surigao del Norte.pdf (similarity 0.43); drop twin vr:47ed1c82ed",
+   "chain_id": "ib:p726:r5",
+   "chain_supported": true,
+   "right_report_id": "vr:47ed1c82ed",
+   "right_report_path": "R13/Surigao del Norte/Construction of Brgy. Cagtinae FMR Phase II, Brgy. Cagtinae, Malimono, Surigao del Norte.pdf",
+   "note": "Workbook hyperlink points at a differently-named/wrong file, but fmr-docs title comparison already matched the correct drop report"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FmrMapCanvas, STAGE_COLORS, STAGE_LABELS, STAGE_ORDER, REVISION_MIN_METERS, metersBetween, bearingOf } from './FmrMapCanvas.jsx'
-import { stageCoordinatePoints, isZeroFunded } from './fmrCoordinateCoverage.mjs'
+import { stageCoordinatePoints, projectSegments } from './fmrCoordinateCoverage.mjs'
 import Detail from './Detail.jsx'
 import { GoogleMapsLink, formatMapPoint } from './NiaCoordinateMap.jsx'
 import { useLedger } from './lib.jsx'
-import { attachSecondReading } from './fmrSecondReading.mjs'
+import { fmrChains } from './fmrBicam.mjs'
 import './styles.css'
 import './niaSection.css'
 import './NiaCoordinateMap.css'
@@ -15,42 +15,39 @@ import { PageHeader } from './SiteHeader.jsx'
 function FmrMapPage() {
   const data = useLedger()
   const projects = useMemo(
-    () => (data ? attachSecondReading(data, { includeOrphans: false }) : []),
+    () => fmrChains(data, true),
     [data],
   )
   const [selection, setSelection] = useState(null)
   const [activeStages, setActiveStages] = useState(() => new Set(STAGE_ORDER))
+  const [showSegments, setShowSegments] = useState(true)
   const [showArrows, setShowArrows] = useState(true)
 
   const onSelectProject = useCallback((point) => {
-    setSelection((current) => ({
+    setSelection({
       id: point.projectId,
-      stage: current?.id === point.projectId ? current.stage : (point.stage || 'senate'),
+      stage: point.stage || 'senate',
       point,
-    }))
+    })
   }, [])
 
   const byId = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects])
 
   // Stage-tagged endpoint points + revision arrows (only where a role's
   // location actually moved >= REVISION_MIN_METERS between stages).
-  // Zero-funded chains (Senate cuts without a restatement, NEP/DA rows that
-  // never reached funding) are skipped: nothing was ultimately funded.
-  const { points, arrows, projectCount, revisionCount, hiddenZeroFunded } = useMemo(() => {
+  const { points, segments, arrows } = useMemo(() => {
     const pts = []
+    const segments = []
     const arcs = []
-    let count = 0
-    let hidden = 0
     for (const project of projects) {
       const stagePoints = stageCoordinatePoints(project)
-      if (!stagePoints.length) continue
-      if (isZeroFunded(project)) { hidden++; continue }
-      count++
       pts.push(...stagePoints)
+      segments.push(...projectSegments(stagePoints))
       // Build revision arcs per role: consecutive stage points for the same
       // role whose coordinates differ by more than the threshold.
       const byRole = new Map()
       for (const point of stagePoints) {
+        if (!point.moved) continue
         if (!byRole.has(point.role)) byRole.set(point.role, [])
         byRole.get(point.role).push(point)
       }
@@ -72,15 +69,20 @@ function FmrMapPage() {
         }
       }
     }
-    return { points: pts, arrows: arcs, projectCount: count, revisionCount: arcs.length, hiddenZeroFunded: hidden }
+    return { points: pts, segments, arrows: arcs }
   }, [projects])
 
+  const visible = points.filter(point => activeStages.has(point.stage))
+  const projectCount = new Set(visible.map(point => point.projectId)).size
+  const revisionCount = arrows.filter(a => activeStages.has(a.fromStage) && activeStages.has(a.toStage)).length
+
   const toggleStage = (stage) => {
+    setSelection(null)
     setActiveStages((current) => {
       const next = new Set(current)
       if (next.has(stage)) next.delete(stage)
       else next.add(stage)
-      return next
+      return next.size ? next : current
     })
   }
 
@@ -90,9 +92,8 @@ function FmrMapPage() {
     <PageHeader program="fmr" section="map"
       title="FMR Project Map — FY 2027"
       sub={points.length > 0 && <span>
-        {projectCount.toLocaleString()} funded projects · {points.length.toLocaleString()} endpoint points ·{' '}
+        {projectCount.toLocaleString()} funded projects · {visible.length.toLocaleString()} endpoints ·{' '}
         {revisionCount.toLocaleString()} revisions ≥{REVISION_MIN_METERS} m
-        {hiddenZeroFunded > 0 && <> · {hiddenZeroFunded.toLocaleString()} zero-funded chains hidden (Senate cuts / unfunded drafts)</>}
       </span>} />
     <main className="nia-map-page">
       {!data ? <p role="status">Loading FMR records…</p>
@@ -106,18 +107,20 @@ function FmrMapPage() {
                 {STAGE_LABELS[stage]}
               </button>)}
             </div>
+            <button type="button" className="chip" aria-pressed={showSegments}
+              title="Straight lines connect each stage’s start and end points. Actual road routes may differ."
+              onClick={() => setShowSegments((v) => !v)}>
+              {showSegments ? 'Hide' : 'Show'} road segments
+            </button>
             <button type="button" className="chip" aria-pressed={showArrows}
               onClick={() => setShowArrows((v) => !v)}>
               {showArrows ? 'Hide' : 'Show'} revision paths
             </button>
             <span className="coverage-note">
-              Dots are colored by the stage that printed the coordinates. Dashed arrows connect
-              endpoints that moved ≥{REVISION_MIN_METERS} m between stages; small translucent dots
-              were never revised. Zero-funded chains (cut to ₱0 by the Senate with no paired
-              insertion, or drafts that never reached funding) are not shown.
+              Each stage shows its funded projects. Red rings flag points outside Philippine screening bounds.
             </span>
           </div>
-          <FmrMapCanvas points={points} arrows={arrows}
+          <FmrMapCanvas points={points} segments={segments} showSegments={showSegments} arrows={arrows}
             visibleStages={[...activeStages]} showArrows={showArrows}
             onSelectProject={onSelectProject} />
         </>

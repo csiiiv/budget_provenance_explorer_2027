@@ -1,0 +1,126 @@
+.change-summary .change-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.change-summary .change-toolbar h2 { margin: 0; }
+.change-summary .kpirow.summary-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.change-summary .summary-table td.num { white-space: nowrap; }
+.change-summary .summary-rule { font-weight: normal; margin-top: 4px; }
+
+.change-summary .allocation-table { margin-top: 14px; }
+.change-summary .allocation-table thead th { position: static; }
+.change-summary .allocation-table th[scope="colgroup"] {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text);
+  background: var(--panel2);
+}
+.change-summary .allocation-table th[scope="colgroup"],
+.change-summary .allocation-table .allocation-house,
+.change-summary .allocation-table tr > :last-child:not(.allocation-senate) {
+  border-left: 1px solid var(--line);
+}
+.change-summary .allocation-table tr > th:first-child:not(.allocation-house) {
+  position: sticky;
+  left: 0;
+  top: auto;
+  min-width: 9rem;
+  max-width: 13rem;
+  color: var(--text);
+}
+.change-summary .allocation-table th.allocation-house { color: var(--house); }
+.change-summary .allocation-table th.allocation-senate { color: var(--senate); }
+.change-summary .allocation-table td { vertical-align: middle; }
+.change-summary .allocation-table tbody tr:hover > * { background: var(--panel2); }
+.allocation-chart {
+  margin: 18px 0 24px;
+  font-variant-numeric: tabular-nums;
+  --chart-cols: minmax(9rem, 17%) 3rem minmax(0, 1fr) 5.5rem 6rem;
+}
+.series-dpwh { background: #729ff5; }
+.series-FMR { background: #f4b859; }
+.series-nia { background: #3ac9ae; }
+.chart-controls, .chart-controls [role="group"], .chart-controls button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chart-controls { gap: 14px; }
+.chart-programs { margin-right: auto; }
+.chart-controls label, .allocation-chart figcaption { font-size: 13px; color: var(--dim); }
+.allocation-chart figcaption { margin: 10px 0 16px; }
+.chart-controls button {
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+.chart-controls button:hover, .chart-controls button[aria-pressed="true"] {
+  background: var(--panel2);
+  border-color: var(--nep);
+}
+.chart-controls i { width: 11px; height: 11px; border-radius: 2px; }
+.chart-grid {
+  display: grid;
+  grid-template-columns: var(--chart-cols);
+  gap: 3px 10px;
+  align-items: center;
+  text-align: right;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.chart-axis, .chart-stage { color: var(--dim); font-size: 12px; }
+.chart-axis > div { position: relative; height: 1.5em; }
+.chart-axis > div span { position: absolute; transform: translateX(-50%); }
+.chart-axis > div span:first-child { left: 0; transform: none; }
+.chart-axis > div span:nth-child(2) { left: 25%; }
+.chart-axis > div span:nth-child(3) { left: 50%; }
+.chart-axis > div span:nth-child(4) { left: 75%; }
+.chart-axis > div span:last-child { right: 0; transform: none; }
+.chart-axis > span:first-child, .chart-pair strong { text-align: left; }
+.chart-pair { border-top: 1px solid var(--line); }
+.chart-pair strong { grid-area: 1 / 1 / 3 / 2; font-weight: 550; }
+.chart-delta { grid-area: 1 / 5 / 3 / 6; font-weight: 600; }
+.chart-track {
+  display: flex;
+  height: 13px;
+  position: relative;
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100% var(--panel2);
+}
+.chart-segment { display: block; flex: none; }
+.chart-segment:hover, .chart-segment:focus-visible { outline: 2px solid var(--text); }
+.chart-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(75vw, 420px);
+  padding: 7px 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .allocation-chart { --chart-cols: 2.7rem minmax(0, 1fr) 5rem; }
+  .chart-axis { display: none; }
+  .chart-pair strong { grid-area: 1 / 1 / 2 / 3; }
+  .chart-delta { grid-area: 1 / 3 / 2 / 4; }
+  .chart-grid { column-gap: 6px; }
+  .chart-controls button { padding: 5px 7px; }
+}
+.removal-review { margin-top: 16px; line-height: 1.55; }
+.removal-review summary { cursor: pointer; color: var(--nep); font-weight: 600; }

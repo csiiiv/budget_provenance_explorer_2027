@@ -12,8 +12,10 @@ TOOLS = {
     'nia-provenance.html': 'NIA Provenance Explorer',
     'nia-summary.html': 'NIA Budget Change Summary',
     'nia-titles.html': 'NIA Title Comparison',
+    'nia-files.html': 'NIA File Explorer',
     'nia-documents.html': 'NIA Document Coverage Analysis',
     'nia-second-reading-documents.html': 'NIA Second Reading Document Coverage',
+    'nia-second-reading-attachments.html': 'NIA Second Reading Annex Attachments',
     'nia-coordinates.html': 'NIA Coordinate Coverage Analysis',
     'nia_map.html': 'NIA Project Map',
 }
@@ -74,6 +76,12 @@ with TemporaryDirectory() as tmp:
             response = page.request.get(source.evaluate('(link) => link.href'))
             assert response.ok and response.body().startswith(b'%PDF-')
 
+            page.goto(base + 'nia-files.html?q=NVBIS+5.5M')
+            expect(page.locator('.nf-row')).to_have_count(1)
+            page.locator('.nf-path').click()
+            expect(page.get_by_role('link', name='Open folder in Drive')).to_have_attribute(
+                'href', 'https://drive.google.com/drive/u/0/folders/1DpaiQvxiGhlwOZh2d82FCK9QLTebifUJ')
+
             # Second-reading document coverage transfers POW/picture flags onto
             # funded Annex A-4 rows and reconciles to the printed Senate total.
             page.goto(base + 'nia-second-reading-documents.html')
@@ -81,8 +89,10 @@ with TemporaryDirectory() as tmp:
                 'NIA Second Reading Document Coverage', timeout=30000)
             expect(page.locator('.kpi').filter(has_text='Funded Annex A-4 rows')
                    .locator('.val')).to_have_text('797', timeout=30000)
-            expect(page.locator('.kpi').filter(has_text='Matching queue')
-                   .locator('.val')).to_have_text('16')
+            expect(page.locator('.kpi').filter(has_text='Unlinked A-4 row')
+                   .locator('.val')).to_have_text('12')
+            expect(page.locator('.kpi').filter(has_text='No hearing workbook')
+                   .locator('.val')).to_have_text('4')
             expect(page.get_by_role('button', name='Export filtered CSV')).to_be_visible()
 
             page.goto(base + 'nia.html')
@@ -97,4 +107,4 @@ with TemporaryDirectory() as tmp:
             assert not errors, errors
             browser.close()
         server.shutdown()
-print('NIA hub, seven tool routes, budget change summary, return navigation, mobile layout and legacy search link passed')
+print('NIA hub, tool routes, budget change summary, return navigation, mobile layout and legacy search link passed')

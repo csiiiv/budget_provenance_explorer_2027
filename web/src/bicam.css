@@ -1,0 +1,705 @@
+.bicam main {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  width: 100%;
+}
+
+.bicam .panel {
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.bicam .panel h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.bicam .bicam-heading h2 { margin: 0; }
+
+.bicam .summary-lead code {
+  font-family: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92em;
+  color: var(--text);
+}
+
+.bicam .bicam-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.bicam .bicam-updated {
+  margin: 0;
+  color: var(--dim);
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bicam .update-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--senate);
+  flex: 0 0 auto;
+}
+
+.bicam .update-dot.pulse {
+  background: var(--nep);
+  box-shadow: 0 0 0 0 rgba(79, 143, 247, 0.55);
+  animation: bicam-pulse 1s ease-out infinite;
+}
+
+@keyframes bicam-pulse {
+  70% { box-shadow: 0 0 0 6px rgba(79, 143, 247, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 143, 247, 0); }
+}
+
+.bicam .update-exact { color: var(--faint); }
+.bicam .update-error { color: var(--cut); }
+
+.bicam .summary-lead {
+  margin: 0 0 14px;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.bicam .summary-lead a { color: var(--nep); }
+
+.bicam .kpirow {
+  margin-bottom: 16px;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.bicam .kpi {
+  padding: 14px 16px;
+}
+
+.bicam .kpi .lab {
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.bicam .kpi .val {
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  margin-top: 6px;
+  line-height: 1.15;
+}
+
+.bicam .kpi .val.amount {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bicam .kpi .val.up { color: var(--raised); }
+.bicam .kpi .val.down { color: var(--cut); }
+.bicam .kpi .val.flat { color: var(--faint); }
+
+.bicam .kpi .count-line {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bicam .kpi .note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.bicam .kpi-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bicam .kpi-button:hover {
+  border-color: var(--dim);
+}
+
+.bicam .kpi-button.active {
+  border-color: #5b83b6;
+  box-shadow: 0 0 0 2px rgba(110, 168, 254, 0.22);
+}
+
+.bicam .kpi-button.kpi-alert.active {
+  border-color: var(--cut);
+  box-shadow: 0 0 0 2px rgba(224, 82, 82, 0.2);
+}
+
+.bicam .kpi-button:focus-visible {
+  outline: 2px solid #8cbbff;
+  outline-offset: 2px;
+}
+
+.bicam .kpirow.headline {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.bicam .kpi-bicam {
+  border-color: #8a6d1d;
+  background: rgba(245, 166, 35, 0.08);
+}
+
+.bicam .kpi-alert-static {
+  border-color: rgba(224, 82, 82, 0.45);
+  background: rgba(224, 82, 82, 0.08);
+}
+
+.bicam .dept-table {
+  max-height: min(70vh, 720px);
+  --tree-head-h: 2.4rem;
+  --tree-sticky-h: 2.55rem;
+  /* hard opaque fills — never rgba, or scrolling rows show through */
+  --tree-sticky-bg: #161b23;
+  --tree-sticky-bg-2: #1c232e;
+  --tree-sticky-bg-hit: #1a2940;
+}
+
+/* separate collapse so sticky ancestor rows work reliably while scrolling */
+.bicam table.dept-tree {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.bicam table.dept-tree thead th {
+  z-index: 8;
+  background-color: var(--tree-sticky-bg-2);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.bicam table.dept-tree .tree-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/*
+ * Sticky ancestors use hard opaque fills (never rgba) plus a short opaque
+ * skirt so scrolled children cannot show through or peek between bands.
+ */
+.bicam table.dept-tree tr.tree-volume > td,
+.bicam table.dept-tree tr.tree-parent > td {
+  position: sticky;
+  background-color: var(--tree-sticky-bg) !important;
+  background-image: none !important;
+  box-shadow:
+    -1px 0 0 var(--tree-sticky-bg),
+    1px 0 0 var(--tree-sticky-bg),
+    0 1px 0 var(--line),
+    0 12px 0 0 var(--tree-sticky-bg);
+}
+
+.bicam table.dept-tree tr.tree-volume > td {
+  top: var(--tree-head-h);
+  z-index: 7;
+  background-color: var(--tree-sticky-bg-2) !important;
+  box-shadow:
+    -1px 0 0 var(--tree-sticky-bg-2),
+    1px 0 0 var(--tree-sticky-bg-2),
+    0 1px 0 var(--line),
+    0 12px 0 0 var(--tree-sticky-bg-2);
+}
+
+.bicam table.dept-tree tr.tree-dept.tree-parent > td {
+  top: calc(var(--tree-head-h) + var(--tree-sticky-h));
+  z-index: 6;
+}
+
+.bicam table.dept-tree tr.tree-parent.tree-depth-2 > td {
+  top: calc(var(--tree-head-h) + (2 * var(--tree-sticky-h)));
+  z-index: 5;
+}
+
+.bicam table.dept-tree tr.tree-parent.tree-depth-3 > td {
+  top: calc(var(--tree-head-h) + (3 * var(--tree-sticky-h)));
+  z-index: 4;
+}
+
+.bicam table.dept-tree tr.tree-parent.tree-depth-4 > td {
+  top: calc(var(--tree-head-h) + (4 * var(--tree-sticky-h)));
+  z-index: 3;
+}
+
+.bicam table.dept-tree tr.tree-parent.tree-depth-5 > td {
+  top: calc(var(--tree-head-h) + (5 * var(--tree-sticky-h)));
+  z-index: 2;
+}
+
+.bicam table.dept-tree tr.tree-match.tree-parent > td,
+.bicam table.dept-tree tr.tree-match.tree-volume > td {
+  background-color: var(--tree-sticky-bg-hit) !important;
+  box-shadow:
+    -1px 0 0 var(--tree-sticky-bg-hit),
+    1px 0 0 var(--tree-sticky-bg-hit),
+    0 1px 0 var(--line),
+    0 12px 0 0 var(--tree-sticky-bg-hit);
+}
+
+.bicam .tree-toggle {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  width: 1.25rem;
+  flex: 0 0 auto;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.bicam .tree-toggle:hover { color: var(--text); }
+
+.bicam .tree-toggle.spacer {
+  visibility: hidden;
+  cursor: default;
+}
+
+.bicam .tree-toggle.volume-toggle {
+  width: auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 2px 0;
+}
+
+.bicam tr.tree-volume td {
+  border-bottom-color: var(--line);
+}
+
+.bicam .tree-label {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bicam .tree-label.tree-leaf {
+  font-weight: 500;
+}
+
+.bicam .tree-id {
+  display: inline;
+  margin-left: 0.35rem;
+}
+
+.bicam .tree-open-full {
+  font-size: 11px;
+  color: var(--faint);
+  margin-left: 0.25rem;
+}
+
+.bicam .tree-open-full:hover {
+  color: var(--nep);
+}
+
+.bicam tr.tree-dept td:first-child .dept-link {
+  font-weight: 600;
+}
+
+/* non-sticky match highlight only — sticky parents keep opaque fills above */
+.bicam tr.tree-match:not(.tree-parent):not(.tree-volume) td {
+  background: rgba(79, 143, 247, 0.12);
+}
+
+.bicam tr.tree-match .tree-label {
+  color: var(--nep);
+}
+
+.bicam .dept-link,
+.bicam .text-btn,
+.bicam .dept-chip.linkish {
+  font: inherit;
+  color: var(--nep);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bicam .dept-chip.linkish {
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  color: var(--dim);
+}
+
+.bicam .dept-chip.linkish:hover,
+.bicam .dept-link:hover,
+.bicam .text-btn:hover {
+  color: #8cb5ff;
+}
+
+.bicam .roman {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35rem;
+}
+
+.bicam tr.active-row:not(.tree-parent) td {
+  background: rgba(79, 143, 247, 0.08);
+}
+
+.bicam tr.pending-row td {
+  color: var(--dim);
+}
+
+.bicam .pending-amt {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.bicam .status {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.bicam .status.decided { color: var(--senate); }
+.bicam .status.pending { color: var(--faint); }
+
+.bicam .text-btn {
+  color: var(--dim);
+  font-size: 12.5px;
+}
+
+.bicam .catalog-progress {
+  margin: 0 0 12px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.bicam .progress-bar {
+  display: block;
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.bicam .progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--nep);
+  transition: width 0.2s ease;
+}
+
+.bicam .pager {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.bicam .pager button {
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.bicam .pager button:hover:not(:disabled) {
+  border-color: var(--dim);
+}
+
+.bicam .pager button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bicam .filters {
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.bicam .dept-search-bar {
+  align-items: center;
+}
+
+.bicam .dept-search-bar .search-nav {
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.bicam .dept-search-bar .search-nav:hover:not(:disabled) {
+  border-color: var(--dim);
+}
+
+.bicam .dept-search-bar .search-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bicam .dept-search-bar .search-nav-status {
+  color: var(--dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.bicam .filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.bicam .filters select {
+  min-width: 12rem;
+}
+
+.bicam .result-count {
+  margin: 0 0 10px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.bicam .tablewrap {
+  max-height: min(70vh, 720px);
+  overflow: auto;
+}
+
+.bicam table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bicam th,
+.bicam td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bicam th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel2);
+  color: var(--dim);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bicam th.num,
+.bicam td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bicam th:hover { color: var(--text); }
+
+.bicam .item-label {
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 32rem;
+  overflow-wrap: anywhere;
+}
+
+.bicam .item-meta {
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.bicam .dept-chip {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-bottom: 4px;
+}
+
+.bicam .delta.up { color: var(--raised); }
+.bicam .delta.down { color: var(--cut); }
+.bicam .delta.flat { color: var(--faint); }
+
+.bicam tr.oob-row td {
+  background: rgba(224, 82, 82, 0.07);
+}
+
+.bicam .oob-flag,
+.bicam .oob-cell {
+  color: var(--cut);
+  font-weight: 600;
+}
+
+.bicam .empty {
+  padding: 20px;
+  color: var(--dim);
+}
+
+.bicam .source-note {
+  margin: 12px 0 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.bicam .source-note a { color: var(--nep); }
+
+.bicam .tracker-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 14px;
+}
+
+.bicam .tracker-toolbar button {
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.bicam .tracker-toolbar button:hover {
+  border-color: var(--dim);
+}
+
+.bicam .toolbar-meta {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.bicam .lens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bicam .lens-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--panel2);
+}
+
+.bicam .lens-panel.ours {
+  border-color: #8a6d1d;
+  background: rgba(245, 166, 35, 0.06);
+}
+
+.bicam .lens-panel h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+
+.bicam .lens-panel .kpirow {
+  margin-bottom: 0;
+}
+
+.bicam .lens-caption {
+  margin: 0 0 8px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.bicam tr.differ-row td {
+  background: rgba(245, 166, 35, 0.07);
+}
+
+.bicam .status.lens-match { color: var(--senate); }
+.bicam .status.lens-differ { color: #c48a12; }
+.bicam .status.lens-local-only { color: var(--nep); }
+.bicam .status.lens-bg-only { color: var(--dim); }
+.bicam .status.lens-neither { color: var(--faint); }
+
+.bicam .line-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 11rem;
+}
+
+.bicam .action-presets,
+.bicam .action-custom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.bicam .line-actions button {
+  font: inherit;
+  font-size: 11px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bicam .line-actions button:hover {
+  border-color: var(--dim);
+}
+
+.bicam .line-actions button.danger {
+  color: var(--cut);
+  border-color: rgba(224, 82, 82, 0.35);
+}
+
+.bicam .action-custom input {
+  width: 7.5rem;
+  font: inherit;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 6px;
+}

@@ -1,3 +1,4 @@
+import { allocationStages, hasStageRecord } from './allocationStages.mjs'
 const titleKey = value => (value ?? '').normalize('NFKC').toLowerCase()
   .replace(/^[a-z]\.\s+/, '').replace(/[^\p{L}\p{N}]+/gu, '')
 const officeKey = value => titleKey(value).replace(/districtengineeringoffice/g, 'deo')
@@ -111,7 +112,7 @@ export function attachDpwhSecondReading(chains, projects, restorations = [], aud
     used.add(row.id)
   }
 
-  return [
+  const rows = [
     ...chains.filter(chain => !consumedScr.has(chain.id)).map(chain => {
       const row = attached.get(chain.id)
       if (row) return { ...chain, senate: reassignedScr.get(chain.id) ?? chain.senate, secondReading: row }
@@ -120,8 +121,47 @@ export function attachDpwhSecondReading(chains, projects, restorations = [], aud
     }),
     ...projects.filter(row => !used.has(row.id)).map(row => ({ id: row.id, secondReading: row })),
   ]
+  return audit ? markReviewedGroups(rows, audit) : rows
 }
 
+// These are the two reviewed comparisons in docs/dpwh_provenance_explorer.md.
+// Keep the printed records in place for the annex and document views. Only
+// the status comparison counts each group once, on its funded record.
+function markReviewedGroups(rows, audit) {
+  const byId = new Map(rows.map(chain => [chain.id, chain]))
+  const byAnnex = new Map(rows.filter(c => c.secondReading).map(c => [c.secondReading.id, c]))
+  const groups = [
+    ...(audit.houseGroups ?? []),
+    {
+      houseIds: ['hb:ic:c14868', 'hb:ic:c14899'],
+      annexIds: ['senate_second_reading_a5:p230:r232', 'senate_second_reading_a5:p231:r144'],
+    },
+  ]
+  const changes = new Map()
+  for (const { houseIds, annexIds } of groups) {
+    const sources = houseIds.map(id => byId.get(id))
+    const lines = annexIds.map(id => byAnnex.get(id))
+    if (sources.length !== 2 || lines.length !== 2 ||
+        sources.some(c => !c?.house) || lines.some(c => !c?.secondReading)) continue
+    const funded = lines.find(c => c.secondReading.sv_php > 0)
+    const cut = lines.find(c => classifyPrintedAmount(c.secondReading) === 'cut')
+    if (!funded || !cut) continue
+    const sameGroup = sources.every(c => c.secondReadingGroup || lines.includes(c))
+    const names = sources.map(c => titleKey(c.house.title).replace('barangay', ''))
+    if (!sameGroup || names[0] !== names[1] || funded.secondReading.office !== cut.secondReading.office) continue
+    const house = sources.reduce((sum, c) => sum + c.house.amount_php, 0)
+    const senate = funded.secondReading.sv_php
+    if (lines.reduce((sum, c) => sum + c.secondReading.gab_php, 0) !== house) continue
+    const allocationGroup = {
+      house, senate, houseRows: sources.map(c => c.house), annexRows: lines.map(c => c.secondReading),
+      status: senate === house ? 'unchanged' : senate < house ? 'reduced' : 'raised',
+      scr: lines.reduce((sum, c) => sum + scrBaselineForChain(c).amount, 0),
+    }
+    changes.set(funded.id, { ...funded, allocationGroup })
+    changes.set(cut.id, { ...cut, allocationGroup, groupedWith: funded.id })
+  }
+  return rows.map(row => changes.get(row.id) ?? row)
+}
 
 export const houseSecondReadingCategories = [
   { key: 'cut', label: 'Removed', rule: 'House allocation cut to zero' },
@@ -155,6 +195,13 @@ export function dpwhOperations(annex) {
 }
 
 export function classifyHouseSecondReading(chain, operations) {
+  if (chain.allocationGroup && chain.allocationGroup.annexRows.every(row => operations?.ids.has(row.id))) {
+    return chain.groupedWith ? null : chain.allocationGroup.status
+  }
+  return classifyPrintedReading(chain, operations)
+}
+
+export function classifyPrintedReading(chain, operations) {
   if (!operations) return null
   const row = chain.secondReading
   if (!row) {
@@ -162,6 +209,10 @@ export function classifyHouseSecondReading(chain, operations) {
     return chain.house ? 'untouched' : chain.nep ? 'nep_only' : null
   }
   if (!operations.ids.has(row.id)) return null
+  return classifyPrintedAmount(row)
+}
+
+function classifyPrintedAmount(row) {
   const house = row.gab_php ?? 0
   const senate = row.sv_php ?? (house > 0 && row.net_php === -house ? 0 : null)
   if (house === 0 && senate > 0) return row.restoredFromNep ? 'restored' : 'added'
@@ -182,18 +233,19 @@ export function scrBaselineForChain(chain) {
 
 export function summarizeHouseSecondReading(chains, operations) {
   const totals = Object.fromEntries(houseSecondReadingCategories.map(({ key }) =>
-    [key, { count: 0, house: 0, senate: 0, scr: 0, withScr: 0, nep: 0, withNep: 0, nepDelta: 0 }]))
+    [key, { count: 0, houseCount: 0, senateCount: 0, house: 0, senate: 0, scr: 0, withScr: 0, nep: 0, withNep: 0, nepDelta: 0 }]))
   for (const chain of chains) {
     const key = classifyHouseSecondReading(chain, operations)
     if (!key) continue
     const total = totals[key]
-    const house = chain.secondReading?.gab_php ?? chain.house?.amount_php ?? 0
-    const senate = chain.secondReading?.sv_php ?? (key === 'untouched' ? house : 0)
+    const { house, senate } = allocationStages(chain, key)
+    if (house > 0) total.houseCount++
+    if (hasStageRecord('senate', senate, key)) total.senateCount++
     const { amount: scr, linked } = scrBaselineForChain(chain)
     total.count += 1
     total.house += house
     total.senate += senate
-    total.scr += scr
+    total.scr += chain.allocationGroup?.scr ?? scr
     if (linked) total.withScr += 1
     if (chain.nep?.amount_php != null) {
       total.nep += chain.nep.amount_php

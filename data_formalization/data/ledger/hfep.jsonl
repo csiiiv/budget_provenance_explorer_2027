@@ -1,0 +1,1 @@
+{"seq":1,"ts":"2026-12-18T01:49:01+0800","subject":"integrity/run","type":"validation.run","actor":"verify","payload":{"check":"integrity-hfep","result":"pass","records_checked":0,"problems":[]},"provenance":{"source":"data_formalization/scripts/integrity.py","ran_at":"2026-12-18T01:49:01+0800"}}

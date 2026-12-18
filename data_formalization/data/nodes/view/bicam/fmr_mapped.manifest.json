@@ -1,0 +1,18 @@
+{
+ "node": "view/bicam/fmr_mapped",
+ "type": "view",
+ "path": "BICAM/FMR/data/derived/bicam_fmr_mapped.json",
+ "content_sha256": "a5e67804cfd3e7279994e159a035e8233795f35246f97379a0b562422627fb69",
+ "built_by": "BICAM/FMR/scripts/map_bicam_fmr.py",
+ "inputs": [
+  "snapshot/bicam/fmr",
+  "snapshot/fmr/hgab",
+  "snapshot/senate/annex_a1_fmr",
+  "snapshot/fmr/nep"
+ ],
+ "registered": "2026-12-18T01:48:05",
+ "meta": {
+  "label": "BICAM lines mapped to House/2R/NEP with outcomes",
+  "program": "fmr"
+ }
+}

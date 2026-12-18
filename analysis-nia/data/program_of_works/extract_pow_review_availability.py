@@ -166,10 +166,13 @@ STOP = {
 DOC_EXTS = {'.pdf', '.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.jfif'}
 IMAGE_EXTS = {'.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.jfif'}
 
+# Any filename token containing the word "photo" (photo, photos, photograph, …)
+# counts as a geotagged / site-photo attachment, not a POW PDF.
 PICTURE_FILE = re.compile(
-    r'(?i)(^|[-_ .])(picture|pictures|photos?|pic\d*|pix|geotagg?ed)([-_ .]|$)')
+    r'(?i)(^|[-_ .()])(picture|pictures|photos?(?:graph(?:s|y)?)?|pic\d*|pix|geotagg?ed)([-_ .()]|$)')
 PICS_DIR = re.compile(
-    r'(?i)^\s*(pictures?|photos?|geotagg?ed\s+photos?|photo\s+documentation|pix)\s*$')
+    r'(?i)^\s*(pictures?|photos?(?:graph(?:s|y)?)?|geotagg?ed\s+photos?|photo\s+documentation|pix)\s*$')
+PHOTO_WORD = re.compile(r'(?i)\bphotos?(?:graph(?:s|y)?)?\b')
 
 
 def norm(s: str) -> str:
@@ -280,7 +283,12 @@ def make_counts(files: list[Path]) -> dict:
         if not ext and _is_pdf_bytes(f):
             pdfs.append(f)          # extensionless PDF upload
             continue
-        if PICTURE_FILE.search(f.stem) or PICS_DIR.match(f.parent.name):
+        is_picture = (
+            PICTURE_FILE.search(f.stem)
+            or PHOTO_WORD.search(f.stem)
+            or PICS_DIR.match(f.parent.name)
+        )
+        if is_picture:
             if ext == '.pdf':
                 pdfs.append(f)          # picture-sheet PDF
             else:
@@ -292,7 +300,10 @@ def make_counts(files: list[Path]) -> dict:
             images.append(f)
         else:
             other.append(f)
-    picture_pdfs = [f for f in pdfs if PICTURE_FILE.search(f.stem)]
+    picture_pdfs = [
+        f for f in pdfs
+        if PICTURE_FILE.search(f.stem) or PHOTO_WORD.search(f.stem)
+    ]
     pow_pdf_count = len(pdfs) - len(picture_pdfs)
     photo_count = len(images) + len(picture_pdfs)
     return {
@@ -421,6 +432,17 @@ class Collector:
                     if amount:
                         break
         system = extract_system(name)
+        if (kind == 'project_dir' and not tokens(system)
+                and counts['pdf_count'] == counts['pow_pdf_count'] == 1):
+            # Generic folders can reappear as a compact prefix in the POW name,
+            # e.g. ServiceRoads-NIS / SERVICEROADSNIS-STA. MARIA RIS-4.7M.pdf.
+            stem = Path(counts['pdfs'][0]).stem
+            prefix, sep, rest = stem.partition('-')
+            if sep and norm(prefix) == norm(name).replace(' ', ''):
+                stem = rest
+            candidate = extract_system(stem)
+            if tokens(candidate):
+                system = candidate
         if not system and kind == 'loose_pdf':
             system = extract_system(package_key_from_stem(Path(name).stem))
         # Prefer the region's actual directory name (e.g. "REGION 9 [FOR
@@ -457,6 +479,9 @@ class Collector:
             'system_guess': system or None,
             'amount_php': amount,
             **counts,
+            # Keep the full membership for matching, even when the exported
+            # inventory only shows the first eight files.
+            '_pdf_paths': [f for f in files if f.suffix.lower() == '.pdf'],
             'last_modified': latest_ts,
             'last_modified_ymd': latest_ymd,
             'docs_with_drive_date': len(pkg_drive_dates),
@@ -523,15 +548,23 @@ class Collector:
     def _group_loose(self, region: str, d: Path, files: list[Path],
                      ctx: dict, pics_dirs: list[Path]) -> list[dict]:
         """Group loose document files (and sibling PICTURES-dir files) into
-        packages by parsed system name. Each group is added exactly once."""
+        packages by parsed system name. Each group is added exactly once.
+
+        When a filename carries its own amount (…5M / …14M), that amount is
+        part of the group key so same-system siblings with different
+        allocations stay separate packages (e.g. Jalaur RIS 5M vs 14M).
+        """
         groups: dict[str, dict] = {}
         order: list[str] = []
         pics_pool: list[Path] = []
 
         def group_key_for(stem: str) -> str:
             system = extract_system(stem)
-            key = norm(system or stem)
-            return key or norm(stem)
+            key = norm(system or stem) or norm(stem)
+            amount = parse_amount(stem)
+            if amount:
+                key = f'{key}|{amount}'
+            return key
 
         def add_file(f: Path, from_pics: bool):
             stem = package_key_from_stem(f.stem)
@@ -740,6 +773,13 @@ def match_strength(top: dict | None, pkg: dict) -> str:
     if not pkg.get('system_guess') and not pkg.get('amount_php'):
         return 'review'
     if top.get('pdf_confirmed'):
+        # Repeated POW boilerplate and a common allocation can satisfy the
+        # PDF score for an unrelated system. Keep those candidates for review.
+        system = norm(pkg.get('system_guess') or '').replace(' ', '')
+        title = norm(top.get('title') or '').replace(' ', '')
+        if not (top.get('pdf_phrase_hit') or top.get('token_overlap')
+                or (system and system in title)):
+            return 'review'
         return 'strong'
     # Filename amount contradicting the row (>=2x or <=0.5x) vetoes strong
     amt = pkg.get('amount_php')
@@ -770,7 +810,12 @@ def match_strength(top: dict | None, pkg: dict) -> str:
 def package_pdf_paths(pkg: dict) -> list[Path]:
     root = POW_ROOT / pkg['path']
     paths: list[Path] = []
-    if root.is_file() and root.suffix.lower() == '.pdf':
+    if '_pdf_paths' in pkg:
+        paths = pkg['_pdf_paths']
+    elif pkg.get('kind') == 'loose_pdf':
+        # Sibling groups share a directory, but never share PDF evidence.
+        paths = [POW_ROOT / rel for rel in pkg.get('pdfs', []) if (POW_ROOT / rel).is_file()]
+    elif root.is_file() and root.suffix.lower() == '.pdf':
         paths = [root]
     elif root.is_dir():
         paths = sorted({*root.rglob('*.pdf'), *root.rglob('*.PDF')})
@@ -780,7 +825,7 @@ def package_pdf_paths(pkg: dict) -> list[Path]:
             if p.is_file():
                 paths.append(p)
     paths = sorted(set(paths), key=lambda p: (
-        1 if PICTURE_FILE.search(p.stem) else 0, p.name))
+        1 if PICTURE_FILE.search(p.stem) else 0, p.name, str(p)))
     return paths
 
 
@@ -1011,10 +1056,20 @@ def build():
         top = scored[0] if scored else None
         strength = match_strength(top, pkg)
         pdf_evidence = None
-        if strength in ('weak', 'unmatched', 'review') and pool:
+        # The same system can have separate repair and service-road projects.
+        # A shorter title can outrank the correct work category by a few points.
+        category_conflict = (
+            strength == 'strong' and not top['cat_boost'] and not top['amount_hit']
+            and any(c['cat_boost'] and c['token_overlap'] == 1
+                    and c['score'] >= top['score'] - 0.10 for c in scored[1:])
+        )
+        if pool and (strength != 'strong' or category_conflict):
             top, scored, pdf_evidence = confirm_weak_with_pdf(
                 pkg, pool, top, scored, acr_idx)
             strength = match_strength(top, pkg)
+            if category_conflict and not (top.get('pdf_confirmed') and top['cat_boost']
+                                          and top.get('pdf_amount_hit')):
+                strength = 'review'
         entry = {
             **{k: pkg[k] for k in (
                 'id', 'region_folder', 'province_folder', 'kind', 'name', 'path',

@@ -1,0 +1,16 @@
+{
+ "node": "view/bicam/fmr_web",
+ "type": "view",
+ "path": "web/public/data/fmr/bicam.json",
+ "content_sha256": "4cee509721dd8fb73765fc00657b312bc31cf66b29e45ecab27bf5a3498b10a5",
+ "built_by": "BICAM/FMR/scripts/export_bicam_web.py",
+ "inputs": [
+  "view/bicam/fmr_mapped",
+  "snapshot/bicam/fmr"
+ ],
+ "registered": "2026-12-18T01:48:09",
+ "meta": {
+  "label": "BICAM web bundle (FMR-bicam.html)",
+  "program": "fmr"
+ }
+}

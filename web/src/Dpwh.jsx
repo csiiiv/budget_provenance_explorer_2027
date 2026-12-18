@@ -15,6 +15,7 @@ import {
   houseSecondReadingFacet,
 } from './dpwhSecondReading.mjs'
 import HouseSecondReadingSummary from './DpwhHouseSecondReadingSummary.jsx'
+import DpwhSenateInsertions from './DpwhSenateInsertions.jsx'
 import DpwhForeignAssisted from './DpwhForeignAssisted.jsx'
 import betterGovReference from './dpwhSecondReadingReference.json'
 import secondReadingPdf from "../../senate_2nd_reading/Annex A-5. Details of DPWH's Programs and Projects.pdf?url"
@@ -267,6 +268,19 @@ function Evidence({ rec, initialStage, onClose, onJump }) {
 
   return <ProjectDrawer rec={rec} selected={selected} onSelect={setSelected} onClose={onClose}
     Rail={Rail} typeLabel={typeLabels[rec.type]}>
+    {row.allocationGroup && <div className="callout">
+      <div className="kind">Reviewed allocation group</div>
+      <p>HGAB {amount(row.allocationGroup.house)} → SGAB {amount(row.allocationGroup.senate)}.
+        The summary counts these lines together. Individual source amounts appear below.</p>
+      {row.allocationGroup.houseRows.map(line => <p key={line.id}>
+        <PdfPageLink docKey="hb3-ic" page={line.pdf_page} title="House third reading">{line.id} · p. {line.pdf_page}</PdfPageLink>
+        {' · '}{amount(line.amount_php)} · {line.title}
+      </p>)}
+      {row.allocationGroup.annexRows.map(line => <p key={line.id}>
+        <a href={secondReadingPdf + '#page=' + line.pdf_page} target="_blank" rel="noreferrer">{line.id}</a>
+        {' · '}{amount(line.gab_php)} → {amount(line.sv_php ?? 0)}
+      </p>)}
+    </div>}
     {row.house?.note && <div className="callout">
       <div className="kind">House control observation</div>
       <p>{row.house.note}</p>
@@ -328,7 +342,7 @@ function Evidence({ rec, initialStage, onClose, onJump }) {
           ]} />
         </details>}
       </> : <div className="empty">
-        {row.nep ? 'No House row — the reading comparison left this NEP record unmatched.' : 'No House record on this chain.'}
+        {row.allocationGroup ? 'See both House records in the reviewed group above.' : row.nep ? 'No House row — the reading comparison left this NEP record unmatched.' : 'No House record on this chain.'}
       </div>}
     </section>}
     {selected === 'review' && <section className="stage">
@@ -444,7 +458,8 @@ export default function DpwhProvenance({ mode = 'provenance' }) {
   const compare = mode === 'titles'
   const summary = mode === 'summary'
   const foreignAssisted = mode === 'foreign-assisted'
-  const needsAnnex = compare || summary || foreignAssisted
+  const senateInsertions = mode === 'senate-insertions'
+  const needsAnnex = compare || summary || foreignAssisted || senateInsertions
   const [bundle, setBundle] = useState(null)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -466,7 +481,10 @@ export default function DpwhProvenance({ mode = 'provenance' }) {
       ? attachDpwhSecondReading(bundle.chains, bundle.annex.projects, reference?.restorations, reference)
       : bundle.chains
   }, [bundle, reference])
-  const projects = useMemo(() => summary || foreignAssisted ? [] : chains.map(chain => adapt(chain, annexOperations)), [chains, annexOperations, summary, foreignAssisted])
+  const projects = useMemo(
+    () => (summary || foreignAssisted || senateInsertions) ? [] : chains.map(chain => adapt(chain, annexOperations)),
+    [chains, annexOperations, summary, foreignAssisted, senateInsertions],
+  )
   const geography = useMemo(() => aggregate(projects), [projects])
   const config = useMemo(() => {
     const counts = new Map()
@@ -508,6 +526,9 @@ export default function DpwhProvenance({ mode = 'provenance' }) {
   if (!bundle) return <><SiteNav current="dpwh" /><div className="loading" role="status">Loading DPWH records…</div></>
 
   if (foreignAssisted) return <DpwhForeignAssisted chains={chains}
+    operations={annexOperations} sourcePdf={secondReadingPdf} />
+
+  if (senateInsertions) return <DpwhSenateInsertions chains={chains}
     operations={annexOperations} sourcePdf={secondReadingPdf} />
 
   if (summary) return <HouseSecondReadingSummary annex={bundle.annex} chains={chains} operations={annexOperations}
@@ -575,6 +596,6 @@ export default function DpwhProvenance({ mode = 'provenance' }) {
   </ProvenancePage>
 }
 
-export function DpwhChainDrawer({ chain, onClose }) {
-  return <Evidence rec={adapt(chain)} onClose={onClose} />
+export function DpwhChainDrawer({ chain, initialStage, onClose }) {
+  return <Evidence rec={adapt(chain)} initialStage={initialStage} onClose={onClose} />
 }

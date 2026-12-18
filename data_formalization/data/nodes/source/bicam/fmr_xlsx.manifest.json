@@ -1,0 +1,13 @@
+{
+ "node": "source/bicam/fmr_xlsx",
+ "type": "source_doc",
+ "path": "BICAM/FMR/data/2027 Farm-to-Market Roads _ Budget Database.xlsx",
+ "content_sha256": "36f846ccda5c02853a7567f11d2609adbe5913c502e0fdde4a7f797e4b7c49e0",
+ "built_by": "unknown",
+ "inputs": [],
+ "registered": "2026-12-18T01:48:01",
+ "meta": {
+  "label": "DA Budget Database workbook (validated companion, primary snapshot source)",
+  "program": "fmr"
+ }
+}

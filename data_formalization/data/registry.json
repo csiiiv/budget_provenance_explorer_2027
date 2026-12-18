@@ -286,6 +286,52 @@
     "snapshot/fmr/hgab"
    ],
    "manifest": "data/nodes/view/senate/annex_a1_fmr_mapped.manifest.json"
+  },
+  "source/bicam/fmr_pdf": {
+   "type": "source_doc",
+   "path": "BICAM/FMR/data/FMR FY 2027.pdf",
+   "content_sha256": "9305660df254ef621046513f5f71c1381e27cde8e25cd761ce40431634b53872",
+   "inputs": [],
+   "manifest": "data/nodes/source/bicam/fmr_pdf.manifest.json"
+  },
+  "source/bicam/fmr_xlsx": {
+   "type": "source_doc",
+   "path": "BICAM/FMR/data/2027 Farm-to-Market Roads _ Budget Database.xlsx",
+   "content_sha256": "36f846ccda5c02853a7567f11d2609adbe5913c502e0fdde4a7f797e4b7c49e0",
+   "inputs": [],
+   "manifest": "data/nodes/source/bicam/fmr_xlsx.manifest.json"
+  },
+  "snapshot/bicam/fmr": {
+   "type": "snapshot",
+   "path": "BICAM/FMR/data/derived/bicam_fmr.json",
+   "content_sha256": "8c752c10145bcf73c690a5323a1c743d124892ba98655d0cb3899c80d381b67a",
+   "inputs": [
+    "source/bicam/fmr_xlsx",
+    "source/bicam/fmr_pdf"
+   ],
+   "manifest": "data/nodes/snapshot/bicam/fmr.manifest.json"
+  },
+  "view/bicam/fmr_mapped": {
+   "type": "view",
+   "path": "BICAM/FMR/data/derived/bicam_fmr_mapped.json",
+   "content_sha256": "a5e67804cfd3e7279994e159a035e8233795f35246f97379a0b562422627fb69",
+   "inputs": [
+    "snapshot/bicam/fmr",
+    "snapshot/fmr/hgab",
+    "snapshot/senate/annex_a1_fmr",
+    "snapshot/fmr/nep"
+   ],
+   "manifest": "data/nodes/view/bicam/fmr_mapped.manifest.json"
+  },
+  "view/bicam/fmr_web": {
+   "type": "view",
+   "path": "web/public/data/fmr/bicam.json",
+   "content_sha256": "4cee509721dd8fb73765fc00657b312bc31cf66b29e45ecab27bf5a3498b10a5",
+   "inputs": [
+    "view/bicam/fmr_mapped",
+    "snapshot/bicam/fmr"
+   ],
+   "manifest": "data/nodes/view/bicam/fmr_web.manifest.json"
   }
  }
 }

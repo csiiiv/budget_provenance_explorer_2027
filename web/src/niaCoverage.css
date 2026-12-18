@@ -29,5 +29,18 @@
 .nia-package-file-list {margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
 .nia-package-file-list li {overflow-wrap:anywhere}
 .nia-package-file-list .pdf-page-link {text-align:left;white-space:normal}
+.pow-review {display:flex;flex-direction:column;gap:8px;min-width:220px}
+.pow-review textarea {width:100%;min-height:3.2rem;resize:vertical;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:inherit}
+.pow-review-files {display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.pow-review-files .pdf-page-link {text-align:left;white-space:normal;font-size:12px}
+.pow-review-panel .pow-review-kpis {margin:12px 0}
+.pow-review-persist {margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pow-review-io {display:flex;flex-direction:column;gap:10px}
+.pow-review-io code {font-size:11px}
+.pow-review-io-actions {gap:8px}
+.pow-review-badge {margin-top:6px;font-size:12px}
+.pow-review-yes {color:#1f7a4d}
+.pow-review-no {color:#8a3b3b}
+.pow-review-unclear {color:#8a6a1f}
 @media(max-width:1100px){.coverage-groups{grid-template-columns:1fr}}
 @media(max-width:600px){.coverage-main{padding:12px}.coverage-main .kpirow{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-main .kpi .val{font-size:17px}.coverage-main .panel{padding:12px}}

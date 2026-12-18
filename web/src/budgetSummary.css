@@ -354,3 +354,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+.budget-summary :is(td.allocation-house, td.allocation-senate) { white-space: nowrap; }
+.budget-summary :is(td.allocation-house, td.allocation-senate) a {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.budget-summary .allocation-empty { font-size: 13px; color: var(--dim); }
+.budget-summary :is(td.allocation-house, td.allocation-senate) > div { margin-top: 4px; }
+

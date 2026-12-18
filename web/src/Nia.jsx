@@ -1,3 +1,4 @@
+import RecordsLink, { AllocationCell } from './SummaryRecords.jsx'
 import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Kpi, ProvenancePage } from './App.jsx'
@@ -540,7 +541,7 @@ function NiaChangeCells({ change, group }) {
   </>
 }
 
-function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
+function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf, sources }) {
   const totals = summarizeNiaSecondReading(chains)
   const grand = annex.rows.find(row => row.kind === 'heading' && row.level === 0)
   const net = grand.sv - grand.gab
@@ -561,6 +562,8 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
   // Annex cut rows the ledger does not own (duplicated House prints)
   const unlinkedCuts = cutRows.length - totals.cut.count
   const statusGrand = Object.values(totals).reduce((sum, total) => ({
+    houseCount: sum.houseCount + total.houseCount,
+    senateCount: sum.senateCount + total.senateCount,
     count: sum.count + total.count,
     house: sum.house + total.house,
     scr: sum.scr + total.scr,
@@ -569,7 +572,7 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
     nep: sum.nep + total.nep,
     withNep: sum.withNep + total.withNep,
     nepDelta: sum.nepDelta + total.nepDelta,
-  }), { count: 0, house: 0, scr: 0, withScr: 0, senate: 0, nep: 0, withNep: 0, nepDelta: 0 })
+  }), { houseCount: 0, senateCount: 0, count: 0, house: 0, scr: 0, withScr: 0, senate: 0, nep: 0, withNep: 0, nepDelta: 0 })
   const categoryGrand = {
     house: categoryHeadings.reduce((sum, row) => sum + (row.gab || 0), 0),
     senate: categoryHeadings.reduce((sum, row) => sum + (row.sv || 0), 0),
@@ -650,7 +653,7 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
           <div className="kpi">
             <div className="lab">Funded projects</div>
             <div className="val">{niaCount(funded.length)}</div>
-            <div className="note">{niaCount(cutRows.length)} cut to zero</div>
+            <div className="note">{niaCount(totals.cut.count)} removals</div>
           </div>
         </div>
         <div className="tablewrap summary-table" tabIndex={0} role="region" aria-label="House to Senate second-reading summary">
@@ -658,9 +661,9 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
             <thead><tr>
               <th scope="col">Status</th>
               <th scope="col">Records</th>
-              <th scope="col">House bill</th>
+              <th scope="col">HGAB baseline</th>
               <th scope="col">SCR</th>
-              <th scope="col">Senate</th>
+              <th scope="col">SGAB outcome</th>
               <th scope="col">vs House</th>
               <th scope="col">vs SCR</th>
               <th scope="col">Linked NEP</th>
@@ -679,9 +682,9 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
                 </td>
                 <td className="num">
                   <div className="summary-count-pair">
-                    <a href={niaRecordsLink(label)} aria-label={`View records for ${label.toLowerCase()}`}>
+                    <RecordsLink program="nia" status={key} label={label} bundle={{ chains, sources }} href={niaRecordsLink(label)} aria-label={`View records for ${label.toLowerCase()}`}>
                       {niaCount(total.count)}
-                    </a>
+                    </RecordsLink>
                     {reference && <small>{external
                       ? <a href={`${reference.page}?view=projects&sv=${key}`}
                           target="_blank" rel="noreferrer"
@@ -691,14 +694,16 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
                       : 'BetterGov —'}</small>}
                   </div>
                 </td>
-                <td className="num" title={niaPesos.format(total.house)}>{niaCompact(total.house)}</td>
+                <AllocationCell program="nia" stage="house" status={key} label={label}
+                  entry={total} bundle={{ chains, sources }} format={niaCompact} />
                 <td className="num" title={total.withScr ? niaPesos.format(total.scr) : undefined}>
                   {total.withScr ? niaCompact(total.scr) : '—'}
                   {total.withScr > 0 && total.withScr < total.count && <>
                     <br /><small>{niaCount(total.withScr)} linked</small>
                   </>}
                 </td>
-                <td className="num" title={niaPesos.format(total.senate)}>{niaCompact(total.senate)}</td>
+                <AllocationCell program="nia" stage="senate" status={key} label={label}
+                  entry={total} bundle={{ chains, sources }} format={niaCompact} />
                 <td className={`num summary-delta ${niaDeltaClass(houseDelta)}`}
                   title={niaPesos.format(houseDelta)}>{niaSignedCompact(houseDelta)}</td>
                 <td className={`num summary-delta ${total.withScr ? niaDeltaClass(total.senate - total.scr) : 'flat'}`}
@@ -726,14 +731,16 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
                     {bgGrand != null && <small>BetterGov {niaCount(bgGrand)}</small>}
                   </div>
                 </td>
-                <td className="num" title={niaPesos.format(statusGrand.house)}>{niaCompact(statusGrand.house)}</td>
+                <AllocationCell program="nia" stage="house" label="Total"
+                  entry={statusGrand} bundle={{ chains, sources }} format={niaCompact} />
                 <td className="num" title={statusGrand.withScr ? niaPesos.format(statusGrand.scr) : undefined}>
                   {statusGrand.withScr ? niaCompact(statusGrand.scr) : '—'}
                   {statusGrand.withScr > 0 && statusGrand.withScr < statusGrand.count && <>
                     <br /><small>{niaCount(statusGrand.withScr)} linked</small>
                   </>}
                 </td>
-                <td className="num" title={niaPesos.format(statusGrand.senate)}>{niaCompact(statusGrand.senate)}</td>
+                <AllocationCell program="nia" stage="senate" label="Total"
+                  entry={statusGrand} bundle={{ chains, sources }} format={niaCompact} />
                 <td className={`num summary-delta ${niaDeltaClass(statusGrand.senate - statusGrand.house)}`}
                   title={niaPesos.format(statusGrand.senate - statusGrand.house)}>
                   {niaSignedCompact(statusGrand.senate - statusGrand.house)}
@@ -852,9 +859,9 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
             <div className="note">{niaCount(classified)} classified</div>
           </div>
           <div className="kpi">
-            <div className="lab">Duplicate cuts</div>
+            <div className="lab">Unlinked cuts</div>
             <div className="val">{niaCount(unlinkedCuts)}</div>
-            <div className="note">printed twice, linked once</div>
+            <div className="note">Annex cuts without a chain</div>
           </div>
           <div className="kpi">
             <div className="lab">SCR orphans</div>
@@ -875,7 +882,7 @@ function NiaHouseSecondReadingSummary({ annex, chains, sourcePdf }) {
         <p>The local ledger pairs NIA workbooks with the Senate committee report before linking the second-reading
           {' '}annex, so restorations found through the committee report count as restored here ({niaCount(totals.restored.count)}) while the
           {' '}reference resolves fewer NEP matches ({niaCount(reference.status.restored.count)}); the difference stays inside the
-          {' '}{niaCount(totals.added.count + totals.restored.count)} funded insertions. Renamed and unchanged counts also differ by the
+          {' '}{niaCount(totals.added.count + totals.restored.count + totals.reallocated.count)} funded rows with no House amount. Documented transfers are listed under Reallocated. Renamed and unchanged counts also differ by the
           {' '}title-comparison rule: the local rule normalizes separators and case only, while the reference additionally links rows by
           {' '}station and coordinates.</p>
       </section>}
@@ -1062,7 +1069,7 @@ function Evidence({ rec, initialStage, sources, onClose, onJump, projects, title
         ['Basis', second.basis ?? 'No confirmed SCR project link'],
         ['Replacement after shared House cut', second.replacement ? 'yes' : null],
         ['Funding restored after SCR cut', second.restored ? 'yes' : null],
-        ['Duplicated SCR row', second.ambiguous ? 'yes — the House bill printed this project twice; this link uses the first identical Annex A-3 row' : null],
+        ['Repeated House line', second.ambiguous ? 'The budget line appears more than once. Individual project identity is uncertain.' : null],
         ['Description revised between readings', second.revised ? 'yes — same region and amounts, edited title text' : null],
       ]} />
       <DetailTable label="Annex A-4 source" pairs={[
@@ -1406,7 +1413,7 @@ export default function App({ mode = 'explorer' } = {}) {
   if (!bundle) return <><SiteNav current="nia" /><div className="loading" role="status">Loading NIA records…</div></>
 
   if (summary) return bundle.annex
-    ? <NiaHouseSecondReadingSummary annex={bundle.annex}
+    ? <NiaHouseSecondReadingSummary annex={bundle.annex} sources={bundle.agency_sources}
       chains={attachNiaSecondReading(bundle.chains, bundle.annex, { includeOrphans: true })}
       sourcePdf={secondReadingPdf} />
     : <><SiteNav current="nia" /><p role="alert">The second-reading annex data could not be loaded.</p></>

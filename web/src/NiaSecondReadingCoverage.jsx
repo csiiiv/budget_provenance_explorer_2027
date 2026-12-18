@@ -163,17 +163,18 @@ function Dashboard({ rows, inventory, annex }) {
           Clear scope
         </button>
         <a href="./nia-documents.html">Workbook document coverage ↗</a>
+        {' · '}<a href="./nia-second-reading-attachments.html">Annex A-4 attachments ↗</a>
       </div>
     </section>
 
     <div className="kpirow">
       <KPI label="Funded Annex A-4 rows" value={n(summary.funded)}
         note={shortMoney(summary.amount) + ' second-reading Senate total'} />
-      <KPI label="Yellow · POW + pictures" value={n(summary.yellow.count)}
+      <KPI label="Yellow · location + both docs" value={n(summary.yellow.count)}
         note={pct(summary.yellow.count, summary.funded) + ' · ' + shortMoney(summary.yellow.amount)} />
-      <KPI label="Orange · one document type" value={n(summary.orange.count)}
+      <KPI label="Orange · location, incomplete docs" value={n(summary.orange.count)}
         note={pct(summary.orange.count, summary.funded) + ' · ' + shortMoney(summary.orange.amount)} />
-      <KPI label="Red · no package" value={n(summary.red.count)}
+      <KPI label="Red · no location and no docs" value={n(summary.red.count)}
         note={pct(summary.red.count, summary.funded) + ' · ' + shortMoney(summary.red.amount)} />
       <KPI label="Unlinked A-4 row" value={n(summary.a4_only.count)}
         note={pct(summary.a4_only.count, summary.funded) + ' · ' + shortMoney(summary.a4_only.amount)} />
@@ -192,7 +193,8 @@ function Dashboard({ rows, inventory, annex }) {
         </button>)}</div>
       <p className="coverage-note">
         Assigned document flags ({n(summary.assigned)} · {shortMoney(summary.assignedAmount)}):
-        yellow = POW + pictures; orange = exactly one type; red = mapped workbook with neither.
+        yellow = location + POW + pictures; orange = location with incomplete docs;
+        red = no location and no attributed package.
         Unassigned join states ({n(summary.unassigned)} · {shortMoney(summary.unassignedAmount)}):
         {' '}{unassignedFlags.filter(k => summary[k].count).map(k =>
           `${flagLabels[k]} ${n(summary[k].count)}`).join(' · ') || 'none'}.
@@ -293,7 +295,7 @@ function Dashboard({ rows, inventory, annex }) {
                   <strong>{p.package_name}</strong><br />
                   <small>{p.package_path}</small><br />
                   {n(p.doc_count)} files
-                  {p.pdf_confirmed ? ' · PDF-confirmed match signal' : ' · filename match'}
+                  {p.annex_match ? ' · Senate filename match' : p.pdf_confirmed ? ' · PDF-confirmed match signal' : ' · filename match'}
                   {p.drive_url && <>
                     {' · '}<a href={p.drive_url} target="_blank" rel="noopener noreferrer">
                       Open Drive folder ↗
@@ -322,7 +324,8 @@ function Dashboard({ rows, inventory, annex }) {
         or scientific review. Unassigned flags name the exact join failure
         (unlinked A-4 row, empty workbook attachment, multiple workbooks, or workbook
         absent from the POW inventory) — not proof that no documents exist.
-        Package references identify folders in the POW FOR REVIEW drop.
+        Senate filename matches use the system name, region and allocation to identify
+        a unique funded project that agrees with the workbook candidate.
       </p>
       <p className="coverage-note">
         Inventory source: {inventory.label}. Workbook coverage UI:
@@ -352,7 +355,7 @@ function App() {
       const inventory = coverage.review
       if (!inventory?.coverage) throw new Error('POW FOR REVIEW inventory missing from coverage bundle')
       const byWorkbook = coverageIndex(inventory.coverage)
-      const rows = secondReadingCoverageRows(ledger.chains, annex, byWorkbook)
+      const rows = secondReadingCoverageRows(ledger.chains, annex, byWorkbook, inventory.packages)
       setPayload({ rows, inventory, annex })
     }).catch(err => setError(err.message))
   }, [])
