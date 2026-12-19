@@ -72,7 +72,8 @@ web/public/data/dpwh.json
 # provenance); the z10/z11 tile trees are not. Rebuild locally with the
 # scripts above to serve the full road-alignment layers.
 web/public/data/fmr/api_paths/tiles/
-web/public/data/fmr/lgu_proposals/
+web/public/data/fmr/lgu_proposals/tiles/
+!web/public/data/fmr/lgu_proposals/tiles.json
 
 # --- BICAM FMR sources: raw OCR page dumps stay local ---
 # (the 47MB annex PDF, xlsx workbook, derived snapshots, scripts and docs are committed)

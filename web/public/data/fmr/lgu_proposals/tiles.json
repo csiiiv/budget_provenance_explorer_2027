@@ -1,0 +1,29 @@
+{
+  "source": "DA_FMR_DATA/lgu_fmr_proposal_shapes (fmr_profile_flipLine)",
+  "features": 37741,
+  "skipped": 162,
+  "tiles": 1556,
+  "levels": {
+    "10": 48,
+    "11": 96
+  },
+  "regions": [
+    "1-CAR",
+    "10-REGION VIII",
+    "11-REGION IX",
+    "12-REGION X",
+    "13-REGION XI",
+    "14-REGION XII",
+    "15-REGION XIII",
+    "16-BARMM",
+    "2-REGION I",
+    "3-REGION II",
+    "4-REGION III",
+    "5-REGION IV-A",
+    "6-REGION IV-B",
+    "7-REGION V",
+    "8-REGION VI",
+    "9-REGION VII"
+  ],
+  "built_s": 590.5
+}
