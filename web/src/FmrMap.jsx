@@ -1,7 +1,9 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FmrMapCanvas, STAGE_COLORS, STAGE_LABELS, STAGE_ORDER, REVISION_MIN_METERS, metersBetween, bearingOf } from './FmrMapCanvas.jsx'
 import { stageCoordinatePoints, projectSegments } from './fmrCoordinateCoverage.mjs'
+import { RelatedPaths, ProposalDrawer, proposalStage } from './FmrRelatedPaths.jsx'
+import { GEOAGRI_COLOR, LGU_PROPOSAL_COLOR, MASTERLIST_COLOR, API_PATH_MIN_Z } from './fmrGeoagriTiles.mjs'
 import Detail from './Detail.jsx'
 import { GoogleMapsLink, formatMapPoint } from './NiaCoordinateMap.jsx'
 import { useLedger } from './lib.jsx'
@@ -19,17 +21,44 @@ function FmrMapPage() {
     [data],
   )
   const [selection, setSelection] = useState(null)
-  const [activeStages, setActiveStages] = useState(() => new Set(STAGE_ORDER))
+  // Default view: BICAM TO endpoints only (the DA-signed approved list),
+  // with LGU proposal alignments and the GEOAGRI API masterlist alongside.
+  const [activeStages, setActiveStages] = useState(() => new Set(['bicam']))
   const [showSegments, setShowSegments] = useState(true)
   const [showArrows, setShowArrows] = useState(true)
+  const [showProposals, setShowProposals] = useState(true)
+  const [showLguProposals, setShowLguProposals] = useState(true)
+  const [showMasterlist, setShowMasterlist] = useState(true)
 
-  const onSelectProject = useCallback((point) => {
-    setSelection({
-      id: point.projectId,
-      stage: point.stage || 'senate',
-      point,
-    })
+  const [lookup, setLookup] = useState(null)
+  useEffect(() => {
+    fetch('data/fmr/geoagri/links.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Proposal lookup unavailable')
+        return response.json()
+      })
+      .then(setLookup)
+      .catch(() => setLookup(false))
   }, [])
+
+  // Static GEOAGRI API masterlist (export_geoagri_masterlist.py) — one
+  // center point or first→last chord per harvested API record. Fetched
+  // lazily on first toggle so pages without the layer skip the payload.
+  const [masterlist, setMasterlist] = useState(null)
+  useEffect(() => {
+    if (!showMasterlist || masterlist) return
+    let active = true
+    // no-store: Vite dev can serve a stale SPA-fallback (300B HTML) for a
+    // data file that was just rebuilt; never let the browser cache that.
+    fetch('data/fmr/geoagri/masterlist.json', { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Masterlist unavailable')
+        return response.json()
+      })
+      .then(d => { if (active) setMasterlist(d) })
+      .catch(() => { if (active) setMasterlist(false) })
+    return () => { active = false }
+  }, [showMasterlist, masterlist])
 
   const byId = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects])
 
@@ -42,7 +71,10 @@ function FmrMapPage() {
     for (const project of projects) {
       const stagePoints = stageCoordinatePoints(project)
       pts.push(...stagePoints)
-      segments.push(...projectSegments(stagePoints))
+      for (const segment of projectSegments(stagePoints)) {
+        segment.properties.chain = project.id
+        segments.push(segment)
+      }
       // Build revision arcs per role: consecutive stage points for the same
       // role whose coordinates differ by more than the threshold.
       const byRole = new Map()
@@ -86,7 +118,36 @@ function FmrMapPage() {
     })
   }
 
-  const selectedProject = selection && byId.get(selection.id)
+  const visibleStages = useMemo(() => [...activeStages], [activeStages])
+  const selected = useMemo(() => {
+    if (!selection) return null
+    const { proposal } = selection
+    const pid = selection.pid ?? proposal?.pid ?? proposal?.id
+    const link = proposal?.chain ? proposal : pid && lookup && lookup.find(p => p.pid === pid)
+    const id = selection.id ?? link?.chain
+    const links = lookup && id ? lookup.filter(p => p.chain === id) : proposal?.chain ? [proposal] : []
+    return {
+      ...selection, id, pid, links,
+      stage: selection.stage ?? (link ? proposalStage(link) : undefined),
+      pids: [...new Set([...links.map(p => p.pid), pid].filter(Boolean))],
+    }
+  }, [selection, lookup])
+  const selectedProject = selected && byId.get(selected.id)
+
+  function focusPath(focus) {
+    if (focus.pid) setShowProposals(true)
+    else {
+      const stages = focus.arrow ? [focus.arrow.fromStage, focus.arrow.toStage] : [focus.stage]
+      setActiveStages(current => new Set([...current, ...stages]))
+      if (focus.arrow) setShowArrows(true)
+      else setShowSegments(true)
+    }
+    // Keep the drawer mounted so choosing a road preserves its scroll position.
+    setSelection({ id: selected.id, stage: selected.stage, pid: focus.pid, focus })
+  }
+
+  const secondId = selectedProject?.secondReading?.id
+  const secondRow = secondId && data.secondReading?.rows.find(row => row.id === secondId)
 
   return <>
     <PageHeader program="fmr" section="map"
@@ -116,24 +177,49 @@ function FmrMapPage() {
               onClick={() => setShowArrows((v) => !v)}>
               {showArrows ? 'Hide' : 'Show'} revision paths
             </button>
-            <span className="coverage-note">
-              Each stage shows its funded projects. Red rings flag points outside Philippine screening bounds.
-            </span>
+            <button type="button" className="chip" aria-pressed={showProposals}
+              title="GEOAGRI proposals linked to budget chains. Click a green line to open its chain."
+              onClick={() => setShowProposals((v) => !v)}>
+              <span className="fmr-stage-dot" style={{ background: GEOAGRI_COLOR }} aria-hidden="true" />
+              {showProposals ? 'Hide' : 'Show'} chain-linked proposals
+            </button>
+            <button type="button" className="chip" aria-pressed={showLguProposals}
+              title="All LGU FMR proposal alignments from the GEOAGRI shapefile export (zoom ≥ 10; detail at z11)."
+              onClick={() => setShowLguProposals((v) => !v)}>
+              <span className="fmr-stage-dot" style={{ background: LGU_PROPOSAL_COLOR }} aria-hidden="true" />
+              {showLguProposals ? 'Hide' : 'Show'} LGU proposals
+            </button>
+            <button type="button" className="chip" aria-pressed={showMasterlist}
+              title={`GEOAGRI API masterlist — every record the API returned (${(masterlist && masterlist.features ? masterlist.features.length : 0).toLocaleString()} records). Amber dots at low zoom; full GPS road alignments at z${API_PATH_MIN_Z}+. Evaluated records are brighter.`}
+              onClick={() => setShowMasterlist((v) => !v)}>
+              <span className="fmr-stage-dot" style={{ background: MASTERLIST_COLOR }} aria-hidden="true" />
+              {showMasterlist ? 'Hide' : 'Show'} API masterlist
+            </button>
           </div>
           <FmrMapCanvas points={points} segments={segments} showSegments={showSegments} arrows={arrows}
-            visibleStages={[...activeStages]} showArrows={showArrows}
-            onSelectProject={onSelectProject} />
+            visibleStages={visibleStages} showArrows={showArrows}
+            showProposals={showProposals} showLguProposals={showLguProposals}
+            showMasterlist={showMasterlist} masterlist={masterlist}
+            selected={selected} onSelectProject={setSelection} />
         </>
         : <p>No parsed endpoint coordinates are available.</p>}
     </main>
-    {selectedProject && <Detail key={`${selection.id}:${selection.stage || ''}`} rec={selectedProject}
-      initialStage={selection.stage} projects={projects}
-      titleDetails={selection.point && <div className="drawer-current-point">
-        <span>Current point: {formatMapPoint(selection.point)}</span>{' '}
-        <GoogleMapsLink point={selection.point} />
-      </div>}
+    {selectedProject ? <Detail key={`${selected.id}:${selected.stage || ''}`} rec={selectedProject}
+      initialStage={selected.stage} projects={projects}
+      titleDetails={(activeStage, selectStage) => <>
+        {selected.point && <div className="drawer-current-point">
+          <span>Current point: {formatMapPoint(selected.point)}</span>{' '}
+          <GoogleMapsLink point={selected.point} />
+        </div>}
+        <RelatedPaths onFocusPath={focusPath} activeStage={activeStage} selectStage={selectStage} secondRow={secondRow}
+          selected={selected} links={selected.links} lookup={lookup}
+          points={points.filter(p => p.projectId === selected.id)}
+          arrows={arrows.filter(a => a.projectId === selected.id)} onSelect={setSelection} />
+      </>}
       onClose={() => setSelection(null)}
-      onJump={(id, stage) => { const t = byId.get(id); if (t) setSelection({ id, stage }) }} />}
+      onJump={(id, stage) => { if (byId.has(id)) setSelection({ id, stage }) }} />
+      : selected?.proposal && <ProposalDrawer proposal={selected.proposal} lookup={lookup}
+        onClose={() => setSelection(null)} />}
   </>
 }
 

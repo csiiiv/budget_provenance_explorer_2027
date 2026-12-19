@@ -7,14 +7,16 @@ time out. Instead we harvest per (municipality, province) — every target pair
 in NEP/DA parses to that level, pages are small (~1 MB) and complete.
 
 Pipeline:
-  1. Collect target (municipality, province) pairs from NEP title_locality and
-     DA trailing title parts ("..., Brgy, Municipality, Province").
+  1. Collect target (municipality, province) pairs from NEP title_locality,
+     DA trailing title parts ("..., Brgy, Municipality, Province"), Senate
+     second-reading project titles, and BICAM annex to/from titles.
   2. Pull GEOAGRI list rows per pair (page_size=100, ~1 req/s, cached to disk,
      geometry slimmed to centroid/first/last/vertex_count).
   3. Match NEP projects (title + municipality/province/barangay + amount),
-     carry matches to HGAB by exact title, match DA rows the same way.
+     carry matches to HGAB by exact title, match DA rows the same way, and
+     match Senate second-reading + BICAM annex line items by their own titles.
   4. Write geoagri_fmr_enrichment.json — joinable via nep project_id /
-     hgab project_id / da control_no.
+     hgab project_id / da control_no / senate row id / bicam line id.
 
 Usage:
   python3 build_geoagri_enrichment.py [--refresh] [--max-pairs N]
@@ -30,7 +32,9 @@ from collections import Counter
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-OTHER = BASE.parent / 'other-analysis'
+ROOT = Path(__file__).resolve().parents[2]
+OTHER = ROOT / 'other-analysis'
+WEB_FMR = ROOT / 'web' / 'public' / 'data' / 'fmr'
 CACHE = BASE / 'geoagri_cache'
 OUT = BASE / 'geoagri_fmr_enrichment.json'
 
@@ -96,28 +100,42 @@ def slim_record(g):
 
 
 def fetch_pair(municipality, province, refresh=False):
-    """Pull list rows for one (municipality, province); cache slimmed to disk."""
+    """Pull list rows for one (municipality, province); cache slimmed to disk.
+
+    Large municipalities return 100+ MB pages when page_size=100 (geometry
+    embedded per row), which times out. Falls back to page_size=25 / 10 on
+    failure — total transfer is the same, but each request completes."""
     slug = re.sub(r'[^a-z0-9]+', '_', f'{municipality}_{province}'.casefold()).strip('_')
     cache = CACHE / f'{slug}.json'
     if cache.exists() and not refresh:
         return json.loads(cache.read_text())
+    for page_size in (100, 25, 10):
+        rows = _fetch_pair_pages(municipality, province, page_size)
+        if rows is not None:
+            break
+    else:
+        rows = []
+    CACHE.mkdir(exist_ok=True)
+    cache.write_text(json.dumps(rows))
+    return rows
+
+
+def _fetch_pair_pages(municipality, province, page_size):
     rows, page = [], 1
     while True:
         q = urllib.parse.urlencode({'municipality': municipality,
                                     'province': province,
-                                    'page': page, 'page_size': 100})
+                                    'page': page, 'page_size': page_size})
         res = curl_json(f'{API}?{q}')
         if res is None or 'data' not in res:
-            sys.stderr.write(f'  !! {municipality}, {province} page {page}: fetch failed\n')
-            break
+            sys.stderr.write(f'  !! {municipality}, {province} page {page} '
+                             f'(size {page_size}): fetch failed\n')
+            return None
         rows.extend(slim_record(g) for g in res['data'])
         if page >= res.get('total_pages', 1):
-            break
+            return rows
         page += 1
         time.sleep(1.05)  # list rate limit: 60/60s
-    CACHE.mkdir(exist_ok=True)
-    cache.write_text(json.dumps(rows))
-    return rows
 
 
 # ---------- normalization / scoring ----------
@@ -173,6 +191,46 @@ def match_one(title, muni, prov, brgy, amount, candidates):
     return best, best_score
 
 
+# ---------- Senate / BICAM ingestion (title-trailing locality parsing) ----------
+
+BRGY_RE = re.compile(r'(?i)^\s*brgy\.?\b')
+
+
+def locality_from_title(title):
+    """Parse trailing ", Brgy, Municipality, Province" from a budget title.
+
+    BICAM annex titles occasionally carry stray trailing characters (a lone
+    quote, or a coordinate fragment); those parts are dropped so they never
+    become API harvest pairs."""
+    parts = [x.strip() for x in (title or '').split(',') if x.strip()]
+    province = parts[-1] if len(parts) >= 2 else None
+    municipality = parts[-2] if len(parts) >= 3 else None
+    barangay = parts[-3] if len(parts) >= 4 and BRGY_RE.match(parts[-3]) else None
+
+    def clean(x):
+        if not x:
+            return None
+        x = x.strip().strip('\'"').strip()
+        if not x or re.search(r'\d', x):
+            return None  # coordinate fragments / numbers are not localities
+        return x
+
+    return clean(municipality), clean(province), clean(barangay)
+
+
+def coords_from_lines(lines):
+    """['START: 18.2, 120.6', 'END: 18.3, 120.7'] -> [[lng,lat],[lng,lat]].
+
+    Same (lng, lat) convention as nep_coordinates so downstream geometry
+    consumers can treat both uniformly."""
+    out = []
+    for s in lines or []:
+        m = re.search(r'(-?\d+(?:\.\d+)?)\s*°?\s*,\s*(-?\d+(?:\.\d+)?)\s*°?', s or '')
+        if m:
+            out.append([float(m.group(2)), float(m.group(1))])
+    return out if len(out) >= 2 else None
+
+
 def tiered(best, best_score, tier):
     if best and best_score >= STRONG:
         m = dict(best)
@@ -199,8 +257,10 @@ def main():
     nep = json.loads((OTHER / 'data' / 'nep_fmr_final_dataset.json').read_text())['projects']
     hgab = json.loads((OTHER / 'data' / 'hgab_fmr_final_dataset.json').read_text())['projects']
     da = json.loads((OTHER / 'data' / 'da_fmr_draft.json').read_text())['projects']
+    senate = json.loads((WEB_FMR / 'senate-second-reading.json').read_text())['rows']
+    bicam = json.loads((WEB_FMR / 'bicam.json').read_text())['rows']
 
-    # 1) target (municipality, province) pairs
+    # 1) target (municipality, province) pairs — NEP + DA + Senate + BICAM
     pairs = {}
     for p in nep:
         loc = p.get('title_locality') or {}
@@ -211,6 +271,16 @@ def main():
         parts = [x.strip() for x in title.split(',') if x.strip()]
         if len(parts) >= 3:
             pairs.setdefault((parts[-2], parts[-1]), []).append('da')
+    for r in senate:
+        if r.get('kind') != 'project' or not r.get('senate_title'):
+            continue
+        muni, prov, _ = locality_from_title(r['senate_title'])
+        if muni and prov:
+            pairs.setdefault((muni, prov), []).append('senate')
+    for r in bicam:
+        muni, prov, _ = locality_from_title(r.get('to_title') or r.get('from_title'))
+        if muni and prov:
+            pairs.setdefault((muni, prov), []).append('bicam')
     todo = sorted(pairs)
     if args.max_pairs:
         todo = todo[:args.max_pairs]
@@ -281,6 +351,46 @@ def main():
         rec['geoagri'] = tiered(best, best_score, da_tier)
         da_out.append(rec)
 
+    # 4b) match Senate second-reading line items (own titles + coords)
+    sen_out = []
+    sen_tier = Counter()
+    for r in senate:
+        title = r.get('senate_title') or r.get('hb_title')
+        if not title or r.get('kind') != 'project':
+            continue
+        muni, prov, brgy = locality_from_title(title)
+        amount = r.get('sv') or r.get('net') or 0
+        candidates = api_by_pair.get((muni, prov), []) if muni else []
+        best, best_score = match_one(title, muni, prov, brgy, amount, candidates)
+        rec = {'senate_id': r['id'], 'title': title,
+               'amount_php': amount,
+               'municipality': muni, 'province': prov, 'barangay': brgy,
+               'senate_coordinates': coords_from_lines(
+                   r.get('senate_coords') or r.get('hb_coords'))}
+        rec['geoagri'] = tiered(best, best_score, sen_tier)
+        sen_out.append(rec)
+
+    # 4c) match BICAM annex line items (to-title preferred, from-title fallback)
+    bic_out = []
+    bic_tier = Counter()
+    for r in bicam:
+        title = r.get('to_title') or r.get('from_title')
+        if not title:
+            continue
+        muni, prov, brgy = locality_from_title(title)
+        amount = r.get('to_php') or r.get('from_php') or 0
+        candidates = api_by_pair.get((muni, prov), []) if muni else []
+        best, best_score = match_one(title, muni, prov, brgy, amount, candidates)
+        rec = {'bicam_id': r['id'], 'line_id': r.get('line_id'),
+               'title': title,
+               'amount_php': amount,
+               'municipality': muni, 'province': prov, 'barangay': brgy,
+               'presence': r.get('presence'), 'outcome_label': r.get('outcome_label'),
+               'bicam_coordinates': coords_from_lines(
+                   r.get('to_coords') or r.get('from_coords'))}
+        rec['geoagri'] = tiered(best, best_score, bic_tier)
+        bic_out.append(rec)
+
     # 5) write
     out = {
         'metadata': {
@@ -293,17 +403,25 @@ def main():
             'thresholds': {'strong': STRONG, 'possible': POSSIBLE},
             'pairs_pulled': {f'{m}, {pr}': len(r) for (m, pr), r in by_pair.items()},
             'pairs_zero_rows': zero,
+            'pair_sources': dict(Counter(
+                src for srcs in pairs.values() for src in srcs)),
             'nep': dict(tier),
             'hgab_via_nep_title': sum(1 for r in nep_out if r['hgab_id'] and r['geoagri']),
             'da': dict(da_tier),
+            'senate': dict(sen_tier),
+            'bicam': dict(bic_tier),
         },
         'nep_projects': nep_out,
         'da_projects': da_out,
+        'senate_projects': sen_out,
+        'bicam_projects': bic_out,
     }
     OUT.write_text(json.dumps(out, indent=1))
     print('\nNEP:', dict(tier))
     print('HGAB (exact NEP title + GEOAGRI):', out['metadata']['hgab_via_nep_title'])
     print('DA:', dict(da_tier))
+    print('Senate 2R:', dict(sen_tier))
+    print('BICAM:', dict(bic_tier))
     print('wrote', OUT, f'{OUT.stat().st_size/1e6:.1f} MB')
 
 

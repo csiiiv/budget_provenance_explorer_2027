@@ -31,6 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 SNAP = ROOT / 'BICAM' / 'FMR' / 'data' / 'derived' / 'bicam_fmr.json'
+VAL_LINKS = ROOT / 'BICAM' / 'FMR' / 'data' / 'derived' / 'bicam_val_links.json'
 WORKBENCH = ROOT / 'other-analysis' / 'data' / 'fmr_workbench.json'
 SECOND = ROOT / 'web' / 'public' / 'data' / 'fmr' / 'senate-second-reading.json'
 PROJECTS = ROOT / 'web' / 'public' / 'data' / 'fmr' / 'projects.json'
@@ -188,6 +189,34 @@ def main() -> int:
     sen = [r for r in annex['rows'] if r['kind'] == 'project']
     for r in sen:
         r['region_key'] = REGION_TO_KEY.get(r['region'], r['region'])
+
+    # ---- official DA reference title overlay ------------------------------
+    # FROM TO FMR 2027.xlsx (DA-signed BICAM reference) prints the same 1,417
+    # lines with cleaner titles than the OCR transcription: fixed spelling
+    # (Bray.->Brgy., Nifio->Nino, Samariñana), proper ñ, and inline
+    # START/END coordinate lines. Overlay its FROM/TO titles onto the
+    # snapshot lines (region+position join, amounts verified identical by
+    # extract_bicam_val_links.py) so every fuzzy join downstream runs on the
+    # cleanest available text. Originals remain in the snapshot file.
+    title_overlaid = 0
+    if VAL_LINKS.is_file():
+        val = json.load(open(VAL_LINKS))
+        val_by_reg = defaultdict(list)
+        for rec in val['records']:
+            val_by_reg[rec['region']].append(rec)
+        for reg, recs in val_by_reg.items():
+            snap_rows = [r for r in sen if r['region'] == reg]
+            if len(recs) != len(snap_rows):
+                continue  # positional join unavailable; keep OCR titles
+            for r, rec in zip(snap_rows, recs):
+                if (r.get('from_php') or 0) == (rec.get('from_php') or 0) \
+                        and (r.get('to_php') or 0) == (rec.get('to_php') or 0):
+                    if rec['from_title'] and norm(rec['from_title']) != norm(r['from_title']):
+                        r['from_title'] = rec['from_title']
+                        title_overlaid += 1
+                    if rec['to_title'] and norm(rec['to_title']) != norm(r['to_title']):
+                        r['to_title'] = rec['to_title']
+                        title_overlaid += 1
 
     wb = json.load(open(WORKBENCH))
     house = [dict(p, _n=norm(p['title'])) for p in wb['stages']['house']['projects']]
@@ -657,6 +686,8 @@ def main() -> int:
         'presence_rules': PRESENCE_RULES,
         'inputs': {
             'annex': 'BICAM/FMR/data/derived/bicam_fmr.json',
+            'title_overlay': 'BICAM/FMR/data/derived/bicam_val_links.json '
+                             '(FROM TO FMR 2027.xlsx, DA-signed official reference)',
             'house': 'other-analysis/data/fmr_workbench.json stages.house.projects',
             'second_reading': 'web/public/data/fmr/senate-second-reading.json',
             'nep': 'other-analysis/data/fmr_workbench.json stages.nep.projects',
@@ -666,6 +697,7 @@ def main() -> int:
             'annex_lines': len(sen),
             'primary_lines': len(sen) - absorbed,
             'absorbed_cuts': absorbed,
+            'title_overlaid_from_da_reference': title_overlaid,
             'outcomes': dict(stats),
             'presence': dict(presence_stats),
             'deltas': dict(delta_stats),

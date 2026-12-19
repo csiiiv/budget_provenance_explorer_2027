@@ -29,9 +29,12 @@ for r in results:
     entry = out.setdefault(gid, {'v': r['verdict'], 'rows': []})
     if ORDER.get(r['verdict'], -1) > ORDER.get(entry['v'], -1):
         entry['v'] = r['verdict']
+    # source label: keep NEP/HGAB short codes; Senate 2R / BICAM annex rows
+    # get their own labels so the overlay distinguishes the new stages.
+    src = r['source']
     entry['rows'].append({
         'b': r['budget_id'],
-        's': r['source'],
+        's': src,
         't': r.get('title_da_corrected') or r['title'],
         'amt': r.get('amount_php'),
         'ds': ev.get('d_start_m'),
@@ -44,7 +47,10 @@ for e in out.values():
 dest = DATA / 'explorer/v2_matches.json'
 dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 counts = {}
+src_counts = {}
 for e in out.values():
     counts[e['v']] = counts.get(e['v'], 0) + 1
+    for row in e['rows']:
+        src_counts[row['s']] = src_counts.get(row['s'], 0) + 1
 print(f'wrote {dest} ({dest.stat().st_size/1e6:.2f} MB): '
-      f'{len(out)} alignments | verdicts {counts}')
+      f'{len(out)} alignments | verdicts {counts} | budget links {src_counts}')

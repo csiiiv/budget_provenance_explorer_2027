@@ -1,0 +1,12 @@
+{
+  "source": "DA_FMR_DATA/Geoagri_API/geoagri_full_snapshot.jsonl (GEOAGRI API complete-dataset harvest)",
+  "features": 32783,
+  "vertices": 510305995,
+  "skipped": 67,
+  "tiles": 1517,
+  "levels": {
+    "10": 48,
+    "11": 96
+  },
+  "built_s": 685.3
+}

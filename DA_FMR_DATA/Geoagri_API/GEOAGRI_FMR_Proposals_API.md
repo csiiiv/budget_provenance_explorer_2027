@@ -8,6 +8,30 @@
 
 ---
 
+## 0. Static snapshot in this repo
+
+Two harvesters cover the API; both freeze into committed static datasets:
+
+| Script | Coverage |
+|---|---|
+| `harvest_geoagri_full.py` | **Complete dataset** via the unfiltered, ID-ordered list endpoint (32,855 records as of 2026-12-19). Raw records (full MultiLineString geometry) land in `geoagri_full_snapshot.jsonl` (~1.5 GB, gitignored, resumable page cursor in `geoagri_full_state.json`). |
+| `build_geoagri_enrichment.py` | Budget-locality pairs `(municipality, province)` extracted from all budget stages (NEP, HGAB, DA drafts, Senate 2R, BICAM); scratch cache in `geoagri_cache/` (unversioned). |
+
+`export_geoagri_masterlist.py` freezes whichever snapshot is available (full
+snapshot preferred, pair cache as fallback) into:
+
+| File | Contents |
+|---|---|
+| `geoagri_masterlist.json` | All records, id-indexed, slimmed geometry (centroid / first / last), with `geometry.api_detail_url` for full alignment refetch. |
+| `web/public/data/fmr/geoagri/masterlist.json` | FeatureCollection for the map layer "API masterlist" (amber dots: evaluated / pale: for evaluation). One point or first→last chord per record. Fetched lazily when the layer is toggled. |
+
+Refresh: `python3 harvest_geoagri_full.py && python3 export_geoagri_masterlist.py`
+(rerun to resume after timeouts; the list endpoint pages embed full geometry,
+so large pages time out — the fetcher shrinks `page_size` 50→25→10→5→2→1 and
+retries failed pages on the next run).
+
+---
+
 ## 1. Overview
 
 The GEOAGRI Farm-to-Market Road (FMR) Proposals Public API provides read-only access to FMR project proposals, location hierarchies, project measurements and counterpart financials, and WGS 84 (EPSG:4326) spatial geometries.

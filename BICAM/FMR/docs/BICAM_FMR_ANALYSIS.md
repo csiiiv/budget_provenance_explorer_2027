@@ -6,6 +6,7 @@
 |---|---|
 | `BICAM/FMR/data/FMR FY 2027.pdf` | 133 pp, scanned (no text layer), 47.3 MB, iLovePDF output, ModDate 2026-12-16. Landscape two-sided amendment schedule. Signed on p. 133 by the DA Secretary. |
 | `BICAM/FMR/data/2027 Farm-to-Market Roads _ Budget Database.xlsx` | Validated companion transcription: 1,417 detail lines, From/Increase/Decrease/To amounts + both descriptions w/ coordinates. `Checks` sheet reconciles all 16 regional rollups **and** the national control with **zero gaps**. |
+| `BICAM/FMR/data/FROM TO FMR 2027.xlsx` | **Official DA reference** (added 2026-12-19): same 1,417 lines and identical amounts, approved and signed by DA Secretary Francisco P. Tiu Laurel, Jr. (GRAND TOTAL + signature block, rows 1525–1534). Adds a `VALIDATION REPORT` column whose cells carry 894 live Google Drive hyperlinks (see below). |
 
 ## What the document is
 
@@ -56,8 +57,10 @@ The Budget Database XLSX is the primary source. Use the Database sheet for detai
 Run the scripts in BICAM/FMR/scripts in this order.
 
 1. `build_bicam_fmr_snapshot.py` validates workbook arithmetic, IDs and regional and national totals. Add `--check` for a read-only run. The snapshot records source hashes, worksheet row numbers and PDF pages.
-2. `map_bicam_fmr.py` infers links across stages. These links require separate reconciliation.
-3. `export_bicam_web.py` exports the mapped rows and workbook references.
+2. `extract_bicam_val_links.py` extracts the validation-report hyperlinks from the official DA reference and joins them to the snapshot lines (region+position). Add `--check` for a read-only run.
+3. `map_bicam_fmr.py` infers links across stages, overlaying the cleaner DA-reference titles. These links require separate reconciliation.
+4. `mirror_bicam_val_links.py --probe|--download` mirrors the novel validation reports referenced only by the DA reference into `data/VAL_LINKS_MIRROR/` with a manifest.
+5. `export_bicam_web.py` exports the mapped rows, workbook references and validation links.
 
 The local OCR comparison checks ordered nonzero amounts in each of four columns on all 133 pages, including repeated amounts and headings. It does not verify title alignment, empty rows or coordinates. Inspect `summary.ocr_crosscheck_notes` for page discrepancies and `data/derived/bicam_fmr_review.csv` for locality and coordinate flags. Coordinate checks use a broad bounding box and simple decimal pairs. Sections, nonstandard separators and longitude-first pairs may be valid.
 
@@ -78,3 +81,48 @@ Region XII starts at the bottom of page 122. Its first detail line is on page 12
 Line 002-07 prints only START on the TO side. Keep END blank unless another source documents it.
 
 The dated review workbook [BICAM-FMR-review.xlsx](../data/derived/BICAM-FMR-review.xlsx) separates these verified lines from open checks. The generated CSV retains all screening flags, including 002-07. Record decisions in the workbook so rerunning the builder preserves them.
+
+## Official DA reference: FROM TO FMR 2027.xlsx (checked 2026-12-19)
+
+The new official reference reprints the annex as FROM/TO sides with the same
+1,417 lines. Validation against our snapshot and the Budget Database:
+
+- **Arithmetic**: every line satisfies FROM + INCREASE + DECREASE = TO; all 16
+  regional rollups and the national control (19,628,100,000 → 17,443,557,000)
+  tie exactly.
+- **Line identity**: positional join by region matches all 1,417 lines with
+  **zero amount divergences** (region labels differ only as `IVA`/`IV-A`).
+- **Titles are cleaner than the OCR transcription**: fixes `Bray.`→`Brgy.`,
+  `Nifio`→`Niño`, proper `ñ` (Samariñana), and inlines START/END coordinates
+  on 963 TO sides. The mapper overlays these titles
+  (`map_bicam_fmr.py` → `title_overlaid_from_da_reference`), which converts
+  ~50 false `renamed` deltas into `kept` (494→544 kept, 181→132 renamed).
+
+### Validation-report links
+
+The `VALIDATION REPORT` column carries 894 live hyperlinks (URLs live on the
+cells, not in the text):
+
+| Kind | Count | Notes |
+|---|---:|---|
+| Drive file links | 883 | 876 distinct ids; 7 shared by two rows each |
+| Drive folder links | 6 | per-project folders named after the road |
+| Google Docs links | 4 | Region V / Sorsogon documents |
+| auto-detected bad domain | 1 | row 1326 `http://tignapoloan/` — Excel hyperlinked the road name |
+| claims without link | 3 | rows 219, 317, 393 — "Please see attached file" but no URL |
+
+Coverage: **889 of 892 funded (TO>0) lines — 99.7%**. Links attach to the TO
+side only (kept 533/535, inserts 362/428); cut lines carry none. Row 885
+carries a substantive status note: "Already Concreted by LGU".
+
+Cross-joins to prior inventories: 539 ids in the REVISED NEP validation drop
+manifest, 472 in the fmr-docs bundle, 518 in the post-senate-2R workbook.
+**340 file ids are novel** — new reports DA attached for the bicam-approved
+list, concentrated in R2 (95), R3 (57), R4A (37), R5 (23).
+
+Run `extract_bicam_val_links.py` to rebuild
+[derived/bicam_val_links.json](../data/derived/bicam_val_links.json) (JSON +
+review CSV), `mirror_bicam_val_links.py --probe|--download` to mirror the
+novel reports into `data/VAL_LINKS_MIRROR/`, and `export_bicam_web.py` to
+push links into the web bundle (rows carry `validation_report`; the
+FMR-bicam page shows a Report column and a coverage KPI).

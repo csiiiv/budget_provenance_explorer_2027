@@ -28,6 +28,25 @@ NIA_DATA/PBC_REQUIREMENTS/
 DA_FMR_DATA/VALIDATION_REPORTS/*
 !DA_FMR_DATA/VALIDATION_REPORTS/drive_manifest.json
 
+# --- ~10G LGU FMR proposal shapefile drop (Drive split zips) — NOT committed ---
+# Extract locally into DA_FMR_DATA/lgu_fmr_proposal_shapes/ from
+# ~/Downloads/LGU FMR PROPOSALS_11062026-*.zip. Web tiles are built by
+# other-analysis/scripts/build_lgu_proposal_tiles.py → web/public/data/fmr/lgu_proposals/
+DA_FMR_DATA/lgu_fmr_proposal_shapes/*
+!DA_FMR_DATA/lgu_fmr_proposal_shapes/README.md
+DA_FMR_DATA/Geoagri_API/geoagri_national_pq/
+# Scratch API harvest artifacts — regenerable:
+#  * geoagri_cache/       per-(municipality, province) pair cache
+#  * geoagri_full_snapshot.jsonl  complete-dataset raw records (full geometry,
+#    ~1.5 GB) and geoagri_full_state.json resume cursor
+# Committed static snapshot: DA_FMR_DATA/Geoagri_API/geoagri_masterlist.json
+DA_FMR_DATA/Geoagri_API/geoagri_cache/
+DA_FMR_DATA/Geoagri_API/geoagri_full_snapshot.jsonl
+DA_FMR_DATA/Geoagri_API/geoagri_full_state.json
+# Province-keyed shapefile slices rebuilt by build_local_slices.py from the
+# gitignored LGU shapefile drop (~7.8G); only the v2 match summary is committed.
+DA_FMR_DATA/Geoagri_API/explorer/slices/
+
 # Large source PDFs / workbooks (72M OCR PDF, 80M ledger, HB bills) —
 # re-acquire from upstream (House, DBM, PBC Drive) or regenerate via the
 # scripts in this repo.
@@ -46,7 +65,22 @@ analysis/data/stage_trace_2027.json
 analysis/data/hb_dpwh_native_ic_projects_3rd_reading.json
 web/public/data/dpwh.json
 
+# --- Regenerable map-tile pyramids (100–225M each) ---
+# Built by other-analysis/scripts/build_api_path_tiles.py and
+# build_lgu_proposal_tiles.py from the gitignored harvest/shapefile drops.
+# The small tiles.json manifests ARE committed (regeneration recipes +
+# provenance); the z10/z11 tile trees are not. Rebuild locally with the
+# scripts above to serve the full road-alignment layers.
+web/public/data/fmr/api_paths/tiles/
+web/public/data/fmr/lgu_proposals/
+
 # --- BICAM FMR sources: raw OCR page dumps stay local ---
 # (the 47MB annex PDF, xlsx workbook, derived snapshots, scripts and docs are committed)
 BICAM/FMR/data/ocr_pages/
 BICAM/FMR/data/paddleocr_online/
+
+# --- 1.3G novel validation-report mirror from the DA-signed BICAM reference ---
+# Downloaded by BICAM/FMR/scripts/mirror_bicam_val_links.py --download;
+# the manifest records every referenced id (novel + known) and IS committed.
+BICAM/FMR/data/VAL_LINKS_MIRROR/*
+!BICAM/FMR/data/VAL_LINKS_MIRROR/bicam_val_links_manifest.json

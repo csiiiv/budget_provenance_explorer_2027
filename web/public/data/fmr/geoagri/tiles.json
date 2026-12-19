@@ -1,0 +1,38 @@
+{
+ "levels": {
+  "8": 24,
+  "9": 48
+ },
+ "features": 1344,
+ "chains": 1175,
+ "tiles": 138,
+ "total_mb": 7.1,
+ "source": "DA_FMR_DATA/lgu_fmr_proposal_shapes/LGU FMR PROPOSALS_11062026",
+ "shapefile_proposals": 983,
+ "fallback_pids": [
+  45083,
+  45123,
+  45127,
+  45129,
+  45131,
+  45132,
+  45144,
+  45148,
+  45240,
+  45256,
+  45317,
+  45328,
+  45338,
+  45344,
+  45353,
+  45358,
+  45427,
+  45438,
+  45442
+ ],
+ "match_source": "other-analysis/data/geoagri_fmr_geometry.json",
+ "historical_matches_generated": "2026-12-19 01:57",
+ "rescored_source": "other-analysis/data/geoagri_chain_matches.json",
+ "rescored_pairs": 1253,
+ "historical_only_pairs": 91
+}

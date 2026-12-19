@@ -11,6 +11,8 @@ and writes other-analysis/data/geoagri_fmr_geometry.json:
     by_nep_id:   { "<workbench nep id>":      {tier, score, proposal...} },
     by_house_id: { "<workbench house id>":    {...} },
     by_control_no: { "<DA control_no>":       {...} },
+    by_senate_id: { "<senate 2R row id>":     {...} },
+    by_bicam_id:  { "<bicam annex line id>":  {...} },
   }
 
 Each entry: {tier, score, id, fmrcode, road_name, status, estimate_*,
@@ -75,16 +77,14 @@ def curl_json(url, timeout=60, retries=2):
 
 
 def unique_proposals(enrich):
-    """Deduplicate matched proposals across NEP/House/DA join keys."""
+    """Deduplicate matched proposals across NEP/House/DA/Senate/BICAM joins."""
     props = {}
-    for r in enrich['nep_projects']:
-        g = r.get('geoagri')
-        if g:
-            props.setdefault(g['id'], g)
-    for r in enrich['da_projects']:
-        g = r.get('geoagri')
-        if g:
-            props.setdefault(g['id'], g)
+    for section in ('nep_projects', 'da_projects', 'senate_projects',
+                    'bicam_projects'):
+        for r in enrich.get(section, []):
+            g = r.get('geoagri')
+            if g:
+                props.setdefault(g['id'], g)
     return props
 
 
@@ -144,7 +144,7 @@ def main():
             'pid': g['id'],
         }
 
-    by_nep, by_house, by_ctrl = {}, {}, {}
+    by_nep, by_house, by_ctrl, by_senate, by_bicam = {}, {}, {}, {}, {}
     for r in enrich['nep_projects']:
         g = r.get('geoagri')
         if not g:
@@ -161,6 +161,20 @@ def main():
         e = entry_for(g)
         if e and r['control_no'] not in by_ctrl:
             by_ctrl[r['control_no']] = e
+    for r in enrich.get('senate_projects', []):
+        g = r.get('geoagri')
+        if not g or not r.get('senate_id'):
+            continue
+        e = entry_for(g)
+        if e and r['senate_id'] not in by_senate:
+            by_senate[r['senate_id']] = e
+    for r in enrich.get('bicam_projects', []):
+        g = r.get('geoagri')
+        if not g or not r.get('bicam_id'):
+            continue
+        e = entry_for(g)
+        if e and r['bicam_id'] not in by_bicam:
+            by_bicam[r['bicam_id']] = e
 
     out = {
         'metadata': {
@@ -173,12 +187,16 @@ def main():
                 'by_nep_id': len(by_nep),
                 'by_house_id': len(by_house),
                 'by_control_no': len(by_ctrl),
+                'by_senate_id': len(by_senate),
+                'by_bicam_id': len(by_bicam),
             },
         },
         'proposals': list(entries.values()),
         'by_nep_id': by_nep,
         'by_house_id': by_house,
         'by_control_no': by_ctrl,
+        'by_senate_id': by_senate,
+        'by_bicam_id': by_bicam,
     }
     OUT.write_text(json.dumps(out))
     print('wrote', OUT, f'{OUT.stat().st_size/1e6:.1f} MB')

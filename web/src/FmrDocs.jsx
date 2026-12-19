@@ -239,6 +239,88 @@ function ProjectRow({ c, onOpenProject }) {
   </tr>
 }
 
+const linkStatus = {
+  invalid: 'Invalid URL', not_found: 'Not found', restricted: 'Access required',
+  unverified: 'Unverified', missing: 'Missing link', opens: 'Opens publicly',
+}
+
+function WorkbookLinks() {
+  const [audit, setAudit] = useState(null)
+  const [scope, setScope] = useState('issues')
+  const [query, setQuery] = useState('')
+  useEffect(() => {
+    fetch('data/fmr/bicam-validation-audit.json')
+      .then(r => { if (!r.ok) throw Error(r.status); return r.json() })
+      .then(setAudit).catch(() => setAudit(false))
+  }, [])
+  if (!audit) return <section className="panel" role="status">
+    {audit === false ? 'BICAM link check unavailable.' : 'Loading BICAM link check…'}
+  </section>
+
+  const primary = audit.rows.filter(r => r.cell.startsWith('G'))
+  const funded = primary.filter(r => r.amount > 0)
+  const opened = funded.filter(r => r.status === 'opens').length
+  const issues = audit.rows.filter(r => r.status !== 'opens')
+  const search = query.trim().toLowerCase()
+  const groups = [
+    ['issues', 'Needs attention', issues],
+    ...Object.entries(linkStatus).filter(([status]) => status !== 'opens')
+      .map(([status, label]) => [status, label, issues.filter(r => r.status === status)]),
+    ['extra', 'Other attachments', audit.rows.filter(r => !r.cell.startsWith('G'))],
+    ['all', 'All checks', audit.rows],
+  ]
+  const shown = groups.find(([key]) => scope === key)[2].filter(r =>
+    !search || [r.cell, r.line_id, r.region, r.title, r.viewer, r.url].join(' ').toLowerCase().includes(search))
+  const date = new Date(audit.checked).toLocaleString('en-PH', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila',
+  })
+  const fields = [
+    ['Cell', r => r.cell], ['Line', r => r.line_id], ['Region', r => r.region],
+    ['Project', r => r.title], ['BICAM PHP', r => r.amount], ['Status', r => linkStatus[r.status]],
+    ['Workbook note', r => r.note], ['URL', r => r.url], ['Viewer title', r => r.viewer],
+    ['Checked', () => audit.checked],
+  ]
+  return <section className="panel fmrdocs-audit" id="workbook-links">
+    <h2>BICAM validation report links</h2>
+    <p><strong>{opened} of {audit.funded} funded rows</strong> opened a public Google viewer in column G.
+      {' '}{audit.funded - opened} funded rows need attention.</p>
+    <p className="coverage-note">{audit.workbook} · Sheet1 · Checked {date} Manila time without signing in.
+      Opening a viewer does not verify the report contents. Columns H and I are separate attachments.
+      Checks include unfunded rows with links or attachment claims.</p>
+    <div className="filters">
+      <label className="coverage-filter">Link status
+        <select value={scope} onChange={e => setScope(e.target.value)}>
+          {groups.map(([key, label, rows]) =>
+            <option key={key} value={key}>{label} ({n(rows.length)})</option>)}
+        </select>
+      </label>
+      <input type="search" aria-label="Search workbook links" placeholder="Cell, project, region or URL"
+        value={query} onChange={e => setQuery(e.target.value)} />
+      <button className="chip" disabled={!shown.length}
+        onClick={() => download('bicam-validation-links.csv', csv(shown, fields))}>Export link checks</button>
+    </div>
+    <div className="tablewrap">
+      <table><thead><tr>
+        <th>Cell</th><th>Status</th><th>Project</th><th>BICAM amount</th><th>Workbook link or note</th>
+      </tr></thead><tbody>
+        {shown.map(r => <tr key={r.cell}>
+          <td>{r.cell}</td>
+          <td className={'fmrdocs-link-' + r.status}>{linkStatus[r.status]}</td>
+          <td>{r.title}<br/><small className="coverage-note">{r.region} · {r.line_id}</small></td>
+          <td>{r.amount ? money(r.amount) : 'Unfunded'}</td>
+          <td>{r.status === 'invalid' ? <code>{r.url}</code> : r.url
+            ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.viewer || 'Check on Google ↗'}</a>
+            : r.note || 'Blank cell'}
+            {r.status === 'missing' && audit.rows.filter(a => a.row === r.row && a.url && a.status === 'opens')
+              .map(a => <div key={a.cell}><a href={a.url} target="_blank" rel="noopener noreferrer">
+                Separate attachment in {a.cell} ↗</a></div>)}</td>
+        </tr>)}
+      </tbody></table>
+      {!shown.length && <p>No checks match these filters.</p>}
+    </div>
+  </section>
+}
+
 function Dashboard({ data, byId, onOpenProject }) {
   const { summary, by_region: byRegion, reports: allReports, coverage } = data
   const initialParams = useMemo(() => new URLSearchParams(window.location.search), [])
@@ -572,6 +654,7 @@ function Dashboard({ data, byId, onOpenProject }) {
     ['report_count', c => c.reports.length], ['shared_match', c => c.shared]]
 
   return <main className="coverage-main">
+    <WorkbookLinks />
     <section className="panel"><h2>Document source and scope</h2>
       <div className="filters">
         <label className="coverage-filter">Analysis view

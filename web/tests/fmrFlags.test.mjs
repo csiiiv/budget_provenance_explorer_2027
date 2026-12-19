@@ -84,7 +84,7 @@ test('stageAmounts prefers restated_by then senate for the committee stage', () 
     senate: { sv_m: 9 }, restated_by: { sv_m: 11 },
   }
   const amounts = stageAmounts(project, {})
-  assert.deepEqual([...amounts], [10000000, 12000000, 11000000])
+  assert.deepEqual(amounts, { nep: 10000000, house: 12000000, senate: 11000000 })
 })
 
 test('flagOfChain follows the FMR rule', () => {

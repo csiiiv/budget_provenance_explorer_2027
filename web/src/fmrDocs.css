@@ -100,3 +100,15 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+.fmrdocs-audit .tablewrap { max-height: 330px; overflow: auto; margin-top: 10px; }
+.fmrdocs-audit table { min-width: 820px; }
+.fmrdocs-audit td { vertical-align: top; }
+.fmrdocs-audit td:nth-child(3), .fmrdocs-audit td:last-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 420px;
+}
+.fmrdocs-audit .fmrdocs-link-invalid, .fmrdocs-audit .fmrdocs-link-not_found { color: #ff8989; }
+.fmrdocs-audit .fmrdocs-link-missing, .fmrdocs-audit .fmrdocs-link-restricted,
+.fmrdocs-audit .fmrdocs-link-unverified { color: #f6c16d; }

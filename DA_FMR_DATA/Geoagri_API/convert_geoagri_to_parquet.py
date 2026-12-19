@@ -24,8 +24,11 @@ import pyogrio
 from shapely import to_wkb
 
 BASE = Path(__file__).resolve().parent
-DEFAULT_ROOT = Path('/media/temp/3dbc81e7-b4e7-4209-a85b-3f0afb0a5253'
-                    '/Downloads/LGU-FMR/LGU FMR PROPOSALS_11062026')
+DEFAULT_ROOT = (
+    Path(__file__).resolve().parents[1]
+    / 'lgu_fmr_proposal_shapes'
+    / 'LGU FMR PROPOSALS_11062026'
+)
 
 FIELD_MAP = {
     'id': 'id', 'road_name': 'road_name', 'road_width': 'road_width',

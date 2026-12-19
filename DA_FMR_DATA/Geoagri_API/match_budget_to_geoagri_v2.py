@@ -10,15 +10,18 @@ Levers fused (v1 = title text + locality + cost only):
                 to candidate alignments. Both <=1 km => confirmation bonus;
                 nearest >5 km => veto regardless of text score.
   2 titles    — DA Nov 12 corrected titles (da_fmr_draft_nov12.json) overlaid
-                onto NEP rows via the Nov 5 vintage title key.
+                onto NEP rows via the Nov 5 vintage title key; Senate 2R
+                (senate_title/hb_title) and BICAM annex (to_title/from_title)
+                rows matched on their own titles.
   3 locality  — province/municipality/barangay agreement (v1 semantics).
   4 finance   — amount vs geoagri estimate ratio + P/m coherence band.
   5 status    — geoagri EVALUATED reconciliation bonus.
 
-Verdicts: confirmed | spatial | possible | demoted | none
+  Verdicts: confirmed | spatial | possible | demoted | none
 
 Outputs (DA_FMR_DATA/):
   geoagri_match_v2.json          — every budget row -> best candidate + evidence
+                                    (NEP, HGAB, Senate 2R, BICAM line items)
   geoagri_match_v2_summary.json  — rollups
 
 Run:  python3 DA_FMR_DATA/match_budget_to_geoagri_v2.py
@@ -36,14 +39,17 @@ from shapely.geometry import LineString, MultiLineString, Point, shape
 from shapely.ops import transform as shapely_transform
 from shapely.strtree import STRtree
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent
 SLICES = DATA / 'explorer/slices'
+WEB_FMR = ROOT / 'web' / 'public' / 'data' / 'fmr'
 
 NEP_FINAL = ROOT / 'other-analysis/data/nep_fmr_final_dataset.json'
 HGAB_FINAL = ROOT / 'other-analysis/data/hgab_fmr_final_dataset.json'
 DA_NOV12 = ROOT / 'other-analysis/data/da_fmr_draft_nov12.json'
 DA_NOV5 = ROOT / 'other-analysis/data/da_fmr_draft.json'
+SENATE_2R = WEB_FMR / 'senate-second-reading.json'
+BICAM = WEB_FMR / 'bicam.json'
 OUT = DATA / 'geoagri_match_v2.json'
 OUT_SUMMARY = DATA / 'geoagri_match_v2_summary.json'
 
@@ -90,7 +96,7 @@ def title_similar(a, b):
 
 
 # --------------------------------------------------------------------------
-# budget rows: NEP + HGAB line items, DA Nov12 corrected-title overlay
+# budget rows: NEP + HGAB + Senate 2R + BICAM line items, DA Nov12 overlay
 # --------------------------------------------------------------------------
 def endpoints_from_points(points):
     s = e = None
@@ -102,11 +108,43 @@ def endpoints_from_points(points):
     return (s, e) if s and e else None
 
 
+def title_locality(title):
+    """Trailing ", Brgy, Municipality, Province" parser for Senate/BICAM titles."""
+    parts = [x.strip() for x in (title or '').split(',') if x.strip()]
+    prov = parts[-1] if len(parts) >= 2 else None
+    muni = parts[-2] if len(parts) >= 3 else None
+    brgy = None
+    if len(parts) >= 4 and re.match(r'(?i)brgy', parts[-3]):
+        brgy = parts[-3]
+
+    def clean(x):
+        x = (x or '').strip().strip('\'"').strip()
+        return x if x and not re.search(r'\d', x) else None
+
+    return clean(muni), clean(prov), clean(brgy)
+
+
+def endpoints_from_lines(lines):
+    """['START: 18.2, 120.6', 'END: ...'] → ((lng,lat),(lng,lat)) or None.
+
+    Source strings are 'lat, lng'; flipped here so senate/BICAM endpoints
+    match the NEP `points.coordinates` (lng, lat) convention used by the
+    spatial scoring path."""
+    out = []
+    for s in lines or []:
+        m = re.search(r'(-?\d+(?:\.\d+)?)\s*°?\s*,\s*(-?\d+(?:\.\d+)?)\s*°?', s or '')
+        if m:
+            out.append((float(m.group(2)), float(m.group(1))))
+    return (out[0], out[1]) if len(out) >= 2 else None
+
+
 def load_budget_rows():
     nep = json.loads(NEP_FINAL.read_text())['projects']
     hgab = json.loads(HGAB_FINAL.read_text())['projects']
     da12 = json.loads(DA_NOV12.read_text())['projects']
     da5 = json.loads(DA_NOV5.read_text())['projects']
+    senate = json.loads(SENATE_2R.read_text())['rows']
+    bicam = json.loads(BICAM.read_text())['rows']
 
     # Overlay key: Nov 5 effective title (same vintage as the printed NEP).
     da5_by_title = {norm(p.get('effective_title')): p for p in da5
@@ -155,6 +193,46 @@ def load_budget_rows():
             'barangay': tl.get('barangay'),
             'endpoints': endpoints_from_points(p.get('points')),
         })
+
+    # Senate second-reading line items: their own titles, amounts (sv),
+    # and START/END coords when present.
+    for r in senate:
+        if r.get('kind') != 'project':
+            continue
+        title = r.get('senate_title') or r.get('hb_title')
+        if not title:
+            continue
+        muni, prov, brgy = title_locality(title)
+        rows.append({
+            'id': r['id'],
+            'source': 'SENATE',
+            'title': title,
+            'amount': r.get('sv') or r.get('net'),
+            'municipality': muni,
+            'province': prov,
+            'barangay': brgy,
+            'endpoints': endpoints_from_lines(
+                r.get('senate_coords') or r.get('hb_coords')),
+        })
+
+    # BICAM annex line items: to-title (final) preferred, from-title fallback.
+    for r in bicam:
+        title = r.get('to_title') or r.get('from_title')
+        if not title:
+            continue
+        muni, prov, brgy = title_locality(title)
+        rows.append({
+            'id': r['id'],
+            'source': 'BICAM',
+            'title': title,
+            'amount': r.get('to_php') or r.get('from_php'),
+            'municipality': muni,
+            'province': prov,
+            'barangay': brgy,
+            'endpoints': endpoints_from_lines(
+                r.get('to_coords') or r.get('from_coords')),
+            'presence': r.get('presence'),
+        })
     return rows
 
 
@@ -176,11 +254,21 @@ def utm_transformer(lng, lat):
 
 
 def endpoint_distances_m(geom_deg, s, e):
-    """Projected distances (m) from title endpoints to the full alignment."""
+    """Projected distances (m) from title endpoints to the full alignment.
+
+    Guard: a projected distance can be infinite when the transformer is
+    extrapolated far outside its UTM zone (e.g. title endpoints parsed at
+    (0,0)). Cap at a large finite value so evidence ints stay bounded."""
     t = utm_transformer(*s)
     gp = shapely_transform(lambda x, y, z=None: t.transform(x, y), geom_deg)
-    return (gp.distance(Point(*t.transform(*s))),
-            gp.distance(Point(*t.transform(*e))))
+    ds = gp.distance(Point(*t.transform(*s)))
+    de = gp.distance(Point(*t.transform(*e)))
+    cap = 1e9
+    if not (ds == ds) or ds > cap:      # NaN or huge
+        ds = cap
+    if not (de == de) or de > cap:
+        de = cap
+    return ds, de
 
 
 def thin_line(geom):
@@ -293,9 +381,8 @@ def main():
     t0 = time.time()
 
     rows = load_budget_rows()
-    print(f'{len(rows)} budget rows '
-          f'({sum(r["source"] == "NEP" for r in rows)} NEP / '
-          f'{sum(r["source"] == "HGAB" for r in rows)} HGAB)', flush=True)
+    src_counts = Counter(r['source'] for r in rows)
+    print(f'{len(rows)} budget rows ({dict(src_counts)})', flush=True)
 
     slice_files = sorted(SLICES.glob('*.geojson'))
     slice_by_prov = {p.stem: p for p in slice_files}          # 'ilocos_norte'
@@ -390,7 +477,7 @@ def main():
     counts = Counter(r['verdict'] for r in results)
     by_src = {src: dict(Counter(r['verdict'] for r in results
                                 if r['source'] == src))
-              for src in ('NEP', 'HGAB')}
+              for src in sorted({r['source'] for r in results})}
     summary = {
         'rows': len(results),
         'verdicts': dict(counts),

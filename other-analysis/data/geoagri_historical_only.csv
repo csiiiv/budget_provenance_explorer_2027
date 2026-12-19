@@ -1,0 +1,92 @@
+﻿chain,pid,road,tier,score,via,other_pids_in_rerun
+da5:R13-NEW-0005,14421,Road concreting with drainage canal from Pongtud to Danao,possible,1.257,ctrl,9724
+da5:R4B-L-0002,39192,"Concreting of Ordinita Road FMR, Barangay Tubtub, Brooke's Point, Palawan",possible,1.215,ctrl,35708
+ib:p667:r5,20991,"Concreting of Sitio Carad Brgy. Tubburan FMR, Brgy. Tubburan, Bacarra, Ilocos Norte",strong,1.523,house,45123
+ib:p668:r11,25241,Brgy. Dorongan Valerio Mangatarem Pangasinan FMR,possible,1.181,house,11451
+ib:p669:r12,26320,"Concreting of Brgy. Lataag FMR, Brgy. Lataag, Laoag City, Ilocos Norte",possible,1.264,house,
+ib:p670:r5,26302,"Concreting of Brgy. Salet-Bulangon FMR, Brgy Salet-Bulangon, Laoag City, Ilocos Norte",possible,1.172,house,
+ib:p672:r16,11133,"Cadumanian - Inabaan Farm-to-Market Road, Rosario, La Union",possible,1.319,house,10999
+ib:p674:r14,38202,MABINI FMR,strong,1.405,ctrl,"15180, 2755"
+ib:p674:r2,14017,Improvement of NRJ-Soysoyan-Ballay-Tawangan-Lusod Proper Road (Ballay Section),possible,1.191,house,
+ib:p674:r4,7519,"Improvement of Colili - Gasal FMR,Lubo,Kibungan,Benguet",possible,1.22,house,
+ib:p675:r11,14692,Concreting of Brgy. La Suerte FMR,possible,1.243,house,12032
+ib:p675:r8,16182,Diddadungan to Dicadyuan to Dimatican to Poblacion FMR,possible,1.15,house,"16335, 15189"
+ib:p677:r9,38223,SAN MARIANO SUR - SAN MARIANO NORTE FARM TO MARKET ROAD,possible,1.175,house,13722
+ib:p678:r9,44938,"CONSTRUCTION OF SAN ROQUE FMR, BRGY. SAN ROQUE, JONES, ISABELA",possible,1.225,house,17627
+ib:p681:r12,32549,"CONCRETING OF SAN CRISTOBAL TO SAN JUAN ROAD, LICAB, NUEVA ECIJA",possible,1.344,house,"29188, 29311"
+ib:p682:r4,23218,"Concreting of Brgy. Bobon 1st FMR, Brgy. Bobon 1st, Camiling, Tarlac",possible,1.282,ctrl,"22841, 22844"
+ib:p684:r2,23392,"Concreting of Brgy. Anoling 2nd FMR, Brgy. Anoling 2nd, Camiling, Tarlac",possible,1.192,ctrl,22796
+ib:p684:r5,35269,Sitio Santiago to Sitio Gumpay,strong,1.63,house,14783
+ib:p684:r5,35300,Sitio Gumpay,strong,1.49,ctrl,14783
+ib:p684:r7,35269,Sitio Santiago to Sitio Gumpay,possible,1.35,ctrl,"35281, 14783"
+ib:p685:r6,29311,"CONCRETING OF SAN CASIMIRO, LICAB, NUEVA ECIJA",strong,1.482,house,"29315, 29239"
+ib:p688:r14,44987,"CONCRETING OF STA. LUCIA YOUNG FARM-TO-MARKET ROAD, STA. LUCIA YOUNG ZARAGOZA, NUEVA ECIJA",possible,1.245,house,26340
+ib:p688:r4,2005,Sitio Malipa Brgy.  Nagbayan FMR,strong,1.688,house,35068
+ib:p690:r13,10075,"Concreting of Brgy. Amonoy FMR, Brgy. Amonoy, Majayjay, Laguna",possible,1.192,house,10105
+ib:p691:r13,13631,"Concreting of Brgy. Tabora FMR, Brgy. Tabora, General Emilio Aguinaldo, Cavite",possible,1.2,ctrl,13629
+ib:p691:r5,7029,"Purok 7, Brgy. Dapdap Tayabas City FMR",possible,1.31,house,
+ib:p691:r6,4604,"Concreting of Brgy. Ilayang Alsam FMR, Brgy. Ilayang Alsam, Tayabas City, Quezon",possible,1.31,house,10096
+ib:p691:r8,10464,"CONCRETING OF BRGY. KATIGAN KANLURAN FMR, BRGY. KATIGAN KANLURAN, TAYABAS CITY, QUEZON",possible,1.32,house,"8064, 8063"
+ib:p691:r9,10074,"CONCRETING OF BRGY. KANLURANG PALALE FMR, BRGY. KANLURANG PALALE, TAYABAS CITY, QUEZON",possible,1.325,house,10464
+ib:p692:r14,5205,"Concreting of Brgy. Pilaway FMR, Brgy. Pilaway, Infanta, Quezon",possible,1.162,ctrl,32358
+ib:p692:r3,10467,"CONCRETING OF BRGY. PIIS FMR, BRGY. PIIS, LUCBAN, QUEZON",possible,1.187,house,2405
+ib:p692:r4,10150,"CONCRETING OF BRGY. AGOS-AGOS TO BRGY. TONGOHIN FMR, BRGY. AGOS-AGOS TO BRGY. TONGOHIN, INFANTA, QUEZON",possible,1.32,house,32269
+ib:p693:r18,10253,"CONCRETING OF BRGY. KANLURANG CALUTAN FMR, BRGY. KANLURANG CALUTAN, AGDANGAN, QUEZON",possible,1.15,ctrl,"4760, 4820"
+ib:p695:r11,4931,"Concreting of Brgy. Sulsugin FMR, Brgy. Sulsugin, Nagcarlan, Laguna",strong,1.525,house,
+ib:p695:r9,10524,"Opening and Concreting of Brgy. Ticalan FMR, Brgy. Ticalan, San Juan, Batangas",possible,1.15,house,
+ib:p696:r11,2472,MONTECILLO FMR,strong,1.477,house,5283
+ib:p696:r15,10697,"Concreting of Brgy. San Agustin FMR, Brgy. San Agustin, Bauan, Batangas",possible,1.225,house,5775
+ib:p696:r8,5365,"Concreting of Brgy. Bulihan FMR, Brgy. Bulihan, Rosario, Batangas",possible,1.201,house,
+ib:p697:r2,10842,"Concreting of Brgy. Nagtalongtong FMR, Brgy. Nagtalongtong, Lobo, Batangas",possible,1.16,house,5082
+ib:p698:r11,10842,"Concreting of Brgy. Nagtalongtong FMR, Brgy. Nagtalongtong, Lobo, Batangas",possible,1.16,house,10841
+ib:p698:r15,31184,"Concreting of Sitio Pinanangkapan, Brgy. San Jose FMR, Brgy. San Jose, Tiaong, Quezon",strong,1.406,house,31183
+ib:p698:r16,12978,"Concreting of Sitio Taktak, Brgy. Kaypaaba FMR, Brgy. Kaypaaba, General Emilio Aguinaldo, Cavite",possible,1.222,house,29095
+ib:p698:r9,10841,"Concreting of Brgy. Balatbat FMR, Brgy. Balatbat, Lobo, Batangas",possible,1.217,house,10568
+ib:p699:r3,13629,"Concreting of Sitio Bontog, Brgy. A. Dalusag FMR, Brgy. A. Dalusag, General Emilio Aguinaldo, Cavite",possible,1.263,house,12978
+ib:p702:r16,8554,Concreting of Sinuknipan Road 1 Del Gallego Camarines Sur,possible,1.159,ctrl,38608
+ib:p702:r17,38052,"Concreting of Brgy. Samay FMR, Brgy. Samay, Ragay, Camarines Sur",possible,1.225,house,
+ib:p703:r7,44309,"Construction of Brgy. Namurabod to Labawon FMR, Brgy. Namurabod, Buhi, Camarines Sur",strong,1.55,ctrl,3316
+ib:p703:r9,38431,"Construction/Concreting of Brgy. Obo to Brgy. Dayawa FMR, Brgy. Obo to Brgy. Dayawa, San Miguel, Catanduanes",possible,1.15,house,44363
+ib:p704:r5,44471,"Construction of Brgy. Bigao FMR, Brgy. Bigao, Daraga, Albay",possible,1.217,ctrl,"44411, 19636"
+ib:p705:r13,3746,"Construction of Brgy. Macalaya FMR, Brgy. Macalaya, Castilla, Sorsogon",possible,1.158,house,
+ib:p705:r14,2277,"Concreting of Brgy. Buenavista FMR, Brgy. Buenavista, Castilla, Sorsogon",possible,1.173,house,3746
+ib:p705:r15,3746,"Construction of Brgy. Macalaya FMR, Brgy. Macalaya, Castilla, Sorsogon",possible,1.176,house,
+ib:p705:r16,44484,"Construction of Brgy. Bayawas FMR, Brgy. Bayawas, Pilar, Sorsogon",possible,1.179,house,
+ib:p706:r12,5661,"Concreting of Brgy. Labnig FMR, Brgy. Labnig, Paracale, Camarines Norte",strong,1.678,house,5550
+ib:p707:r16,10223,"Concreting of Brgy. Layogbato FMR, Brgy. Layogbato, Lemery, Iloilo",possible,1.217,house,
+ib:p707:r18,44279,"Construction of Sitio Agcararao, Brgy. Jaguimitan FMR, Brgy. Jaguimitan, Passi City, Iloilo",possible,1.169,house,530
+ib:p707:r4,44248,"Construction of Sitio Crossing to Sitio Proper, Brgy. Agdahon FMR, Brgy. Agdahon, Cuartero, Capiz",strong,1.502,ctrl,44908
+ib:p707:r5,44249,"Construction of Brgy. Maindang FMR, Brgy. Maindang, Cuartero, Capiz",strong,1.55,ctrl,11140
+ib:p709:r4,44283,"Construction of Brgy. Dawog FMR, Brgy. Dawog, Miagao, Iloilo",possible,1.207,house,
+ib:p710:r11,45057,"Concreting of Brgy. Abaca FMR, Brgy. Abaca, Cauayan, Negros Occidental",possible,1.274,ctrl,44315
+ib:p710:r12,24184,"Concreting of Barangay Talacagay FMR, Brgy. Talacagay, Hinoba-an, Negros Occidental",possible,1.342,ctrl,"43962, 10640"
+ib:p710:r14,42006,"Concreting of Brgy. Manghulyawon FMR, Brgy. Manghulyawon, La Libertad, Negros Oriental",possible,1.217,house,26634
+ib:p711:r12,43571,"Concreting of Sitio Yapo FMR, Brgy Nabulao, Sipalay City, Negros Occidental",possible,1.352,house,43316
+ib:p711:r5,10883,"Concreting of Sitio Bjormaine, Brgy. V.F Gustilo FMR Cadiz City, Negros Occidental",possible,1.275,ctrl,41871
+ib:p711:r8,41992,"Concreting of Hacienda Nasipunan, Brgy. XII FMR, Brgy. XII, Victorias City, Negros Occidental",possible,1.264,house,41989
+ib:p712:r12,852,"brgy. hall, proper liboron to boundary lanipga",possible,1.15,ctrl,1762
+ib:p712:r17,30699,"Concreting of Brgy. Jaguimit FMR, Brgy. Jaguimit, Naga City Cebu",possible,1.285,house,30701
+ib:p716:r18,40703,"Rehab Concreting of Soguilon-Dulop FMR, Siayan Zamboanga del Norte",possible,1.245,house,24137
+ib:p718:r17,38688,"Construction of South Poblacion, Guinsiliban",possible,1.238,house,45317
+ib:p718:r3,40708,"Rehab/Concreting of Seriac FMR, Siayan Zamboanga del Norte",possible,1.194,house,24121
+ib:p719:r2,14642,"Concreting of Barangay Dansalan, Sapad, Lanao del Norte",strong,1.663,house,45132
+ib:p720:r15,9423,"Concreting of Purok Mahayahay to Purok 2B Easty FMR, Brgy. Cabayangan, Braulio E. Dujali, Davao del Norte",possible,1.178,ctrl,"12113, 12745"
+ib:p720:r17,17844,"Concreting of Junction National Road, Purok 9B, Brgy. Alejal FMR, Brgy. Alejal, Carmen, Davao del Norte",strong,1.457,ctrl,17846
+ib:p720:r18,17844,"Concreting of Junction National Road, Purok 9B, Brgy. Alejal FMR, Brgy. Alejal, Carmen, Davao del Norte",possible,1.275,ctrl,17845
+ib:p721:r13,12757,"Concreting of Brgy. Cambanogoy - Brgy. Magatos FMR, Brgy. Cambanogoy, Asuncion, Davao del Norte",possible,1.27,house,9335
+ib:p721:r2,43445,"CONCRETING OF GARINAN ROAD, BRGY. MADAUM FMR, BRGY. MADAUM, TAGUM CITY, DAVAO DEL NORTE",possible,1.239,house,43775
+ib:p721:r3,13188,"Concreting of Brgy. Napungas FMR, Brgy. Napungas, Asuncion, Davao del Norte",possible,1.345,ctrl,9330
+ib:p721:r5,8988,"Concreting of Purok 5 to Purok 10, Brgy. Balnate FMR, Magsaysay, Davao del Sur",strong,1.5,house,8973
+ib:p721:r6,25542,"CONCRETING OF BRGY. SAUB, MATANAO, DAVAO DEL SUR FMR",possible,1.26,house,42296
+ib:p721:r8,13840,"Concreting of Brgy. Sindaton FMR, Brgy. Sindaton, Panabo City, Davao del Norte",possible,1.373,house,
+ib:p722:r5,43203,"Concreting of Tanting FMR Segment B, Brgy. Poblacion, Tantangan, South Cotabato",possible,1.308,house,30841
+ib:p723:r6,44806,"Concreting of Minapan to Maybula FMR, Brgy. Minapan, Tulunan, Cotabato",strong,1.6,house,
+ib:p723:r8,38408,"CONCRETING OF FMR FROM JUNCTION PROVINCIAL ROAD SITIO TAGAKTAK, LIMULAN TO LOWER KABULING TO UPPER KABULING TO SITIO AGSAM, LIMULAN",possible,1.297,house,
+ib:p724:r8,14421,Road concreting with drainage canal from Pongtud to Danao,strong,1.55,ctrl,14428
+ib:p725:r3,9441,"Brgy. San Isidro, Mainit, SDN FMR",possible,1.154,house,9494
+nep_fmr:p14:r14,32549,"CONCRETING OF SAN CRISTOBAL TO SAN JUAN ROAD, LICAB, NUEVA ECIJA",possible,1.344,nep,29311
+nep_fmr:p22:r10,10048,"Concreting of Brgy. Malabag FMR, Brgy. Malabag, Silang, Cavite",possible,1.187,nep,
+nep_fmr:p22:r9,10048,"Concreting of Brgy. Malabag FMR, Brgy. Malabag, Silang, Cavite",possible,1.187,nep,
+nep_fmr:p27:r15,39192,"Concreting of Ordinita Road FMR, Barangay Tubtub, Brooke's Point, Palawan",possible,1.215,nep,35708
+nep_fmr:p36:r11,489,"Concreting of Cayang Circumferential (FMR) Road, Brgy Cayang, Bogo City",possible,1.269,nep,25933
+senate_a1:p35:r319,17662,Villa Concepcion FMR,strong,1.463,ctrl,

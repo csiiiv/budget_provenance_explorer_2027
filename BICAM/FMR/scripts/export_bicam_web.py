@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 MAPPED = ROOT / 'BICAM' / 'FMR' / 'data' / 'derived' / 'bicam_fmr_mapped.json'
 SNAP = ROOT / 'BICAM' / 'FMR' / 'data' / 'derived' / 'bicam_fmr.json'
+VAL_LINKS = ROOT / 'BICAM' / 'FMR' / 'data' / 'derived' / 'bicam_val_links.json'
 OUT = ROOT / 'web' / 'public' / 'data' / 'fmr' / 'bicam.json'
 
 
@@ -23,6 +24,18 @@ def main() -> int:
     mapped = json.load(open(MAPPED))
     snap = json.load(open(SNAP))
     rows = mapped['rows']
+
+    # Validation-report links from the DA-signed official reference
+    # (FROM TO FMR 2027.xlsx): url, drive id, link kind, and cross-joins to
+    # the fmr-docs bundle and the post-senate-2R workbook.
+    val_links = {}
+    val_summary = None
+    if VAL_LINKS.is_file():
+        val = json.load(open(VAL_LINKS))
+        val_summary = val['summary']
+        for rec in val['records']:
+            if rec.get('line_id'):
+                val_links[rec['line_id']] = rec
 
     regions = []
     for h in snap['rows']:
@@ -71,6 +84,17 @@ def main() -> int:
             'nep_id': r.get('nep_id'),
             'from_nep_id': r.get('from_nep_id'),
         })
+        vl = val_links.get(r.get('line_id') or '')
+        if vl and (vl.get('url') or vl.get('g_text')):
+            web_rows[-1]['validation_report'] = {
+                'link_kind': vl['link_kind'],
+                'url': vl['url'],
+                'drive_id': vl.get('drive_id'),
+                'g_text': vl.get('g_text'),
+                'fmr_report_id': vl.get('fmr_report_id'),
+                'mirror_path': vl.get('mirror_path'),
+                'senate2r_row': vl.get('senate2r_row'),
+            }
 
     doc = {
         'schema_version': 2,
@@ -82,6 +106,15 @@ def main() -> int:
                 'repriced. Absorbed cut halves of realign pairs have role='
                 'absorbed_cut. Primary source: validated Budget Database workbook.',
         'metadata': snap.get('metadata'),
+        'official_reference': {
+            'source': 'BICAM/FMR/data/FROM TO FMR 2027.xlsx',
+            'signed_by': 'Francisco P. Tiu Laurel, Jr., Secretary, Department of Agriculture',
+            'note': 'DA-signed official BICAM reference carrying 894 per-line '
+                    'validation-report hyperlinks (99.7% of funded lines). '
+                    'Line amounts identical to the Budget Database snapshot '
+                    '(verified); titles are cleaner than the OCR text.',
+        },
+        'validation_links': val_summary,
         'presence_labels': mapped.get('presence_labels', {}),
         'presence_rules': mapped.get('presence_rules', {}),
         'summary': {
@@ -101,7 +134,9 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
     primary = sum(1 for r in web_rows if r['role'] == 'primary')
-    print(f'written {OUT} ({len(web_rows)} rows, {primary} primary, {len(regions)} regions)')
+    with_val = sum(1 for r in web_rows if r.get('validation_report'))
+    print(f'written {OUT} ({len(web_rows)} rows, {primary} primary, {len(regions)} regions, '
+          f'{with_val} rows with validation links)')
     return 0
 
 

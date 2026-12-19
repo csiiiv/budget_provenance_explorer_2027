@@ -111,6 +111,12 @@ gitignored rather than stored with Git LFS:
   Its inventory lives in `web/public/data/fmr-docs.json`; the upstream
   folder is
   [REVISED NEP 2027 - VALIDATION REPORTS](https://drive.google.com/drive/folders/1Eb3kenL0043lDgHdEy6yyzs0YwmMC4m_?usp=sharing).
+- `BICAM/FMR/data/VAL_LINKS_MIRROR/` — the 1.3G mirror of the 341 novel
+  validation reports referenced only by the DA-signed BICAM reference
+  (`FROM TO FMR 2027.xlsx`); re-download with
+  `BICAM/FMR/scripts/mirror_bicam_val_links.py --download`. Its manifest
+  (`bicam_val_links_manifest.json`, committed) records every referenced
+  Drive id.
 - House bill PDFs, the 72M OCR'd NEP volume, the DPWH review-set CSVs, the
   80M DPWH ledger, and a handful of >20M derived JSON/CSV bundles — see
   `.gitignore` for the full list; each is re-acquirable upstream or
@@ -128,6 +134,8 @@ python3 scripts/nia_pbc_drive.py --drop pow --manifest       # NIA POW FOR REVIE
 python3 scripts/nia_pbc_drive.py --drop pow --folders        # package Drive-folder map for coverage UIs
 python3 scripts/nia_pbc_drive.py --drop pbc --manifest       # NIA PBC parent folder
 python3 scripts/nia_pbc_drive.py --drop pow --reconcile
+python3 BICAM/FMR/scripts/mirror_bicam_val_links.py --probe    # BICAM val reports (DA reference)
+python3 BICAM/FMR/scripts/mirror_bicam_val_links.py --download
 ```
 
 Each script records the upstream tree (paths, Drive ids, sizes,

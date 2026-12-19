@@ -761,7 +761,7 @@ export function ProjectDrawer({ rec, selected, onSelect, onClose, Rail = StageRa
       <div className="drawer-header">
       <button className="close" autoFocus aria-label="Close project details" onClick={onClose}>✕</button>
       <h3>{rec.title}</h3>
-      {titleDetails}
+      {typeof titleDetails === 'function' ? titleDetails(selected, onSelect) : titleDetails}
       <div className="meta drawer-meta">
         <span className="typepill">{typeLabel || typeShort[rec.type] || rec.type}</span>
         <span><b style={{ color: 'var(--faint)' }}>id:</b> {rec.id}</span>
